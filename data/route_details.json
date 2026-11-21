@@ -1,0 +1,2643 @@
+{
+  "tokaido-shinkansen": {
+    "id": "tokaido-shinkansen",
+    "name": "东海道新干线",
+    "duration": "约 2小时30分钟 (东京 - 新大阪, 希望号)",
+    "stops": [
+      "东京",
+      "品川",
+      "新横滨",
+      "名古屋",
+      "京都",
+      "新大阪"
+    ],
+    "trainTypes": [
+      {
+        "name": "希望号 (Nozomi)",
+        "desc": "最快级别，仅停靠主要大站。"
+      },
+      {
+        "name": "光号 (Hikari)",
+        "desc": "次快级别，停靠部分大站，可使用JR Pass。"
+      },
+      {
+        "name": "回声号 (Kodama)",
+        "desc": "各站停车，适合前往小站。"
+      }
+    ],
+    "description": "东海道新干线是日本乃至世界上第一条高速铁路，于1964年开通。它连接了日本的三大都市圈（首都圈、中京圈、近畿圈），是全日本最繁忙、最重要的交通大动脉。沿途不仅可以欣赏到富士山的壮美景色，还能感受到从现代都市到古都京都的历史变迁。",
+    "images": [
+      "/photo/tokaido-shinkansen_2.jpg",
+      "/photo/tokaido-shinkansen_3.jpg",
+      "/photo/tokaido-shinkansen_4.jpg",
+      "/photo/tokaido-shinkansen_5.jpg"
+    ],
+    "operator": "JR 东海",
+    "fare": "约 14,000 日元 (东京-大阪)",
+    "frequency": "每小时最多 12 班 (仅限希望号)",
+    "reservation": "自由席/指定席",
+    "passCoverage": "全国 JR Pass (乘坐希望号 Nozomi 需购买专用追加券)",
+    "amenities": [
+      "全车禁烟 (2024年3月起取消吸烟室)",
+      "商务车厢 (Green)",
+      "绿色车厢手机点餐"
+    ],
+    "website": "https://global.jr-central.co.jp/",
+    "verifiedAt": "2026-10-26"
+  },
+  "sanyo-shinkansen": {
+    "id": "sanyo-shinkansen",
+    "name": "山阳新干线",
+    "duration": "约 2小时25分钟 (新大阪 - 博多, 希望号)",
+    "stops": [
+      "新大阪",
+      "新神户",
+      "冈山",
+      "广岛",
+      "小仓",
+      "博多"
+    ],
+    "trainTypes": [
+      {
+        "name": "希望号 (Nozomi)",
+        "desc": "最快级别，直通东海道新干线。"
+      },
+      {
+        "name": "瑞穗号 (Mizuho)",
+        "desc": "山阳·九州新干线最快级别。"
+      },
+      {
+        "name": "樱号 (Sakura)",
+        "desc": "次快级别，直通九州新干线。"
+      },
+      {
+        "name": "回声号 (Kodama)",
+        "desc": "各站停车。"
+      }
+    ],
+    "description": "山阳新干线连接了近畿地区的新大阪与九州地区的博多。沿线穿梭于濑户内海沿岸的群山与海岸之间，隧道众多。这条线路将关西与西日本、九州紧密相连，沿途可以游览姬路城、广岛和平纪念公园等著名景点。",
+    "images": [
+      "/photo/sanyo-shinkansen_1.jpg",
+      "/photo/sanyo-shinkansen_3.jpg",
+      "/photo/sanyo-shinkansen_4.jpg",
+      "/photo/sanyo-shinkansen_5.jpg"
+    ],
+    "operator": "JR 西日本",
+    "fare": "约 15,000 日元 (新大阪-博多)",
+    "frequency": "每小时约 6 班",
+    "reservation": "自由席/指定席",
+    "passCoverage": "全国 JR Pass (乘坐希望号/瑞穗号需购买专用追加券), 关西广域(新大阪-冈山) / 关西&北陆(新大阪-冈山) / 关西&广岛(新大阪-广岛) / 山阳&山阴 / 濑户内 / JR西日本全地区 Pass (以上区域 Pass 均含希望号/瑞穗号)",
+    "amenities": [
+      "宽敞座椅",
+      "全车禁烟"
+    ],
+    "website": "https://www.westjr.co.jp/global/sc/",
+    "verifiedAt": "2026-10-26"
+  },
+  "tohoku-shinkansen": {
+    "id": "tohoku-shinkansen",
+    "name": "东北新干线",
+    "duration": "约 3小时 (东京 - 新青森, 隼号)",
+    "stops": [
+      "东京",
+      "上野",
+      "大宫",
+      "仙台",
+      "盛冈",
+      "新青森"
+    ],
+    "trainTypes": [
+      {
+        "name": "隼号 (Hayabusa)",
+        "desc": "最高时速320公里，最快级别，全车对号入座。"
+      },
+      {
+        "name": "疾风号 (Hayate)",
+        "desc": "主要运行于盛冈至新青森区间。"
+      },
+      {
+        "name": "小町号 (Komachi)",
+        "desc": "秋田新干线直通列车，与隼号并联运行至盛冈。"
+      },
+      {
+        "name": "山彦号 (Yamabiko)",
+        "desc": "主要连接东京至仙台、盛冈。"
+      }
+    ],
+    "description": "东北新干线是日本最长的新干线路线，从东京一路向北延伸至青森。这条线路是前往日本东北地区温泉、滑雪胜地以及赏樱名所（如弘前城）的最佳选择。标志性的绿色E5系“隼号”列车以其优雅的流线型车鼻和极高的运行速度而闻名。",
+    "images": [
+      "/photo/tohoku-shinkansen_1.jpg",
+      "/photo/tohoku-shinkansen_3.jpg",
+      "/photo/tohoku-shinkansen_5.jpg"
+    ],
+    "operator": "JR 东日本",
+    "fare": "约 11,000 日元 (东京-仙台)",
+    "frequency": "每小时 3-5 班",
+    "reservation": "全车指定席 (隼号) / 自由席(其他)",
+    "passCoverage": "全国 JR Pass, JR东日本铁路周游券, JR东日本·南北海道周游券",
+    "amenities": [
+      "Gran Class (特等车厢)"
+    ],
+    "website": "https://www.jreast.co.jp/multi/zh-CHS/",
+    "verifiedAt": "2026-10-26"
+  },
+  "hokkaido-shinkansen": {
+    "id": "hokkaido-shinkansen",
+    "name": "北海道新干线",
+    "duration": "约 1小时 (新青森 - 新函馆北斗)",
+    "stops": [
+      "新青森",
+      "奥津轻今别",
+      "木古内",
+      "新函馆北斗"
+    ],
+    "trainTypes": [
+      {
+        "name": "隼号 (Hayabusa)",
+        "desc": "直通东北新干线，直达东京。"
+      },
+      {
+        "name": "疾风号 (Hayate)",
+        "desc": "区间运行列车。"
+      }
+    ],
+    "description": "北海道新干线穿越世界上最长的海底隧道之一——青函隧道，将本州岛与北海道相连。目前线路终点为新函馆北斗站，未来计划延伸至札幌。冬季乘坐时，从隧道驶出进入银装素裹的北国大地，体验尤为震撼。",
+    "images": [
+      "/photo/hokkaido-shinkansen_1.jpg",
+      "/photo/hokkaido-shinkansen_2.jpg",
+      "/photo/hokkaido-shinkansen_3.jpg",
+      "/photo/hokkaido-shinkansen_5.jpg"
+    ],
+    "operator": "JR 北海道",
+    "fare": "约 23,000 日元 (东京-新函馆北斗)",
+    "frequency": "每天 13 班往返",
+    "reservation": "全车指定席",
+    "passCoverage": "全国 JR Pass, JR东日本·南北海道铁路周游券 (JR北海道 Pass 不可使用)",
+    "amenities": [
+      "Gran Class (特等车厢)",
+      "车内Wi-Fi"
+    ],
+    "website": "https://www.jrhokkaido.co.jp/global/",
+    "verifiedAt": "2026-10-26"
+  },
+  "kyushu-shinkansen": {
+    "id": "kyushu-shinkansen",
+    "name": "九州新干线",
+    "duration": "约 1小时20分钟 (博多 - 鹿儿岛中央, 瑞穗号)",
+    "stops": [
+      "博多",
+      "久留米",
+      "熊本",
+      "川内",
+      "鹿儿岛中央"
+    ],
+    "trainTypes": [
+      {
+        "name": "瑞穗号 (Mizuho)",
+        "desc": "最快级别，停站极少。"
+      },
+      {
+        "name": "樱号 (Sakura)",
+        "desc": "标准快车。"
+      },
+      {
+        "name": "燕号 (Tsubame)",
+        "desc": "各站停车，以其极为考究的木质内饰闻名。"
+      }
+    ],
+    "description": "贯穿九州岛南北的大动脉。九州新干线不仅是一条交通线，其列车设计（特别是800系“燕号”）融入了大量日本传统工艺元素，如金箔墙面、西阵织座椅和樱木窗帘，让旅途本身成为一种独特的文化享受。",
+    "images": [
+      "/photo/kyushu-shinkansen_1.jpg",
+      "/photo/kyushu-shinkansen_2.jpg",
+      "/photo/kyushu-shinkansen_3.jpg",
+      "/photo/kyushu-shinkansen_4.jpg",
+      "/photo/kyushu-shinkansen_5.jpg"
+    ],
+    "operator": "JR 九州",
+    "fare": "约 10,000 日元 (博多-鹿儿岛中央)",
+    "frequency": "每小时 2-3 班",
+    "reservation": "自由席/指定席",
+    "passCoverage": "全国 JR Pass, 全九州 / 北九州(博多-熊本) / 南九州(熊本-鹿儿岛中央) Pass",
+    "amenities": [
+      "特色木制内饰(800系)",
+      "宽敞2+2座椅(指定席)"
+    ],
+    "website": "https://www.jrkyushu.co.jp/english/",
+    "verifiedAt": "2026-10-26"
+  },
+  "joetsu-shinkansen": {
+    "id": "joetsu-shinkansen",
+    "name": "上越新干线",
+    "duration": "约 1小时40分钟 (东京 - 新潟, 朱鹭号)",
+    "stops": [
+      "东京",
+      "大宫",
+      "高崎",
+      "越后汤泽",
+      "新潟"
+    ],
+    "trainTypes": [
+      {
+        "name": "朱鹭号 (Toki)",
+        "desc": "主要列车，部分班次停站较少。"
+      },
+      {
+        "name": "谷川号 (Tanigawa)",
+        "desc": "各站停车，主要服务于东京至越后汤泽区间。"
+      }
+    ],
+    "description": "正如川端康成《雪国》开篇所写：“穿过县界长长的隧道，便是雪国”。上越新干线穿越三国山脉，冬季是前往GALA汤泽等滑雪胜地的黄金路线。双层新干线列车（Max系列）曾是该线的标志性风景，现已全线更换为舒适的新型列车。",
+    "images": [
+      "/photo/joetsu-shinkansen_1.jpg",
+      "/photo/joetsu-shinkansen_2.jpg",
+      "/photo/joetsu-shinkansen_3.jpg",
+      "/photo/joetsu-shinkansen_5.jpg"
+    ],
+    "operator": "JR 东日本",
+    "fare": "约 10,500 日元 (东京-新潟)",
+    "frequency": "每小时 2-3 班",
+    "reservation": "自由席/指定席",
+    "passCoverage": "全国 JR Pass, JR东日本铁路周游券, JR东日本·南北海道周游券, JR东京广域周游券(至越后汤泽/GALA汤泽)",
+    "amenities": [
+      "E7系新型列车",
+      "冬季直达滑雪场"
+    ],
+    "website": "https://www.jreast.co.jp/multi/zh-CHS/",
+    "verifiedAt": "2026-10-26"
+  },
+  "hokuriku-shinkansen": {
+    "id": "hokuriku-shinkansen",
+    "name": "北陆新干线",
+    "duration": "约 2小时30分钟 (东京 - 金泽, 光辉号)",
+    "stops": [
+      "东京",
+      "长野",
+      "富山",
+      "金泽",
+      "福井",
+      "敦贺"
+    ],
+    "trainTypes": [
+      {
+        "name": "光辉号 (Kagayaki)",
+        "desc": "最快级别，全车对号入座。"
+      },
+      {
+        "name": "白鹰号 (Hakutaka)",
+        "desc": "次快级别，停靠北陆地区主要车站。"
+      },
+      {
+        "name": "剑号 (Tsurugi)",
+        "desc": "主要在富山、金泽、敦贺之间运行的接驳列车。"
+      },
+      {
+        "name": "浅间号 (Asama)",
+        "desc": "东京至长野区间的区间车。"
+      }
+    ],
+    "description": "北陆新干线将东京与风景秀丽的日本海沿岸（富山、金泽等地）直接相连。优雅的E7/W7系列车以“和之美”为设计理念，外观融合了象牙白与铜色。这条线路沿途可眺望雄伟的立山连峰，是探访金泽兼六园、立山黑部等名胜的捷径。",
+    "images": [
+      "/photo/hokuriku-shinkansen_1.jpg",
+      "/photo/hokuriku-shinkansen_2.jpg",
+      "/photo/hokuriku-shinkansen_3.jpg",
+      "/photo/hokuriku-shinkansen_4.jpg",
+      "/photo/hokuriku-shinkansen_5.jpg"
+    ],
+    "operator": "JR 东日本 / JR 西日本",
+    "fare": "约 14,000 日元 (东京-金泽)",
+    "frequency": "每小时 2-3 班",
+    "reservation": "全车指定席 (光辉号) / 自由席(其他)",
+    "passCoverage": "全国 JR Pass, 北陆拱形周游券, JR东日本 Pass(东京-上越妙高), 东京广域 / 东日本·南北海道(东京-佐久平), 关西&北陆 / JR西日本全地区(敦贺-上越妙高), 高山·北陆(敦贺-富山)",
+    "amenities": [
+      "Gran Class (特等车厢)",
+      "九谷烧传统艺术装饰"
+    ],
+    "website": "https://www.jreast.co.jp/multi/zh-CHS/",
+    "verifiedAt": "2026-10-26"
+  },
+  "haruka-express": {
+    "id": "haruka-express",
+    "name": "关空特快 Haruka",
+    "duration": "约 1小时20分钟 (京都 - 关西机场)",
+    "stops": [
+      "京都",
+      "新大阪",
+      "天王寺",
+      "关西机场"
+    ],
+    "description": "关空特快“Haruka”（遥号）是连接京都、大阪与关西国际机场的直达特快列车。车身有着优雅的白色与蓝色涂装，部分列车还采用与“Hello Kitty”联动的主题涂装（计划于2027年夏前陆续结束），是外国游客抵达关西后的第一道风景线。",
+    "trainTypes": [
+      {
+        "name": "281系 / 271系",
+        "desc": "专为关西机场线设计的特快列车，车头带有明显的JR标志，部分列车采用Hello Kitty主题涂装（计划2027年夏前陆续结束），车内提供宽敞的行李放置区与舒适的乘坐体验。"
+      }
+    ],
+    "images": [
+      "/photo/haruka-express_1.jpg",
+      "/photo/haruka-express_2.jpg",
+      "/photo/haruka-express_3.jpg",
+      "/photo/haruka-express_4.jpg",
+      "/photo/haruka-express_5.jpg"
+    ],
+    "operator": "JR 西日本",
+    "fare": "约 3,000 日元 (关西机场-京都)",
+    "frequency": "每半小时 1 班",
+    "reservation": "自由席/指定席",
+    "passCoverage": "全国 JR Pass, 关西广域 / 关西&广岛 / 山阳&山阴 / 关西&北陆 / 濑户内 / JR西日本全地区 / 高山·北陆 / 北陆拱形 Pass；伊势·熊野·和歌山 Pass 仅限关西机场-新大阪(不含京都)",
+    "amenities": [
+      "Hello Kitty 涂装 (部分列车，2027年夏前陆续结束)",
+      "大件行李存放区"
+    ],
+    "website": "https://www.westjr.co.jp/global/sc/ticket/icoca-haruka/",
+    "verifiedAt": "2026-10-26"
+  },
+  "yufuin-no-mori": {
+    "id": "yufuin-no-mori",
+    "name": "由布院之森 (Yufuin no Mori)",
+    "duration": "约 2小时15分钟 (博多 - 由布院)",
+    "stops": [
+      "博多",
+      "鸟栖",
+      "久留米",
+      "日田",
+      "天濑",
+      "丰后森",
+      "由布院"
+    ],
+    "description": "行驶在久大本线上的特色列车，连接博多与温泉胜地由布院。全车为高层车厢设计，拥有极佳的观景视野，车内充满复古度假风情。",
+    "images": [
+      "/photo/yufuin-no-mori_1.jpg",
+      "/photo/yufuin-no-mori_2.jpg",
+      "/photo/yufuin-no-mori_3.jpg",
+      "/photo/yufuin-no-mori_4.jpg",
+      "/photo/yufuin-no-mori_5.jpg"
+    ],
+    "trainTypes": [
+      {
+        "name": "キハ72系 (由布院之森 III)",
+        "desc": "1999年登场的4节编组高床式柴油动车，绿色车身配金色装饰。"
+      },
+      {
+        "name": "キハ71系 (由布院之森 I)",
+        "desc": "1989年登场的初代车型，欧式复古内饰，至今仍在运行。"
+      }
+    ],
+    "operator": "JR 九州",
+    "fare": "约 5,000 日元 (博多-由布院)",
+    "frequency": "每天 3-4 班往返",
+    "reservation": "全车指定席",
+    "passCoverage": "全国 JR Pass, 全九州 / 北九州 Pass (不含南九州 Pass)",
+    "amenities": [
+      "高架车厢全景视野",
+      "木质内饰",
+      "自助餐车",
+      "乘车纪念证"
+    ],
+    "website": "https://www.jrkyushu.co.jp/english/train/yufuin_no_mori.html",
+    "verifiedAt": "2026-10-26"
+  },
+  "akita-shinkansen": {
+    "id": "akita-shinkansen",
+    "name": "秋田新干线 (Komachi)",
+    "duration": "约 3小时50分钟 (东京 - 秋田)",
+    "stops": [
+      "东京",
+      "仙台",
+      "盛冈",
+      "角馆",
+      "大曲",
+      "秋田"
+    ],
+    "description": "连接东京与秋田的迷你新干线。在盛冈以南与东北新干线并联运行，盛冈以北则驶入在来线，沿途可欣赏美丽的田园和山林风光。",
+    "images": [
+      "/photo/akita-shinkansen_1.jpg",
+      "/photo/akita-shinkansen_2.jpg",
+      "/photo/akita-shinkansen_3.jpg",
+      "/photo/akita-shinkansen_4.jpg",
+      "/photo/akita-shinkansen_5.jpg"
+    ],
+    "trainTypes": [
+      {
+        "name": "E6系",
+        "desc": "7节编组迷你新干线，\"茜色\"红色车头；东京-盛冈间与E5系联挂，最高时速320km/h。"
+      }
+    ],
+    "operator": "JR 东日本",
+    "fare": "约 18,000 日元 (东京-秋田)",
+    "frequency": "每小时 1 班",
+    "reservation": "全车指定席 (小町号)",
+    "passCoverage": "全国 JR Pass, JR东日本铁路周游券, JR东日本·南北海道周游券",
+    "amenities": [
+      "与东北新干线并联运行",
+      "红色流线型车身"
+    ],
+    "website": "https://www.jreast.co.jp/multi/zh-CHS/",
+    "verifiedAt": "2026-10-26"
+  },
+  "yamagata-shinkansen": {
+    "id": "yamagata-shinkansen",
+    "name": "山形新干线 (Tsubasa)",
+    "duration": "约 2小时45分钟 (东京 - 山形)",
+    "stops": [
+      "东京",
+      "福岛",
+      "米泽",
+      "山形",
+      "新庄"
+    ],
+    "description": "日本首条迷你新干线，连接东京与山形、新庄。列车在福岛站与东北新干线分离，沿奥羽本线深入雪国腹地。",
+    "images": [
+      "/photo/yamagata-shinkansen_1.jpg",
+      "/photo/yamagata-shinkansen_2.jpg",
+      "/photo/yamagata-shinkansen_3.jpg",
+      "/photo/yamagata-shinkansen_4.jpg",
+      "/photo/yamagata-shinkansen_5.jpg"
+    ],
+    "trainTypes": [
+      {
+        "name": "E8系",
+        "desc": "2024年起投入的新一代迷你新干线，东京-福岛间与E5系联挂。"
+      },
+      {
+        "name": "E3系",
+        "desc": "原主力车型，正逐步被E8系取代。"
+      }
+    ],
+    "operator": "JR 东日本",
+    "fare": "约 12,000 日元 (东京-山形)",
+    "frequency": "每小时 1 班",
+    "reservation": "全车指定席 (翼号)",
+    "passCoverage": "全国 JR Pass, JR东日本铁路周游券, JR东日本·南北海道周游券",
+    "amenities": [
+      "与东北新干线并联运行",
+      "沿途温泉胜地"
+    ],
+    "website": "https://www.jreast.co.jp/multi/zh-CHS/",
+    "verifiedAt": "2026-10-26"
+  },
+  "resort-shirakami": {
+    "id": "resort-shirakami",
+    "name": "白神度假号 (Resort Shirakami)",
+    "duration": "约 5小时 (秋田 - 弘前/青森)",
+    "stops": [
+      "秋田",
+      "东能代",
+      "十二湖",
+      "深浦",
+      "千叠敷",
+      "弘前",
+      "青森"
+    ],
+    "description": "行驶于风景如画的五能线上，列车一面是世界自然遗产白神山地，一面是波澜壮阔的日本海。车内经常举办津轻三味线现场演奏。",
+    "images": [
+      "/photo/resort-shirakami_1.jpg",
+      "/photo/resort-shirakami_2.jpg",
+      "/photo/resort-shirakami_3.jpg",
+      "/photo/resort-shirakami_4.jpg",
+      "/photo/resort-shirakami_5.jpg"
+    ],
+    "trainTypes": [
+      {
+        "name": "HB-E300系",
+        "desc": "混合动力柴油动车，共三个编组：青池(蓝)、橅(绿)、くまげら(红褐)，设展望休息区。"
+      }
+    ],
+    "operator": "JR 东日本",
+    "fare": "约 4,000 日元 (青森-秋田)",
+    "frequency": "每天 1-3 班往返",
+    "reservation": "全车指定席",
+    "passCoverage": "全国 JR Pass, JR东日本铁路周游券, JR东日本·南北海道周游券",
+    "amenities": [
+      "展望休息区",
+      "津轻三味线现场演奏",
+      "沿途夕阳停靠体验"
+    ],
+    "website": "https://www.jreast.co.jp/railway/joyful/shirakami.html",
+    "verifiedAt": "2026-10-26"
+  },
+  "sunrise-izumo": {
+    "id": "sunrise-izumo",
+    "name": "Sunrise 出云 (Sunrise Izumo)",
+    "duration": "约 12小时 (东京 - 出云市)",
+    "stops": [
+      "东京",
+      "横滨",
+      "静冈",
+      "冈山",
+      "松江",
+      "出云市"
+    ],
+    "description": "日本现存极其稀少的卧铺特急列车之一，连接东京与神话之乡出云。车内采用温暖的木质装修，提供宽敞的私人包厢和经典的 Nobinobi 座席。",
+    "images": [
+      "/photo/sunrise-izumo_1.jpg",
+      "/photo/sunrise-izumo_2.jpg",
+      "/photo/sunrise-izumo_3.jpg",
+      "/photo/sunrise-izumo_4.jpg",
+      "/photo/sunrise-izumo_5.jpg"
+    ],
+    "trainTypes": [
+      {
+        "name": "285系",
+        "desc": "1998年登场的卧铺电车，7节编组，东京-冈山间与Sunrise濑户联挂；设单人/双人卧室、Single Deluxe及Nobinobi座席。"
+      }
+    ],
+    "operator": "JR 东日本 / JR 东海 / JR 西日本",
+    "fare": "基本车资+特急+卧铺费",
+    "frequency": "每天 1 班往返 (夜行列车)",
+    "reservation": "全车指定席 (需提前预约卧铺)",
+    "passCoverage": "全国 JR Pass (Nobinobi座席免费，单间需补卧铺及特急费)",
+    "amenities": [
+      "私人卧铺单间",
+      "淋浴间",
+      "休息大厅"
+    ],
+    "website": "https://www.jr-odekake.net/train/sunriseseto_izumo/",
+    "verifiedAt": "2026-10-26"
+  },
+  "nishi-kyushu-shinkansen": {
+    "id": "nishi-kyushu-shinkansen",
+    "name": "西九州新干线 (Kamome)",
+    "duration": "约 23分钟 (武雄温泉 - 长崎)",
+    "stops": [
+      "武雄温泉",
+      "嬉野温泉",
+      "新大村",
+      "谏早",
+      "长崎"
+    ],
+    "description": "2022年开通的最新新干线，采用 N700S 系“海鸥号”列车。目前以接力方式运行，极大地缩短了博多到长崎的旅行时间。",
+    "images": [
+      "/photo/nishi-kyushu-shinkansen_1.jpg",
+      "/photo/nishi-kyushu-shinkansen_2.jpg",
+      "/photo/nishi-kyushu-shinkansen_3.jpg",
+      "/photo/nishi-kyushu-shinkansen_4.jpg"
+    ],
+    "trainTypes": [
+      {
+        "name": "N700S系 (海鸥号)",
+        "desc": "6节编组，白底红字涂装；武雄温泉站与\"接力海鸥号\"特急同站台换乘。"
+      }
+    ],
+    "operator": "JR 九州",
+    "fare": "约 3,000 日元 (武雄温泉-长崎)",
+    "frequency": "每小时 1-2 班",
+    "reservation": "自由席/指定席",
+    "passCoverage": "全国 JR Pass, 北九州/全九州版铁路周游券",
+    "amenities": [
+      "新海鸥号(Kamome)",
+      "九州特色内饰"
+    ],
+    "website": "https://www.jrkyushu.co.jp/english/",
+    "verifiedAt": "2026-10-26"
+  },
+  "aso-boy": {
+    "id": "aso-boy",
+    "name": "阿苏男孩！ (Aso Boy!)",
+    "duration": "约 1小时30分钟 (熊本 - 宫地)",
+    "stops": [
+      "熊本",
+      "立野",
+      "阿苏",
+      "宫地"
+    ],
+    "description": "深受亲子家庭喜爱的观光列车。车内外画满了吉祥物小黑（Kuro），并设有巨大的全景视野座位和儿童游乐区。",
+    "images": [
+      "/photo/aso-boy_1.jpg",
+      "/photo/aso-boy_2.jpg",
+      "/photo/aso-boy_3.jpg",
+      "/photo/aso-boy_4.jpg",
+      "/photo/aso-boy_5.jpg"
+    ],
+    "trainTypes": [
+      {
+        "name": "キハ183系1000番台",
+        "desc": "4节编组柴油动车，白色车身绘有吉祥物小黑(Kuro)，设亲子座席与儿童游乐区。"
+      }
+    ],
+    "operator": "JR 九州",
+    "fare": "约 3,500 日元 (别府/大分-阿苏)",
+    "frequency": "主要在周末和节假日运行",
+    "reservation": "全车指定席",
+    "passCoverage": "全国 JR Pass, 全九州 / 北九州 / 南九州 Pass",
+    "amenities": [
+      "儿童游乐区(白池)",
+      "全景展望席",
+      "卡通狗狗Kuro主题"
+    ],
+    "website": "https://www.jrkyushu.co.jp/english/train/asoboy.html",
+    "verifiedAt": "2026-10-26"
+  },
+  "kuroshio": {
+    "id": "kuroshio",
+    "name": "黑潮号 (Kuroshio)",
+    "duration": "约 4小时15分钟 (新大阪 - 新宫) / 约 2小时30分钟 (至白滨)",
+    "stops": [
+      "新大阪",
+      "天王寺",
+      "和歌山",
+      "纪伊田边",
+      "白滨",
+      "新宫"
+    ],
+    "description": "连接关西地区与纪伊半岛的特急列车，沿线可饱览美丽的太平洋海岸线，部分列车采用可爱的熊猫涂装（Panda Kuroshio）。",
+    "images": [
+      "/photo/kuroshio_1.jpg",
+      "/photo/kuroshio_2.jpg",
+      "/photo/kuroshio_3.jpg",
+      "/photo/kuroshio_4.jpg",
+      "/photo/kuroshio_5.jpg"
+    ],
+    "trainTypes": [
+      {
+        "name": "287系",
+        "desc": "JR西日本主力特急电车，部分编组为熊猫涂装\"Panda Kuroshio\"。"
+      },
+      {
+        "name": "289系",
+        "desc": "由原雷鸟号683系改造的特急电车。"
+      }
+    ],
+    "operator": "JR 西日本",
+    "fare": "约 7,790 日元 (新大阪 - 新宫) / 约 6,000 日元 (至白滨)",
+    "frequency": "每小时 1-2 班",
+    "reservation": "全车指定席",
+    "passCoverage": "全国 JR Pass, 关西广域 / 关西&北陆 / JR西日本全地区 / 伊势·熊野·和歌山 Pass (全线)；关西&广岛 / 山阳&山阴 Pass 仅限新大阪-和歌山(不含白滨/新宫)",
+    "amenities": [
+      "熊猫特别涂装(部分列车)",
+      "沿太平洋海岸运行"
+    ],
+    "website": "https://www.jr-odekake.net/train/kuroshio/",
+    "verifiedAt": "2026-10-26"
+  },
+  "saphir-odoriko": {
+    "id": "saphir-odoriko",
+    "name": "蓝宝石踊子号 (Saphir Odoriko)",
+    "duration": "约 2小时30分钟 (东京 - 伊豆急下田)",
+    "stops": [
+      "东京",
+      "品川",
+      "横滨",
+      "热海",
+      "伊东",
+      "伊豆急下田"
+    ],
+    "description": "全车绿色车厢级别以上的超豪华特急列车，天窗设计带来无与伦比的采光，是前往伊豆半岛度假的顶级享受。",
+    "images": [
+      "/photo/saphir-odoriko_1.jpg",
+      "/photo/saphir-odoriko_2.jpg",
+      "/photo/saphir-odoriko_3.jpg",
+      "/photo/saphir-odoriko_5.jpg"
+    ],
+    "trainTypes": [
+      {
+        "name": "E261系",
+        "desc": "2020年登场的8节编组，全车绿色车厢以上等级，设Premium Green座席与包厢。"
+      }
+    ],
+    "operator": "JR 东日本",
+    "fare": "约 9,000 日元起",
+    "frequency": "每天 1-2 班往返",
+    "reservation": "全车绿色车厢 (头等舱) 及特等单间",
+    "passCoverage": "JR东京广域周游券(含伊豆急区间，需另补绿色车厢券)；全国 JR Pass / JR东日本 / 东日本·南北海道(止于伊东，伊东以远及绿色车厢费另付)",
+    "amenities": [
+      "餐车面吧",
+      "天窗海景",
+      "奢华单间"
+    ],
+    "website": "https://www.jreast.co.jp/saphir/",
+    "verifiedAt": "2026-10-26"
+  },
+  "thunderbird": {
+    "id": "thunderbird",
+    "name": "雷鸟号 (Thunderbird)",
+    "duration": "约 1小时20分钟 (大阪 - 敦贺)",
+    "stops": [
+      "大阪",
+      "新大阪",
+      "京都",
+      "近江今津",
+      "敦贺"
+    ],
+    "description": "连接关西与北陆地区的主力特急列车。北陆新干线延伸后，主要作为接驳列车运行于大阪至敦贺之间。",
+    "images": [
+      "/photo/thunderbird_1.jpg",
+      "/photo/thunderbird_2.jpg",
+      "/photo/thunderbird_3.jpg",
+      "/photo/thunderbird_4.jpg",
+      "/photo/thunderbird_5.jpg"
+    ],
+    "trainTypes": [
+      {
+        "name": "683系",
+        "desc": "JR西日本主力特急电车，最高时速130km/h。"
+      },
+      {
+        "name": "681系",
+        "desc": "同系列早期车型。"
+      }
+    ],
+    "operator": "JR 西日本",
+    "fare": "约 4,800 日元 (大阪-敦贺)",
+    "frequency": "每小时 1-2 班",
+    "reservation": "全车指定席 (部分班次含自由席)",
+    "passCoverage": "全国 JR Pass, 关西广域 / 关西&北陆 / 山阳&山阴 / JR西日本全地区 / 北陆拱形 / 高山·北陆 Pass (不含关西&广岛 Pass)",
+    "amenities": [
+      "宽敞座椅",
+      "充电插座",
+      "行李放置区"
+    ],
+    "website": "https://www.jr-odekake.net/",
+    "verifiedAt": "2026-10-26"
+  },
+  "azusa": {
+    "id": "azusa",
+    "name": "梓号 (Azusa)",
+    "duration": "约 2小时30分钟 (新宿 - 松本)",
+    "stops": [
+      "新宿",
+      "八王子",
+      "甲府",
+      "茅野",
+      "松本"
+    ],
+    "description": "穿越中央本线，连接繁华的东京新宿与拥有国宝松本城的信州松本，沿途可眺望南阿尔卑斯山脉的壮丽景色。",
+    "images": [
+      "/photo/azusa_1.jpg",
+      "/photo/azusa_2.jpg",
+      "/photo/azusa_3.jpg",
+      "/photo/azusa_4.jpg",
+      "/photo/azusa_5.jpg"
+    ],
+    "trainTypes": [
+      {
+        "name": "E353系",
+        "desc": "配备空气弹簧车体倾斜装置的特急电车，最高时速130km/h。"
+      }
+    ],
+    "operator": "JR 东日本",
+    "fare": "约 7,000 日元 (新宿-松本)",
+    "frequency": "每小时 1-2 班",
+    "reservation": "全车指定席 (部分设未指定席票)",
+    "passCoverage": "全国 JR Pass, JR东日本铁路周游券；JR东京广域 / JR东日本·南北海道周游券止于小渊泽(不含松本)",
+    "amenities": [
+      "行李放置区",
+      "座椅电源"
+    ],
+    "website": "https://www.jreast.co.jp/multi/zh-CHS/",
+    "verifiedAt": "2026-10-26"
+  },
+  "sonic": {
+    "id": "sonic",
+    "name": "音速号 (Sonic)",
+    "duration": "约 2小时 (博多 - 大分)",
+    "stops": [
+      "博多",
+      "小仓",
+      "中津",
+      "别府",
+      "大分"
+    ],
+    "description": "JR九州的招牌特急列车之一，分为蓝色的 883系 和白色的 885系，以极具科技感的外观和倾斜式过弯技术闻名。",
+    "images": [
+      "/photo/sonic_1.jpg",
+      "/photo/sonic_2.jpg",
+      "/photo/sonic_3.jpg"
+    ],
+    "trainTypes": [
+      {
+        "name": "885系",
+        "desc": "白色摆式特急电车，皮革座椅，俗称\"白色音速\"。"
+      },
+      {
+        "name": "883系",
+        "desc": "蓝色摆式特急电车，以\"米老鼠耳朵\"头枕闻名。"
+      }
+    ],
+    "operator": "JR 九州",
+    "fare": "约 4,000 日元 (博多-别府/大分)",
+    "frequency": "每半小时 1 班",
+    "reservation": "自由席/指定席",
+    "passCoverage": "全国 JR Pass, 北九州/全九州版铁路周游券",
+    "amenities": [
+      "独特的米老鼠耳朵形座椅",
+      "摆式列车技术高速过弯"
+    ],
+    "website": "https://www.jrkyushu.co.jp/english/train/sonic.html",
+    "verifiedAt": "2026-10-26"
+  },
+  "spacia-x": {
+    "id": "spacia-x",
+    "name": "Spacia X",
+    "duration": "约 1小时50分钟 (浅草 - 东武日光)",
+    "stops": [
+      "浅草",
+      "东京晴空塔",
+      "春日部",
+      "下今市",
+      "东武日光",
+      "鬼怒川温泉"
+    ],
+    "description": "东武铁道的新一代旗舰特急，融合了江户传统工艺与现代豪华设计，提供从包厢到高级休息室的多种奢华座位选择。",
+    "images": [
+      "/photo/spacia-x_1.jpg",
+      "/photo/spacia-x_2.jpg",
+      "/photo/spacia-x_3.jpg"
+    ],
+    "trainTypes": [
+      {
+        "name": "东武 N100系",
+        "desc": "2023年登场的6节编组，设Cockpit Lounge、包厢、Premium座位与咖啡吧台。"
+      }
+    ],
+    "operator": "东武铁道",
+    "fare": "约 3,500 日元起 (浅草-日光)",
+    "frequency": "每天 2-4 班往返",
+    "reservation": "全车指定席",
+    "passCoverage": "不适用 JR Pass",
+    "amenities": [
+      "咖啡馆吧台",
+      "半开放式包厢",
+      "六角形车窗设计"
+    ],
+    "website": "https://www.tobu.co.jp/spacia_x/cn/",
+    "verifiedAt": "2026-10-26"
+  },
+  "romancecar": {
+    "id": "romancecar",
+    "name": "浪漫特快 (Romancecar)",
+    "duration": "约 1小时15分钟 (新宿 - 箱根汤本)",
+    "stops": [
+      "新宿",
+      "町田",
+      "小田原",
+      "箱根汤本"
+    ],
+    "description": "小田急电铁的标志性观光列车。最具特色的是车头的全景展望席（GSE车型），让乘客享受驾驶员视角的箱根美景。",
+    "images": [
+      "/photo/romancecar_1.jpg",
+      "/photo/romancecar_2.jpg",
+      "/photo/romancecar_4.jpg",
+      "/photo/romancecar_5.jpg"
+    ],
+    "trainTypes": [
+      {
+        "name": "70000形 GSE",
+        "desc": "玫瑰红车身，两端设前方展望席，主要运行新宿-箱根汤本。"
+      },
+      {
+        "name": "60000形 MSE",
+        "desc": "蓝色车身，可直通东京Metro千代田线。"
+      },
+      {
+        "name": "30000形 EXEα",
+        "desc": "以通勤和商务需求为主的浪漫特快车型。"
+      }
+    ],
+    "operator": "小田急电铁",
+    "fare": "约 2,500 日元 (新宿-箱根汤本)",
+    "frequency": "每小时 1-3 班",
+    "reservation": "全车指定席",
+    "passCoverage": "不适用 JR Pass",
+    "amenities": [
+      "全景展望席 (GSE车型)",
+      "沿途富士山美景",
+      "小田急特色便当"
+    ],
+    "website": "https://www.odakyu.jp/sc/romancecar/",
+    "verifiedAt": "2026-10-26"
+  },
+  "a-train": {
+    "id": "a-train",
+    "name": "坐A列车去吧 (A-Train)",
+    "duration": "约 40分钟 (熊本 - 三角)",
+    "stops": [
+      "熊本",
+      "宇土",
+      "三角"
+    ],
+    "description": "以爵士乐名曲命名，车内装饰充满16世纪大航海时代的南蛮文化气息，设有彩色玻璃和优雅的车内吧台。",
+    "images": [
+      "/photo/a-train_1.jpg",
+      "/photo/a-train_2.jpg",
+      "/photo/a-train_3.jpg",
+      "/photo/a-train_4.jpg",
+      "/photo/a-train_5.jpg"
+    ],
+    "trainTypes": [
+      {
+        "name": "キハ185系 (改造)",
+        "desc": "2节编组，黑金涂装，车内设\"A-TRAIN BAR\"吧台与彩绘玻璃。"
+      }
+    ],
+    "operator": "JR 九州",
+    "fare": "约 2,500 日元 (熊本-三角)",
+    "frequency": "周末及节假日运行",
+    "reservation": "全车指定席",
+    "passCoverage": "全国 JR Pass, 全九州 / 北九州 / 南九州 Pass",
+    "amenities": [
+      "爵士吧台",
+      "复古彩绘玻璃",
+      "提供特制高球鸡尾酒"
+    ],
+    "website": "https://www.jrkyushu.co.jp/english/train/atrain.html",
+    "verifiedAt": "2026-10-26"
+  },
+  "shukura": {
+    "id": "shukura",
+    "name": "越乃 Shu*Kura",
+    "duration": "约 2小时30分钟 (上越妙高 - 十日町/新潟)",
+    "stops": [
+      "上越妙高",
+      "长冈",
+      "十日町",
+      "新潟"
+    ],
+    "description": "以新潟引以为傲的“日本酒”为主题的观光列车。车内设有专门的品酒柜台，可一边欣赏日本海绝景一边品鉴地道清酒。",
+    "images": [
+      "/photo/shukura_1.jpg",
+      "/photo/shukura_3.jpg",
+      "/photo/shukura_4.jpg",
+      "/photo/shukura_5.jpg"
+    ],
+    "trainTypes": [
+      {
+        "name": "キハ40·48系 (改造)",
+        "desc": "3节编组，含展望座席、品酒吧台与活动空间车厢。"
+      }
+    ],
+    "operator": "JR 东日本",
+    "fare": "乘车券+指定席券",
+    "frequency": "周末及特定日期运行",
+    "reservation": "全车指定席",
+    "passCoverage": "JR东日本铁路周游券(全包)；全国 JR Pass / 东日本·南北海道 Pass 需另付越后心动铁道(直江津-新井)车资",
+    "amenities": [
+      "清酒品鉴吧台",
+      "爵士乐现场演奏",
+      "新潟美酒美食"
+    ],
+    "website": "https://www.jreast.co.jp/railway/joyful/shukura.html",
+    "verifiedAt": "2026-10-26"
+  },
+  "high-rail-1375": {
+    "id": "high-rail-1375",
+    "name": "HIGH RAIL 1375",
+    "duration": "约 2小时 (小渊泽 - 小诸)",
+    "stops": [
+      "小渊泽",
+      "清里",
+      "野边山",
+      "小诸"
+    ],
+    "description": "行驶在海拔极高的小海线上。车名中的 1375 代表 JR 铁路最高点的海拔高度，夜晚班次还会安排星空观察活动。",
+    "images": [
+      "/photo/high-rail-1375_1.jpg",
+      "/photo/high-rail-1375_2.jpg",
+      "/photo/high-rail-1375_4.jpg",
+      "/photo/high-rail-1375_5.jpg"
+    ],
+    "trainTypes": [
+      {
+        "name": "キハ100·110系 (改造)",
+        "desc": "2节编组，车内设星空穹顶与面向窗外的展望座席。"
+      }
+    ],
+    "operator": "JR 东日本",
+    "fare": "乘车券+指定席券",
+    "frequency": "周末及特定日期运行",
+    "reservation": "全车指定席",
+    "passCoverage": "全国 JR Pass, JR东日本铁路周游券, JR东日本·南北海道周游券, JR东京广域周游券",
+    "amenities": [
+      "星空穹顶放映室",
+      "天文相关书籍库",
+      "海拔最高JR线路"
+    ],
+    "website": "https://www.jreast.co.jp/railway/joyful/highrail1375.html",
+    "verifiedAt": "2026-10-26"
+  },
+  "ibusuki-tamatebako": {
+    "id": "ibusuki-tamatebako",
+    "name": "指宿玉手箱 (Ibusuki no Tamatebako)",
+    "duration": "约 55分钟 (鹿儿岛中央 - 指宿)",
+    "stops": [
+      "鹿儿岛中央",
+      "喜入",
+      "指宿"
+    ],
+    "description": "以浦岛太郎传说为原型的独特列车，车身一半黑一半白。靠海的一侧设有面向大海的观景座位。",
+    "images": [
+      "/photo/ibusuki-tamatebako_1.jpg",
+      "/photo/ibusuki-tamatebako_2.jpg",
+      "/photo/ibusuki-tamatebako_3.jpg",
+      "/photo/ibusuki-tamatebako_4.jpg"
+    ],
+    "trainTypes": [
+      {
+        "name": "キハ47·140系 (改造)",
+        "desc": "黑白双色2-3节编组，海侧设面向大海的座椅。"
+      }
+    ],
+    "operator": "JR 九州",
+    "fare": "约 2,500 日元 (鹿儿岛中央-指宿)",
+    "frequency": "每天 3 班往返",
+    "reservation": "全车指定席",
+    "passCoverage": "全国 JR Pass, 全九州 / 南九州 Pass",
+    "amenities": [
+      "黑白双色车身",
+      "开门喷射白色水雾(玉手箱效果)",
+      "海景座椅"
+    ],
+    "website": "https://www.jrkyushu.co.jp/english/train/ibusuki_no_tamatebako.html",
+    "verifiedAt": "2026-10-26"
+  },
+  "umisachi-yamasachi": {
+    "id": "umisachi-yamasachi",
+    "name": "海幸山幸 (Umisachi Yamasachi)",
+    "duration": "约 1小时30分钟 (宫崎 - 南乡)",
+    "stops": [
+      "宫崎",
+      "青岛",
+      "饫肥",
+      "南乡"
+    ],
+    "description": "行驶在阳光明媚的日南海岸，车厢内外大量使用了当地特产的饫肥杉，宛如一座移动的木屋。",
+    "images": [
+      "/photo/umisachi-yamasachi_1.jpg",
+      "/photo/umisachi-yamasachi_2.jpg",
+      "/photo/umisachi-yamasachi_4.jpg",
+      "/photo/umisachi-yamasachi_5.jpg"
+    ],
+    "trainTypes": [
+      {
+        "name": "キハ125系400番台",
+        "desc": "由原高千穗铁道车辆改造，车身与内饰大量使用饫肥杉。"
+      }
+    ],
+    "operator": "JR 九州",
+    "fare": "约 2,000 日元 (宫崎-南乡)",
+    "frequency": "周末及节假日运行",
+    "reservation": "指定席为主",
+    "passCoverage": "全国 JR Pass, 全九州 / 南九州 Pass",
+    "amenities": [
+      "本地饫肥杉木制车厢",
+      "神话故事乘务员解说"
+    ],
+    "website": "https://www.jrkyushu.co.jp/english/train/umisachiyamasachi.html",
+    "verifiedAt": "2026-10-26"
+  },
+  "seven-stars": {
+    "id": "seven-stars",
+    "name": "九州七星号 (Seven Stars in Kyushu)",
+    "duration": "多日巡游路线 (1泊2日九州周游 / 3泊4日行程)",
+    "stops": [
+      "博多",
+      "长崎",
+      "由布院",
+      "大分",
+      "阿苏"
+    ],
+    "description": "日本首创的豪华卧铺巡游列车，被称为“移动的美术馆”。极致的工匠精神与顶级的款待带你深入体验九州风物（地图展示经典的北九州环线巡游轨迹；东九州·南九州干线可乘「日轮号」与「雾岛号」畅游）。",
+    "images": [
+      "/photo/seven-stars_1.jpg",
+      "/photo/seven-stars_2.jpg",
+      "/photo/seven-stars_3.jpg",
+      "/photo/seven-stars_4.jpg",
+      "/photo/seven-stars_5.jpg"
+    ],
+    "trainTypes": [
+      {
+        "name": "DF200形7000番台 + 77系客车",
+        "desc": "古代漆红色涂装的柴油机车牵引7节客车，含套房、餐车与休息车厢。"
+      }
+    ],
+    "operator": "JR 九州",
+    "fare": "约 60万 - 150万 日元",
+    "frequency": "每周发车 (1晚或3晚行程)",
+    "reservation": "需提前半年申请抽选",
+    "passCoverage": "不适用任何铁路通票",
+    "amenities": [
+      "极致和风奢华套房",
+      "顶级米其林餐饮",
+      "全天候管家服务"
+    ],
+    "website": "https://www.cruisetrain-sevenstars.jp/english/",
+    "verifiedAt": "2026-10-26"
+  },
+  "twilight-mizukaze": {
+    "id": "twilight-mizukaze",
+    "name": "黄昏特快瑞风号 (Twilight Express Mizukaze)",
+    "duration": "多日巡游路线",
+    "stops": [
+      "京都",
+      "大阪",
+      "出云市",
+      "宫岛",
+      "下关"
+    ],
+    "description": "JR西日本的奢华卧铺列车，继承了昔日“黄昏特快”的浪漫。外观是优雅的复古墨绿色，车尾设有开放式的观景露台。",
+    "images": [
+      "/photo/twilight-mizukaze_1.jpg",
+      "/photo/twilight-mizukaze_2.jpg",
+      "/photo/twilight-mizukaze_3.jpg",
+      "/photo/twilight-mizukaze_4.jpg",
+      "/photo/twilight-mizukaze_5.jpg"
+    ],
+    "trainTypes": [
+      {
+        "name": "87系",
+        "desc": "10节编组柴电混合动力列车，墨绿色车身，两端设展望车与露天观景台。"
+      }
+    ],
+    "operator": "JR 西日本",
+    "fare": "约 30万 - 120万 日元",
+    "frequency": "定期发车 (山阳/山阴行程)",
+    "reservation": "需提前数月申请抽选",
+    "passCoverage": "不适用任何铁路通票",
+    "amenities": [
+      "开放式露天展望台",
+      "装饰艺术风格设计",
+      "顶级主厨料理"
+    ],
+    "website": "https://twilightexpress-mizukaze.jp/en/",
+    "verifiedAt": "2026-10-26"
+  },
+  "shiki-shima": {
+    "id": "shiki-shima",
+    "name": "四季岛号 (Train Suite Shiki-shima)",
+    "duration": "多日巡游路线",
+    "stops": [
+      "上野",
+      "日光",
+      "函馆",
+      "登别",
+      "青森"
+    ],
+    "description": "JR东日本推出的未来派豪华卧铺列车，外观采用香槟金色，拥有极具科幻感的几何车窗设计和顶级法式料理体验。",
+    "images": [
+      "/photo/shiki-shima_1.jpg",
+      "/photo/shiki-shima_2.jpg",
+      "/photo/shiki-shima_3.jpg",
+      "/photo/shiki-shima_4.jpg",
+      "/photo/shiki-shima_5.jpg"
+    ],
+    "trainTypes": [
+      {
+        "name": "E001形",
+        "desc": "10节编组，可在电化与非电化区间运行的电力/柴油双动力列车，香槟金色车身。"
+      }
+    ],
+    "operator": "JR 东日本",
+    "fare": "约 40万 - 100万 日元",
+    "frequency": "定期发车 (东北/北海道行程)",
+    "reservation": "需提前申请抽选",
+    "passCoverage": "不适用任何铁路通票",
+    "amenities": [
+      "未来感几何车窗设计",
+      "木制浴缸(部分房型)",
+      "高级休息室"
+    ],
+    "website": "https://www.jreast.co.jp/shiki-shima/en/",
+    "verifiedAt": "2026-10-26"
+  },
+  "hinotori": {
+    "id": "hinotori",
+    "name": "火之鸟 (Hinotori)",
+    "duration": "约 2小时 (大阪难波 - 近铁名古屋)",
+    "stops": [
+      "大阪难波",
+      "大阪上本町",
+      "鹤桥",
+      "大和八木",
+      "津",
+      "近铁名古屋"
+    ],
+    "description": "近畿日本铁道的旗舰特急，拥有深邃的高级金属红涂装。全车配备背壳式座椅，后排乘客无需担心前排座椅后倾倒。",
+    "images": [
+      "/photo/hinotori_1.jpg",
+      "/photo/hinotori_2.jpg"
+    ],
+    "trainTypes": [
+      {
+        "name": "近铁 80000系",
+        "desc": "2020年登场，6/8节编组，两端为Premium车厢，全车背壳式座椅。"
+      }
+    ],
+    "operator": "近畿日本铁道",
+    "fare": "约 5,000 日元 (大阪难波-近铁名古屋)",
+    "frequency": "每小时 1-2 班",
+    "reservation": "全车指定席",
+    "passCoverage": "不适用 JR Pass",
+    "amenities": [
+      "全车后壳式座椅",
+      "Premium高档车厢",
+      "自助咖啡机"
+    ],
+    "website": "https://www.kintetsu.co.jp/foreign/chinese-han/hinotori/",
+    "verifiedAt": "2026-10-26"
+  },
+  "shimakaze": {
+    "id": "shimakaze",
+    "name": "志摩之风 (Shimakaze)",
+    "duration": "约 2小时20分钟 (大阪/京都/名古屋 - 贤岛)",
+    "stops": [
+      "大阪难波",
+      "大和八木",
+      "伊势市",
+      "宇治山田",
+      "鸟羽",
+      "贤岛"
+    ],
+    "description": "前往伊势志摩地区的高级观光特急，车厢内配备了豪华真皮按摩座椅，并设有带大天窗的咖啡车厢。",
+    "images": [
+      "/photo/shimakaze_1.jpg",
+      "/photo/shimakaze_2.jpg",
+      "/photo/shimakaze_3.jpg",
+      "/photo/shimakaze_4.jpg",
+      "/photo/shimakaze_5.jpg"
+    ],
+    "trainTypes": [
+      {
+        "name": "近铁 50000系",
+        "desc": "6节编组，两端展望车，设双层咖啡车厢及和式/洋式包厢。"
+      }
+    ],
+    "operator": "近畿日本铁道",
+    "fare": "约 6,000 日元 (大阪/京都/名古屋-贤岛)",
+    "frequency": "每周约 6 天运行",
+    "reservation": "全车指定席",
+    "passCoverage": "不适用 JR Pass",
+    "amenities": [
+      "真皮按摩座椅",
+      "双层咖啡厅车厢",
+      "大型观景窗"
+    ],
+    "website": "https://www.kintetsu.co.jp/foreign/chinese-han/shimakaze/",
+    "verifiedAt": "2026-10-26"
+  },
+  "aoniyoshi": {
+    "id": "aoniyoshi",
+    "name": "青丹吉 (Aoniyoshi)",
+    "duration": "约 35/80分钟 (大阪难波 - 奈良 - 京都)",
+    "stops": [
+      "大阪难波",
+      "近铁奈良",
+      "京都"
+    ],
+    "description": "专为古都奈良打造的观光特急，紫色的车身点缀着天平文样的金彩，车内提供尊贵的沙龙席与丰富的奈良特产。",
+    "images": [
+      "/photo/aoniyoshi_1.jpg",
+      "/photo/aoniyoshi_2.jpg",
+      "/photo/aoniyoshi_3.jpg",
+      "/photo/aoniyoshi_4.jpg"
+    ],
+    "trainTypes": [
+      {
+        "name": "近铁 19200系",
+        "desc": "由12200系改造的4节编组，紫色车身，设沙龙席与吧台。"
+      }
+    ],
+    "operator": "近畿日本铁道",
+    "fare": "约 2,000 日元 (大阪-奈良-京都)",
+    "frequency": "每天多班次运行",
+    "reservation": "全车指定席",
+    "passCoverage": "不适用 JR Pass",
+    "amenities": [
+      "正仓院花纹装饰",
+      "双人/四人沙龙席",
+      "销售奈良特色甜品"
+    ],
+    "website": "https://www.kintetsu.co.jp/foreign/chinese-han/aoniyoshi/",
+    "verifiedAt": "2026-10-26"
+  },
+  "hanayome-noren": {
+    "id": "hanayome-noren",
+    "name": "花嫁暖帘 (Hanayome Noren)",
+    "duration": "约 1小时20分钟 (金泽 - 和仓温泉)",
+    "stops": [
+      "金泽",
+      "羽咋",
+      "七尾",
+      "和仓温泉"
+    ],
+    "description": "以北陆地区出嫁时使用的“花嫁暖帘”为设计理念，车内贴满了金箔与加贺友禅图案，充满了浓郁的加贺百万石奢华风情。",
+    "images": [
+      "/photo/hanayome-noren_1.jpg",
+      "/photo/hanayome-noren_3.jpg",
+      "/photo/hanayome-noren_4.jpg",
+      "/photo/hanayome-noren_5.jpg"
+    ],
+    "trainTypes": [
+      {
+        "name": "キハ48系 (改造)",
+        "desc": "2节编组，车身以轮岛漆与加贺友禅图案装饰。"
+      }
+    ],
+    "operator": "JR 西日本",
+    "fare": "乘车券+特急指定席券",
+    "frequency": "周六日及10-11月节假日运行 (2026年10月起每天2往返)",
+    "reservation": "全车指定席",
+    "passCoverage": "全国 JR Pass, 关西&北陆 / JR西日本全地区 / 北陆拱形周游券 (金泽-津幡 IR石川铁道须直通乘车；七尾-和仓温泉为JR线)",
+    "amenities": [
+      "加贺友禅华丽涂装",
+      "金箔装饰车厢",
+      "高级日式甜点套餐(需预约)"
+    ],
+    "website": "https://www.jr-odekake.net/railway/joyful/hanayomenoren.html",
+    "verifiedAt": "2026-10-26"
+  },
+  "setsugekka": {
+    "id": "setsugekka",
+    "name": "雪月花 (Echigo Tokimeki Resort Setsugekka)",
+    "duration": "约 3小时 (上越妙高 - 糸鱼川)",
+    "stops": [
+      "上越妙高",
+      "二本木",
+      "妙高高原",
+      "糸鱼川"
+    ],
+    "description": "拥有日本最大级别车窗的红色观光列车。在这里可以一边欣赏越后地区雄伟的妙高山与日本海绝景，一边品尝一流主厨监修的美食。",
+    "images": [
+      "/photo/setsugekka_1.jpg",
+      "/photo/setsugekka_2.jpg",
+      "/photo/setsugekka_3.jpg"
+    ],
+    "trainTypes": [
+      {
+        "name": "ET122形1000番台",
+        "desc": "2节编组，拥有日本最大级的全景车窗，银朱色车身。"
+      }
+    ],
+    "operator": "越后心动铁道",
+    "fare": "约 20,000 日元 (包含法式/和式全餐)",
+    "frequency": "周末及节假日运行",
+    "reservation": "需提前在官网预约套餐",
+    "passCoverage": "不适用 JR Pass",
+    "amenities": [
+      "日本最大的全景车窗",
+      "当地米其林级别餐饮",
+      "专属迎宾服务"
+    ],
+    "website": "https://www.echigo-tokimeki.co.jp/setsugekka/",
+    "verifiedAt": "2026-10-26"
+  },
+  "tohoku-emotion": {
+    "id": "tohoku-emotion",
+    "name": "东北 Emotion",
+    "duration": "约 1小时50分钟 (八户 - 久慈)",
+    "stops": [
+      "八户",
+      "种差海岸",
+      "久慈"
+    ],
+    "description": "被称为“移动的餐厅”，在八户线上穿行。全车就是一个美食餐厅，提供精致的东北当地食材与甜点自助餐。",
+    "images": [
+      "/photo/tohoku-emotion_1.jpg",
+      "/photo/tohoku-emotion_2.jpg",
+      "/photo/tohoku-emotion_4.jpg",
+      "/photo/tohoku-emotion_5.jpg"
+    ],
+    "trainTypes": [
+      {
+        "name": "キハ110系 (改造)",
+        "desc": "3节编组：包厢车、开放式厨房车与开放式餐厅车。"
+      }
+    ],
+    "operator": "JR 东日本",
+    "fare": "餐饮套餐制 (约 8,000+ 日元)",
+    "frequency": "周末及节假日运行",
+    "reservation": "需提前作为旅游产品购买",
+    "passCoverage": "不可直接使用通票",
+    "amenities": [
+      "开放式移动厨房",
+      "绝美三陆海岸风景",
+      "高级西餐及甜点自助"
+    ],
+    "website": "https://www.jreast.co.jp/railway/joyful/tohoku.html",
+    "verifiedAt": "2026-10-26"
+  },
+  "iyonada-monogatari": {
+    "id": "iyonada-monogatari",
+    "name": "伊予滩物语 (Iyonada Monogatari)",
+    "duration": "约 2小时 (松山 - 伊予大洲/八幡滨)",
+    "stops": [
+      "松山",
+      "下滩",
+      "伊予大洲",
+      "八幡滨"
+    ],
+    "description": "四国最知名的观光列车之一。列车会在著名的海上车站“下滩站”长时间停靠，让旅客有充足时间拍摄夕阳与大海的绝美合影。",
+    "images": [
+      "/photo/iyonada-monogatari_1.jpg",
+      "/photo/iyonada-monogatari_2.jpg",
+      "/photo/iyonada-monogatari_3.jpg",
+      "/photo/iyonada-monogatari_4.jpg",
+      "/photo/iyonada-monogatari_5.jpg"
+    ],
+    "trainTypes": [
+      {
+        "name": "キロ47形",
+        "desc": "2022年登场的第二代3节编组，全车绿色车厢，面向大海的座位。"
+      }
+    ],
+    "operator": "JR 四国",
+    "fare": "约 3,000 - 4,000 日元",
+    "frequency": "周末及节假日运行",
+    "reservation": "全车绿色车厢指定席",
+    "passCoverage": "全国 JR Pass, JR四国铁路周游券, 濑户内地区 Pass (全车绿色车厢仅抵基本运价，均需另付特急+绿色车厢费)",
+    "amenities": [
+      "濑户内海伊予滩绝景",
+      "下滩站绝美夕阳打卡",
+      "四国当地食材餐饮"
+    ],
+    "website": "https://iyonadamonogatari.com/",
+    "verifiedAt": "2026-10-26"
+  },
+  "sennen-monogatari": {
+    "id": "sennen-monogatari",
+    "name": "四国正中千年物语",
+    "duration": "约 2小时30分钟 (多度津 - 大步危)",
+    "stops": [
+      "多度津",
+      "琴平",
+      "阿波池田",
+      "大步危"
+    ],
+    "description": "穿越四国山地和吉野川溪谷的列车，沿途经过历史悠久的秘境，为乘客带来宛如穿越千年的和风体验。",
+    "images": [
+      "/photo/sennen-monogatari_1.jpg",
+      "/photo/sennen-monogatari_2.jpg"
+    ],
+    "trainTypes": [
+      {
+        "name": "キロ185系 (改造)",
+        "desc": "3节编组，以春与夏秋冬为主题，大量木质和风内饰。"
+      }
+    ],
+    "operator": "JR 四国",
+    "fare": "约 4,000 日元",
+    "frequency": "周末及节假日运行",
+    "reservation": "全车绿色车厢指定席",
+    "passCoverage": "全国 JR Pass, JR四国铁路周游券 (全车绿色车厢仅抵基本运价，需另付特急+绿色车厢费)",
+    "amenities": [
+      "大步危峡谷美景",
+      "日式传统建筑风格内饰",
+      "精致乡土料理"
+    ],
+    "website": "https://www.jr-shikoku.co.jp/sennenmonogatari/",
+    "verifiedAt": "2026-10-26"
+  },
+  "sunrise-seto": {
+    "id": "sunrise-seto",
+    "name": "Sunrise 濑户 (Sunrise Seto)",
+    "duration": "约 9小时30分钟 (东京 - 高松)",
+    "stops": [
+      "东京",
+      "横滨",
+      "静冈",
+      "冈山",
+      "坂出",
+      "高松"
+    ],
+    "description": "与 Sunrise 出云连挂运行的卧铺特急，在冈山站分离后，跨越濑户大桥前往四国的高松，是欣赏晨光中濑户内海的最佳选择。",
+    "images": [
+      "/photo/sunrise-seto_1.jpg",
+      "/photo/sunrise-seto_2.jpg",
+      "/photo/sunrise-seto_3.jpg",
+      "/photo/sunrise-seto_5.jpg"
+    ],
+    "trainTypes": [
+      {
+        "name": "285系",
+        "desc": "与Sunrise出云同型的7节编组卧铺电车，冈山站分离后经濑户大桥前往高松。"
+      }
+    ],
+    "operator": "JR 东日本 / JR 东海 / JR 西日本 / JR 四国",
+    "fare": "基本车资+特急+卧铺费",
+    "frequency": "每天 1 班往返 (夜行列车)",
+    "reservation": "全车指定席",
+    "passCoverage": "全国 JR Pass (Nobinobi座席免费，单间需补卧铺及特急费)",
+    "amenities": [
+      "可跨越濑户大桥",
+      "淋浴间",
+      "私密卧铺"
+    ],
+    "website": "https://www.jr-odekake.net/train/sunriseseto_izumo/",
+    "verifiedAt": "2026-10-26"
+  },
+  "hida": {
+    "id": "hida",
+    "name": "飞驒号 (Hida)",
+    "duration": "约 2小时30分钟 (名古屋 - 高山)",
+    "stops": [
+      "名古屋",
+      "岐阜",
+      "美浓太田",
+      "下吕",
+      "高山",
+      "富山"
+    ],
+    "description": "连接名古屋与飞驒高山、富山的特急列车。全新导入的 HC85 系混合动力列车，不仅更加环保，窗外飞驒川的溪谷美景也是一绝。",
+    "images": [
+      "/photo/hida_1.jpg",
+      "/photo/hida_2.jpg",
+      "/photo/hida_3.jpg"
+    ],
+    "trainTypes": [
+      {
+        "name": "HC85系",
+        "desc": "2022年起全面投入的混合动力柴油动车，最高时速120km/h。"
+      }
+    ],
+    "operator": "JR 东海 / JR 西日本",
+    "fare": "约 6,000 日元 (名古屋-高山)",
+    "frequency": "每 1-2 小时 1 班",
+    "reservation": "自由席/指定席",
+    "passCoverage": "全国 JR Pass, 高山北陆区域周游券, 阿尔卑斯·高山·松本区域周游券",
+    "amenities": [
+      "沿飞弹川溪谷运行",
+      "大型全景车窗",
+      "HC85系新型混合动力列车"
+    ],
+    "website": "https://global.jr-central.co.jp/",
+    "verifiedAt": "2026-10-26"
+  },
+  "nanki": {
+    "id": "nanki",
+    "name": "南纪号 (Nanki)",
+    "duration": "约 3小时30分钟 (名古屋 - 纪伊胜浦)",
+    "stops": [
+      "名古屋",
+      "四日市",
+      "津",
+      "松阪",
+      "尾鹫",
+      "熊野市",
+      "新宫",
+      "纪伊胜浦"
+    ],
+    "description": "行驶于纪势本线的特急列车，载着乘客从都会前往南纪地区的熊野古道与那智瀑布，感受大自然的神秘力量。",
+    "images": [
+      "/photo/nanki_1.jpg",
+      "/photo/nanki_2.jpg",
+      "/photo/nanki_3.jpg"
+    ],
+    "trainTypes": [
+      {
+        "name": "HC85系",
+        "desc": "2023年起替换キハ85系的混合动力柴油动车。"
+      }
+    ],
+    "operator": "JR 东海",
+    "fare": "约 7,000 日元 (名古屋-纪伊胜浦)",
+    "frequency": "每天 4 班往返",
+    "reservation": "自由席/指定席",
+    "passCoverage": "全国 JR Pass (河原田-津为伊势铁道，需另付车资), 伊势·熊野·和歌山周游券 (含伊势铁道)",
+    "amenities": [
+      "沿海岸线及纪伊山地运行",
+      "HC85系新型列车"
+    ],
+    "website": "https://global.jr-central.co.jp/",
+    "verifiedAt": "2026-10-26"
+  },
+  "super-hakuto": {
+    "id": "super-hakuto",
+    "name": "超级白兔号 (Super Hakuto)",
+    "duration": "约 2小时30分钟 (京都 - 鸟取/仓吉)",
+    "stops": [
+      "京都",
+      "新大阪",
+      "大阪",
+      "姬路",
+      "鸟取",
+      "仓吉"
+    ],
+    "description": "智头急行与JR西日本联运的摆式柴油特急。途径智头急行线，大幅缩短了关西到鸟取沙丘的距离。",
+    "images": [
+      "/photo/super-hakuto_1.jpg",
+      "/photo/super-hakuto_4.jpg",
+      "/photo/super-hakuto_5.jpg"
+    ],
+    "trainTypes": [
+      {
+        "name": "智头急行 HOT7000系",
+        "desc": "摆式柴油特急动车，最高时速130km/h。"
+      }
+    ],
+    "operator": "智头急行 / JR 西日本",
+    "fare": "约 8,000 日元 (京都-鸟取)",
+    "frequency": "每 2 小时 1 班",
+    "reservation": "自由席/指定席",
+    "passCoverage": "关西广域 / 山阳&山阴 / JR西日本全地区 Pass(全包)；全国 JR Pass 需另付智头急行(上郡-智头)；关西&广岛 / 关西&北陆 Pass 仅限京都-上郡JR段(不含鸟取)",
+    "amenities": [
+      "摆式列车技术高速运行",
+      "木质温暖内饰",
+      "鸟取沙丘观光主线"
+    ],
+    "website": "https://www.chizukyu.co.jp/chizukyu/tc/",
+    "verifiedAt": "2026-10-26"
+  },
+  "hokuto": {
+    "id": "hokuto",
+    "name": "北斗号 (Hokuto)",
+    "duration": "约 3小时40分钟 (函馆 - 札幌)",
+    "stops": [
+      "函馆",
+      "新函馆北斗",
+      "大沼公园",
+      "洞爷",
+      "登别",
+      "苫小牧",
+      "南千岁",
+      "札幌"
+    ],
+    "description": "北海道的主力特急列车，连接道南的函馆与道央的札幌。沿途经过风景如画的内浦湾与活火山景观。",
+    "images": [
+      "/photo/hokuto_1.jpg",
+      "/photo/hokuto_4.jpg",
+      "/photo/hokuto_5.jpg"
+    ],
+    "trainTypes": [
+      {
+        "name": "キハ261系1000番台",
+        "desc": "车体倾斜柴油特急动车，现为北斗号统一车型。"
+      }
+    ],
+    "operator": "JR 北海道",
+    "fare": "约 9,000 日元 (札幌-函馆)",
+    "frequency": "每 1-2 小时 1 班",
+    "reservation": "全车指定席",
+    "passCoverage": "全国 JR Pass, 北海道铁路周游券, JR东日本·南北海道周游券",
+    "amenities": [
+      "穿梭于驹岳火山与内浦湾",
+      "快速连接札幌与函馆"
+    ],
+    "website": "https://www.jrhokkaido.co.jp/global/",
+    "verifiedAt": "2026-10-26"
+  },
+  "sl-yamaguchi": {
+    "id": "sl-yamaguchi",
+    "name": "SL 山口号 (SL Yamaguchi)",
+    "duration": "约 2小时 (新山口 - 津和野)",
+    "stops": [
+      "新山口",
+      "汤田温泉",
+      "山口",
+      "长门峡",
+      "津和野"
+    ],
+    "description": "被誉为“贵妇人”的蒸汽机车 C57 1 号牵引的复古列车。听着汽笛声，闻着煤烟味，体验大正时代的浪漫怀旧之旅。",
+    "images": [
+      "/photo/sl-yamaguchi_1.jpg",
+      "/photo/sl-yamaguchi_2.jpg",
+      "/photo/sl-yamaguchi_3.jpg",
+      "/photo/sl-yamaguchi_4.jpg",
+      "/photo/sl-yamaguchi_5.jpg"
+    ],
+    "trainTypes": [
+      {
+        "name": "C57形1号机 / D51形200号机 + 35系客车",
+        "desc": "蒸汽机车牵引复刻旧式风格的新造客车，含展望车。"
+      }
+    ],
+    "operator": "JR 西日本",
+    "fare": "乘车券+指定席券",
+    "frequency": "特定季节的周末及节假日运行",
+    "reservation": "全车指定席",
+    "passCoverage": "全国 JR Pass, 山阳&山阴地区 Pass, JR西日本全地区 Pass (不含关西&广岛 / 濑户内 Pass)",
+    "amenities": [
+      "复古蒸汽机车(D51型等)",
+      "老式复古客车厢",
+      "开放式瞭望台"
+    ],
+    "website": "https://www.c571.jp/",
+    "verifiedAt": "2026-10-26"
+  },
+  "sl-fuyu-shitsugen": {
+    "id": "sl-fuyu-shitsugen",
+    "name": "SL 冬之湿原号",
+    "duration": "约 1小时30分钟 (钏路 - 标茶)",
+    "stops": [
+      "钏路",
+      "东钏路",
+      "钏路湿原",
+      "塘路",
+      "茅沼",
+      "标茶"
+    ],
+    "description": "仅在冬季运行于北海道钏路湿原的蒸汽列车。车内设有老式烤炉可以烤鱿鱼，运气好还能在窗外看到丹顶鹤与虾夷鹿。",
+    "images": [
+      "/photo/sl-fuyu-shitsugen_2.jpg",
+      "/photo/sl-fuyu-shitsugen_3.jpg",
+      "/photo/sl-fuyu-shitsugen_4.jpg",
+      "/photo/sl-fuyu-shitsugen_5.jpg"
+    ],
+    "trainTypes": [
+      {
+        "name": "C11形171号机 + 14系客车",
+        "desc": "车厢内设达摩暖炉，可烤鱿鱼等小食。"
+      }
+    ],
+    "operator": "JR 北海道",
+    "fare": "乘车券+指定席券",
+    "frequency": "冬季限定 (1-3月)",
+    "reservation": "全车指定席",
+    "passCoverage": "全国 JR Pass, 北海道铁路周游券",
+    "amenities": [
+      "穿越钏路湿原看丹顶鹤",
+      "车内烤鱿鱼火炉",
+      "雪地蒸汽火车体验"
+    ],
+    "website": "https://www.jrhokkaido.co.jp/global/",
+    "verifiedAt": "2026-10-26"
+  },
+  "sagano-romantic": {
+    "id": "sagano-romantic",
+    "name": "嵯峨野游览小火车 (Sagano Romantic Train)",
+    "duration": "约 25分钟 (小火车嵯峨 - 小火车龟冈)",
+    "stops": [
+      "小火车嵯峨",
+      "小火车岚山",
+      "小火车保津峡",
+      "小火车龟冈"
+    ],
+    "description": "沿着保津川溪谷缓慢行驶的复古观光小火车。无论是春樱、夏绿、秋枫还是冬雪，都能让你完全沉浸在京都的四季之美中。",
+    "images": [
+      "/photo/sagano-romantic_1.jpg",
+      "/photo/sagano-romantic_2.jpg",
+      "/photo/sagano-romantic_3.jpg",
+      "/photo/sagano-romantic_4.jpg"
+    ],
+    "trainTypes": [
+      {
+        "name": "DE10形柴油机车 + 小火车客车",
+        "desc": "5节客车编组，其中5号车\"The Rich\"为全开放式车厢。"
+      }
+    ],
+    "operator": "嵯峨野观光铁道",
+    "fare": "单程 880 日元",
+    "frequency": "约每小时 1 班 (冬季停运)",
+    "reservation": "全车指定席 (强烈建议提前预约)",
+    "passCoverage": "不适用任何 JR 通票 (需单独购票)",
+    "amenities": [
+      "全景玻璃车厢",
+      "复古木制座椅",
+      "露天车厢 (5号车厢)"
+    ],
+    "website": "https://www.sagano-kanko.co.jp/",
+    "verifiedAt": "2026-10-26"
+  },
+  "seibu-laview": {
+    "id": "seibu-laview",
+    "name": "西武 Laview",
+    "duration": "约 1小时20分钟 (池袋 - 西武秩父)",
+    "stops": [
+      "池袋",
+      "所泽",
+      "入间市",
+      "饭能",
+      "西武秩父"
+    ],
+    "description": "由著名建筑师妹岛和世设计的革命性特急列车。巨大的车窗和宛如导弹般的银色流线型车头，带来前所未有的乘坐体验。",
+    "images": [
+      "/photo/seibu-laview_2.jpg",
+      "/photo/seibu-laview_3.jpg",
+      "/photo/seibu-laview_4.jpg",
+      "/photo/seibu-laview_5.jpg"
+    ],
+    "trainTypes": [
+      {
+        "name": "西武 001系",
+        "desc": "2019年登场的8节编组，超大落地窗与黄色座椅。"
+      }
+    ],
+    "operator": "西武铁道",
+    "fare": "约 1,500 日元 (池袋-西武秩父, 含特急券)",
+    "frequency": "每小时 1-2 班",
+    "reservation": "全车指定席",
+    "passCoverage": "不适用 JR Pass",
+    "amenities": [
+      "超大落地窗",
+      "亮黄色包覆式座椅",
+      "普利兹克奖得主妹岛和世设计"
+    ],
+    "website": "https://www.seiburailway.jp/railways/laview/",
+    "verifiedAt": "2026-10-26"
+  },
+  "nankai-rapit": {
+    "id": "nankai-rapit",
+    "name": "南海 Rapi:t",
+    "duration": "约 35分钟 (难波 - 关西机场)",
+    "stops": [
+      "难波",
+      "新今宫",
+      "天下茶屋",
+      "泉佐野",
+      "临空城",
+      "关西机场"
+    ],
+    "description": "极具复古未来主义风格的关西机场特急，深蓝色的车身与极具辨识度的“铁人28号”式车头造型让人过目不忘。",
+    "images": [
+      "/photo/nankai-rapit_1.jpg",
+      "/photo/nankai-rapit_2.jpg",
+      "/photo/nankai-rapit_3.jpg",
+      "/photo/nankai-rapit_4.jpg"
+    ],
+    "trainTypes": [
+      {
+        "name": "南海 50000系",
+        "desc": "6节编组，\"铁人28号\"造型车头，设Super Seat。"
+      }
+    ],
+    "operator": "南海电铁",
+    "fare": "约 1,500 日元 (关西机场-难波)",
+    "frequency": "每半小时 1 班",
+    "reservation": "全车指定席",
+    "passCoverage": "不适用 JR Pass",
+    "amenities": [
+      "深蓝色复古未来感车头",
+      "豹纹座椅(Super Seat)",
+      "行李寄存区"
+    ],
+    "website": "https://www.howto-osaka.com/tc/rapit/",
+    "verifiedAt": "2026-10-26"
+  },
+  "fuji-excursion": {
+    "id": "fuji-excursion",
+    "name": "富士回游 (Fuji Excursion)",
+    "duration": "约 1小时50分钟 (新宿 - 河口湖)",
+    "stops": [
+      "新宿",
+      "大月",
+      "都留文科大学前",
+      "富士山",
+      "富士急乐园",
+      "河口湖"
+    ],
+    "description": "每天从新宿直达富士山河口湖的特急列车，免去了在大月站换乘的繁琐，是前往富士山观光的最佳交通方式。",
+    "images": [
+      "/photo/fuji-excursion_1.jpg",
+      "/photo/fuji-excursion_2.jpg",
+      "/photo/fuji-excursion_3.jpg"
+    ],
+    "trainTypes": [
+      {
+        "name": "E353系",
+        "desc": "与梓号同型车辆，大月以西直通富士急行线前往河口湖。"
+      }
+    ],
+    "operator": "JR 东日本 / 富士急行",
+    "fare": "约 4,000 日元 (新宿-河口湖)",
+    "frequency": "每天 3-4 班往返",
+    "reservation": "全车指定席",
+    "passCoverage": "JR东京广域周游券(含富士急区间)；全国 JR Pass / JR东日本 / 东日本·南北海道(大月-河口湖为富士急行，需另付车资)",
+    "amenities": [
+      "无需换乘直达河口湖",
+      "沿途欣赏富士山美景"
+    ],
+    "website": "https://www.jreast.co.jp/multi/zh-CHS/",
+    "verifiedAt": "2026-10-26"
+  },
+  "hakone-tozan": {
+    "id": "hakone-tozan",
+    "name": "箱根登山电车",
+    "duration": "约 40分钟 (小田原/箱根汤本 - 强罗)",
+    "stops": [
+      "箱根汤本",
+      "塔之泽",
+      "大平台",
+      "宫之下",
+      "小涌谷",
+      "雕刻之森",
+      "强罗"
+    ],
+    "description": "日本唯一真正的山岳铁路。列车通过极其陡峭的坡道和经典的“之”字形折返路线攀登箱根山，6月沿线的绣球花尤为美丽。",
+    "images": [
+      "/photo/hakone-tozan_1.jpg",
+      "/photo/hakone-tozan_2.jpg",
+      "/photo/hakone-tozan_3.jpg",
+      "/photo/hakone-tozan_4.jpg",
+      "/photo/hakone-tozan_5.jpg"
+    ],
+    "trainTypes": [
+      {
+        "name": "3000·3100形 (Allegra)",
+        "desc": "大窗户的新型车辆。"
+      },
+      {
+        "name": "2000形 / 1000形",
+        "desc": "分别以瑞士冰河特快、伯尔尼纳特快命名的经典车型。"
+      }
+    ],
+    "operator": "箱根登山铁道",
+    "fare": "约 400 - 800 日元 (按距离计费)",
+    "frequency": "每 15-20 分钟 1 班",
+    "reservation": "无需预约 (普通电车)",
+    "passCoverage": "不适用 JR Pass (适用箱根周游券)",
+    "amenities": [
+      "Z字形折返式爬坡",
+      "绣球花电车(初夏)",
+      "陡峭山林绝景"
+    ],
+    "website": "https://www.hakonenavi.jp/international/cn/transportation/hakone-tozan",
+    "verifiedAt": "2026-10-26"
+  },
+  "hashidate": {
+    "id": "hashidate",
+    "name": "桥立号 (Hashidate)",
+    "duration": "约 2小时10分钟 (京都 - 天桥立)",
+    "stops": [
+      "京都",
+      "二条",
+      "龟冈",
+      "园部",
+      "绫部",
+      "福知山",
+      "大江",
+      "宫津",
+      "天桥立"
+    ],
+    "description": "直达日本三景之一天桥立的特急列车，由京都出发，途径山阴本线与京都丹后铁道，是前往丹后半岛最便捷的选择。",
+    "images": [
+      "/photo/hashidate_1.jpg",
+      "/photo/hashidate_2.jpg",
+      "/photo/hashidate_3.jpg",
+      "/photo/hashidate_4.jpg",
+      "/photo/hashidate_5.jpg"
+    ],
+    "trainTypes": [
+      {
+        "name": "KTR8000形 (丹后之海)",
+        "desc": "由水户冈锐治设计的木质内饰特色车辆，连接京都与丹后地区。"
+      },
+      {
+        "name": "287系",
+        "desc": "JR西日本的标准特急车辆，京都至绫部间常与舞鹤号并结运行。"
+      }
+    ],
+    "operator": "JR 西日本 / 京都丹后铁道",
+    "fare": "约 4,790 日元 (京都-天桥立)",
+    "frequency": "每天 5 往返",
+    "reservation": "全车指定席",
+    "passCoverage": "关西广域 / 关西&广岛 / 关西&北陆 / 山阳&山阴 / JR西日本全地区 Pass(全包)；全国 JR Pass 需另付福知山以北京都丹后铁道车资",
+    "amenities": [
+      "行李放置区",
+      "轮椅对应座位"
+    ],
+    "verifiedAt": "2026-10-26",
+    "website": "https://www.jr-odekake.net/train/hashidate/"
+  },
+  "maizuru": {
+    "id": "maizuru",
+    "name": "舞鹤号 (Maizuru)",
+    "duration": "约 1小时35分钟 (京都 - 东舞鹤)",
+    "stops": [
+      "京都",
+      "二条",
+      "龟冈",
+      "园部",
+      "绫部",
+      "西舞鹤",
+      "东舞鹤"
+    ],
+    "description": "连接京都与军港都市舞鹤的特急列车。在京都与绫部之间，多与桥立号或城崎号并结运行，于绫部站进行解编。",
+    "images": [
+      "/photo/maizuru_1.jpg",
+      "/photo/maizuru_2.jpg",
+      "/photo/maizuru_3.jpg",
+      "/photo/maizuru_4.jpg",
+      "/photo/maizuru_5.jpg"
+    ],
+    "trainTypes": [
+      {
+        "name": "287系",
+        "desc": "JR西日本主力特急车辆，白底带红线涂装，车内配备电源插座。"
+      },
+      {
+        "name": "KTR8000形 (丹后之海)",
+        "desc": "部分班次使用此款京都丹后铁道的特色木质内饰列车运行。"
+      }
+    ],
+    "operator": "JR 西日本",
+    "fare": "约 3,500 日元 (京都-东舞鹤)",
+    "frequency": "每天数班",
+    "reservation": "全车指定席",
+    "passCoverage": "全国 JR Pass, 关西广域 / 关西&广岛 / 关西&北陆 / 山阳&山阴 / JR西日本全地区 Pass",
+    "amenities": [
+      "行李放置区",
+      "轮椅对应座位"
+    ],
+    "verifiedAt": "2026-10-26",
+    "website": "https://www.jr-odekake.net/train/maizuru/"
+  },
+  "tango-railway": {
+    "id": "tango-railway",
+    "name": "京都丹后铁道 (观光列车)",
+    "duration": "约 1小时 (西舞鹤 - 天桥立)",
+    "stops": [
+      "西舞鹤",
+      "丹后由良",
+      "宫津",
+      "天桥立",
+      "丰冈"
+    ],
+    "description": "行驶于“海之京都”区域的观光铁道。列车驶过著名的由良川桥梁时仿佛漂浮在海面之上，是绝佳的摄影与观光体验。",
+    "images": [
+      "/photo/tango-railway_1.jpg",
+      "/photo/tango-railway_2.jpg",
+      "/photo/tango-railway_3.jpg",
+      "/photo/tango-railway_4.jpg",
+      "/photo/tango-railway_5.jpg"
+    ],
+    "trainTypes": [
+      {
+        "name": "丹后黑松号 (Kuromatsu)",
+        "desc": "顶级美食餐车，必须提前预约。在车上边欣赏沿途海景边享用丹后特产美食。"
+      },
+      {
+        "name": "丹后赤松号 (Akamatsu)",
+        "desc": "休闲咖啡列车，需预约并支付乘车整理券（550日元），提供轻食与饮品。"
+      },
+      {
+        "name": "丹后青松号 (Aomatsu)",
+        "desc": "亲民观光列车，无需预约，只要购买普通车票（或持相关周游券）即可上车。"
+      }
+    ],
+    "operator": "京都丹后铁道 (Willer Trains)",
+    "fare": "650 日元 (西舞鹤-天桥立普通票) + 特别列车整理券",
+    "frequency": "观光列车每天固定班次",
+    "reservation": "黑松号/赤松号需提前预约",
+    "passCoverage": "关西广域 / 关西&广岛 / 关西&北陆 / 山阳&山阴 / JR西日本全地区 Pass (全国 JR Pass 不适用)",
+    "amenities": [
+      "观景车窗",
+      "车载吧台",
+      "特色纪念品售卖"
+    ],
+    "verifiedAt": "2026-10-26",
+    "website": "https://trains.willer.co.jp/"
+  },
+  "yamanote": {
+    "id": "yamanote",
+    "name": "JR 山手线 (Yamanote Line)",
+    "duration": "环线一周约 59 ~ 64 分钟 (全长 34.5 公里)",
+    "stops": [
+      "东京",
+      "有乐町",
+      "新桥",
+      "滨松町",
+      "品川",
+      "涩谷",
+      "原宿",
+      "新宿",
+      "池袋",
+      "田端",
+      "上野",
+      "秋叶原",
+      "神田"
+    ],
+    "trainTypes": [
+      {
+        "name": "各站停车 (Local)",
+        "desc": "全列车各站停车，分为顺时针（外圈 外回り，经涩谷往新宿）与逆时针（内圈 内回り，经品川往东京）双向循环。"
+      }
+    ],
+    "description": "山手线是东京都核心区最著名的环状通勤铁路大动脉，全长34.5公里，串联起东京站、秋叶原、上野、池袋、新宿、涩谷、品川等世界级交通枢纽与繁华商业圈。列车采用标志性的黄绿色（莺色）涂装 E235 系列车，发车密度极高，是游览东京绝不可错过的铁道符号。",
+    "images": [
+      "/photo/yamanote_1.jpg",
+      "/photo/yamanote_2.jpg",
+      "/photo/yamanote_4.jpg"
+    ],
+    "operator": "JR 东日本",
+    "fare": "160 日元起 (2026年3月运价调整后，支持 IC 卡)",
+    "frequency": "高峰期约 2~3 分钟一班，平峰期约 3~5 分钟一班",
+    "reservation": "全列自由席 (普通通勤列车无需预约)",
+    "passCoverage": "全国 JR Pass、JR东日本、东日本·南北海道、东京广域、北陆拱形等东日本/关东适用 JR 通票均可乘坐",
+    "amenities": [
+      "全车冷暖空调",
+      "车门上方双液晶屏",
+      "无障碍车厢轮椅位",
+      "车站全面安装安全屏蔽门"
+    ],
+    "website": "https://www.jreast.co.jp/",
+    "verifiedAt": "2026-10-26"
+  },
+  "narita-express": {
+    "id": "narita-express",
+    "name": "成田特快 N'EX (Narita Express)",
+    "duration": "约 53分钟 (成田机场 - 东京) / 约 75分钟 (成田机场 - 新宿)",
+    "stops": [
+      "成田机场",
+      "空港第2候机楼",
+      "千叶",
+      "东京",
+      "品川",
+      "涩谷",
+      "新宿",
+      "横滨",
+      "大船"
+    ],
+    "trainTypes": [
+      {
+        "name": "E259系 特急形直流电车",
+        "desc": "JR东日本主力特急型电车，最高时速130km/h，经典红黑白醒目涂装，全车配备可旋转躺椅、大件行李密码锁架及多语言信息屏幕。"
+      }
+    ],
+    "description": "成田特快（Narita Express，简称 N'EX）是JR东日本运营的连接成田国际机场与东京都心（东京、品川、涩谷、新宿）及横滨地区的高端直达机场特快列车。列车从成田机场出发后直达东京站，并解结分别开往新宿方向与横滨/大船方向。车厢内部设计静谧舒适，行李架配备防盗密码锁，是抵日游客进出东京首都圈的首选交通方式。",
+    "images": [
+      "/photo/narita-express_1.jpg",
+      "/photo/narita-express_2.jpg",
+      "/photo/narita-express_3.jpg",
+      "/photo/narita-express_4.jpg"
+    ],
+    "operator": "JR 东日本",
+    "fare": "约 3,070 ~ 3,250 日元 (成田机场-东京/新宿，含特急指定席费；往返套票约 5,000 日元)",
+    "frequency": "约 30 分钟一班 (高峰期每小时2~3班)",
+    "reservation": "全车指定席 (乘车需提前预约座位或持指定席特急券)",
+    "passCoverage": "全国 JR Pass、JR东日本、东日本·南北海道、东京广域、北陆拱形 Pass 均可免费搭乘并划定指定席",
+    "amenities": [
+      "全列车免费 Wi-Fi",
+      "大件行李架 (附密码锁)",
+      "每个座椅独立电源插座",
+      "多功能无障碍洗手间",
+      "多语言车内广播与液晶屏"
+    ],
+    "website": "https://www.jreast.co.jp/multi/zh-CHS/nex/",
+    "verifiedAt": "2026-10-26"
+  },
+  "enoden": {
+    "id": "enoden",
+    "name": "江之岛电铁 (江之电 / Enoden)",
+    "duration": "单程约 34 分钟 (全长 10.0 公里, 镰仓 - 藤泽)",
+    "stops": [
+      "镰仓",
+      "和田冢",
+      "由比之滨",
+      "长谷",
+      "极乐寺",
+      "稻村之崎",
+      "七里之滨",
+      "镰仓高校前",
+      "腰越",
+      "江之岛",
+      "湘南海岸公园",
+      "鹄沼",
+      "柳小路",
+      "石上",
+      "藤泽"
+    ],
+    "trainTypes": [
+      {
+        "name": "300形 / 1000形 / 2000形 / 500形",
+        "desc": "经典的墨绿与米黄色复古涂装列车，穿行于湘南海岸与镰仓民宅古巷之间，怀旧的木质地板与复古车灯洋溢着百年电车的昭和浪漫风情。"
+      }
+    ],
+    "description": "江之岛电铁（简称江之电）开通于1902年，是连接古都镰仓与湘南海岸藤泽的传奇海滨铁道。沿线风光绝美，不仅有名扬海外的《灌篮高手》片头取景地“镰仓高校前”平交道踏切，还能眺望相模湾碧海与远方富士山，探访高德院镰仓大佛与极乐寺古刹。列车贴着民宅窗台、穿越海滨公路，是东京近郊一日游最不可错过的浪漫体验。",
+    "images": [
+      "/photo/enoden_1.jpg",
+      "/photo/enoden_2.jpg",
+      "/photo/enoden_3.jpg",
+      "/photo/enoden_4.jpg"
+    ],
+    "operator": "江之岛电铁株式会社 (私铁)",
+    "fare": "200 ~ 310 日元 (根据乘车区间里程，支持全国 IC 卡)",
+    "frequency": "约 12 ~ 14 分钟一班 (全天高密度发车)",
+    "reservation": "全车自由席 (路面电车通勤制，无需预约)",
+    "passCoverage": "私铁路线：JR Pass 不适用；推荐购买江之电一日券“Noriorikun (のりおりくん)”（成人 800 日元）或小田急江之岛·镰仓周游券",
+    "amenities": [
+      "湘南相模湾海景车窗",
+      "镰仓高校前经典海滨路段",
+      "街区并用轨道观光",
+      "复古电车内装",
+      "支持交通类 IC 卡 (Suica/Pasmo)"
+    ],
+    "website": "https://www.enoden.co.jp/",
+    "verifiedAt": "2026-10-26"
+  },
+  "ishizuchi": {
+    "id": "ishizuchi",
+    "name": "特急 石锤号",
+    "duration": "约 2小时30分钟 (高松 - 松山)",
+    "stops": [
+      "高松",
+      "坂出",
+      "丸龟",
+      "多度津",
+      "观音寺",
+      "川之江",
+      "伊予三岛",
+      "新居滨",
+      "伊予西条",
+      "壬生川",
+      "今治",
+      "伊予北条",
+      "松山"
+    ],
+    "trainTypes": [
+      {
+        "name": "JR四国 8600系 / 8000系 电车",
+        "desc": "配备空气弹簧车体倾斜装置的现代流线型特急电车，运行平稳舒适。"
+      }
+    ],
+    "description": "连接香川县高松市与爱媛县松山市的予赞线主力特急列车。列车驰骋于濑户内海沿岸，眺望宁静蔚蓝的多岛美景与四国最高峰石锤山雄姿，部分班次与冈山发车的「潮风号」在宇多津结并/解编运行。",
+    "images": [
+      "/photo/ishizuchi_1.jpg",
+      "/photo/ishizuchi_2.jpg",
+      "/photo/ishizuchi_3.jpg"
+    ],
+    "operator": "JR 四国",
+    "fare": "约 4,800 日元 (自由席) / 6,000 日元 (指定席)",
+    "frequency": "每天约 26 班 (约每小时 1 班)",
+    "reservation": "普通车自由席 / 指定席 (部分列车设绿色车厢)",
+    "passCoverage": "全国 JR Pass, JR四国铁路周游券, 濑户内地区 Pass (可乘普通车指定席/自由席)",
+    "amenities": [
+      "濑户内海沿海风光",
+      "车体倾斜技术",
+      "车载充电插座",
+      "多功能洗手间",
+      "免费Wi-Fi"
+    ],
+    "website": "https://www.jr-shikoku.co.jp/",
+    "verifiedAt": "2026-10-26"
+  },
+  "yui-rail": {
+    "id": "yui-rail",
+    "name": "冲绳都市单轨电车 (Yui Rail)",
+    "duration": "约 37 分钟 (那霸机场 - 日子浦西)",
+    "stops": [
+      "那霸机场",
+      "赤岭",
+      "小禄",
+      "奥武山公园",
+      "壶川",
+      "旭桥",
+      "县厅前",
+      "美荣桥",
+      "牧志",
+      "安里",
+      "歌町",
+      "古岛",
+      "市立病院前",
+      "仪保",
+      "首里",
+      "石岭",
+      "经塚",
+      "浦添前田",
+      "日子浦西"
+    ],
+    "trainTypes": [
+      {
+        "name": "冲绳都市单轨 1000系 电车",
+        "desc": "2节/3节编组高架跨座式单轨列车，视野开阔，极富海岛风情。"
+      }
+    ],
+    "description": "冲绳县境内唯一的现代轨道交通系统。全线高架跨座式单轨穿梭于那霸市区与浦添市之间，俯瞰碧海蓝天、首里城遗址与热带棕榈街景，是游览冲绳最便捷舒适的公共交通方式。",
+    "images": [
+      "/photo/yui-rail_1.jpg",
+      "/photo/yui-rail_2.jpg",
+      "/photo/yui-rail_3.jpg"
+    ],
+    "operator": "冲绳都市单轨电车株式会社",
+    "fare": "230 - 370 日元 (1日乘车券 800 日元)",
+    "frequency": "约 4-8 分钟/班 (高频发车)",
+    "reservation": "全车自由席 (无指定席)",
+    "passCoverage": "不可使用 JR Pass (支持全国交通系 IC 卡及 OKICA)",
+    "amenities": [
+      "那霸机场直达",
+      "高空俯瞰热带街景",
+      "无障碍设施",
+      "日本最西端/最南端车站纪念"
+    ],
+    "website": "https://www.yui-rail.co.jp/",
+    "verifiedAt": "2026-10-26"
+  },
+  "minatomirai": {
+    "id": "minatomirai",
+    "name": "横滨高速铁道港未来线 (みなとみらい線 / Minatomirai Line)",
+    "duration": "约 8 分钟 (全长 4.1 公里, 横滨 - 元町·中华街)",
+    "stops": [
+      "横滨",
+      "新高岛",
+      "港未来",
+      "马车道",
+      "日本大通",
+      "元町·中华街"
+    ],
+    "trainTypes": [
+      {
+        "name": "Y500系 / 东急5050系 / 5000系",
+        "desc": "以横滨港湾海蓝色为基调的现代化涂装通勤电车，与东急东横线、东京地下铁副都心线、东武东上线、西武池袋线进行五社直通运营。"
+      }
+    ],
+    "description": "横滨高速铁道港未来21线（みなとみらい線）开通于2004年，是横滨都心滨海开发区“横滨港未来21”的地下核心交通动脉。全线连接横滨站与元町·中华街站，沿途串联横滨地标大厦、红砖仓库、横滨海洋塔、山下公园以及日本最大的横滨中华街。全线与东急东横线无缝直通运行，直达涩谷、新宿与池袋，是前往横滨港湾观光与商务通勤的最便捷路线。",
+    "images": [
+      "/photo/minatomirai_1.jpg",
+      "/photo/minatomirai_2.jpg",
+      "/photo/minatomirai_3.jpg"
+    ],
+    "operator": "横滨高速铁道株式会社 (私铁)",
+    "fare": "220 ~ 270 日元 (根据区间里程，支持全国交通 IC 卡)",
+    "frequency": "约 3 ~ 6 分钟一班 (早晚高峰及白天高密度直通发车)",
+    "reservation": "全车自由席 (通勤电车，无需预约)",
+    "passCoverage": "私铁路线：全国 JR Pass 不适用；推荐购买“港未来线一日乘车券（みなとみらい線一日乗車券）”（成人 460 日元）或东急电铁“东急港未来通票”",
+    "amenities": [
+      "横滨地标塔与港湾近距接驳",
+      "直通涩谷·副都心线无缝连接",
+      "现代化地下艺术车站空间",
+      "全线各站配备无障碍升降梯与轮椅通道",
+      "支持交通类 IC 卡 (Suica/Pasmo)"
+    ],
+    "website": "https://www.mm21railway.co.jp/",
+    "verifiedAt": "2026-10-26"
+  },
+  "yurikamome": {
+    "id": "yurikamome",
+    "name": "东京临海新交通百合鸥号 (海鸥线 / ゆりかもめ / Yurikamome)",
+    "duration": "单程约 31 分钟 (全长 14.7 公里, 新桥 - 丰洲)",
+    "stops": [
+      "新桥",
+      "汐留",
+      "竹芝",
+      "日之出",
+      "芝浦埠头",
+      "御台场海滨公园",
+      "台场",
+      "东京国际邮轮码头",
+      "电信中心",
+      "青海",
+      "东京国际展览中心",
+      "有明",
+      "有明网球之森",
+      "市场前",
+      "新丰洲",
+      "丰洲"
+    ],
+    "trainTypes": [
+      {
+        "name": "7300系 / 7500系 (AGT 自动导引轻轨列车)",
+        "desc": "采用胶轮路轨、全自动无人驾驶的新交通系统列车。车厢采用大面积全景玻璃视窗，车头不设驾驶席，第一排座位享有震撼的360度临海全景观景视野。"
+      }
+    ],
+    "description": "东京临海新交通临海线（爱称“百合鸥号 / ゆりかもめ”）是东京都心与东京湾临海副都心（台场、丰洲）之间的标志性高架轻轨线。列车从新桥出发，以优美的高架弧线盘旋登上著名的“彩虹大桥”，横跨东京湾波光粼粼的海面，途径富士电视台、自由女神像、台场海滨公园、东京国际展览中心（Tokyo Big Sight）以及丰洲千客万来市场。列车采用全自动无人驾驶，坐在最前排即可体验仿佛过山车般的超广角都市与海湾天际线全景。",
+    "images": [
+      "/photo/yurikamome_1.jpg",
+      "/photo/yurikamome_2.jpg",
+      "/photo/yurikamome_3.jpg"
+    ],
+    "operator": "株式会社百合鸥 (株式会社ゆりかもめ / 私铁·第三部门)",
+    "fare": "190 ~ 390 日元 (根据区间里程，支持全国交通 IC 卡)",
+    "frequency": "约 4 ~ 6 分钟一班 (全天高密度发车)",
+    "reservation": "全车自由席 (城市轻轨制，无需预约；最前排展望席先到先得)",
+    "passCoverage": "私铁路线：JR Pass 不适用；推荐购买“百合鸥号一日乘车券（ゆりかもめ一日乗車券）”（成人 820 日元）或“东京大都会通票 (Tokyo Free Kippu)”",
+    "amenities": [
+      "横跨彩虹大桥超绝海景",
+      "车头第一排全景展望席",
+      "全自动无人驾驶系统",
+      "台场与东京Big Sight直达",
+      "支持交通类 IC 卡 (Suica/Pasmo)"
+    ],
+    "website": "https://www.yurikamome.co.jp/",
+    "verifiedAt": "2026-10-26"
+  },
+  "nichirin": {
+    "id": "nichirin",
+    "name": "特急 日轮号·日轮喜凯亚 (にちりん / Nichirin)",
+    "duration": "约 3小时15分钟 (大分 - 宫崎 / 宫崎机场)",
+    "stops": [
+      "大分",
+      "臼杵",
+      "佐伯",
+      "延冈",
+      "日向市",
+      "高锅",
+      "宫崎",
+      "南宫崎",
+      "宫崎机场"
+    ],
+    "trainTypes": [
+      {
+        "name": "JR九州 787系 (AROUND THE KYUSHU)",
+        "desc": "水户冈锐治操刀设计的深灰金属涂装名车，曾以“燕子号”荣膺蓝丝带奖。自2021年3月起全面统一担当大分以南日丰本线特急，6节编组「日轮喜凯亚」更配备DX绿色车厢与独立包厢。"
+      }
+    ],
+    "description": "纵贯东九州太平洋沿岸的日丰本线王牌特急列车。列车自大分南下，先掠过丰后水道的蔚蓝海湾，随后深入九州屈指可数的铁道秘境——佐伯至延冈间的“宗太郎越え”山岳溪谷，再沿着波澜壮阔的日向滩海岸一路直抵阳光椰影摇曳的宫崎与宫崎机场。早晚班次「日轮喜凯亚（Nichirin Seagaia）」更直通小仓与博多，是串联别府·大分温泉乡与南国宫崎的核心铁道大动脉。",
+    "images": [
+      "/photo/nichirin_1.jpg",
+      "/photo/nichirin_2.jpg",
+      "/photo/nichirin_3.jpg"
+    ],
+    "operator": "JR 九州",
+    "fare": "6,910 日元 (自由席) / 7,640 日元 (指定席，大分-宫崎通常期)",
+    "frequency": "每日约 10 往复 (含直通博多/小仓的「日轮喜凯亚」)",
+    "reservation": "普通车自由席 / 指定席 / 绿色车厢 (DX Green)",
+    "passCoverage": "全国 JR Pass, 全九州铁路周游券 (All Kyushu), 南九州铁路周游券 (Southern Kyushu，大分-宫崎机场全线适用)",
+    "amenities": [
+      "日向滩太平洋绝美海景",
+      "穿越“宗太郎越え”秘境山岳",
+      "787系DX绿色车厢与包厢(部分编组)",
+      "零换乘直达宫崎机场航站楼"
+    ],
+    "website": "https://www.jrkyushu.co.jp/cn/train/index.html",
+    "verifiedAt": "2026-11-18"
+  },
+  "kirishima": {
+    "id": "kirishima",
+    "name": "特急 雾岛号 (きりしま / Kirishima)",
+    "duration": "约 2小时10分钟 (宫崎 - 鹿儿岛中央)",
+    "stops": [
+      "宫崎",
+      "南宫崎",
+      "都城",
+      "雾岛神宫",
+      "国分",
+      "隼人",
+      "鹿儿岛",
+      "鹿儿岛中央"
+    ],
+    "trainTypes": [
+      {
+        "name": "JR九州 787系 (4节编组)",
+        "desc": "采用沉稳厚重的深金属灰车体与经典欧风客室设计，设半包厢与绿色车厢座席，稳健穿梭于雾岛火山群与锦江湾之间。"
+      }
+    ],
+    "description": "连接南九州双核心都市——宫崎与鹿儿岛中央的干线特急列车，爱称源自日本百名山及神话天孙降临圣地“雾岛连山”。列车翻越青井岳山林与都城盆地，停靠朱漆掩映于杉林间的雾岛神宫门户站，随后自隼人站驶入日丰本线最震撼的高潮路段：铁轨紧贴波光粼粼的锦江湾海岸线，车窗外巍峨冒烟的樱岛活火山迎面扑来，与九州新干线及日南线「海幸山幸」共同织就完美的南九州铁道环线。",
+    "images": [
+      "/photo/kirishima_1.jpg",
+      "/photo/kirishima_2.jpg",
+      "/photo/kirishima_3.jpg"
+    ],
+    "operator": "JR 九州",
+    "fare": "4,660 日元 (自由席) / 5,190 日元 (指定席，宫崎-鹿儿岛中央通常期)",
+    "frequency": "每日 9 往复 (另含国分-鹿儿岛中央区间车共 10 往复)",
+    "reservation": "普通车自由席 / 指定席 / 绿色车厢",
+    "passCoverage": "全国 JR Pass, 全九州铁路周游券 (All Kyushu), 南九州铁路周游券 (Southern Kyushu)",
+    "amenities": [
+      "隼人-鹿儿岛段锦江湾与樱岛火山正面绝景",
+      "直达雾岛神宫温泉乡门户",
+      "无缝衔接九州新干线与指宿玉手箱",
+      "JR九州ネットきっぷ高性价比区间"
+    ],
+    "website": "https://www.jrkyushu.co.jp/cn/train/index.html",
+    "verifiedAt": "2026-11-18"
+  },
+  "ozora": {
+    "id": "ozora",
+    "name": "特急 大空号 (おおぞら / Ozora)",
+    "duration": "约 4小时 (札幌 - 钏路)",
+    "stops": [
+      "札幌",
+      "新札幌",
+      "南千岁",
+      "追分",
+      "新夕张",
+      "占冠",
+      "苫鹉",
+      "新得",
+      "带广",
+      "池田",
+      "钏路"
+    ],
+    "trainTypes": [
+      {
+        "name": "キハ261系1000番台",
+        "desc": "全车指定席编组（含绿色车厢），配备全席电源插座与耐寒抗雪设计，现已全面担当大空号定期班次。"
+      }
+    ],
+    "description": "横贯北海道中央山地与道东平原的旗舰特急列车，连接札幌都会区与太平洋海港都市钏路。列车自南千岁拐入风光原始的石胜线，穿越夕张山地长隧道后，依次掠过星野 TOMAMU 度假区、十胜狩胜峠牧野风光与带广美食之都，将此前需多次接驳的「SL 冬之湿原号」彻底接入全北海道主干铁道网。",
+    "images": [
+      "/photo/ozora_1.jpg",
+      "/photo/ozora_2.jpg",
+      "/photo/ozora_3.jpg"
+    ],
+    "operator": "JR 北海道",
+    "fare": "10,320 日元 (全车指定席，札幌-钏路通常期)",
+    "frequency": "每日 6 往复",
+    "reservation": "全车指定席 (普通车指定席 / 绿色车厢)",
+    "passCoverage": "全国 JR Pass, JR北海道铁路周游券 (Hokkaido Rail Pass)",
+    "amenities": [
+      "全车配备电源插座与防寒全景窗",
+      "穿越石胜线与狩胜峠北海道秘境",
+      "无缝接驳苫鹉星野滑雪与钏路湿原"
+    ],
+    "website": "https://www.jrhokkaido.co.jp/global/chinese/",
+    "verifiedAt": "2026-11-18"
+  },
+  "nanpu": {
+    "id": "nanpu",
+    "name": "特急 南风号 (南風 / Nanpu)",
+    "duration": "约 2小时30分钟 (冈山 - 高知)",
+    "stops": [
+      "冈山",
+      "儿岛",
+      "宇多津",
+      "丸龟",
+      "多度津",
+      "琴平",
+      "阿波池田",
+      "大步危",
+      "后免",
+      "高知"
+    ],
+    "trainTypes": [
+      {
+        "name": "JR四国 2700系 (空气弹簧摆式气动车)",
+        "desc": "以热情红金涂装高速切入四国山地急弯，部分班次采用高人气「面包超人」主题彩绘车厢。"
+      }
+    ],
+    "description": "串联本州山阳新干线与南四国太平洋岸高知的大动脉特急列车。列车自冈山出发即以震撼视角跨越「濑户大桥」驰骋濑户内海群岛之上，经金刀比罗宫门户琴平深入四国山脉，沿吉野川削切出的大步危·小步危V字断崖峡谷一路疾驰至坂本龙马故里高知。",
+    "images": [
+      "/photo/nanpu_1.jpg",
+      "/photo/nanpu_2.jpg",
+      "/photo/nanpu_3.jpg"
+    ],
+    "operator": "JR 四国 / JR 西日本",
+    "fare": "5,940 日元 (自由席) / 6,470 日元 (指定席，冈山-高知通常期)",
+    "frequency": "每日约 14 往复",
+    "reservation": "自由席 / 指定席 / 绿色车厢 (面包超人席位全车指定)",
+    "passCoverage": "全国 JR Pass, JR四国铁路周游券 (儿岛以南全线适用；经儿岛往返冈山需补 JR 西日本段约 ¥510)",
+    "amenities": [
+      "凌空跨越濑户大桥全景海景",
+      "纵贯吉野川与大步危·小步危断崖峡谷",
+      "每日多班「面包超人」特色彩绘编组"
+    ],
+    "website": "https://www.jr-shikoku.co.jp/global/sc/",
+    "verifiedAt": "2026-11-18"
+  },
+  "yakumo": {
+    "id": "yakumo",
+    "name": "特急 八云号 (やくも / Yakumo)",
+    "duration": "约 3小时10分钟 (冈山 - 出云市)",
+    "stops": [
+      "冈山",
+      "仓敷",
+      "备中高梁",
+      "新见",
+      "米子",
+      "安来",
+      "松江",
+      "玉造温泉",
+      "出云市"
+    ],
+    "trainTypes": [
+      {
+        "name": "JR西日本 273系 (2024年投入新型古铜摆式电车)",
+        "desc": "采「八云铜 (Yakumo Bronze)」暖色金属涂装与国内首创车载地图控倾防晕系统，设半包厢座席。"
+      }
+    ],
+    "description": "从冈山北上跨越中国山地、直抵神话之国山阴出云的阴阳联络特急王牌。2024 年 4 月全新登场的 273 系古铜金涂装列车优雅穿行于高梁川峡谷、大山山麓与宍道湖水岸，将山阳新干线、松江城与出云大社高效连成一线。",
+    "images": [
+      "/photo/yakumo_1.jpg",
+      "/photo/yakumo_2.jpg",
+      "/photo/yakumo_3.jpg"
+    ],
+    "operator": "JR 西日本",
+    "fare": "7,020 日元 (全车指定席，冈山-出云市通常期)",
+    "frequency": "每小时 1 班 (每日 15 往复)",
+    "reservation": "全车指定席 (普通指定席 / 半包厢 / 绿色车厢)",
+    "passCoverage": "全国 JR Pass, 山阳&山阴地区 Pass, JR西日本全地区 Pass",
+    "amenities": [
+      "新型车载控倾舒适防晕黑科技",
+      "全车木纹和风半包厢 (Semi-Compartment)",
+      "松江—出云市段尽览宍道湖绝美夕照"
+    ],
+    "website": "https://www.jr-odekake.net/railroad/yakumo/",
+    "verifiedAt": "2026-11-18"
+  },
+  "midori": {
+    "id": "midori",
+    "name": "特急 绿号·豪斯登堡 (みどり / Midori)",
+    "duration": "约 1小时50分钟 (博多 - 佐世保；至武雄温泉约 1小时05分)",
+    "stops": [
+      "博多",
+      "鸟栖",
+      "新鸟栖",
+      "佐贺",
+      "江北",
+      "武雄温泉",
+      "有田",
+      "早岐",
+      "佐世保"
+    ],
+    "trainTypes": [
+      {
+        "name": "783系 (MIDORI / 豪斯登堡涂装) · 885系",
+        "desc": "绿银双色 783 系常与橙色豪斯登堡号在早岐站灵巧解编并结；部分班次亦由白色 885 系或 787 系接力海鸥号担当。"
+      }
+    ],
+    "description": "纵贯北九州西部肥前国的核心特急，串联福冈博多、佐贺平原、武雄温泉（同站台无缝换乘西九州新干线前往长崎）、伊万里·有田陶瓷重镇与军港佐世保。于早岐站执行经典「站内开关折返」驶入佐世保湾的运行体验尤具铁道趣味。",
+    "images": [
+      "/photo/midori_1.jpg",
+      "/photo/midori_2.jpg",
+      "/photo/midori_3.jpg"
+    ],
+    "operator": "JR 九州",
+    "fare": "4,220 日元 (自由席) / 4,750 日元 (指定席，博多-佐世保通常期)",
+    "frequency": "每小时 1 班 (每日约 16 往复)",
+    "reservation": "自由席 / 指定席 / 绿色车厢",
+    "passCoverage": "全国 JR Pass, 全九州铁路周游券, 北九州铁路周游券 (Northern Kyushu)",
+    "amenities": [
+      "武雄温泉站同站台无缝衔接西九州新干线",
+      "串联有田烧瓷器名城与豪斯登堡主题园",
+      "早岐站经典调向折返铁道体验"
+    ],
+    "website": "https://www.jrkyushu.co.jp/cn/train/index.html",
+    "verifiedAt": "2026-11-18"
+  }
+}

@@ -1,0 +1,1001 @@
+[
+  {
+    "id": "mount-fuji",
+    "name": "富士山 (Mount Fuji)",
+    "lng": 138.7274,
+    "lat": 35.3606,
+    "image": "/images/attractions/mount-fuji_1.jpg",
+    "description": "日本第一高峰与国家象征，横跨静冈与山梨两县。",
+    "season_tags": [
+      "spring",
+      "winter"
+    ],
+    "category": "base",
+    "minZoom": 0,
+    "images": [
+      "/images/attractions/mount-fuji_1.jpg",
+      "/images/attractions/mount-fuji_2.jpg",
+      "/images/attractions/mount-fuji_3.jpg"
+    ]
+  },
+  {
+    "id": "kinkaku-ji",
+    "name": "金阁寺 (Kinkaku-ji)",
+    "lng": 135.7292,
+    "lat": 35.0394,
+    "image": "/images/attractions/kinkaku-ji_1.jpg",
+    "description": "京都著名古刹与世界文化遗产，舍利殿外壁全以金箔贴饰。",
+    "season_tags": [
+      "autumn",
+      "winter"
+    ],
+    "category": "base",
+    "minZoom": 0,
+    "images": [
+      "/images/attractions/kinkaku-ji_1.jpg",
+      "/images/attractions/kinkaku-ji_2.jpg",
+      "/images/attractions/kinkaku-ji_3.jpg"
+    ]
+  },
+  {
+    "id": "fushimi-inari",
+    "name": "伏见稻荷大社 (Fushimi Inari Taisha)",
+    "lng": 135.7727,
+    "lat": 34.9671,
+    "image": "/images/attractions/fushimi-inari_1.jpg",
+    "description": "位于京都伏见区的神社，以绵延山间、数以万计的朱红色‘千本鸟居’名扬海外。",
+    "season_tags": [
+      "summer",
+      "autumn"
+    ],
+    "category": "base",
+    "minZoom": 5,
+    "images": [
+      "/images/attractions/fushimi-inari_1.jpg",
+      "/images/attractions/fushimi-inari_2.jpg",
+      "/images/attractions/fushimi-inari_3.jpg"
+    ]
+  },
+  {
+    "id": "shirakawa-go",
+    "name": "白川乡 (Shirakawa-go)",
+    "lng": 136.9066,
+    "lat": 36.2562,
+    "image": "/images/attractions/shirakawa-go_1.jpg",
+    "description": "岐阜县飞驒地区的深山村落，拥有世界遗产‘合掌造’木构民居。",
+    "season_tags": [
+      "winter"
+    ],
+    "category": "base",
+    "minZoom": 0,
+    "images": [
+      "/images/attractions/shirakawa-go_1.jpg",
+      "/images/attractions/shirakawa-go_2.jpg",
+      "/images/attractions/shirakawa-go_3.jpg"
+    ]
+  },
+  {
+    "id": "mount-yoshino",
+    "name": "吉野山 (Mount Yoshino)",
+    "lng": 135.8569,
+    "lat": 34.3562,
+    "image": "/images/attractions/mount-yoshino_1.jpg",
+    "description": "奈良县著名修验道圣地与日本首屈一指的赏樱名所。",
+    "season_tags": [
+      "spring"
+    ],
+    "category": "base",
+    "minZoom": 0,
+    "images": [
+      "/images/attractions/mount-yoshino_1.jpg",
+      "/images/attractions/mount-yoshino_2.jpg",
+      "/images/attractions/mount-yoshino_3.jpg"
+    ]
+  },
+  {
+    "id": "itsukushima-shrine",
+    "name": "严岛神社 (Itsukushima Shrine)",
+    "lng": 132.3197,
+    "lat": 34.2958,
+    "image": "/images/attractions/itsukushima-shrine_1.jpg",
+    "description": "广岛县濑户内海上的国宝级神圣神社，建于潮间带。",
+    "season_tags": [
+      "summer",
+      "autumn"
+    ],
+    "category": "base",
+    "minZoom": 0,
+    "images": [
+      "/images/attractions/itsukushima-shrine_1.jpg",
+      "/images/attractions/itsukushima-shrine_2.jpg",
+      "/images/attractions/itsukushima-shrine_3.jpg"
+    ]
+  },
+  {
+    "id": "tokyo-tower",
+    "name": "东京塔 (Tokyo Tower)",
+    "lng": 139.7454,
+    "lat": 35.6586,
+    "image": "/images/attractions/tokyo-tower_1.jpg",
+    "description": "东京的地标性建筑，红白相间的铁塔，经常出现在无数日剧和动漫中。",
+    "season_tags": [
+      "spring",
+      "summer",
+      "autumn",
+      "winter"
+    ],
+    "category": "base",
+    "minZoom": 5,
+    "images": [
+      "/images/attractions/tokyo-tower_1.jpg",
+      "/images/attractions/tokyo-tower_2.jpg",
+      "/images/attractions/tokyo-tower_3.jpg"
+    ]
+  },
+  {
+    "id": "shibuya-crossing",
+    "name": "涩谷十字路口 (Shibuya Crossing)",
+    "lng": 139.7001,
+    "lat": 35.6595,
+    "image": "/images/attractions/shibuya-crossing_1.jpg",
+    "description": "全世界最繁忙的十字路口，《迷失东京》、《生化危机》等多部电影的取景地。",
+    "season_tags": [
+      "spring",
+      "summer",
+      "autumn",
+      "winter"
+    ],
+    "category": "base",
+    "minZoom": 6,
+    "images": [
+      "/images/attractions/shibuya-crossing_1.jpg",
+      "/images/attractions/shibuya-crossing_2.jpg",
+      "/images/attractions/shibuya-crossing_3.jpg"
+    ]
+  },
+  {
+    "id": "senso-ji",
+    "name": "浅草寺 (Senso-ji)",
+    "lng": 139.7967,
+    "lat": 35.7148,
+    "image": "/images/attractions/senso-ji_1.jpg",
+    "description": "东京都内最古老的寺庙，雷门和仲见世通是必打卡的地点。",
+    "season_tags": [
+      "spring",
+      "summer",
+      "autumn",
+      "winter"
+    ],
+    "category": "base",
+    "minZoom": 5,
+    "images": [
+      "/images/attractions/senso-ji_1.jpg",
+      "/images/attractions/senso-ji_2.jpg",
+      "/images/attractions/senso-ji_3.jpg"
+    ]
+  },
+  {
+    "id": "arashiyama-bamboo",
+    "name": "岚山竹林 (Arashiyama Bamboo Grove)",
+    "lng": 135.672,
+    "lat": 35.0169,
+    "image": "/images/attractions/arashiyama-bamboo_1.jpg",
+    "description": "京都最著名的自然景观之一，漫步在参天竹林中感受禅意。",
+    "season_tags": [
+      "spring",
+      "summer",
+      "autumn"
+    ],
+    "category": "base",
+    "minZoom": 5,
+    "images": [
+      "/images/attractions/arashiyama-bamboo_1.jpg",
+      "/images/attractions/arashiyama-bamboo_2.jpg",
+      "/images/attractions/arashiyama-bamboo_3.jpg"
+    ]
+  },
+  {
+    "id": "todai-ji",
+    "name": "东大寺 (Todai-ji)",
+    "lng": 135.8398,
+    "lat": 34.689,
+    "image": "/images/attractions/todai-ji_1.jpg",
+    "description": "位于奈良，拥有世界最大的木造建筑群，周围有许多自由漫步的小鹿。",
+    "season_tags": [
+      "spring",
+      "autumn",
+      "winter"
+    ],
+    "category": "base",
+    "minZoom": 5,
+    "images": [
+      "/images/attractions/todai-ji_1.jpg",
+      "/images/attractions/todai-ji_2.jpg",
+      "/images/attractions/todai-ji_3.jpg"
+    ]
+  },
+  {
+    "id": "himeji-castle",
+    "name": "姬路城 (Himeji Castle)",
+    "lng": 134.6939,
+    "lat": 34.8394,
+    "image": "/images/attractions/himeji-castle_1.jpg",
+    "description": "因其白色的外墙也被称为“白鹭城”，是日本保留最完整的城堡之一，世界文化遗产。",
+    "season_tags": [
+      "spring",
+      "autumn"
+    ],
+    "category": "base",
+    "minZoom": 5,
+    "images": [
+      "/images/attractions/himeji-castle_1.jpg",
+      "/images/attractions/himeji-castle_2.jpg",
+      "/images/attractions/himeji-castle_3.jpg"
+    ]
+  },
+  {
+    "id": "osaka-castle",
+    "name": "大阪城 (Osaka Castle)",
+    "lng": 135.5262,
+    "lat": 34.6873,
+    "image": "/images/attractions/osaka-castle_1.jpg",
+    "description": "大阪的地标，春季是绝佳的赏樱名所，历史悠久，雄伟壮观。",
+    "season_tags": [
+      "spring",
+      "autumn"
+    ],
+    "category": "base",
+    "minZoom": 5,
+    "images": [
+      "/images/attractions/osaka-castle_1.jpg",
+      "/images/attractions/osaka-castle_2.jpg",
+      "/images/attractions/osaka-castle_3.jpg"
+    ]
+  },
+  {
+    "id": "jigokudani",
+    "name": "地狱谷野猿公苑 (Jigokudani Monkey Park)",
+    "lng": 138.4621,
+    "lat": 36.7327,
+    "image": "/images/attractions/jigokudani_1.jpg",
+    "description": "位于长野县，以能在雪中泡温泉的野生日本猕猴闻名世界。",
+    "season_tags": [
+      "winter"
+    ],
+    "category": "base",
+    "minZoom": 5,
+    "images": [
+      "/images/attractions/jigokudani_1.jpg",
+      "/images/attractions/jigokudani_2.jpg",
+      "/images/attractions/jigokudani_3.jpg"
+    ]
+  },
+  {
+    "id": "dotonbori",
+    "name": "道顿堀 (Dotonbori)",
+    "lng": 135.5021,
+    "lat": 34.6687,
+    "image": "/images/attractions/dotonbori_1.jpg",
+    "description": "大阪的美食与娱乐中心，标志性的格力高跑者广告牌就在这里。",
+    "season_tags": [
+      "spring",
+      "summer",
+      "autumn",
+      "winter"
+    ],
+    "category": "base",
+    "minZoom": 6,
+    "images": [
+      "/images/attractions/dotonbori_1.jpg",
+      "/images/attractions/dotonbori_2.jpg",
+      "/images/attractions/dotonbori_3.jpg"
+    ]
+  },
+  {
+    "id": "yakushima",
+    "name": "屋久岛 (Yakushima)",
+    "lng": 130.5284,
+    "lat": 30.3444,
+    "image": "/images/attractions/yakushima_1.jpg",
+    "description": "《幽灵公主》中原始森林的灵感来源，长满青苔的古老雪松林散发着神秘气息。",
+    "season_tags": [
+      "spring",
+      "summer",
+      "autumn"
+    ],
+    "category": "base",
+    "minZoom": 5,
+    "images": [
+      "/images/attractions/yakushima_1.jpg",
+      "/images/attractions/yakushima_2.jpg",
+      "/images/attractions/yakushima_3.jpg"
+    ]
+  },
+  {
+    "id": "oirase-stream",
+    "name": "奥入濑溪流 (Oirase Stream)",
+    "lng": 140.9754,
+    "lat": 40.5317,
+    "image": "/images/attractions/oirase-stream_1.jpg",
+    "description": "青森县的绝美溪流，沿途有许多瀑布，是日本首屈一指的红叶胜地和徒步天堂。",
+    "season_tags": [
+      "summer",
+      "autumn"
+    ],
+    "category": "base",
+    "minZoom": 5,
+    "images": [
+      "/images/attractions/oirase-stream_1.jpg",
+      "/images/attractions/oirase-stream_2.jpg",
+      "/images/attractions/oirase-stream_3.jpg"
+    ]
+  },
+  {
+    "id": "sapporo-tv-tower",
+    "name": "札幌电视塔 (Sapporo TV Tower)",
+    "lng": 141.3564,
+    "lat": 43.0611,
+    "image": "/images/attractions/sapporo-tv-tower_1.jpg",
+    "description": "大通公园的地标，冬季冰雪节期间从塔上俯瞰，整条街道被灯饰点亮，浪漫至极。",
+    "season_tags": [
+      "winter"
+    ],
+    "category": "base",
+    "minZoom": 6,
+    "images": [
+      "/images/attractions/sapporo-tv-tower_1.jpg",
+      "/images/attractions/sapporo-tv-tower_2.jpg",
+      "/images/attractions/sapporo-tv-tower_3.jpg"
+    ]
+  },
+  {
+    "id": "naoshima",
+    "name": "直岛 (Naoshima)",
+    "lng": 133.9829,
+    "lat": 34.4578,
+    "image": "/images/attractions/naoshima_1.jpg",
+    "description": "濑户内海上的艺术之岛，草间弥生的黄南瓜和安藤忠雄的美术馆是这里的标志。",
+    "season_tags": [
+      "spring",
+      "summer",
+      "autumn"
+    ],
+    "category": "base",
+    "minZoom": 5,
+    "images": [
+      "/images/attractions/naoshima_1.jpg",
+      "/images/attractions/naoshima_2.jpg",
+      "/images/attractions/naoshima_3.jpg"
+    ]
+  },
+  {
+    "id": "kenroku-en",
+    "name": "兼六园 (Kenroku-en)",
+    "lng": 136.6624,
+    "lat": 36.5621,
+    "image": "/images/attractions/kenroku-en_1.jpg",
+    "description": "日本三大名园之一，位于金泽，以冬季独特的“雪吊”景观而闻名。",
+    "season_tags": [
+      "spring",
+      "autumn",
+      "winter"
+    ],
+    "category": "base",
+    "minZoom": 5,
+    "images": [
+      "/images/attractions/kenroku-en_1.jpg",
+      "/images/attractions/kenroku-en_2.jpg",
+      "/images/attractions/kenroku-en_3.jpg"
+    ]
+  },
+  {
+    "id": "motomachi-chukagai",
+    "name": "横滨中华街 (Yokohama Chinatown)",
+    "lng": 139.6457,
+    "lat": 35.4428,
+    "image": "/images/attractions/motomachi-chukagai_1.jpg",
+    "description": "日本最大的唐人街，不仅是美食天堂，也多次出现在《名侦探柯南》等动漫中。",
+    "season_tags": [
+      "spring",
+      "summer",
+      "autumn",
+      "winter"
+    ],
+    "category": "base",
+    "minZoom": 6,
+    "images": [
+      "/images/attractions/motomachi-chukagai_1.jpg",
+      "/images/attractions/motomachi-chukagai_2.jpg",
+      "/images/attractions/motomachi-chukagai_3.jpg"
+    ]
+  },
+  {
+    "id": "washuzan",
+    "name": "鹫羽山 (Mount Washu)",
+    "lng": 133.8055,
+    "lat": 34.4339,
+    "image": "/images/attractions/washuzan_1.jpg",
+    "description": "眺望濑户内海和濑户大桥的绝佳观景点，夕阳西下时景色尤为壮丽。",
+    "season_tags": [
+      "summer",
+      "autumn"
+    ],
+    "category": "base",
+    "minZoom": 7,
+    "images": [
+      "/images/attractions/washuzan_1.jpg",
+      "/images/attractions/washuzan_2.jpg",
+      "/images/attractions/washuzan_3.jpg"
+    ]
+  },
+  {
+    "id": "kiyomizu-dera",
+    "name": "清水寺 (Kiyomizu-dera)",
+    "lng": 135.785,
+    "lat": 34.9948,
+    "image": "/images/attractions/kiyomizu-dera_1.jpg",
+    "description": "京都最古老的寺院，建于音羽山上，悬空的“清水舞台”是日本国宝。",
+    "season_tags": [
+      "spring",
+      "autumn"
+    ],
+    "category": "base",
+    "minZoom": 5,
+    "images": [
+      "/images/attractions/kiyomizu-dera_1.jpg",
+      "/images/attractions/kiyomizu-dera_2.jpg",
+      "/images/attractions/kiyomizu-dera_3.jpg"
+    ]
+  },
+  {
+    "id": "amanohashidate",
+    "name": "天桥立 (Amanohashidate)",
+    "lng": 135.1883,
+    "lat": 35.5681,
+    "description": "日本三景之一，横跨宫津湾全长约 3.6 公里的天然沙洲与八千余株黑松群落，乘坐京都丹后铁道与伞松缆车可览“飞龙观”全景。",
+    "season_tags": [
+      "spring",
+      "summer",
+      "autumn",
+      "winter"
+    ],
+    "category": "base",
+    "minZoom": 0,
+    "image": "/images/attractions/amanohashidate_1.jpg",
+    "images": [
+      "/images/attractions/amanohashidate_1.jpg",
+      "/images/attractions/amanohashidate_2.jpg",
+      "/images/attractions/amanohashidate_3.jpg"
+    ]
+  },
+  {
+    "id": "matsushima",
+    "name": "松岛 (Matsushima)",
+    "lng": 141.0631,
+    "lat": 38.3712,
+    "description": "日本三景之一，宫城县松岛湾内星罗棋布的 260 余座苍松石灰岩小岛与五大堂古刹相映成趣，可乘仙石线快速直达。",
+    "season_tags": [
+      "spring",
+      "summer",
+      "autumn",
+      "winter"
+    ],
+    "category": "base",
+    "minZoom": 0,
+    "image": "/images/attractions/matsushima_1.jpg",
+    "images": [
+      "/images/attractions/matsushima_1.jpg",
+      "/images/attractions/matsushima_2.jpg",
+      "/images/attractions/matsushima_3.jpg"
+    ]
+  },
+  {
+    "id": "mount-hakodate",
+    "name": "函馆山 (Mount Hakodate)",
+    "lng": 140.7042,
+    "lat": 41.7592,
+    "description": "北海道南端双湾环抱的绝景山岳，搭乘缆车俯瞰函馆灯火与津轻海峡夜景，山麓金森红砖仓库与八幡坂充满异国风情。",
+    "season_tags": [
+      "summer",
+      "autumn",
+      "winter"
+    ],
+    "category": "base",
+    "minZoom": 5,
+    "image": "/images/attractions/mount-hakodate_1.jpg",
+    "images": [
+      "/images/attractions/mount-hakodate_1.jpg",
+      "/images/attractions/mount-hakodate_2.jpg",
+      "/images/attractions/mount-hakodate_3.jpg"
+    ]
+  },
+  {
+    "id": "otaru-canal",
+    "name": "小樽运河 (Otaru Canal)",
+    "lng": 141.0017,
+    "lat": 43.1995,
+    "description": "函馆本线临海小城的历史商港运河，明治至大正年间的石造仓库、煤气路灯在冬季“雪灯之路”映照下尤为浪漫。",
+    "season_tags": [
+      "autumn",
+      "winter"
+    ],
+    "category": "base",
+    "minZoom": 6,
+    "image": "/images/attractions/otaru-canal_1.jpg",
+    "images": [
+      "/images/attractions/otaru-canal_1.jpg",
+      "/images/attractions/otaru-canal_2.jpg",
+      "/images/attractions/otaru-canal_3.jpg"
+    ]
+  },
+  {
+    "id": "biei-blue-pond",
+    "name": "美瑛青池 (Biei Blue Pond)",
+    "lng": 142.614,
+    "lat": 43.4935,
+    "description": "富良野线沿线十胜岳山麓的幻蓝池水，枯立落叶松在夏秋钴蓝湖面与冬夜冰湖点灯时呈现出梦幻光影。",
+    "season_tags": [
+      "summer",
+      "autumn",
+      "winter"
+    ],
+    "category": "base",
+    "minZoom": 5,
+    "image": "/images/attractions/biei-blue-pond_1.jpg",
+    "images": [
+      "/images/attractions/biei-blue-pond_1.jpg",
+      "/images/attractions/biei-blue-pond_2.jpg",
+      "/images/attractions/biei-blue-pond_3.jpg"
+    ]
+  },
+  {
+    "id": "kushiro-wetland",
+    "name": "钏路湿原 (Kushiro Shitsugen)",
+    "lng": 144.3247,
+    "lat": 43.0958,
+    "description": "日本最大的湿地国立公园与丹顶鹤栖息地，夏秋可乘“钏路湿原诺罗科号”观光列车，冬季更有“SL 冬季湿原号”蒸汽机车穿行雪原。",
+    "season_tags": [
+      "summer",
+      "autumn",
+      "winter"
+    ],
+    "category": "base",
+    "minZoom": 5,
+    "image": "/images/attractions/kushiro-wetland_1.jpg",
+    "images": [
+      "/images/attractions/kushiro-wetland_1.jpg",
+      "/images/attractions/kushiro-wetland_2.jpg",
+      "/images/attractions/kushiro-wetland_3.jpg"
+    ]
+  },
+  {
+    "id": "ginzan-onsen",
+    "name": "银山温泉 (Ginzan Onsen)",
+    "lng": 140.5306,
+    "lat": 38.5701,
+    "description": "藏身山形尾花泽雪谷的大正风木造三四层温泉旅馆街，傍晚煤气灯初亮与皑皑落雪构成经典童话冬景，从山形新干线大石田站转乘可达。",
+    "season_tags": [
+      "autumn",
+      "winter"
+    ],
+    "category": "base",
+    "minZoom": 5,
+    "image": "/images/attractions/ginzan-onsen_1.jpg",
+    "images": [
+      "/images/attractions/ginzan-onsen_1.jpg",
+      "/images/attractions/ginzan-onsen_2.jpg",
+      "/images/attractions/ginzan-onsen_3.jpg"
+    ]
+  },
+  {
+    "id": "hirosaki-castle",
+    "name": "弘前城 (Hirosaki Castle)",
+    "lng": 140.4641,
+    "lat": 40.6075,
+    "description": "日本东北现存天守与屈指可数的赏樱名城，四月下旬 2600 株染井吉野樱铺满外濠形成绝美“花筏”，深秋红叶祭同样闻名。",
+    "season_tags": [
+      "spring",
+      "autumn"
+    ],
+    "category": "base",
+    "minZoom": 5,
+    "image": "/images/attractions/hirosaki-castle_1.jpg",
+    "images": [
+      "/images/attractions/hirosaki-castle_1.jpg",
+      "/images/attractions/hirosaki-castle_2.jpg",
+      "/images/attractions/hirosaki-castle_3.jpg"
+    ]
+  },
+  {
+    "id": "zao-snow-monsters",
+    "name": "藏王树冰 (Mount Zao Juhyo)",
+    "lng": 140.4408,
+    "lat": 38.1419,
+    "description": "隆冬西伯利亚寒风将过冷水滴冻结在青森冷杉上形成的“雪怪”奇观，春夏秋则可登山仰望翠绿火山湖“御釜”。",
+    "season_tags": [
+      "winter"
+    ],
+    "category": "base",
+    "minZoom": 6,
+    "image": "/images/attractions/zao-snow-monsters_1.jpg",
+    "images": [
+      "/images/attractions/zao-snow-monsters_1.jpg",
+      "/images/attractions/zao-snow-monsters_2.jpg",
+      "/images/attractions/zao-snow-monsters_3.jpg"
+    ]
+  },
+  {
+    "id": "nikko-toshogu",
+    "name": "日光东照宫 (Nikko Toshogu)",
+    "lng": 139.5989,
+    "lat": 36.7581,
+    "description": "世界文化遗产与德川家康灵庙群，阳明门金色繁复雕刻、神桥丹漆与高耸杉林在秋红叶及冬雪时分尽显庄严华丽。",
+    "season_tags": [
+      "autumn",
+      "winter"
+    ],
+    "category": "base",
+    "minZoom": 5,
+    "image": "/images/attractions/nikko-toshogu_1.jpg",
+    "images": [
+      "/images/attractions/nikko-toshogu_1.jpg",
+      "/images/attractions/nikko-toshogu_2.jpg",
+      "/images/attractions/nikko-toshogu_3.jpg"
+    ]
+  },
+  {
+    "id": "kamakura-daibutsu",
+    "name": "镰仓大佛与长谷 (Kamakura Great Buddha)",
+    "lng": 139.5357,
+    "lat": 35.3167,
+    "description": "搭乘江之电沿湘南海岸漫游可达的古都胜景，高德院青铜阿弥陀如来大佛、长谷寺梅雨绣球花海与海景铁道平交道令人流连。",
+    "season_tags": [
+      "spring",
+      "summer"
+    ],
+    "category": "base",
+    "minZoom": 6,
+    "image": "/images/attractions/kamakura-daibutsu_1.jpg",
+    "images": [
+      "/images/attractions/kamakura-daibutsu_1.jpg",
+      "/images/attractions/kamakura-daibutsu_2.jpg",
+      "/images/attractions/kamakura-daibutsu_3.jpg"
+    ]
+  },
+  {
+    "id": "arakurayama-sengen",
+    "name": "新仓山浅间公园 (Arakurayama Sengen Park)",
+    "lng": 138.8014,
+    "lat": 35.5013,
+    "description": "富士急行线下吉田站步行即达，春季樱花或秋日红叶环绕中的朱红五重塔“忠灵塔”与富士山同框构图享誉全球。",
+    "season_tags": [
+      "spring",
+      "autumn"
+    ],
+    "category": "base",
+    "minZoom": 6,
+    "image": "/images/attractions/arakurayama-sengen_1.jpg",
+    "images": [
+      "/images/attractions/arakurayama-sengen_1.jpg",
+      "/images/attractions/arakurayama-sengen_2.jpg",
+      "/images/attractions/arakurayama-sengen_3.jpg"
+    ]
+  },
+  {
+    "id": "lake-ashi-hakone",
+    "name": "箱根芦之湖 (Lake Ashi Hakone)",
+    "lng": 139.0268,
+    "lat": 35.2041,
+    "description": "火山破火山口湖上的箱根神社水上“平和鸟居”、海贼观光船与大涌谷地热云雾，晴朗冬日与秋日极易远眺富士山全景。",
+    "season_tags": [
+      "autumn",
+      "winter"
+    ],
+    "category": "base",
+    "minZoom": 6,
+    "image": "/images/attractions/lake-ashi-hakone_1.jpg",
+    "images": [
+      "/images/attractions/lake-ashi-hakone_1.jpg",
+      "/images/attractions/lake-ashi-hakone_2.jpg",
+      "/images/attractions/lake-ashi-hakone_3.jpg"
+    ]
+  },
+  {
+    "id": "tateyama-kurobe",
+    "name": "立山黑部雪之大谷 (Tateyama Kurobe)",
+    "lng": 137.595,
+    "lat": 36.5781,
+    "description": "横穿北阿尔卑斯群峰的壮丽山岳观光路线，春日室堂近 20 米高雪壁震撼人心，夏秋可赏黑部水库泄洪与高山东北最美初秋枫红。",
+    "season_tags": [
+      "spring",
+      "summer",
+      "autumn"
+    ],
+    "category": "base",
+    "minZoom": 5,
+    "image": "/images/attractions/tateyama-kurobe_1.jpg",
+    "images": [
+      "/images/attractions/tateyama-kurobe_1.jpg",
+      "/images/attractions/tateyama-kurobe_2.jpg",
+      "/images/attractions/tateyama-kurobe_3.jpg"
+    ]
+  },
+  {
+    "id": "takayama-old-town",
+    "name": "高山三町古街 (Takayama Old Town)",
+    "lng": 137.2597,
+    "lat": 36.1429,
+    "description": "飞驒高山保留完好的江户商人木格町屋街区与朱红中桥，春秋高山祭屋台巡游与宫川早市是高山本线沿途精华。",
+    "season_tags": [
+      "spring",
+      "autumn",
+      "winter"
+    ],
+    "category": "base",
+    "minZoom": 6,
+    "image": "/images/attractions/takayama-old-town_1.jpg",
+    "images": [
+      "/images/attractions/takayama-old-town_1.jpg",
+      "/images/attractions/takayama-old-town_2.jpg",
+      "/images/attractions/takayama-old-town_3.jpg"
+    ]
+  },
+  {
+    "id": "matsumoto-castle",
+    "name": "松本城 (Matsumoto Castle)",
+    "lng": 137.9689,
+    "lat": 36.2387,
+    "description": "日本仅存十二座现存天守之一的国宝黑漆“乌城”，黑白分明的五重六阶天守倒映在护城河水面，背倚北阿尔卑斯雪峰。",
+    "season_tags": [
+      "spring",
+      "autumn",
+      "winter"
+    ],
+    "category": "base",
+    "minZoom": 5,
+    "image": "/images/attractions/matsumoto-castle_1.jpg",
+    "images": [
+      "/images/attractions/matsumoto-castle_1.jpg",
+      "/images/attractions/matsumoto-castle_2.jpg",
+      "/images/attractions/matsumoto-castle_3.jpg"
+    ]
+  },
+  {
+    "id": "ise-jingu",
+    "name": "伊势神宫 (Ise Jingu)",
+    "lng": 136.7258,
+    "lat": 34.455,
+    "description": "日本人心目中的最高神圣祖社，宇治桥冬至朝阳、千年神宫桧木森林与热闹非凡的御荫横丁老街，搭乘近铁特急岛风号可达。",
+    "season_tags": [
+      "spring",
+      "summer",
+      "autumn",
+      "winter"
+    ],
+    "category": "base",
+    "minZoom": 5,
+    "image": "/images/attractions/ise-jingu_1.jpg",
+    "images": [
+      "/images/attractions/ise-jingu_1.jpg",
+      "/images/attractions/ise-jingu_2.jpg",
+      "/images/attractions/ise-jingu_3.jpg"
+    ]
+  },
+  {
+    "id": "nachi-falls",
+    "name": "熊野那智大社与那智瀑布 (Nachi Falls)",
+    "lng": 135.8876,
+    "lat": 33.6753,
+    "description": "纪伊山地世界遗产熊野古道代表圣境，朱红三重塔与落差 133 米的日本第一名瀑“那智大泷”及青苔大门坂石阶构成绝美画卷。",
+    "season_tags": [
+      "spring",
+      "summer",
+      "autumn"
+    ],
+    "category": "base",
+    "minZoom": 5,
+    "image": "/images/attractions/nachi-falls_1.jpg",
+    "images": [
+      "/images/attractions/nachi-falls_1.jpg",
+      "/images/attractions/nachi-falls_2.jpg",
+      "/images/attractions/nachi-falls_3.jpg"
+    ]
+  },
+  {
+    "id": "kurashiki-bikan",
+    "name": "仓敷美观地区 (Kurashiki Bikan Quarter)",
+    "lng": 133.7717,
+    "lat": 34.5956,
+    "description": "山阳新干线新仓敷与在来线仓敷站旁的白墙黑瓦土藏街区，垂柳低拂的仓敷川、大原美术馆与夜间柔光建筑静谧优雅。",
+    "season_tags": [
+      "spring",
+      "summer",
+      "autumn"
+    ],
+    "category": "base",
+    "minZoom": 6,
+    "image": "/images/attractions/kurashiki-bikan_1.jpg",
+    "images": [
+      "/images/attractions/kurashiki-bikan_1.jpg",
+      "/images/attractions/kurashiki-bikan_2.jpg",
+      "/images/attractions/kurashiki-bikan_3.jpg"
+    ]
+  },
+  {
+    "id": "izumo-taisha",
+    "name": "出云大社 (Izumo Taisha)",
+    "lng": 132.6854,
+    "lat": 35.402,
+    "description": "日本最古老神社之一与结缘圣地，神乐殿重逾五吨的巨大注连绳气势恢宏，搭乘寝台特急出云号或八云号经伯备线直抵山阴。",
+    "season_tags": [
+      "autumn",
+      "winter"
+    ],
+    "category": "base",
+    "minZoom": 5,
+    "image": "/images/attractions/izumo-taisha_1.jpg",
+    "images": [
+      "/images/attractions/izumo-taisha_1.jpg",
+      "/images/attractions/izumo-taisha_2.jpg",
+      "/images/attractions/izumo-taisha_3.jpg"
+    ]
+  },
+  {
+    "id": "ritsurin-garden",
+    "name": "栗林公园 (Ritsurin Garden)",
+    "lng": 134.0439,
+    "lat": 34.3297,
+    "description": "四国高松代表性大名回游式山水庭园，借景紫云山，千年黑松与偃月桥、掬月亭在春季夜樱与深秋红叶点灯中步移景异。",
+    "season_tags": [
+      "spring",
+      "autumn"
+    ],
+    "category": "base",
+    "minZoom": 5,
+    "image": "/images/attractions/ritsurin-garden_1.jpg",
+    "images": [
+      "/images/attractions/ritsurin-garden_1.jpg",
+      "/images/attractions/ritsurin-garden_2.jpg",
+      "/images/attractions/ritsurin-garden_3.jpg"
+    ]
+  },
+  {
+    "id": "dogo-onsen",
+    "name": "道后温泉本馆 (Dogo Onsen)",
+    "lng": 132.7864,
+    "lat": 33.852,
+    "description": "拥有三千年历史与明治三层木构汤屋的日本最古老名泉，乘坐复古伊予铁“少爷列车”即可感受夏目漱石笔下的松山温泉夜色。",
+    "season_tags": [
+      "autumn",
+      "winter"
+    ],
+    "category": "base",
+    "minZoom": 5,
+    "image": "/images/attractions/dogo-onsen_1.jpg",
+    "images": [
+      "/images/attractions/dogo-onsen_1.jpg",
+      "/images/attractions/dogo-onsen_2.jpg",
+      "/images/attractions/dogo-onsen_3.jpg"
+    ]
+  },
+  {
+    "id": "yufuin",
+    "name": "由布院金鳞湖 (Yufuin Kinrin Lake)",
+    "lng": 131.3694,
+    "lat": 33.2665,
+    "description": "观光特急“由布院之森”终点的人气盆地温泉乡，由布岳群峰环抱下金鳞湖秋冬清晨温水与冷气交会形成如梦似幻的湖面晨雾。",
+    "season_tags": [
+      "spring",
+      "autumn",
+      "winter"
+    ],
+    "category": "base",
+    "minZoom": 5,
+    "image": "/images/attractions/yufuin_1.jpg",
+    "images": [
+      "/images/attractions/yufuin_1.jpg",
+      "/images/attractions/yufuin_2.jpg",
+      "/images/attractions/yufuin_3.jpg"
+    ]
+  },
+  {
+    "id": "mount-aso",
+    "name": "阿苏山与草千里 (Mount Aso Kusasenri)",
+    "lng": 131.0539,
+    "lat": 32.8806,
+    "description": "世界屈指可数的巨大破火山口群与活火山中岳，草千里辽阔绿原、大观峰云海与阿苏男孩号主题观光列车带你纵览九州大草原。",
+    "season_tags": [
+      "spring",
+      "summer",
+      "autumn"
+    ],
+    "category": "base",
+    "minZoom": 0,
+    "image": "/images/attractions/mount-aso_1.jpg",
+    "images": [
+      "/images/attractions/mount-aso_1.jpg",
+      "/images/attractions/mount-aso_2.jpg",
+      "/images/attractions/mount-aso_3.jpg"
+    ]
+  },
+  {
+    "id": "takachiho-gorge",
+    "name": "高千穗峡 (Takachiho Gorge)",
+    "lng": 131.3005,
+    "lat": 32.7016,
+    "description": "阿苏火山熔岩冷却切割形成的百米柱状节理峡谷，乘小舟仰望真名井瀑布自翡翠溪谷飞泻而下，夏新绿与秋枫景致如入神境。",
+    "season_tags": [
+      "spring",
+      "summer",
+      "autumn"
+    ],
+    "category": "base",
+    "minZoom": 5,
+    "image": "/images/attractions/takachiho-gorge_1.jpg",
+    "images": [
+      "/images/attractions/takachiho-gorge_1.jpg",
+      "/images/attractions/takachiho-gorge_2.jpg",
+      "/images/attractions/takachiho-gorge_3.jpg"
+    ]
+  },
+  {
+    "id": "sakurajima-kagoshima",
+    "name": "樱岛与指宿 (Sakurajima Kagoshima)",
+    "lng": 130.6572,
+    "lat": 31.5841,
+    "description": "锦江湾畔日日吐露轻烟的九州象征活火山，从仙严园日式借景庭园或“指宿之玉手箱”海岸观光列车窗外即可饱览壮阔山海。",
+    "season_tags": [
+      "summer",
+      "autumn",
+      "winter"
+    ],
+    "category": "base",
+    "minZoom": 5,
+    "image": "/images/attractions/sakurajima-kagoshima_1.jpg",
+    "images": [
+      "/images/attractions/sakurajima-kagoshima_1.jpg",
+      "/images/attractions/sakurajima-kagoshima_2.jpg",
+      "/images/attractions/sakurajima-kagoshima_3.jpg"
+    ]
+  },
+  {
+    "id": "shuri-castle",
+    "name": "首里城 (Shuri Castle)",
+    "lng": 127.7195,
+    "lat": 26.217,
+    "description": "琉球王国昔日政治与文化中枢，守礼门与琉球石灰岩城墙俯瞰那霸湾与东海夕阳，搭乘冲绳都市单轨“Yui Rail”直达。",
+    "season_tags": [
+      "spring",
+      "summer",
+      "autumn",
+      "winter"
+    ],
+    "category": "base",
+    "minZoom": 0,
+    "image": "/images/attractions/shuri-castle_1.jpg",
+    "images": [
+      "/images/attractions/shuri-castle_1.jpg",
+      "/images/attractions/shuri-castle_2.jpg",
+      "/images/attractions/shuri-castle_3.jpg"
+    ]
+  },
+  {
+    "id": "churaumi-okinawa",
+    "name": "冲绳美丽海水族馆与古宇利 (Churaumi Aquarium)",
+    "lng": 127.878,
+    "lat": 26.6943,
+    "description": "冲绳本岛北部的亚热带蔚蓝海湾胜境，集世界级“黑潮之海”鲸鲨巨型水槽、古宇利跨海大桥翡翠海水与万座毛海蚀崖于一线。",
+    "season_tags": [
+      "spring",
+      "summer"
+    ],
+    "category": "base",
+    "minZoom": 5,
+    "image": "/images/attractions/churaumi-okinawa_1.jpg",
+    "images": [
+      "/images/attractions/churaumi-okinawa_1.jpg",
+      "/images/attractions/churaumi-okinawa_2.jpg",
+      "/images/attractions/churaumi-okinawa_3.jpg"
+    ]
+  }
+]

@@ -1,0 +1,18 @@
+{
+  "name": "日本铁道全图 · 四季风物与周游券攻略",
+  "short_name": "日本铁道图",
+  "description": "面向自由行旅客的日本新干线、观光特急、私铁与四季花期/枫叶/雪景全图交互攻略。",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#f7f3eb",
+  "theme_color": "#c4623f",
+  "lang": "zh-CN",
+  "icons": [
+    {
+      "src": "/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

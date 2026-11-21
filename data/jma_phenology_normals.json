@@ -1,0 +1,1025 @@
+{
+ "source": "JMA 生物季節観測累年値 平年値 (1991-2020), https://www.data.jma.go.jp/sakura/data/",
+ "stations": {
+  "401": {
+   "name": "稚内",
+   "lat": 45.415,
+   "lon": 141.6783,
+   "alt": 3,
+   "sakura_kaika": 133,
+   "sakura_mankai": 136,
+   "ichou_koyo": null,
+   "kaede_koyo": null
+  },
+  "406": {
+   "name": "留萌",
+   "lat": 43.945,
+   "lon": 141.6317,
+   "alt": 24,
+   "sakura_kaika": null,
+   "sakura_mankai": null,
+   "ichou_koyo": null,
+   "kaede_koyo": null
+  },
+  "407": {
+   "name": "旭川",
+   "lat": 43.7567,
+   "lon": 142.3717,
+   "alt": 120,
+   "sakura_kaika": 124,
+   "sakura_mankai": 127,
+   "ichou_koyo": null,
+   "kaede_koyo": 296
+  },
+  "409": {
+   "name": "網走",
+   "lat": 44.0167,
+   "lon": 144.2783,
+   "alt": 38,
+   "sakura_kaika": 130,
+   "sakura_mankai": 133,
+   "ichou_koyo": null,
+   "kaede_koyo": null
+  },
+  "412": {
+   "name": "札幌",
+   "lat": 43.06,
+   "lon": 141.3283,
+   "alt": 17,
+   "sakura_kaika": 121,
+   "sakura_mankai": 126,
+   "ichou_koyo": 308,
+   "kaede_koyo": 301
+  },
+  "413": {
+   "name": "岩見沢",
+   "lat": 43.2117,
+   "lon": 141.785,
+   "alt": 42,
+   "sakura_kaika": null,
+   "sakura_mankai": null,
+   "ichou_koyo": null,
+   "kaede_koyo": null
+  },
+  "417": {
+   "name": "帯広",
+   "lat": 42.9217,
+   "lon": 143.2117,
+   "alt": 38,
+   "sakura_kaika": 122,
+   "sakura_mankai": 125,
+   "ichou_koyo": 301,
+   "kaede_koyo": 293
+  },
+  "418": {
+   "name": "釧路",
+   "lat": 42.985,
+   "lon": 144.3767,
+   "alt": 5,
+   "sakura_kaika": 136,
+   "sakura_mankai": 139,
+   "ichou_koyo": null,
+   "kaede_koyo": 289
+  },
+  "420": {
+   "name": "根室",
+   "lat": 43.33,
+   "lon": 145.585,
+   "alt": 25,
+   "sakura_kaika": null,
+   "sakura_mankai": null,
+   "ichou_koyo": null,
+   "kaede_koyo": null
+  },
+  "423": {
+   "name": "室蘭",
+   "lat": 42.3117,
+   "lon": 140.975,
+   "alt": 40,
+   "sakura_kaika": 124,
+   "sakura_mankai": 129,
+   "ichou_koyo": null,
+   "kaede_koyo": 311
+  },
+  "426": {
+   "name": "浦河",
+   "lat": 42.1617,
+   "lon": 142.7767,
+   "alt": 37,
+   "sakura_kaika": null,
+   "sakura_mankai": null,
+   "ichou_koyo": null,
+   "kaede_koyo": null
+  },
+  "428": {
+   "name": "江差",
+   "lat": 41.8667,
+   "lon": 140.1233,
+   "alt": 4,
+   "sakura_kaika": null,
+   "sakura_mankai": null,
+   "ichou_koyo": null,
+   "kaede_koyo": null
+  },
+  "430": {
+   "name": "函館",
+   "lat": 41.8167,
+   "lon": 140.7533,
+   "alt": 35,
+   "sakura_kaika": 118,
+   "sakura_mankai": 122,
+   "ichou_koyo": 306,
+   "kaede_koyo": 306
+  },
+  "433": {
+   "name": "倶知安",
+   "lat": 42.9,
+   "lon": 140.7567,
+   "alt": 176,
+   "sakura_kaika": null,
+   "sakura_mankai": null,
+   "ichou_koyo": null,
+   "kaede_koyo": null
+  },
+  "435": {
+   "name": "紋別",
+   "lat": 44.345,
+   "lon": 143.355,
+   "alt": 16,
+   "sakura_kaika": null,
+   "sakura_mankai": null,
+   "ichou_koyo": null,
+   "kaede_koyo": null
+  },
+  "440": {
+   "name": "広尾",
+   "lat": 42.2933,
+   "lon": 143.3167,
+   "alt": 32,
+   "sakura_kaika": null,
+   "sakura_mankai": null,
+   "ichou_koyo": null,
+   "kaede_koyo": null
+  },
+  "520": {
+   "name": "新庄",
+   "lat": 38.7567,
+   "lon": 140.3117,
+   "alt": 105,
+   "sakura_kaika": null,
+   "sakura_mankai": null,
+   "ichou_koyo": null,
+   "kaede_koyo": null
+  },
+  "575": {
+   "name": "青森",
+   "lat": 40.8217,
+   "lon": 140.7683,
+   "alt": 3,
+   "sakura_kaika": 112,
+   "sakura_mankai": 116,
+   "ichou_koyo": 306,
+   "kaede_koyo": 317
+  },
+  "581": {
+   "name": "八戸",
+   "lat": 40.5267,
+   "lon": 141.5217,
+   "alt": 27,
+   "sakura_kaika": null,
+   "sakura_mankai": null,
+   "ichou_koyo": null,
+   "kaede_koyo": null
+  },
+  "582": {
+   "name": "秋田",
+   "lat": 39.7167,
+   "lon": 140.0983,
+   "alt": 6,
+   "sakura_kaika": 107,
+   "sakura_mankai": 112,
+   "ichou_koyo": 309,
+   "kaede_koyo": 316
+  },
+  "584": {
+   "name": "盛岡",
+   "lat": 39.6983,
+   "lon": 141.165,
+   "alt": 155,
+   "sakura_kaika": 108,
+   "sakura_mankai": 114,
+   "ichou_koyo": 303,
+   "kaede_koyo": 317
+  },
+  "585": {
+   "name": "宮古",
+   "lat": 39.6467,
+   "lon": 141.965,
+   "alt": 43,
+   "sakura_kaika": null,
+   "sakura_mankai": null,
+   "ichou_koyo": null,
+   "kaede_koyo": null
+  },
+  "587": {
+   "name": "酒田",
+   "lat": 38.9083,
+   "lon": 139.8433,
+   "alt": 3,
+   "sakura_kaika": null,
+   "sakura_mankai": null,
+   "ichou_koyo": null,
+   "kaede_koyo": null
+  },
+  "588": {
+   "name": "山形",
+   "lat": 38.255,
+   "lon": 140.345,
+   "alt": 153,
+   "sakura_kaika": 103,
+   "sakura_mankai": 108,
+   "ichou_koyo": 314,
+   "kaede_koyo": 329
+  },
+  "590": {
+   "name": "仙台",
+   "lat": 38.2617,
+   "lon": 140.8967,
+   "alt": 39,
+   "sakura_kaika": 98,
+   "sakura_mankai": 103,
+   "ichou_koyo": 327,
+   "kaede_koyo": 325
+  },
+  "595": {
+   "name": "福島",
+   "lat": 37.7583,
+   "lon": 140.47,
+   "alt": 67,
+   "sakura_kaika": 97,
+   "sakura_mankai": 101,
+   "ichou_koyo": 304,
+   "kaede_koyo": 321
+  },
+  "597": {
+   "name": "白河",
+   "lat": 37.1317,
+   "lon": 140.215,
+   "alt": 355,
+   "sakura_kaika": null,
+   "sakura_mankai": null,
+   "ichou_koyo": null,
+   "kaede_koyo": null
+  },
+  "598": {
+   "name": "小名浜",
+   "lat": 36.9467,
+   "lon": 140.9033,
+   "alt": 3,
+   "sakura_kaika": null,
+   "sakura_mankai": null,
+   "ichou_koyo": null,
+   "kaede_koyo": null
+  },
+  "600": {
+   "name": "輪島",
+   "lat": 37.39,
+   "lon": 136.895,
+   "alt": 5,
+   "sakura_kaika": null,
+   "sakura_mankai": null,
+   "ichou_koyo": null,
+   "kaede_koyo": null
+  },
+  "602": {
+   "name": "相川",
+   "lat": 38.0283,
+   "lon": 138.24,
+   "alt": 6,
+   "sakura_kaika": null,
+   "sakura_mankai": null,
+   "ichou_koyo": null,
+   "kaede_koyo": null
+  },
+  "604": {
+   "name": "新潟",
+   "lat": 37.8933,
+   "lon": 139.0183,
+   "alt": 4,
+   "sakura_kaika": 98,
+   "sakura_mankai": 103,
+   "ichou_koyo": 317,
+   "kaede_koyo": 319
+  },
+  "605": {
+   "name": "金沢",
+   "lat": 36.5883,
+   "lon": 136.6333,
+   "alt": 6,
+   "sakura_kaika": 93,
+   "sakura_mankai": 98,
+   "ichou_koyo": 314,
+   "kaede_koyo": 328
+  },
+  "607": {
+   "name": "富山",
+   "lat": 36.7083,
+   "lon": 137.2017,
+   "alt": 9,
+   "sakura_kaika": 93,
+   "sakura_mankai": 98,
+   "ichou_koyo": 323,
+   "kaede_koyo": 328
+  },
+  "610": {
+   "name": "長野",
+   "lat": 36.6617,
+   "lon": 138.1917,
+   "alt": 418,
+   "sakura_kaika": 101,
+   "sakura_mankai": 106,
+   "ichou_koyo": 314,
+   "kaede_koyo": 316
+  },
+  "612": {
+   "name": "高田",
+   "lat": 37.1067,
+   "lon": 138.2467,
+   "alt": 13,
+   "sakura_kaika": null,
+   "sakura_mankai": null,
+   "ichou_koyo": null,
+   "kaede_koyo": null
+  },
+  "615": {
+   "name": "宇都宮",
+   "lat": 36.5483,
+   "lon": 139.8683,
+   "alt": 119,
+   "sakura_kaika": 89,
+   "sakura_mankai": 96,
+   "ichou_koyo": 333,
+   "kaede_koyo": 324
+  },
+  "616": {
+   "name": "福井",
+   "lat": 36.055,
+   "lon": 136.2217,
+   "alt": 9,
+   "sakura_kaika": 91,
+   "sakura_mankai": 97,
+   "ichou_koyo": 325,
+   "kaede_koyo": 332
+  },
+  "617": {
+   "name": "高山",
+   "lat": 36.155,
+   "lon": 137.2533,
+   "alt": 560,
+   "sakura_kaika": null,
+   "sakura_mankai": null,
+   "ichou_koyo": null,
+   "kaede_koyo": null
+  },
+  "618": {
+   "name": "松本",
+   "lat": 36.2467,
+   "lon": 137.97,
+   "alt": 610,
+   "sakura_kaika": null,
+   "sakura_mankai": null,
+   "ichou_koyo": null,
+   "kaede_koyo": null
+  },
+  "624": {
+   "name": "前橋",
+   "lat": 36.405,
+   "lon": 139.06,
+   "alt": 112,
+   "sakura_kaika": 88,
+   "sakura_mankai": 95,
+   "ichou_koyo": 331,
+   "kaede_koyo": 342
+  },
+  "626": {
+   "name": "熊谷",
+   "lat": 36.15,
+   "lon": 139.38,
+   "alt": 30,
+   "sakura_kaika": 86,
+   "sakura_mankai": 93,
+   "ichou_koyo": 332,
+   "kaede_koyo": 335
+  },
+  "629": {
+   "name": "水戸",
+   "lat": 36.38,
+   "lon": 140.4667,
+   "alt": 29,
+   "sakura_kaika": 89,
+   "sakura_mankai": 96,
+   "ichou_koyo": 325,
+   "kaede_koyo": 324
+  },
+  "631": {
+   "name": "敦賀",
+   "lat": 35.6533,
+   "lon": 136.0617,
+   "alt": 2,
+   "sakura_kaika": null,
+   "sakura_mankai": null,
+   "ichou_koyo": null,
+   "kaede_koyo": null
+  },
+  "632": {
+   "name": "岐阜",
+   "lat": 35.4,
+   "lon": 136.7617,
+   "alt": 13,
+   "sakura_kaika": 84,
+   "sakura_mankai": 92,
+   "ichou_koyo": 335,
+   "kaede_koyo": 330
+  },
+  "636": {
+   "name": "名古屋",
+   "lat": 35.1667,
+   "lon": 136.965,
+   "alt": 51,
+   "sakura_kaika": 83,
+   "sakura_mankai": 92,
+   "ichou_koyo": 322,
+   "kaede_koyo": 332
+  },
+  "637": {
+   "name": "飯田",
+   "lat": 35.5233,
+   "lon": 137.8217,
+   "alt": 516,
+   "sakura_kaika": null,
+   "sakura_mankai": null,
+   "ichou_koyo": null,
+   "kaede_koyo": null
+  },
+  "638": {
+   "name": "甲府",
+   "lat": 35.6667,
+   "lon": 138.5533,
+   "alt": 273,
+   "sakura_kaika": 84,
+   "sakura_mankai": 92,
+   "ichou_koyo": 321,
+   "kaede_koyo": 333
+  },
+  "648": {
+   "name": "銚子",
+   "lat": 35.7383,
+   "lon": 140.8567,
+   "alt": 20,
+   "sakura_kaika": 89,
+   "sakura_mankai": 96,
+   "ichou_koyo": 334,
+   "kaede_koyo": 346
+  },
+  "651": {
+   "name": "津",
+   "lat": 34.7333,
+   "lon": 136.5183,
+   "alt": 3,
+   "sakura_kaika": 88,
+   "sakura_mankai": 93,
+   "ichou_koyo": 324,
+   "kaede_koyo": 329
+  },
+  "654": {
+   "name": "浜松",
+   "lat": 34.7533,
+   "lon": 137.7117,
+   "alt": 46,
+   "sakura_kaika": null,
+   "sakura_mankai": null,
+   "ichou_koyo": null,
+   "kaede_koyo": null
+  },
+  "656": {
+   "name": "静岡",
+   "lat": 34.975,
+   "lon": 138.4033,
+   "alt": 14,
+   "sakura_kaika": 83,
+   "sakura_mankai": 92,
+   "ichou_koyo": 329,
+   "kaede_koyo": 339
+  },
+  "662": {
+   "name": "東京",
+   "lat": 35.6917,
+   "lon": 139.75,
+   "alt": 25,
+   "sakura_kaika": 83,
+   "sakura_mankai": 90,
+   "ichou_koyo": 327,
+   "kaede_koyo": 332
+  },
+  "663": {
+   "name": "尾鷲",
+   "lat": 34.0683,
+   "lon": 136.1933,
+   "alt": 15,
+   "sakura_kaika": null,
+   "sakura_mankai": null,
+   "ichou_koyo": null,
+   "kaede_koyo": null
+  },
+  "670": {
+   "name": "横浜",
+   "lat": 35.4383,
+   "lon": 139.6517,
+   "alt": 39,
+   "sakura_kaika": 84,
+   "sakura_mankai": 91,
+   "ichou_koyo": 334,
+   "kaede_koyo": 348
+  },
+  "672": {
+   "name": "館山",
+   "lat": 34.9867,
+   "lon": 139.865,
+   "alt": 6,
+   "sakura_kaika": null,
+   "sakura_mankai": null,
+   "ichou_koyo": null,
+   "kaede_koyo": null
+  },
+  "675": {
+   "name": "大島",
+   "lat": 34.7483,
+   "lon": 139.3617,
+   "alt": 74,
+   "sakura_kaika": null,
+   "sakura_mankai": null,
+   "ichou_koyo": null,
+   "kaede_koyo": null
+  },
+  "677": {
+   "name": "三宅島",
+   "lat": 34.1233,
+   "lon": 139.52,
+   "alt": 38,
+   "sakura_kaika": null,
+   "sakura_mankai": null,
+   "ichou_koyo": null,
+   "kaede_koyo": null
+  },
+  "678": {
+   "name": "八丈島",
+   "lat": 33.1217,
+   "lon": 139.7783,
+   "alt": 151,
+   "sakura_kaika": null,
+   "sakura_mankai": null,
+   "ichou_koyo": null,
+   "kaede_koyo": null
+  },
+  "740": {
+   "name": "西郷",
+   "lat": 36.2033,
+   "lon": 133.3333,
+   "alt": 27,
+   "sakura_kaika": null,
+   "sakura_mankai": null,
+   "ichou_koyo": null,
+   "kaede_koyo": null
+  },
+  "741": {
+   "name": "松江",
+   "lat": 35.4567,
+   "lon": 133.065,
+   "alt": 17,
+   "sakura_kaika": 88,
+   "sakura_mankai": 95,
+   "ichou_koyo": 325,
+   "kaede_koyo": 328
+  },
+  "744": {
+   "name": "米子",
+   "lat": 35.4333,
+   "lon": 133.3383,
+   "alt": 7,
+   "sakura_kaika": null,
+   "sakura_mankai": null,
+   "ichou_koyo": null,
+   "kaede_koyo": null
+  },
+  "746": {
+   "name": "鳥取",
+   "lat": 35.4867,
+   "lon": 134.2383,
+   "alt": 7,
+   "sakura_kaika": 88,
+   "sakura_mankai": 95,
+   "ichou_koyo": 331,
+   "kaede_koyo": 334
+  },
+  "747": {
+   "name": "豊岡",
+   "lat": 35.535,
+   "lon": 134.8217,
+   "alt": 3,
+   "sakura_kaika": null,
+   "sakura_mankai": null,
+   "ichou_koyo": null,
+   "kaede_koyo": null
+  },
+  "750": {
+   "name": "舞鶴",
+   "lat": 35.45,
+   "lon": 135.3167,
+   "alt": 2,
+   "sakura_kaika": null,
+   "sakura_mankai": null,
+   "ichou_koyo": null,
+   "kaede_koyo": null
+  },
+  "755": {
+   "name": "浜田",
+   "lat": 34.8967,
+   "lon": 132.07,
+   "alt": 19,
+   "sakura_kaika": null,
+   "sakura_mankai": null,
+   "ichou_koyo": null,
+   "kaede_koyo": null
+  },
+  "759": {
+   "name": "京都",
+   "lat": 35.0133,
+   "lon": 135.7317,
+   "alt": 41,
+   "sakura_kaika": 85,
+   "sakura_mankai": 94,
+   "ichou_koyo": 328,
+   "kaede_koyo": 339
+  },
+  "761": {
+   "name": "彦根",
+   "lat": 35.275,
+   "lon": 136.2433,
+   "alt": 87,
+   "sakura_kaika": 91,
+   "sakura_mankai": 98,
+   "ichou_koyo": 324,
+   "kaede_koyo": 332
+  },
+  "762": {
+   "name": "下関",
+   "lat": 33.9483,
+   "lon": 130.925,
+   "alt": 3,
+   "sakura_kaika": 85,
+   "sakura_mankai": 94,
+   "ichou_koyo": 328,
+   "kaede_koyo": 340
+  },
+  "765": {
+   "name": "広島",
+   "lat": 34.3983,
+   "lon": 132.4617,
+   "alt": 4,
+   "sakura_kaika": 84,
+   "sakura_mankai": 93,
+   "ichou_koyo": 319,
+   "kaede_koyo": 326
+  },
+  "768": {
+   "name": "岡山",
+   "lat": 34.685,
+   "lon": 133.925,
+   "alt": 5,
+   "sakura_kaika": 87,
+   "sakura_mankai": 94,
+   "ichou_koyo": 326,
+   "kaede_koyo": 333
+  },
+  "770": {
+   "name": "神戸",
+   "lat": 34.6967,
+   "lon": 135.2117,
+   "alt": 5,
+   "sakura_kaika": 86,
+   "sakura_mankai": 95,
+   "ichou_koyo": 317,
+   "kaede_koyo": 335
+  },
+  "772": {
+   "name": "大阪",
+   "lat": 34.6817,
+   "lon": 135.5183,
+   "alt": 23,
+   "sakura_kaika": 86,
+   "sakura_mankai": 94,
+   "ichou_koyo": 326,
+   "kaede_koyo": 335
+  },
+  "776": {
+   "name": "洲本",
+   "lat": 34.31,
+   "lon": 134.8483,
+   "alt": 69,
+   "sakura_kaika": null,
+   "sakura_mankai": null,
+   "ichou_koyo": null,
+   "kaede_koyo": null
+  },
+  "777": {
+   "name": "和歌山",
+   "lat": 34.2283,
+   "lon": 135.1633,
+   "alt": 14,
+   "sakura_kaika": 83,
+   "sakura_mankai": 93,
+   "ichou_koyo": 327,
+   "kaede_koyo": 340
+  },
+  "778": {
+   "name": "潮岬",
+   "lat": 33.45,
+   "lon": 135.7567,
+   "alt": 68,
+   "sakura_kaika": null,
+   "sakura_mankai": null,
+   "ichou_koyo": null,
+   "kaede_koyo": null
+  },
+  "780": {
+   "name": "奈良",
+   "lat": 34.6733,
+   "lon": 135.8367,
+   "alt": 102,
+   "sakura_kaika": 87,
+   "sakura_mankai": 94,
+   "ichou_koyo": 322,
+   "kaede_koyo": 325
+  },
+  "800": {
+   "name": "厳原",
+   "lat": 34.1967,
+   "lon": 129.2917,
+   "alt": 5,
+   "sakura_kaika": null,
+   "sakura_mankai": null,
+   "ichou_koyo": null,
+   "kaede_koyo": null
+  },
+  "807": {
+   "name": "福岡",
+   "lat": 33.5817,
+   "lon": 130.375,
+   "alt": 3,
+   "sakura_kaika": 81,
+   "sakura_mankai": 90,
+   "ichou_koyo": 324,
+   "kaede_koyo": 335
+  },
+  "813": {
+   "name": "佐賀",
+   "lat": 33.265,
+   "lon": 130.305,
+   "alt": 6,
+   "sakura_kaika": 83,
+   "sakura_mankai": 92,
+   "ichou_koyo": 325,
+   "kaede_koyo": 334
+  },
+  "815": {
+   "name": "大分",
+   "lat": 33.235,
+   "lon": 131.6183,
+   "alt": 5,
+   "sakura_kaika": 83,
+   "sakura_mankai": 94,
+   "ichou_koyo": 339,
+   "kaede_koyo": 332
+  },
+  "817": {
+   "name": "長崎",
+   "lat": 32.7333,
+   "lon": 129.8667,
+   "alt": 27,
+   "sakura_kaika": 82,
+   "sakura_mankai": 92,
+   "ichou_koyo": 339,
+   "kaede_koyo": 341
+  },
+  "819": {
+   "name": "熊本",
+   "lat": 32.8133,
+   "lon": 130.7067,
+   "alt": 38,
+   "sakura_kaika": 81,
+   "sakura_mankai": 91,
+   "ichou_koyo": 331,
+   "kaede_koyo": 336
+  },
+  "822": {
+   "name": "延岡",
+   "lat": 32.5817,
+   "lon": 131.6567,
+   "alt": 19,
+   "sakura_kaika": null,
+   "sakura_mankai": null,
+   "ichou_koyo": null,
+   "kaede_koyo": null
+  },
+  "827": {
+   "name": "鹿児島",
+   "lat": 31.555,
+   "lon": 130.5467,
+   "alt": 4,
+   "sakura_kaika": 85,
+   "sakura_mankai": 95,
+   "ichou_koyo": 329,
+   "kaede_koyo": 349
+  },
+  "830": {
+   "name": "宮崎",
+   "lat": 31.9383,
+   "lon": 131.4133,
+   "alt": 9,
+   "sakura_kaika": 82,
+   "sakura_mankai": 92,
+   "ichou_koyo": 333,
+   "kaede_koyo": 338
+  },
+  "836": {
+   "name": "屋久島",
+   "lat": 30.385,
+   "lon": 130.6583,
+   "alt": 37,
+   "sakura_kaika": null,
+   "sakura_mankai": null,
+   "ichou_koyo": null,
+   "kaede_koyo": null
+  },
+  "837": {
+   "name": "種子島",
+   "lat": 30.72,
+   "lon": 130.9817,
+   "alt": 25,
+   "sakura_kaika": null,
+   "sakura_mankai": null,
+   "ichou_koyo": null,
+   "kaede_koyo": null
+  },
+  "843": {
+   "name": "福江",
+   "lat": 32.6933,
+   "lon": 128.8267,
+   "alt": 25,
+   "sakura_kaika": null,
+   "sakura_mankai": null,
+   "ichou_koyo": null,
+   "kaede_koyo": null
+  },
+  "887": {
+   "name": "松山",
+   "lat": 33.8433,
+   "lon": 132.7767,
+   "alt": 32,
+   "sakura_kaika": 83,
+   "sakura_mankai": 93,
+   "ichou_koyo": 326,
+   "kaede_koyo": 339
+  },
+  "891": {
+   "name": "高松",
+   "lat": 34.3183,
+   "lon": 134.0533,
+   "alt": 9,
+   "sakura_kaika": 86,
+   "sakura_mankai": 94,
+   "ichou_koyo": 330,
+   "kaede_koyo": 327
+  },
+  "892": {
+   "name": "宇和島",
+   "lat": 33.2267,
+   "lon": 132.5517,
+   "alt": 2,
+   "sakura_kaika": null,
+   "sakura_mankai": null,
+   "ichou_koyo": null,
+   "kaede_koyo": null
+  },
+  "893": {
+   "name": "高知",
+   "lat": 33.5667,
+   "lon": 133.5483,
+   "alt": 1,
+   "sakura_kaika": 81,
+   "sakura_mankai": 89,
+   "ichou_koyo": 319,
+   "kaede_koyo": 336
+  },
+  "895": {
+   "name": "徳島",
+   "lat": 34.0667,
+   "lon": 134.5733,
+   "alt": 2,
+   "sakura_kaika": 87,
+   "sakura_mankai": 94,
+   "ichou_koyo": 342,
+   "kaede_koyo": 332
+  },
+  "909": {
+   "name": "名瀬",
+   "lat": 28.385,
+   "lon": 129.4933,
+   "alt": 3,
+   "sakura_kaika": 20,
+   "sakura_mankai": 33,
+   "ichou_koyo": null,
+   "kaede_koyo": null
+  },
+  "912": {
+   "name": "与那国島",
+   "lat": 24.4667,
+   "lon": 123.01,
+   "alt": 30,
+   "sakura_kaika": null,
+   "sakura_mankai": null,
+   "ichou_koyo": null,
+   "kaede_koyo": null
+  },
+  "917": {
+   "name": "西表島",
+   "lat": 24.4267,
+   "lon": 123.765,
+   "alt": 10,
+   "sakura_kaika": null,
+   "sakura_mankai": null,
+   "ichou_koyo": null,
+   "kaede_koyo": null
+  },
+  "918": {
+   "name": "石垣島",
+   "lat": 24.3367,
+   "lon": 124.1633,
+   "alt": 6,
+   "sakura_kaika": 18,
+   "sakura_mankai": 41,
+   "ichou_koyo": null,
+   "kaede_koyo": null
+  },
+  "927": {
+   "name": "宮古島",
+   "lat": 24.7933,
+   "lon": 125.2783,
+   "alt": 39,
+   "sakura_kaika": 17,
+   "sakura_mankai": 40,
+   "ichou_koyo": null,
+   "kaede_koyo": null
+  },
+  "929": {
+   "name": "久米島",
+   "lat": 26.3367,
+   "lon": 126.8033,
+   "alt": 5,
+   "sakura_kaika": null,
+   "sakura_mankai": null,
+   "ichou_koyo": null,
+   "kaede_koyo": null
+  },
+  "936": {
+   "name": "那覇",
+   "lat": 26.2067,
+   "lon": 127.6867,
+   "alt": 28,
+   "sakura_kaika": 16,
+   "sakura_mankai": 35,
+   "ichou_koyo": null,
+   "kaede_koyo": null
+  },
+  "940": {
+   "name": "名護",
+   "lat": 26.5933,
+   "lon": 127.965,
+   "alt": 6,
+   "sakura_kaika": null,
+   "sakura_mankai": null,
+   "ichou_koyo": null,
+   "kaede_koyo": null
+  },
+  "945": {
+   "name": "南大東島",
+   "lat": 25.8283,
+   "lon": 131.2283,
+   "alt": 15,
+   "sakura_kaika": 20,
+   "sakura_mankai": 36,
+   "ichou_koyo": null,
+   "kaede_koyo": null
+  }
+ }
+}

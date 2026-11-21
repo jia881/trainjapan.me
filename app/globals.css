@@ -1,0 +1,244 @@
+@import "tailwindcss";
+@import "mapbox-gl/dist/mapbox-gl.css";
+
+/*
+ * Design tokens — "washi paper": warm ivory surfaces, warm ink text,
+ * a single vermilion/clay accent, serif for display type.
+ */
+@theme {
+  --color-paper: #faf9f5;
+  --color-wash: #f3f1eb;
+  --color-ink: #1f1e1d;
+  --color-ink-2: #3d3a35;
+  --color-muted: #75716a;
+  --color-faint: #a29e95;
+  --color-line: rgb(31 30 29 / 0.08);
+  --color-line-strong: rgb(31 30 29 / 0.14);
+  --color-clay: #c4623f;
+  --color-clay-deep: #a44e30;
+  --color-clay-soft: #f7ebe4;
+}
+
+@theme inline {
+  --color-background: var(--color-paper);
+  --color-foreground: var(--color-ink);
+  --font-serif: var(--font-noto-serif), "Noto Serif SC", "Noto Serif CJK SC", "Source Han Serif SC", "Songti SC", "STSong", "SimSun", serif;
+  --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Hiragino Kaku Gothic ProN", "Yu Gothic", sans-serif;
+}
+
+:root {
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
+  --ease-drawer: cubic-bezier(0.32, 0.72, 0, 1);
+}
+
+@layer base {
+  body {
+    background-color: var(--color-paper);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    overflow: hidden;
+    user-select: none;
+  }
+
+  :focus-visible {
+    outline: 2px solid color-mix(in srgb, var(--color-clay) 55%, transparent);
+    outline-offset: 2px;
+  }
+}
+
+/* Floating paper surface used by every overlay on top of the map */
+.surface {
+  background: rgb(252 251 248 / 0.97);
+  backdrop-filter: blur(24px) saturate(140%);
+  -webkit-backdrop-filter: blur(24px) saturate(140%);
+  border: 1px solid var(--color-line);
+  box-shadow:
+    0 1px 2px rgb(31 30 29 / 0.04),
+    0 12px 32px -12px rgb(31 30 29 / 0.18);
+}
+
+/* Carved Japanese vermilion hanko seal effect */
+.hanko-seal {
+  position: relative;
+  background: radial-gradient(circle at 35% 30%, color-mix(in srgb, var(--color-clay) 92%, #fff), var(--color-clay-deep));
+  color: #fffdf9;
+  border-radius: 7px 10px 8px 9px;
+  border: 1.5px solid color-mix(in srgb, var(--color-clay-deep) 85%, #000);
+  box-shadow:
+    inset 0 0 0 1.5px rgb(255 253 249 / 0.35),
+    inset 0 -1px 0 rgb(0 0 0 / 0.14),
+    0 2px 6px -2px color-mix(in srgb, var(--color-clay-deep) 45%, transparent);
+  transform: rotate(-2deg);
+}
+
+/* Press feedback for anything clickable */
+.tactile-btn {
+  transition:
+    transform 160ms var(--ease-out),
+    background-color 150ms ease,
+    border-color 150ms ease,
+    color 150ms ease;
+}
+
+.tactile-btn:active {
+  transform: scale(0.97);
+}
+
+/* Range slider */
+input[type="range"] {
+  -webkit-appearance: none;
+  appearance: none;
+  background: transparent;
+  cursor: pointer;
+}
+
+input[type="range"]:focus {
+  outline: none;
+}
+
+input[type="range"]::-webkit-slider-runnable-track {
+  height: 4px;
+  border-radius: 9999px;
+  background: var(--color-line-strong);
+}
+
+input[type="range"]::-moz-range-track {
+  height: 4px;
+  border-radius: 9999px;
+  background: var(--color-line-strong);
+}
+
+input[type="range"]::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 16px;
+  height: 16px;
+  border-radius: 9999px;
+  background: #fff;
+  border: 2px solid var(--color-clay);
+  margin-top: -6px;
+  box-shadow: 0 1px 3px rgb(31 30 29 / 0.2);
+  transition: transform 160ms var(--ease-out);
+}
+
+input[type="range"]::-moz-range-thumb {
+  width: 12px;
+  height: 12px;
+  border-radius: 9999px;
+  background: #fff;
+  border: 2px solid var(--color-clay);
+  box-shadow: 0 1px 3px rgb(31 30 29 / 0.2);
+}
+
+input[type="range"]:active::-webkit-slider-thumb {
+  transform: scale(1.15);
+}
+
+input[type="range"]:focus-visible::-webkit-slider-thumb {
+  box-shadow: 0 0 0 4px color-mix(in srgb, var(--color-clay) 25%, transparent);
+}
+
+/* Scrollbars */
+.custom-scrollbar::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+.custom-scrollbar::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.custom-scrollbar::-webkit-scrollbar-thumb {
+  background: var(--color-line-strong);
+  border-radius: 9999px;
+}
+
+.hide-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+.hide-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* Mapbox overrides */
+.mapboxgl-ctrl-bottom-left,
+.mapboxgl-ctrl-bottom-right {
+  z-index: 10 !important;
+}
+
+.mapboxgl-ctrl-attrib {
+  background-color: rgb(250 249 245 / 0.75) !important;
+  color: var(--color-muted) !important;
+  border-radius: 6px !important;
+}
+
+.mapboxgl-ctrl-attrib a {
+  color: var(--color-ink-2) !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tactile-btn:active {
+    transform: none;
+  }
+}
+
+/* High-contrast keyboard focus ring per modern-web-guidance (accessibility §5) */
+:where(button, a[href], select, [role="tab"], [role="switch"]):focus-visible {
+  outline: 2px solid var(--color-clay);
+  outline-offset: 2px;
+}
+
+/* Offscreen list rendering optimization per modern-web-guidance (performance) */
+.cv-auto-row {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 56px;
+}
+
+/* Native <dialog> modal scroll-lock & backdrop per modern-web-guidance (dialog / light-dismiss-a-dialog) */
+dialog:modal {
+  overscroll-behavior: contain;
+}
+
+dialog::backdrop {
+  background: rgb(31 30 29 / 0.42);
+  backdrop-filter: blur(4px);
+  overflow: hidden;
+  overscroll-behavior: contain;
+}
+
+.print-sheet {
+  display: none;
+}
+
+@media print {
+  html,
+  body,
+  main {
+    height: auto !important;
+    min-height: 0 !important;
+    width: auto !important;
+    overflow: visible !important;
+    background: #ffffff !important;
+    color: #111111 !important;
+  }
+
+  .no-print,
+  dialog,
+  .mapboxgl-map {
+    display: none !important;
+  }
+
+  .print-sheet {
+    display: block !important;
+    position: static !important;
+    padding: 16px 24px !important;
+    max-width: 100% !important;
+    background: #ffffff !important;
+    color: #111111 !important;
+  }
+}

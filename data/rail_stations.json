@@ -1,0 +1,4230 @@
+{
+  "source": "MLIT 国土数値情報 N02-24 (data/mlit_stations.json)",
+  "generatedAt": "2026-11-14",
+  "count": 327,
+  "stations": [
+    {
+      "id": "airport-terminal-2",
+      "name": "空港第2候机楼",
+      "ja": "空港第2ビル",
+      "lng": 140.38761,
+      "lat": 35.77296,
+      "tier": "major",
+      "routes": [
+        "narita-express"
+      ],
+      "isShinkansen": false
+    },
+    {
+      "id": "akamine",
+      "name": "赤岭",
+      "ja": "赤嶺",
+      "lng": 127.660665,
+      "lat": 26.193265,
+      "tier": "local",
+      "routes": [
+        "yui-rail"
+      ],
+      "isShinkansen": false
+    },
+    {
+      "id": "akihabara",
+      "name": "秋叶原",
+      "ja": "秋葉原",
+      "lng": 139.773215,
+      "lat": 35.69832,
+      "tier": "local",
+      "routes": [
+        "yamanote"
+      ],
+      "isShinkansen": false
+    },
+    {
+      "id": "akita",
+      "name": "秋田",
+      "ja": "秋田",
+      "lng": 140.129623,
+      "lat": 39.717425,
+      "tier": "hub",
+      "routes": [
+        "akita-shinkansen",
+        "resort-shirakami"
+      ],
+      "isShinkansen": true
+    },
+    {
+      "id": "amagase",
+      "name": "天濑",
+      "ja": "天ヶ瀬",
+      "lng": 131.02382,
+      "lat": 33.254843,
+      "tier": "major",
+      "routes": [
+        "yufuin-no-mori"
+      ],
+      "isShinkansen": false
+    },
+    {
+      "id": "amanohashidate",
+      "name": "天桥立",
+      "ja": "天橋立",
+      "lng": 135.182875,
+      "lat": 35.557375,
+      "tier": "hub",
+      "routes": [
+        "hashidate",
+        "tango-railway"
+      ],
+      "isShinkansen": false
+    },
+    {
+      "id": "aomi",
+      "name": "青海",
+      "ja": "青海",
+      "lng": 139.781315,
+      "lat": 35.6248,
+      "tier": "local",
+      "routes": [
+        "yurikamome"
+      ],
+      "isShinkansen": false
+    },
+    {
+      "id": "aomori",
+      "name": "青森",
+      "ja": "青森",
+      "lng": 140.73465,
+      "lat": 40.83032,
+      "tier": "hub",
+      "routes": [
+        "resort-shirakami",
+        "shiki-shima"
+      ],
+      "isShinkansen": false
+    },
+    {
+      "id": "aoshima",
+      "name": "青岛",
+      "ja": "青島",
+      "lng": 131.46702,
+      "lat": 31.799525,
+      "tier": "major",
+      "routes": [
+        "umisachi-yamasachi"
+      ],
+      "isShinkansen": false
+    },
+    {
+      "id": "arai",
+      "name": "新井",
+      "ja": "新井",
+      "lng": 138.25563,
+      "lat": 37.026735,
+      "tier": "hub",
+      "routes": [
+        "shukura"
+      ],
+      "isShinkansen": false,
+      "boundaryNote": "越后心动铁道区间（直江津—新井）：越乃 Shu*Kura 终点，全国 JR Pass 与东日本·南北海道 Pass 需补私铁段车资（JR EAST PASS 已含）",
+      "boundaryPassIds": [
+        "all-japan",
+        "jr-east",
+        "jr-east-south-hokkaido"
+      ]
+    },
+    {
+      "id": "ariake",
+      "name": "有明",
+      "ja": "有明",
+      "lng": 139.79334,
+      "lat": 35.63455,
+      "tier": "local",
+      "routes": [
+        "yurikamome"
+      ],
+      "isShinkansen": false
+    },
+    {
+      "id": "ariake-tennis-no-mori",
+      "name": "有明网球之森",
+      "ja": "有明テニスの森",
+      "lng": 139.788895,
+      "lat": 35.63998,
+      "tier": "local",
+      "routes": [
+        "yurikamome"
+      ],
+      "isShinkansen": false
+    },
+    {
+      "id": "arita",
+      "name": "有田",
+      "ja": "有田",
+      "lng": 129.88186,
+      "lat": 33.18374,
+      "tier": "major",
+      "routes": [
+        "midori"
+      ],
+      "isShinkansen": false
+    },
+    {
+      "id": "asahibashi",
+      "name": "旭桥",
+      "ja": "旭橋",
+      "lng": 127.67548,
+      "lat": 26.21195,
+      "tier": "local",
+      "routes": [
+        "yui-rail"
+      ],
+      "isShinkansen": false
+    },
+    {
+      "id": "asahikawa",
+      "name": "旭川",
+      "ja": "旭川",
+      "lng": 142.35792,
+      "lat": 43.76344,
+      "tier": "hub",
+      "routes": [],
+      "isShinkansen": false
+    },
+    {
+      "id": "asakusa",
+      "name": "浅草",
+      "ja": "浅草",
+      "lng": 139.798315,
+      "lat": 35.71198,
+      "tier": "major",
+      "routes": [
+        "spacia-x"
+      ],
+      "isShinkansen": false
+    },
+    {
+      "id": "asato",
+      "name": "安里",
+      "ja": "安里",
+      "lng": 127.69573,
+      "lat": 26.216745,
+      "tier": "local",
+      "routes": [
+        "yui-rail"
+      ],
+      "isShinkansen": false
+    },
+    {
+      "id": "aso",
+      "name": "阿苏",
+      "ja": "阿蘇",
+      "lng": 131.08011,
+      "lat": 32.937425,
+      "tier": "hub",
+      "routes": [
+        "aso-boy",
+        "seven-stars"
+      ],
+      "isShinkansen": false
+    },
+    {
+      "id": "atami",
+      "name": "热海",
+      "ja": "熱海",
+      "lng": 139.078138,
+      "lat": 35.104185,
+      "tier": "hub",
+      "routes": [
+        "saphir-odoriko",
+        "tokaido-shinkansen"
+      ],
+      "isShinkansen": true
+    },
+    {
+      "id": "awa-ikeda",
+      "name": "阿波池田",
+      "ja": "阿波池田",
+      "lng": 133.80472,
+      "lat": 34.02685,
+      "tier": "hub",
+      "routes": [
+        "nanpu",
+        "sennen-monogatari"
+      ],
+      "isShinkansen": false
+    },
+    {
+      "id": "ayabe",
+      "name": "绫部",
+      "ja": "綾部",
+      "lng": 135.251935,
+      "lat": 35.302145,
+      "tier": "hub",
+      "routes": [
+        "hashidate",
+        "maizuru"
+      ],
+      "isShinkansen": false
+    },
+    {
+      "id": "bashamichi",
+      "name": "马车道",
+      "ja": "馬車道",
+      "lng": 139.6362,
+      "lat": 35.450075,
+      "tier": "local",
+      "routes": [
+        "minatomirai"
+      ],
+      "isShinkansen": false
+    },
+    {
+      "id": "beppu",
+      "name": "别府",
+      "ja": "別府",
+      "lng": 131.500255,
+      "lat": 33.27947,
+      "tier": "major",
+      "routes": [
+        "sonic"
+      ],
+      "isShinkansen": false
+    },
+    {
+      "id": "bitchu-takahashi",
+      "name": "备中高梁",
+      "ja": "備中高梁",
+      "lng": 133.61654,
+      "lat": 34.78862,
+      "tier": "major",
+      "routes": [
+        "yakumo"
+      ],
+      "isShinkansen": false
+    },
+    {
+      "id": "bungo-mori",
+      "name": "丰后森",
+      "ja": "豊後森",
+      "lng": 131.155695,
+      "lat": 33.28255,
+      "tier": "major",
+      "routes": [
+        "yufuin-no-mori"
+      ],
+      "isShinkansen": false
+    },
+    {
+      "id": "chiba",
+      "name": "千叶",
+      "ja": "千葉",
+      "lng": 140.11349,
+      "lat": 35.613556,
+      "tier": "major",
+      "routes": [
+        "narita-express"
+      ],
+      "isShinkansen": false
+    },
+    {
+      "id": "chino",
+      "name": "茅野",
+      "ja": "茅野",
+      "lng": 138.15195,
+      "lat": 35.994763,
+      "tier": "major",
+      "routes": [
+        "azusa"
+      ],
+      "isShinkansen": false
+    },
+    {
+      "id": "chizu",
+      "name": "智头",
+      "ja": "智頭",
+      "lng": 134.22558,
+      "lat": 35.265105,
+      "tier": "hub",
+      "routes": [
+        "super-hakuto"
+      ],
+      "isShinkansen": false,
+      "boundaryNote": "智头急行线北端分界（上郡—智头）：超级白兔号经此段进入因美线前往鸟取",
+      "boundaryPassIds": [
+        "all-japan",
+        "kansai-wide",
+        "sanyo-sanin",
+        "jr-west-all"
+      ]
+    },
+    {
+      "id": "chokoku-no-mori",
+      "name": "雕刻之森",
+      "ja": "彫刻の森",
+      "lng": 139.05076,
+      "lat": 35.24665,
+      "tier": "local",
+      "routes": [
+        "hakone-tozan"
+      ],
+      "isShinkansen": false
+    },
+    {
+      "id": "chomonkyo",
+      "name": "长门峡",
+      "ja": "長門峡",
+      "lng": 131.578745,
+      "lat": 34.30452,
+      "tier": "major",
+      "routes": [
+        "sl-yamaguchi"
+      ],
+      "isShinkansen": false
+    },
+    {
+      "id": "daiba",
+      "name": "台场",
+      "ja": "台場",
+      "lng": 139.771375,
+      "lat": 35.62587,
+      "tier": "local",
+      "routes": [
+        "yurikamome"
+      ],
+      "isShinkansen": false
+    },
+    {
+      "id": "echigo-yuzawa",
+      "name": "越后汤泽",
+      "ja": "越後湯沢",
+      "lng": 138.809273,
+      "lat": 36.93572,
+      "tier": "hub",
+      "routes": [
+        "joetsu-shinkansen"
+      ],
+      "isShinkansen": true
+    },
+    {
+      "id": "enoshima",
+      "name": "江之岛",
+      "ja": "江ノ島",
+      "lng": 139.487625,
+      "lat": 35.311025,
+      "tier": "local",
+      "routes": [
+        "enoden"
+      ],
+      "isShinkansen": false
+    },
+    {
+      "id": "fujikyu-highland",
+      "name": "富士急乐园",
+      "ja": "富士急ハイランド",
+      "lng": 138.781817,
+      "lat": 35.489537,
+      "tier": "major",
+      "routes": [
+        "fuji-excursion"
+      ],
+      "isShinkansen": false
+    },
+    {
+      "id": "fujisawa",
+      "name": "藤泽",
+      "ja": "藤沢",
+      "lng": 139.48723,
+      "lat": 35.337222,
+      "tier": "local",
+      "routes": [
+        "enoden"
+      ],
+      "isShinkansen": false
+    },
+    {
+      "id": "fukaura",
+      "name": "深浦",
+      "ja": "深浦",
+      "lng": 139.92942,
+      "lat": 40.650295,
+      "tier": "major",
+      "routes": [
+        "resort-shirakami"
+      ],
+      "isShinkansen": false
+    },
+    {
+      "id": "fukuchiyama",
+      "name": "福知山",
+      "ja": "福知山",
+      "lng": 135.118565,
+      "lat": 35.29657,
+      "tier": "hub",
+      "routes": [
+        "hashidate"
+      ],
+      "isShinkansen": false,
+      "boundaryNote": "JR 山阴本线 / 京都丹后铁道分界：乘桥立号前往天桥立时，全国 JR Pass 需另付福知山以北丹后铁道段（关西区域多款 Pass 已含）",
+      "boundaryPassIds": [
+        "all-japan",
+        "kansai-wide",
+        "kansai-hiroshima",
+        "kansai-hokuriku",
+        "sanyo-sanin",
+        "jr-west-all"
+      ]
+    },
+    {
+      "id": "fukui",
+      "name": "福井",
+      "ja": "福井",
+      "lng": 136.223384,
+      "lat": 36.061649,
+      "tier": "major",
+      "routes": [
+        "hokuriku-shinkansen"
+      ],
+      "isShinkansen": true
+    },
+    {
+      "id": "fukushima",
+      "name": "福岛",
+      "ja": "福島",
+      "lng": 140.458603,
+      "lat": 37.75371,
+      "tier": "hub",
+      "routes": [
+        "tohoku-shinkansen",
+        "yamagata-shinkansen"
+      ],
+      "isShinkansen": true
+    },
+    {
+      "id": "furujima",
+      "name": "古岛",
+      "ja": "古島",
+      "lng": 127.70294,
+      "lat": 26.23064,
+      "tier": "local",
+      "routes": [
+        "yui-rail"
+      ],
+      "isShinkansen": false
+    },
+    {
+      "id": "gero",
+      "name": "下吕",
+      "ja": "下呂",
+      "lng": 137.239386,
+      "lat": 35.806097,
+      "tier": "major",
+      "routes": [
+        "hida"
+      ],
+      "isShinkansen": false
+    },
+    {
+      "id": "gibo",
+      "name": "仪保",
+      "ja": "儀保",
+      "lng": 127.719295,
+      "lat": 26.224495,
+      "tier": "local",
+      "routes": [
+        "yui-rail"
+      ],
+      "isShinkansen": false
+    },
+    {
+      "id": "gifu",
+      "name": "岐阜",
+      "ja": "岐阜",
+      "lng": 136.75656,
+      "lat": 35.409532,
+      "tier": "major",
+      "routes": [
+        "hida"
+      ],
+      "isShinkansen": false
+    },
+    {
+      "id": "gokurakuji",
+      "name": "极乐寺",
+      "ja": "極楽寺",
+      "lng": 139.52853,
+      "lat": 35.309205,
+      "tier": "local",
+      "routes": [
+        "enoden"
+      ],
+      "isShinkansen": false
+    },
+    {
+      "id": "gomen",
+      "name": "后免",
+      "ja": "後免",
+      "lng": 133.645135,
+      "lat": 33.57918,
+      "tier": "major",
+      "routes": [
+        "nanpu"
+      ],
+      "isShinkansen": false
+    },
+    {
+      "id": "gora",
+      "name": "强罗",
+      "ja": "強羅",
+      "lng": 139.048257,
+      "lat": 35.250893,
+      "tier": "local",
+      "routes": [
+        "hakone-tozan"
+      ],
+      "isShinkansen": false
+    },
+    {
+      "id": "hachinohe",
+      "name": "八户",
+      "ja": "八戸",
+      "lng": 141.431093,
+      "lat": 40.50928,
+      "tier": "hub",
+      "routes": [
+        "tohoku-emotion",
+        "tohoku-shinkansen"
+      ],
+      "isShinkansen": true
+    },
+    {
+      "id": "hachioji",
+      "name": "八王子",
+      "ja": "八王子",
+      "lng": 139.33888,
+      "lat": 35.655493,
+      "tier": "major",
+      "routes": [
+        "azusa"
+      ],
+      "isShinkansen": false
+    },
+    {
+      "id": "haiki",
+      "name": "早岐",
+      "ja": "早岐",
+      "lng": 129.799313,
+      "lat": 33.133895,
+      "tier": "major",
+      "routes": [
+        "midori"
+      ],
+      "isShinkansen": false
+    },
+    {
+      "id": "hakata",
+      "name": "博多",
+      "ja": "博多",
+      "lng": 130.420796,
+      "lat": 33.589868,
+      "tier": "hub",
+      "routes": [
+        "kyushu-shinkansen",
+        "midori",
+        "sanyo-shinkansen",
+        "seven-stars",
+        "sonic",
+        "yufuin-no-mori"
+      ],
+      "isShinkansen": true,
+      "aliases": [
+        "福冈",
+        "福岡",
+        "Fukuoka"
+      ]
+    },
+    {
+      "id": "hakodate",
+      "name": "函馆",
+      "ja": "函館",
+      "lng": 140.726407,
+      "lat": 41.774003,
+      "tier": "hub",
+      "routes": [
+        "hokuto",
+        "shiki-shima"
+      ],
+      "isShinkansen": false
+    },
+    {
+      "id": "hakone-yumoto",
+      "name": "箱根汤本",
+      "ja": "箱根湯本",
+      "lng": 139.10395,
+      "lat": 35.23354,
+      "tier": "major",
+      "routes": [
+        "hakone-tozan",
+        "romancecar"
+      ],
+      "isShinkansen": false
+    },
+    {
+      "id": "hakui",
+      "name": "羽咋",
+      "ja": "羽咋",
+      "lng": 136.783385,
+      "lat": 36.89706,
+      "tier": "major",
+      "routes": [
+        "hanayome-noren"
+      ],
+      "isShinkansen": false
+    },
+    {
+      "id": "hamamatsucho",
+      "name": "滨松町",
+      "ja": "浜松町",
+      "lng": 139.757125,
+      "lat": 35.65541,
+      "tier": "local",
+      "routes": [
+        "yamanote"
+      ],
+      "isShinkansen": false
+    },
+    {
+      "id": "hanno",
+      "name": "饭能",
+      "ja": "飯能",
+      "lng": 139.318842,
+      "lat": 35.851204,
+      "tier": "major",
+      "routes": [
+        "seibu-laview"
+      ],
+      "isShinkansen": false
+    },
+    {
+      "id": "harajuku",
+      "name": "原宿",
+      "ja": "原宿",
+      "lng": 139.702712,
+      "lat": 35.67132,
+      "tier": "local",
+      "routes": [
+        "yamanote"
+      ],
+      "isShinkansen": false
+    },
+    {
+      "id": "hase",
+      "name": "长谷",
+      "ja": "長谷",
+      "lng": 139.53626,
+      "lat": 35.311325,
+      "tier": "local",
+      "routes": [
+        "enoden"
+      ],
+      "isShinkansen": false
+    },
+    {
+      "id": "hayato",
+      "name": "隼人",
+      "ja": "隼人",
+      "lng": 130.74021,
+      "lat": 31.743765,
+      "tier": "major",
+      "routes": [
+        "kirishima"
+      ],
+      "isShinkansen": false
+    },
+    {
+      "id": "higashi-kushiro",
+      "name": "东钏路",
+      "ja": "東釧路",
+      "lng": 144.411375,
+      "lat": 42.9951,
+      "tier": "major",
+      "routes": [
+        "sl-fuyu-shitsugen"
+      ],
+      "isShinkansen": false
+    },
+    {
+      "id": "higashi-maizuru",
+      "name": "东舞鹤",
+      "ja": "東舞鶴",
+      "lng": 135.39479,
+      "lat": 35.46858,
+      "tier": "major",
+      "routes": [
+        "maizuru"
+      ],
+      "isShinkansen": false
+    },
+    {
+      "id": "higashi-noshiro",
+      "name": "东能代",
+      "ja": "東能代",
+      "lng": 140.065725,
+      "lat": 40.191575,
+      "tier": "major",
+      "routes": [
+        "resort-shirakami"
+      ],
+      "isShinkansen": false
+    },
+    {
+      "id": "himeji",
+      "name": "姬路",
+      "ja": "姫路",
+      "lng": 134.691067,
+      "lat": 34.826494,
+      "tier": "hub",
+      "routes": [
+        "sanyo-shinkansen",
+        "super-hakuto"
+      ],
+      "isShinkansen": true
+    },
+    {
+      "id": "hinode",
+      "name": "日之出",
+      "ja": "日の出",
+      "lng": 139.75916,
+      "lat": 35.64926,
+      "tier": "local",
+      "routes": [
+        "yurikamome"
+      ],
+      "isShinkansen": false
+    },
+    {
+      "id": "hirosaki",
+      "name": "弘前",
+      "ja": "弘前",
+      "lng": 140.484813,
+      "lat": 40.600217,
+      "tier": "major",
+      "routes": [
+        "resort-shirakami"
+      ],
+      "isShinkansen": false
+    },
+    {
+      "id": "hiroshima",
+      "name": "广岛",
+      "ja": "広島",
+      "lng": 132.47517,
+      "lat": 34.398465,
+      "tier": "hub",
+      "routes": [
+        "sanyo-shinkansen"
+      ],
+      "isShinkansen": true,
+      "boundaryNote": "关西&广岛地区 Pass 山阳新干线西端边界（不含广岛以西至博多）",
+      "boundaryPassIds": [
+        "kansai-hiroshima",
+        "sanyo-sanin",
+        "jr-west-all",
+        "setouchi"
+      ]
+    },
+    {
+      "id": "hita",
+      "name": "日田",
+      "ja": "日田",
+      "lng": 130.938135,
+      "lat": 33.317885,
+      "tier": "major",
+      "routes": [
+        "yufuin-no-mori"
+      ],
+      "isShinkansen": false
+    },
+    {
+      "id": "hyugashi",
+      "name": "日向市",
+      "ja": "日向市",
+      "lng": 131.62783,
+      "lat": 32.42592,
+      "tier": "major",
+      "routes": [
+        "nichirin"
+      ],
+      "isShinkansen": false
+    },
+    {
+      "id": "ibusuki",
+      "name": "指宿",
+      "ja": "指宿",
+      "lng": 130.64261,
+      "lat": 31.236967,
+      "tier": "major",
+      "routes": [
+        "ibusuki-tamatebako"
+      ],
+      "isShinkansen": false
+    },
+    {
+      "id": "ikebukuro",
+      "name": "池袋",
+      "ja": "池袋",
+      "lng": 139.710958,
+      "lat": 35.728967,
+      "tier": "major",
+      "routes": [
+        "seibu-laview",
+        "yamanote"
+      ],
+      "isShinkansen": false
+    },
+    {
+      "id": "ikeda-hokkaido",
+      "name": "池田",
+      "ja": "池田",
+      "lng": 143.45312,
+      "lat": 42.92207,
+      "tier": "major",
+      "routes": [
+        "ozora"
+      ],
+      "isShinkansen": false
+    },
+    {
+      "id": "imabari",
+      "name": "今治",
+      "ja": "今治",
+      "lng": 132.993845,
+      "lat": 34.064105,
+      "tier": "major",
+      "routes": [
+        "ishizuchi"
+      ],
+      "isShinkansen": false
+    },
+    {
+      "id": "inamuragasaki",
+      "name": "稻村之崎",
+      "ja": "稲村ヶ崎",
+      "lng": 139.522265,
+      "lat": 35.30433,
+      "tier": "local",
+      "routes": [
+        "enoden"
+      ],
+      "isShinkansen": false
+    },
+    {
+      "id": "irumashi",
+      "name": "入间市",
+      "ja": "入間市",
+      "lng": 139.39032,
+      "lat": 35.842883,
+      "tier": "major",
+      "routes": [
+        "seibu-laview"
+      ],
+      "isShinkansen": false
+    },
+    {
+      "id": "isahaya",
+      "name": "谏早",
+      "ja": "諫早",
+      "lng": 130.040878,
+      "lat": 32.852373,
+      "tier": "major",
+      "routes": [
+        "nishi-kyushu-shinkansen"
+      ],
+      "isShinkansen": true
+    },
+    {
+      "id": "iseshi",
+      "name": "伊势市",
+      "ja": "伊勢市",
+      "lng": 136.710485,
+      "lat": 34.491945,
+      "tier": "major",
+      "routes": [
+        "shimakaze"
+      ],
+      "isShinkansen": false
+    },
+    {
+      "id": "ishigami",
+      "name": "石上",
+      "ja": "石上",
+      "lng": 139.48558,
+      "lat": 35.33246,
+      "tier": "local",
+      "routes": [
+        "enoden"
+      ],
+      "isShinkansen": false
+    },
+    {
+      "id": "ishimine",
+      "name": "石岭",
+      "ja": "石嶺",
+      "lng": 127.729028,
+      "lat": 26.226993,
+      "tier": "local",
+      "routes": [
+        "yui-rail"
+      ],
+      "isShinkansen": false
+    },
+    {
+      "id": "ito",
+      "name": "伊东",
+      "ja": "伊東",
+      "lng": 139.092105,
+      "lat": 34.974835,
+      "tier": "hub",
+      "routes": [
+        "saphir-odoriko"
+      ],
+      "isShinkansen": false,
+      "boundaryNote": "JR 伊东线 / 伊豆急行线分界：全国 / 东日本 / 东日本·南北海道 Pass 需另付伊东—伊豆急下田段（东京广域券含此段）",
+      "boundaryPassIds": [
+        "all-japan",
+        "jr-east",
+        "jr-east-south-hokkaido",
+        "jr-tokyo-wide"
+      ]
+    },
+    {
+      "id": "itoigawa",
+      "name": "糸鱼川",
+      "ja": "糸魚川",
+      "lng": 137.861722,
+      "lat": 37.043345,
+      "tier": "hub",
+      "routes": [
+        "hokuriku-shinkansen",
+        "setsugekka"
+      ],
+      "isShinkansen": true
+    },
+    {
+      "id": "iyo-hojo",
+      "name": "伊予北条",
+      "ja": "伊予北条",
+      "lng": 132.775335,
+      "lat": 33.972905,
+      "tier": "major",
+      "routes": [
+        "ishizuchi"
+      ],
+      "isShinkansen": false
+    },
+    {
+      "id": "iyo-mishima",
+      "name": "伊予三岛",
+      "ja": "伊予三島",
+      "lng": 133.54249,
+      "lat": 33.979565,
+      "tier": "major",
+      "routes": [
+        "ishizuchi"
+      ],
+      "isShinkansen": false
+    },
+    {
+      "id": "iyo-ozu",
+      "name": "伊予大洲",
+      "ja": "伊予大洲",
+      "lng": 132.54484,
+      "lat": 33.51855,
+      "tier": "major",
+      "routes": [
+        "iyonada-monogatari"
+      ],
+      "isShinkansen": false
+    },
+    {
+      "id": "iyo-saijo",
+      "name": "伊予西条",
+      "ja": "伊予西条",
+      "lng": 133.188255,
+      "lat": 33.912565,
+      "tier": "major",
+      "routes": [
+        "ishizuchi"
+      ],
+      "isShinkansen": false
+    },
+    {
+      "id": "izukyu-shimoda",
+      "name": "伊豆急下田",
+      "ja": "伊豆急下田",
+      "lng": 138.944285,
+      "lat": 34.67969,
+      "tier": "major",
+      "routes": [
+        "saphir-odoriko"
+      ],
+      "isShinkansen": false
+    },
+    {
+      "id": "izumisano",
+      "name": "泉佐野",
+      "ja": "泉佐野",
+      "lng": 135.317375,
+      "lat": 34.411065,
+      "tier": "major",
+      "routes": [
+        "nankai-rapit"
+      ],
+      "isShinkansen": false
+    },
+    {
+      "id": "izumoshi",
+      "name": "出云市",
+      "ja": "出雲市",
+      "lng": 132.755582,
+      "lat": 35.360595,
+      "tier": "hub",
+      "routes": [
+        "sunrise-izumo",
+        "twilight-mizukaze",
+        "yakumo"
+      ],
+      "isShinkansen": false
+    },
+    {
+      "id": "joetsu-myoko",
+      "name": "上越妙高",
+      "ja": "上越妙高",
+      "lng": 138.248311,
+      "lat": 37.081359,
+      "tier": "hub",
+      "routes": [
+        "hokuriku-shinkansen",
+        "setsugekka",
+        "shukura"
+      ],
+      "isShinkansen": true,
+      "boundaryNote": "JR 东日本 / JR 西日本分界站：北陆拱形、JR 西日本全区、关西&北陆 Pass 在此衔接，JR 东日本 Pass 止步于此",
+      "boundaryPassIds": [
+        "jr-east",
+        "jr-east-south-hokkaido",
+        "kansai-hokuriku",
+        "jr-west-all",
+        "hokuriku-arch"
+      ]
+    },
+    {
+      "id": "juniko",
+      "name": "十二湖",
+      "ja": "十二湖",
+      "lng": 139.941955,
+      "lat": 40.55159,
+      "tier": "major",
+      "routes": [
+        "resort-shirakami"
+      ],
+      "isShinkansen": false
+    },
+    {
+      "id": "kagoshima",
+      "name": "鹿儿岛",
+      "ja": "鹿児島",
+      "lng": 130.564384,
+      "lat": 31.60228,
+      "tier": "major",
+      "routes": [
+        "kirishima"
+      ],
+      "isShinkansen": false
+    },
+    {
+      "id": "kagoshima-chuo",
+      "name": "鹿儿岛中央",
+      "ja": "鹿児島中央",
+      "lng": 130.541717,
+      "lat": 31.584114,
+      "tier": "hub",
+      "routes": [
+        "ibusuki-tamatebako",
+        "kirishima",
+        "kyushu-shinkansen"
+      ],
+      "isShinkansen": true,
+      "aliases": [
+        "鹿儿岛",
+        "鹿児島",
+        "Kagoshima"
+      ]
+    },
+    {
+      "id": "kakunodate",
+      "name": "角馆",
+      "ja": "角館",
+      "lng": 140.57118,
+      "lat": 39.591795,
+      "tier": "major",
+      "routes": [
+        "akita-shinkansen"
+      ],
+      "isShinkansen": true
+    },
+    {
+      "id": "kamakura",
+      "name": "镰仓",
+      "ja": "鎌倉",
+      "lng": 139.55009,
+      "lat": 35.318295,
+      "tier": "local",
+      "routes": [
+        "enoden"
+      ],
+      "isShinkansen": false
+    },
+    {
+      "id": "kamakurakokomae",
+      "name": "镰仓高校前",
+      "ja": "鎌倉高校前",
+      "lng": 139.500495,
+      "lat": 35.30676,
+      "tier": "local",
+      "routes": [
+        "enoden"
+      ],
+      "isShinkansen": false
+    },
+    {
+      "id": "kameoka",
+      "name": "龟冈",
+      "ja": "亀岡",
+      "lng": 135.58232,
+      "lat": 35.016805,
+      "tier": "hub",
+      "routes": [
+        "hashidate",
+        "maizuru"
+      ],
+      "isShinkansen": false
+    },
+    {
+      "id": "kamigori",
+      "name": "上郡",
+      "ja": "上郡",
+      "lng": 134.353278,
+      "lat": 34.866146,
+      "tier": "hub",
+      "routes": [
+        "super-hakuto"
+      ],
+      "isShinkansen": false,
+      "boundaryNote": "智头急行线分界（上郡—智头）：超级白兔号经此私铁段，全国 JR Pass 需补车资（关西广域 / 山阳&山阴 / JR 西日本全区 Pass 已含）",
+      "boundaryPassIds": [
+        "all-japan",
+        "kansai-wide",
+        "sanyo-sanin",
+        "jr-west-all"
+      ]
+    },
+    {
+      "id": "kanazawa",
+      "name": "金泽",
+      "ja": "金沢",
+      "lng": 136.647927,
+      "lat": 36.578089,
+      "tier": "hub",
+      "routes": [
+        "hanayome-noren",
+        "hokuriku-shinkansen"
+      ],
+      "isShinkansen": true
+    },
+    {
+      "id": "kanda",
+      "name": "神田",
+      "ja": "神田",
+      "lng": 139.770875,
+      "lat": 35.69177,
+      "tier": "local",
+      "routes": [
+        "yamanote"
+      ],
+      "isShinkansen": false
+    },
+    {
+      "id": "kanonji",
+      "name": "观音寺",
+      "ja": "観音寺",
+      "lng": 133.65624,
+      "lat": 34.12444,
+      "tier": "major",
+      "routes": [
+        "ishizuchi"
+      ],
+      "isShinkansen": false
+    },
+    {
+      "id": "kansai-airport",
+      "name": "关西机场",
+      "ja": "関西空港",
+      "lng": 135.243199,
+      "lat": 34.435897,
+      "tier": "hub",
+      "routes": [
+        "haruka-express",
+        "nankai-rapit"
+      ],
+      "isShinkansen": false
+    },
+    {
+      "id": "karuizawa",
+      "name": "轻井泽",
+      "ja": "軽井沢",
+      "lng": 138.634918,
+      "lat": 36.342597,
+      "tier": "hub",
+      "routes": [
+        "hokuriku-shinkansen"
+      ],
+      "isShinkansen": true
+    },
+    {
+      "id": "kashikojima",
+      "name": "贤岛",
+      "ja": "賢島",
+      "lng": 136.819435,
+      "lat": 34.308385,
+      "tier": "major",
+      "routes": [
+        "shimakaze"
+      ],
+      "isShinkansen": false
+    },
+    {
+      "id": "kasukabe",
+      "name": "春日部",
+      "ja": "春日部",
+      "lng": 139.75279,
+      "lat": 35.98007,
+      "tier": "major",
+      "routes": [
+        "spacia-x"
+      ],
+      "isShinkansen": false
+    },
+    {
+      "id": "kawaguchiko",
+      "name": "河口湖",
+      "ja": "河口湖",
+      "lng": 138.76938,
+      "lat": 35.49798,
+      "tier": "major",
+      "routes": [
+        "fuji-excursion"
+      ],
+      "isShinkansen": false
+    },
+    {
+      "id": "kawanoe",
+      "name": "川之江",
+      "ja": "川之江",
+      "lng": 133.576135,
+      "lat": 34.014755,
+      "tier": "major",
+      "routes": [
+        "ishizuchi"
+      ],
+      "isShinkansen": false
+    },
+    {
+      "id": "kawarada",
+      "name": "河原田",
+      "ja": "河原田",
+      "lng": 136.599007,
+      "lat": 34.911113,
+      "tier": "hub",
+      "routes": [
+        "nanki"
+      ],
+      "isShinkansen": false,
+      "boundaryNote": "伊势铁道分界（河原田—津）：特急南纪号 / 快速三重经过此私铁段，全国 JR Pass 需补车资（伊势·熊野·和歌山 Pass 已含）",
+      "boundaryPassIds": [
+        "all-japan",
+        "ise-kumano-wakayama"
+      ]
+    },
+    {
+      "id": "kayanuma",
+      "name": "茅沼",
+      "ja": "茅沼",
+      "lng": 144.503775,
+      "lat": 43.202125,
+      "tier": "major",
+      "routes": [
+        "sl-fuyu-shitsugen"
+      ],
+      "isShinkansen": false
+    },
+    {
+      "id": "kencho-mae",
+      "name": "县厅前",
+      "ja": "県庁前",
+      "lng": 127.679315,
+      "lat": 26.21439,
+      "tier": "local",
+      "routes": [
+        "yui-rail"
+      ],
+      "isShinkansen": false
+    },
+    {
+      "id": "kii-katsuura",
+      "name": "纪伊胜浦",
+      "ja": "紀伊勝浦",
+      "lng": 135.941405,
+      "lat": 33.62798,
+      "tier": "major",
+      "routes": [
+        "nanki"
+      ],
+      "isShinkansen": false
+    },
+    {
+      "id": "kii-tanabe",
+      "name": "纪伊田边",
+      "ja": "紀伊田辺",
+      "lng": 135.383735,
+      "lat": 33.733605,
+      "tier": "major",
+      "routes": [
+        "kuroshio"
+      ],
+      "isShinkansen": false
+    },
+    {
+      "id": "kiire",
+      "name": "喜入",
+      "ja": "喜入",
+      "lng": 130.53883,
+      "lat": 31.371335,
+      "tier": "major",
+      "routes": [
+        "ibusuki-tamatebako"
+      ],
+      "isShinkansen": false
+    },
+    {
+      "id": "kikonai",
+      "name": "木古内",
+      "ja": "木古内",
+      "lng": 140.434152,
+      "lat": 41.678478,
+      "tier": "major",
+      "routes": [
+        "hokkaido-shinkansen"
+      ],
+      "isShinkansen": true
+    },
+    {
+      "id": "kinosaki-onsen",
+      "name": "城崎温泉",
+      "ja": "城崎温泉",
+      "lng": 134.813458,
+      "lat": 35.623678,
+      "tier": "major",
+      "routes": [],
+      "isShinkansen": false
+    },
+    {
+      "id": "kintetsu-nagoya",
+      "name": "近铁名古屋",
+      "ja": "近鉄名古屋",
+      "lng": 136.88375,
+      "lat": 35.16936,
+      "tier": "major",
+      "routes": [
+        "hinotori"
+      ],
+      "isShinkansen": false
+    },
+    {
+      "id": "kintetsu-nara",
+      "name": "近铁奈良",
+      "ja": "近鉄奈良",
+      "lng": 135.827855,
+      "lat": 34.68397,
+      "tier": "major",
+      "routes": [
+        "aoniyoshi"
+      ],
+      "isShinkansen": false
+    },
+    {
+      "id": "kinugawa-onsen",
+      "name": "鬼怒川温泉",
+      "ja": "鬼怒川温泉",
+      "lng": 139.71668,
+      "lat": 36.822525,
+      "tier": "major",
+      "routes": [
+        "spacia-x"
+      ],
+      "isShinkansen": false
+    },
+    {
+      "id": "kirishima-jingu",
+      "name": "雾岛神宫",
+      "ja": "霧島神宮",
+      "lng": 130.836993,
+      "lat": 31.818202,
+      "tier": "major",
+      "routes": [
+        "kirishima"
+      ],
+      "isShinkansen": false
+    },
+    {
+      "id": "kiyosato",
+      "name": "清里",
+      "ja": "清里",
+      "lng": 138.43663,
+      "lat": 35.91915,
+      "tier": "major",
+      "routes": [
+        "high-rail-1375"
+      ],
+      "isShinkansen": false
+    },
+    {
+      "id": "kobuchizawa",
+      "name": "小渊泽",
+      "ja": "小淵沢",
+      "lng": 138.316753,
+      "lat": 35.863733,
+      "tier": "hub",
+      "routes": [
+        "high-rail-1375"
+      ],
+      "isShinkansen": false,
+      "boundaryNote": "JR 东京广域周游券 / 东日本·南北海道 Pass 中央本线西端边界（不含松本）",
+      "boundaryPassIds": [
+        "jr-tokyo-wide",
+        "jr-east-south-hokkaido"
+      ]
+    },
+    {
+      "id": "kochi",
+      "name": "高知",
+      "ja": "高知",
+      "lng": 133.54326,
+      "lat": 33.56692,
+      "tier": "hub",
+      "routes": [
+        "nanpu"
+      ],
+      "isShinkansen": false
+    },
+    {
+      "id": "kofu",
+      "name": "甲府",
+      "ja": "甲府",
+      "lng": 138.56876,
+      "lat": 35.667125,
+      "tier": "major",
+      "routes": [
+        "azusa"
+      ],
+      "isShinkansen": false
+    },
+    {
+      "id": "kohoku",
+      "name": "江北",
+      "ja": "江北",
+      "lng": 130.16111,
+      "lat": 33.21911,
+      "tier": "major",
+      "routes": [
+        "midori"
+      ],
+      "isShinkansen": false
+    },
+    {
+      "id": "kojima",
+      "name": "儿岛",
+      "ja": "児島",
+      "lng": 133.80769,
+      "lat": 34.462815,
+      "tier": "hub",
+      "routes": [
+        "nanpu"
+      ],
+      "isShinkansen": false,
+      "boundaryNote": "JR 西日本 / JR 四国公司分界站：持全四国铁路周游券乘南风号经濑户大桥往返冈山需补儿岛—冈山段（¥510）；濑户内 Pass 适用经高松至宇多津/琴平区间",
+      "boundaryPassIds": [
+        "all-shikoku",
+        "setouchi"
+      ]
+    },
+    {
+      "id": "kokubu",
+      "name": "国分",
+      "ja": "国分",
+      "lng": 130.763607,
+      "lat": 31.743815,
+      "tier": "major",
+      "routes": [
+        "kirishima"
+      ],
+      "isShinkansen": false
+    },
+    {
+      "id": "kokura",
+      "name": "小仓",
+      "ja": "小倉",
+      "lng": 130.883455,
+      "lat": 33.88712,
+      "tier": "hub",
+      "routes": [
+        "sanyo-shinkansen",
+        "sonic"
+      ],
+      "isShinkansen": true
+    },
+    {
+      "id": "komoro",
+      "name": "小诸",
+      "ja": "小諸",
+      "lng": 138.422902,
+      "lat": 36.325642,
+      "tier": "major",
+      "routes": [
+        "high-rail-1375"
+      ],
+      "isShinkansen": false
+    },
+    {
+      "id": "koshigoe",
+      "name": "腰越",
+      "ja": "腰越",
+      "lng": 139.493355,
+      "lat": 35.30834,
+      "tier": "local",
+      "routes": [
+        "enoden"
+      ],
+      "isShinkansen": false
+    },
+    {
+      "id": "kotohira",
+      "name": "琴平",
+      "ja": "琴平",
+      "lng": 133.821315,
+      "lat": 34.19213,
+      "tier": "hub",
+      "routes": [
+        "nanpu",
+        "sennen-monogatari"
+      ],
+      "isShinkansen": false
+    },
+    {
+      "id": "kowakidani",
+      "name": "小涌谷",
+      "ja": "小涌谷",
+      "lng": 139.053185,
+      "lat": 35.240345,
+      "tier": "local",
+      "routes": [
+        "hakone-tozan"
+      ],
+      "isShinkansen": false
+    },
+    {
+      "id": "kugenuma",
+      "name": "鹄沼",
+      "ja": "鵠沼",
+      "lng": 139.48267,
+      "lat": 35.3214,
+      "tier": "local",
+      "routes": [
+        "enoden"
+      ],
+      "isShinkansen": false
+    },
+    {
+      "id": "kuji",
+      "name": "久慈",
+      "ja": "久慈",
+      "lng": 141.770845,
+      "lat": 40.190505,
+      "tier": "major",
+      "routes": [
+        "tohoku-emotion"
+      ],
+      "isShinkansen": false
+    },
+    {
+      "id": "kumamoto",
+      "name": "熊本",
+      "ja": "熊本",
+      "lng": 130.688667,
+      "lat": 32.78972,
+      "tier": "hub",
+      "routes": [
+        "a-train",
+        "aso-boy",
+        "kyushu-shinkansen"
+      ],
+      "isShinkansen": true,
+      "boundaryNote": "北九州 Pass 与南九州 Pass 九州新干线衔接分界（北九州 Pass 止于熊本，南九州 Pass 覆盖熊本—鹿儿岛中央）",
+      "boundaryPassIds": [
+        "jr-kyushu-all",
+        "jr-kyushu-north",
+        "jr-kyushu-south"
+      ]
+    },
+    {
+      "id": "kumanoshi",
+      "name": "熊野市",
+      "ja": "熊野市",
+      "lng": 136.098775,
+      "lat": 33.889645,
+      "tier": "major",
+      "routes": [
+        "nanki"
+      ],
+      "isShinkansen": false
+    },
+    {
+      "id": "kurashiki",
+      "name": "仓敷",
+      "ja": "倉敷",
+      "lng": 133.76551,
+      "lat": 34.601715,
+      "tier": "major",
+      "routes": [
+        "yakumo"
+      ],
+      "isShinkansen": false
+    },
+    {
+      "id": "kurayoshi",
+      "name": "仓吉",
+      "ja": "倉吉",
+      "lng": 133.849033,
+      "lat": 35.45499,
+      "tier": "major",
+      "routes": [
+        "super-hakuto"
+      ],
+      "isShinkansen": false
+    },
+    {
+      "id": "kurume",
+      "name": "久留米",
+      "ja": "久留米",
+      "lng": 130.501226,
+      "lat": 33.320691,
+      "tier": "hub",
+      "routes": [
+        "kyushu-shinkansen",
+        "yufuin-no-mori"
+      ],
+      "isShinkansen": true
+    },
+    {
+      "id": "kushiro",
+      "name": "钏路",
+      "ja": "釧路",
+      "lng": 144.382035,
+      "lat": 42.99057,
+      "tier": "hub",
+      "routes": [
+        "ozora",
+        "sl-fuyu-shitsugen"
+      ],
+      "isShinkansen": false
+    },
+    {
+      "id": "kushiro-shitsugen",
+      "name": "钏路湿原",
+      "ja": "釧路湿原",
+      "lng": 144.44781,
+      "lat": 43.100465,
+      "tier": "major",
+      "routes": [
+        "sl-fuyu-shitsugen"
+      ],
+      "isShinkansen": false
+    },
+    {
+      "id": "kyoto",
+      "name": "京都",
+      "ja": "京都",
+      "lng": 135.758521,
+      "lat": 34.9854,
+      "tier": "hub",
+      "routes": [
+        "aoniyoshi",
+        "haruka-express",
+        "hashidate",
+        "maizuru",
+        "super-hakuto",
+        "thunderbird",
+        "tokaido-shinkansen",
+        "twilight-mizukaze"
+      ],
+      "isShinkansen": true,
+      "boundaryNote": "京都—新大阪间新干线属 JR 东海（东海道新干线），JR 西日本区域 Pass 均不可乘，须改乘 JR 京都线新快速或 Haruka",
+      "boundaryPassIds": [
+        "kansai-wide",
+        "kansai-hiroshima",
+        "kansai-hokuriku",
+        "sanyo-sanin",
+        "jr-west-all",
+        "setouchi",
+        "hokuriku-arch",
+        "takayama-hokuriku"
+      ]
+    },
+    {
+      "id": "kyozuka",
+      "name": "经塚",
+      "ja": "経塚",
+      "lng": 127.728521,
+      "lat": 26.236704,
+      "tier": "local",
+      "routes": [
+        "yui-rail"
+      ],
+      "isShinkansen": false
+    },
+    {
+      "id": "machida",
+      "name": "町田",
+      "ja": "町田",
+      "lng": 139.445003,
+      "lat": 35.543845,
+      "tier": "major",
+      "routes": [
+        "romancecar"
+      ],
+      "isShinkansen": false
+    },
+    {
+      "id": "makishi",
+      "name": "牧志",
+      "ja": "牧志",
+      "lng": 127.69256,
+      "lat": 26.217115,
+      "tier": "local",
+      "routes": [
+        "yui-rail"
+      ],
+      "isShinkansen": false
+    },
+    {
+      "id": "marugame",
+      "name": "丸龟",
+      "ja": "丸亀",
+      "lng": 133.793215,
+      "lat": 34.292,
+      "tier": "hub",
+      "routes": [
+        "ishizuchi",
+        "nanpu"
+      ],
+      "isShinkansen": false
+    },
+    {
+      "id": "matsue",
+      "name": "松江",
+      "ja": "松江",
+      "lng": 133.063965,
+      "lat": 35.46409,
+      "tier": "hub",
+      "routes": [
+        "sunrise-izumo",
+        "yakumo"
+      ],
+      "isShinkansen": false
+    },
+    {
+      "id": "matsumoto",
+      "name": "松本",
+      "ja": "松本",
+      "lng": 137.964625,
+      "lat": 36.23027,
+      "tier": "major",
+      "routes": [
+        "azusa"
+      ],
+      "isShinkansen": false
+    },
+    {
+      "id": "matsusaka",
+      "name": "松阪",
+      "ja": "松阪",
+      "lng": 136.53579,
+      "lat": 34.57685,
+      "tier": "major",
+      "routes": [
+        "nanki"
+      ],
+      "isShinkansen": false
+    },
+    {
+      "id": "matsuyama",
+      "name": "松山",
+      "ja": "松山",
+      "lng": 132.750985,
+      "lat": 33.83988,
+      "tier": "hub",
+      "routes": [
+        "ishizuchi",
+        "iyonada-monogatari"
+      ],
+      "isShinkansen": false
+    },
+    {
+      "id": "miebashi",
+      "name": "美荣桥",
+      "ja": "美栄橋",
+      "lng": 127.68442,
+      "lat": 26.21916,
+      "tier": "local",
+      "routes": [
+        "yui-rail"
+      ],
+      "isShinkansen": false
+    },
+    {
+      "id": "minami-chitose",
+      "name": "南千岁",
+      "ja": "南千歳",
+      "lng": 141.67521,
+      "lat": 42.808205,
+      "tier": "hub",
+      "routes": [
+        "hokuto",
+        "ozora"
+      ],
+      "isShinkansen": false
+    },
+    {
+      "id": "minami-miyazaki",
+      "name": "南宫崎",
+      "ja": "南宮崎",
+      "lng": 131.42286,
+      "lat": 31.89529,
+      "tier": "hub",
+      "routes": [
+        "kirishima",
+        "nichirin"
+      ],
+      "isShinkansen": false
+    },
+    {
+      "id": "minatomirai",
+      "name": "港未来",
+      "ja": "みなとみらい",
+      "lng": 139.63246,
+      "lat": 35.457675,
+      "tier": "local",
+      "routes": [
+        "minatomirai"
+      ],
+      "isShinkansen": false
+    },
+    {
+      "id": "mino-ota",
+      "name": "美浓太田",
+      "ja": "美濃太田",
+      "lng": 137.019535,
+      "lat": 35.445613,
+      "tier": "major",
+      "routes": [
+        "hida"
+      ],
+      "isShinkansen": false
+    },
+    {
+      "id": "misumi",
+      "name": "三角",
+      "ja": "三角",
+      "lng": 130.46973,
+      "lat": 32.60788,
+      "tier": "major",
+      "routes": [
+        "a-train"
+      ],
+      "isShinkansen": false
+    },
+    {
+      "id": "miyaji",
+      "name": "宫地",
+      "ja": "宮地",
+      "lng": 131.11807,
+      "lat": 32.937035,
+      "tier": "major",
+      "routes": [
+        "aso-boy"
+      ],
+      "isShinkansen": false
+    },
+    {
+      "id": "miyajimaguchi",
+      "name": "宫岛",
+      "ja": "宮島口",
+      "lng": 132.302715,
+      "lat": 34.31211,
+      "tier": "major",
+      "routes": [
+        "twilight-mizukaze"
+      ],
+      "isShinkansen": false
+    },
+    {
+      "id": "miyakonojo",
+      "name": "都城",
+      "ja": "都城",
+      "lng": 131.07401,
+      "lat": 31.7366,
+      "tier": "hub",
+      "routes": [
+        "kirishima"
+      ],
+      "isShinkansen": false
+    },
+    {
+      "id": "miyanoshita",
+      "name": "宫之下",
+      "ja": "宮ノ下",
+      "lng": 139.063025,
+      "lat": 35.24199,
+      "tier": "local",
+      "routes": [
+        "hakone-tozan"
+      ],
+      "isShinkansen": false
+    },
+    {
+      "id": "miyazaki",
+      "name": "宫崎",
+      "ja": "宮崎",
+      "lng": 131.432005,
+      "lat": 31.915815,
+      "tier": "hub",
+      "routes": [
+        "kirishima",
+        "nichirin",
+        "umisachi-yamasachi"
+      ],
+      "isShinkansen": false
+    },
+    {
+      "id": "miyazaki-airport",
+      "name": "宫崎机场",
+      "ja": "宮崎空港",
+      "lng": 131.43958,
+      "lat": 31.872478,
+      "tier": "hub",
+      "routes": [
+        "nichirin"
+      ],
+      "isShinkansen": false
+    },
+    {
+      "id": "miyazu",
+      "name": "宫津",
+      "ja": "宮津",
+      "lng": 135.199975,
+      "lat": 35.53444,
+      "tier": "hub",
+      "routes": [
+        "hashidate",
+        "tango-railway"
+      ],
+      "isShinkansen": false
+    },
+    {
+      "id": "morioka",
+      "name": "盛冈",
+      "ja": "盛岡",
+      "lng": 141.13653,
+      "lat": 39.70155,
+      "tier": "hub",
+      "routes": [
+        "akita-shinkansen",
+        "tohoku-shinkansen"
+      ],
+      "isShinkansen": true
+    },
+    {
+      "id": "motomachi-chukagai",
+      "name": "元町·中华街",
+      "ja": "元町・中華街",
+      "lng": 139.65074,
+      "lat": 35.442305,
+      "tier": "local",
+      "routes": [
+        "minatomirai"
+      ],
+      "isShinkansen": false
+    },
+    {
+      "id": "mt-fuji",
+      "name": "富士山",
+      "ja": "富士山",
+      "lng": 138.794835,
+      "lat": 35.48359,
+      "tier": "major",
+      "routes": [
+        "fuji-excursion"
+      ],
+      "isShinkansen": false
+    },
+    {
+      "id": "myoko-kogen",
+      "name": "妙高高原",
+      "ja": "妙高高原",
+      "lng": 138.212185,
+      "lat": 36.872305,
+      "tier": "major",
+      "routes": [
+        "setsugekka"
+      ],
+      "isShinkansen": false
+    },
+    {
+      "id": "nagano",
+      "name": "长野",
+      "ja": "長野",
+      "lng": 138.18887,
+      "lat": 36.642815,
+      "tier": "hub",
+      "routes": [
+        "hokuriku-shinkansen"
+      ],
+      "isShinkansen": true
+    },
+    {
+      "id": "nagaoka",
+      "name": "长冈",
+      "ja": "長岡",
+      "lng": 138.853972,
+      "lat": 37.447765,
+      "tier": "hub",
+      "routes": [
+        "joetsu-shinkansen",
+        "shukura"
+      ],
+      "isShinkansen": true
+    },
+    {
+      "id": "nagasaki",
+      "name": "长崎",
+      "ja": "長崎",
+      "lng": 129.868887,
+      "lat": 32.752433,
+      "tier": "hub",
+      "routes": [
+        "nishi-kyushu-shinkansen",
+        "seven-stars"
+      ],
+      "isShinkansen": true
+    },
+    {
+      "id": "nagoya",
+      "name": "名古屋",
+      "ja": "名古屋",
+      "lng": 136.88172,
+      "lat": 35.170271,
+      "tier": "hub",
+      "routes": [
+        "hida",
+        "nanki",
+        "tokaido-shinkansen"
+      ],
+      "isShinkansen": true
+    },
+    {
+      "id": "naha-airport",
+      "name": "那霸机场",
+      "ja": "那覇空港",
+      "lng": 127.652285,
+      "lat": 26.20666,
+      "tier": "hub",
+      "routes": [
+        "yui-rail"
+      ],
+      "isShinkansen": false,
+      "aliases": [
+        "那霸",
+        "冲绳",
+        "Naha",
+        "Okinawa"
+      ]
+    },
+    {
+      "id": "nakatsu",
+      "name": "中津",
+      "ja": "中津",
+      "lng": 131.190925,
+      "lat": 33.599195,
+      "tier": "major",
+      "routes": [
+        "sonic"
+      ],
+      "isShinkansen": false
+    },
+    {
+      "id": "namba",
+      "name": "难波",
+      "ja": "難波",
+      "lng": 135.50225,
+      "lat": 34.66315,
+      "tier": "hub",
+      "routes": [
+        "nankai-rapit"
+      ],
+      "isShinkansen": false
+    },
+    {
+      "id": "nanao",
+      "name": "七尾",
+      "ja": "七尾",
+      "lng": 136.96422,
+      "lat": 37.04178,
+      "tier": "major",
+      "routes": [
+        "hanayome-noren"
+      ],
+      "isShinkansen": false
+    },
+    {
+      "id": "nango",
+      "name": "南乡",
+      "ja": "南郷",
+      "lng": 131.3721,
+      "lat": 31.535915,
+      "tier": "major",
+      "routes": [
+        "umisachi-yamasachi"
+      ],
+      "isShinkansen": false
+    },
+    {
+      "id": "naoetsu",
+      "name": "直江津",
+      "ja": "直江津",
+      "lng": 138.242035,
+      "lat": 37.17014,
+      "tier": "hub",
+      "routes": [
+        "shukura"
+      ],
+      "isShinkansen": false,
+      "boundaryNote": "越后心动铁道分界（直江津—新井）：越乃 Shu*Kura 经过此段，全国 JR Pass 与东日本·南北海道 Pass 需补私铁段车资（JR EAST PASS 已含）",
+      "boundaryPassIds": [
+        "all-japan",
+        "jr-east",
+        "jr-east-south-hokkaido"
+      ]
+    },
+    {
+      "id": "nara",
+      "name": "奈良",
+      "ja": "奈良",
+      "lng": 135.81885,
+      "lat": 34.680495,
+      "tier": "major",
+      "routes": [],
+      "isShinkansen": false
+    },
+    {
+      "id": "narita-airport",
+      "name": "成田机场",
+      "ja": "成田空港",
+      "lng": 140.386305,
+      "lat": 35.765725,
+      "tier": "hub",
+      "routes": [
+        "narita-express"
+      ],
+      "isShinkansen": false
+    },
+    {
+      "id": "new-chitose-airport",
+      "name": "新千岁机场",
+      "ja": "新千歳空港",
+      "lng": 141.68079,
+      "lat": 42.78754,
+      "tier": "hub",
+      "routes": [],
+      "isShinkansen": false
+    },
+    {
+      "id": "nihon-odori",
+      "name": "日本大通",
+      "ja": "日本大通り",
+      "lng": 139.642725,
+      "lat": 35.446795,
+      "tier": "local",
+      "routes": [
+        "minatomirai"
+      ],
+      "isShinkansen": false
+    },
+    {
+      "id": "nihongi",
+      "name": "二本木",
+      "ja": "二本木",
+      "lng": 138.232714,
+      "lat": 36.989746,
+      "tier": "major",
+      "routes": [
+        "setsugekka"
+      ],
+      "isShinkansen": false
+    },
+    {
+      "id": "niigata",
+      "name": "新潟",
+      "ja": "新潟",
+      "lng": 139.061745,
+      "lat": 37.912005,
+      "tier": "hub",
+      "routes": [
+        "joetsu-shinkansen",
+        "shukura"
+      ],
+      "isShinkansen": true
+    },
+    {
+      "id": "niihama",
+      "name": "新居滨",
+      "ja": "新居浜",
+      "lng": 133.29476,
+      "lat": 33.948045,
+      "tier": "major",
+      "routes": [
+        "ishizuchi"
+      ],
+      "isShinkansen": false
+    },
+    {
+      "id": "niimi",
+      "name": "新见",
+      "ja": "新見",
+      "lng": 133.456703,
+      "lat": 34.987197,
+      "tier": "major",
+      "routes": [
+        "yakumo"
+      ],
+      "isShinkansen": false
+    },
+    {
+      "id": "nijo",
+      "name": "二条",
+      "ja": "二条",
+      "lng": 135.741765,
+      "lat": 35.011165,
+      "tier": "hub",
+      "routes": [
+        "hashidate",
+        "maizuru"
+      ],
+      "isShinkansen": false
+    },
+    {
+      "id": "nikko",
+      "name": "日光",
+      "ja": "日光",
+      "lng": 139.622195,
+      "lat": 36.747395,
+      "tier": "major",
+      "routes": [
+        "shiki-shima"
+      ],
+      "isShinkansen": false
+    },
+    {
+      "id": "nishi-maizuru",
+      "name": "西舞鹤",
+      "ja": "西舞鶴",
+      "lng": 135.330562,
+      "lat": 35.441855,
+      "tier": "hub",
+      "routes": [
+        "maizuru",
+        "tango-railway"
+      ],
+      "isShinkansen": false
+    },
+    {
+      "id": "nobeoka",
+      "name": "延冈",
+      "ja": "延岡",
+      "lng": 131.672528,
+      "lat": 32.589962,
+      "tier": "hub",
+      "routes": [
+        "nichirin"
+      ],
+      "isShinkansen": false
+    },
+    {
+      "id": "nobeyama",
+      "name": "野边山",
+      "ja": "野辺山",
+      "lng": 138.47449,
+      "lat": 35.95532,
+      "tier": "major",
+      "routes": [
+        "high-rail-1375"
+      ],
+      "isShinkansen": false
+    },
+    {
+      "id": "noboribetsu",
+      "name": "登别",
+      "ja": "登別",
+      "lng": 141.18088,
+      "lat": 42.452065,
+      "tier": "hub",
+      "routes": [
+        "hokuto",
+        "shiki-shima"
+      ],
+      "isShinkansen": false
+    },
+    {
+      "id": "nyugawa",
+      "name": "壬生川",
+      "ja": "壬生川",
+      "lng": 133.08558,
+      "lat": 33.92965,
+      "tier": "major",
+      "routes": [
+        "ishizuchi"
+      ],
+      "isShinkansen": false
+    },
+    {
+      "id": "obi",
+      "name": "饫肥",
+      "ja": "飫肥",
+      "lng": 131.361655,
+      "lat": 31.62722,
+      "tier": "major",
+      "routes": [
+        "umisachi-yamasachi"
+      ],
+      "isShinkansen": false
+    },
+    {
+      "id": "obihiro",
+      "name": "带广",
+      "ja": "帯広",
+      "lng": 143.202105,
+      "lat": 42.91807,
+      "tier": "hub",
+      "routes": [
+        "ozora"
+      ],
+      "isShinkansen": false
+    },
+    {
+      "id": "oboke",
+      "name": "大步危",
+      "ja": "大歩危",
+      "lng": 133.767255,
+      "lat": 33.876525,
+      "tier": "hub",
+      "routes": [
+        "nanpu",
+        "sennen-monogatari"
+      ],
+      "isShinkansen": false
+    },
+    {
+      "id": "odaiba-kaihinkoen",
+      "name": "御台场海滨公园",
+      "ja": "お台場海浜公園",
+      "lng": 139.77853,
+      "lat": 35.629805,
+      "tier": "local",
+      "routes": [
+        "yurikamome"
+      ],
+      "isShinkansen": false
+    },
+    {
+      "id": "odawara",
+      "name": "小田原",
+      "ja": "小田原",
+      "lng": 139.154987,
+      "lat": 35.256258,
+      "tier": "hub",
+      "routes": [
+        "romancecar",
+        "tokaido-shinkansen"
+      ],
+      "isShinkansen": true
+    },
+    {
+      "id": "oe",
+      "name": "大江",
+      "ja": "大江",
+      "lng": 135.147505,
+      "lat": 35.388785,
+      "tier": "major",
+      "routes": [
+        "hashidate"
+      ],
+      "isShinkansen": false
+    },
+    {
+      "id": "ofuna",
+      "name": "大船",
+      "ja": "大船",
+      "lng": 139.53116,
+      "lat": 35.354143,
+      "tier": "major",
+      "routes": [
+        "narita-express"
+      ],
+      "isShinkansen": false
+    },
+    {
+      "id": "ohiradai",
+      "name": "大平台",
+      "ja": "大平台",
+      "lng": 139.07386,
+      "lat": 35.239065,
+      "tier": "local",
+      "routes": [
+        "hakone-tozan"
+      ],
+      "isShinkansen": false
+    },
+    {
+      "id": "oita",
+      "name": "大分",
+      "ja": "大分",
+      "lng": 131.606695,
+      "lat": 33.2326,
+      "tier": "hub",
+      "routes": [
+        "nichirin",
+        "seven-stars",
+        "sonic"
+      ],
+      "isShinkansen": false,
+      "boundaryNote": "北九州 Pass 南端边界 & 南九州 Pass 北端边界：音速号（博多—大分）与日轮号（大分—宫崎）在此衔接；全九州 Pass 可直通全段",
+      "boundaryPassIds": [
+        "jr-kyushu-all",
+        "jr-kyushu-north",
+        "jr-kyushu-south"
+      ]
+    },
+    {
+      "id": "oiwake",
+      "name": "追分",
+      "ja": "追分",
+      "lng": 141.8107,
+      "lat": 42.87328,
+      "tier": "major",
+      "routes": [
+        "ozora"
+      ],
+      "isShinkansen": false
+    },
+    {
+      "id": "okayama",
+      "name": "冈山",
+      "ja": "岡山",
+      "lng": 133.918197,
+      "lat": 34.666698,
+      "tier": "hub",
+      "routes": [
+        "nanpu",
+        "sanyo-shinkansen",
+        "sunrise-izumo",
+        "sunrise-seto",
+        "yakumo"
+      ],
+      "isShinkansen": true
+    },
+    {
+      "id": "oku-tsugaru-imabetsu",
+      "name": "奥津轻今别",
+      "ja": "奥津軽いまべつ",
+      "lng": 140.515612,
+      "lat": 41.144941,
+      "tier": "major",
+      "routes": [
+        "hokkaido-shinkansen"
+      ],
+      "isShinkansen": true
+    },
+    {
+      "id": "omagari",
+      "name": "大曲",
+      "ja": "大曲",
+      "lng": 140.47954,
+      "lat": 39.46586,
+      "tier": "major",
+      "routes": [
+        "akita-shinkansen"
+      ],
+      "isShinkansen": true
+    },
+    {
+      "id": "omi-imazu",
+      "name": "近江今津",
+      "ja": "近江今津",
+      "lng": 136.032302,
+      "lat": 35.398198,
+      "tier": "major",
+      "routes": [
+        "thunderbird"
+      ],
+      "isShinkansen": false
+    },
+    {
+      "id": "omiya",
+      "name": "大宫",
+      "ja": "大宮",
+      "lng": 139.623097,
+      "lat": 35.90617,
+      "tier": "hub",
+      "routes": [
+        "akita-shinkansen",
+        "hokuriku-shinkansen",
+        "joetsu-shinkansen",
+        "tohoku-shinkansen",
+        "yamagata-shinkansen"
+      ],
+      "isShinkansen": true
+    },
+    {
+      "id": "omoromachi",
+      "name": "歌町",
+      "ja": "おもろまち",
+      "lng": 127.69848,
+      "lat": 26.22266,
+      "tier": "local",
+      "routes": [
+        "yui-rail"
+      ],
+      "isShinkansen": false
+    },
+    {
+      "id": "onoyama-koen",
+      "name": "奥武山公园",
+      "ja": "奥武山公園",
+      "lng": 127.67524,
+      "lat": 26.200655,
+      "tier": "local",
+      "routes": [
+        "yui-rail"
+      ],
+      "isShinkansen": false
+    },
+    {
+      "id": "onuma-koen",
+      "name": "大沼公园",
+      "ja": "大沼公園",
+      "lng": 140.6698,
+      "lat": 41.98103,
+      "tier": "major",
+      "routes": [
+        "hokuto"
+      ],
+      "isShinkansen": false
+    },
+    {
+      "id": "oroku",
+      "name": "小禄",
+      "ja": "小禄",
+      "lng": 127.66703,
+      "lat": 26.19655,
+      "tier": "local",
+      "routes": [
+        "yui-rail"
+      ],
+      "isShinkansen": false
+    },
+    {
+      "id": "osaka",
+      "name": "大阪",
+      "ja": "大阪",
+      "lng": 135.496267,
+      "lat": 34.70238,
+      "tier": "hub",
+      "routes": [
+        "super-hakuto",
+        "thunderbird",
+        "twilight-mizukaze"
+      ],
+      "isShinkansen": false
+    },
+    {
+      "id": "osaka-namba",
+      "name": "大阪难波",
+      "ja": "大阪難波",
+      "lng": 135.49903,
+      "lat": 34.667057,
+      "tier": "hub",
+      "routes": [
+        "aoniyoshi",
+        "hinotori",
+        "shimakaze"
+      ],
+      "isShinkansen": false
+    },
+    {
+      "id": "osaka-uehommachi",
+      "name": "大阪上本町",
+      "ja": "大阪上本町",
+      "lng": 135.519329,
+      "lat": 34.666104,
+      "tier": "major",
+      "routes": [
+        "hinotori"
+      ],
+      "isShinkansen": false
+    },
+    {
+      "id": "otaru",
+      "name": "小樽",
+      "ja": "小樽",
+      "lng": 140.99368,
+      "lat": 43.19712,
+      "tier": "hub",
+      "routes": [],
+      "isShinkansen": false
+    },
+    {
+      "id": "otsuki",
+      "name": "大月",
+      "ja": "大月",
+      "lng": 138.942153,
+      "lat": 35.613083,
+      "tier": "hub",
+      "routes": [
+        "fuji-excursion"
+      ],
+      "isShinkansen": false,
+      "boundaryNote": "JR 中央线 / 富士急行线分界：乘富士回游前往河口湖时，全国 / 东日本 / 东日本·南北海道 Pass 需另付大月—河口湖段（东京广域券含此段）",
+      "boundaryPassIds": [
+        "all-japan",
+        "jr-east",
+        "jr-east-south-hokkaido",
+        "jr-tokyo-wide"
+      ]
+    },
+    {
+      "id": "owase",
+      "name": "尾鹫",
+      "ja": "尾鷲",
+      "lng": 136.190155,
+      "lat": 34.07433,
+      "tier": "major",
+      "routes": [
+        "nanki"
+      ],
+      "isShinkansen": false
+    },
+    {
+      "id": "rinku-town",
+      "name": "临空城",
+      "ja": "りんくうタウン",
+      "lng": 135.29945,
+      "lat": 34.410965,
+      "tier": "major",
+      "routes": [
+        "nankai-rapit"
+      ],
+      "isShinkansen": false
+    },
+    {
+      "id": "saga",
+      "name": "佐贺",
+      "ja": "佐賀",
+      "lng": 130.29737,
+      "lat": 33.264125,
+      "tier": "hub",
+      "routes": [
+        "midori"
+      ],
+      "isShinkansen": false
+    },
+    {
+      "id": "saiki",
+      "name": "佐伯",
+      "ja": "佐伯",
+      "lng": 131.901815,
+      "lat": 32.972645,
+      "tier": "major",
+      "routes": [
+        "nichirin"
+      ],
+      "isShinkansen": false
+    },
+    {
+      "id": "sakaide",
+      "name": "坂出",
+      "ja": "坂出",
+      "lng": 133.856785,
+      "lat": 34.31319,
+      "tier": "hub",
+      "routes": [
+        "ishizuchi",
+        "sunrise-seto"
+      ],
+      "isShinkansen": false
+    },
+    {
+      "id": "sakudaira",
+      "name": "佐久平",
+      "ja": "佐久平",
+      "lng": 138.46476,
+      "lat": 36.2782,
+      "tier": "hub",
+      "routes": [
+        "hokuriku-shinkansen"
+      ],
+      "isShinkansen": true,
+      "boundaryNote": "JR 东京广域周游券 / 东日本·南北海道 Pass 北陆新干线西端边界（不含长野）",
+      "boundaryPassIds": [
+        "jr-tokyo-wide",
+        "jr-east-south-hokkaido"
+      ]
+    },
+    {
+      "id": "sapporo",
+      "name": "札幌",
+      "ja": "札幌",
+      "lng": 141.349993,
+      "lat": 43.068373,
+      "tier": "hub",
+      "routes": [
+        "hokuto",
+        "ozora"
+      ],
+      "isShinkansen": false
+    },
+    {
+      "id": "sasebo",
+      "name": "佐世保",
+      "ja": "佐世保",
+      "lng": 129.726633,
+      "lat": 33.163723,
+      "tier": "hub",
+      "routes": [
+        "midori"
+      ],
+      "isShinkansen": false
+    },
+    {
+      "id": "seibu-chichibu",
+      "name": "西武秩父",
+      "ja": "西武秩父",
+      "lng": 139.082995,
+      "lat": 35.99001,
+      "tier": "major",
+      "routes": [
+        "seibu-laview"
+      ],
+      "isShinkansen": false
+    },
+    {
+      "id": "sendai",
+      "name": "仙台",
+      "ja": "仙台",
+      "lng": 140.882155,
+      "lat": 38.260973,
+      "tier": "hub",
+      "routes": [
+        "akita-shinkansen",
+        "tohoku-shinkansen"
+      ],
+      "isShinkansen": true
+    },
+    {
+      "id": "sendai-kyushu",
+      "name": "川内",
+      "ja": "川内",
+      "lng": 130.312405,
+      "lat": 31.813515,
+      "tier": "major",
+      "routes": [
+        "kyushu-shinkansen"
+      ],
+      "isShinkansen": true
+    },
+    {
+      "id": "senjojiki",
+      "name": "千叠敷",
+      "ja": "千畳敷",
+      "lng": 140.054685,
+      "lat": 40.76773,
+      "tier": "major",
+      "routes": [
+        "resort-shirakami"
+      ],
+      "isShinkansen": false
+    },
+    {
+      "id": "shibaura-futo",
+      "name": "芝浦埠头",
+      "ja": "芝浦ふ頭",
+      "lng": 139.75787,
+      "lat": 35.64222,
+      "tier": "local",
+      "routes": [
+        "yurikamome"
+      ],
+      "isShinkansen": false
+    },
+    {
+      "id": "shibecha",
+      "name": "标茶",
+      "ja": "標茶",
+      "lng": 144.60844,
+      "lat": 43.298425,
+      "tier": "major",
+      "routes": [
+        "sl-fuyu-shitsugen"
+      ],
+      "isShinkansen": false
+    },
+    {
+      "id": "shibuya",
+      "name": "涩谷",
+      "ja": "渋谷",
+      "lng": 139.701724,
+      "lat": 35.658082,
+      "tier": "major",
+      "routes": [
+        "narita-express",
+        "yamanote"
+      ],
+      "isShinkansen": false
+    },
+    {
+      "id": "shichirigahama",
+      "name": "七里之滨",
+      "ja": "七里ヶ浜",
+      "lng": 139.510044,
+      "lat": 35.306292,
+      "tier": "local",
+      "routes": [
+        "enoden"
+      ],
+      "isShinkansen": false
+    },
+    {
+      "id": "shijo-mae",
+      "name": "市场前",
+      "ja": "市場前",
+      "lng": 139.78565,
+      "lat": 35.64569,
+      "tier": "local",
+      "routes": [
+        "yurikamome"
+      ],
+      "isShinkansen": false
+    },
+    {
+      "id": "shimbashi",
+      "name": "新桥",
+      "ja": "新橋",
+      "lng": 139.75889,
+      "lat": 35.666535,
+      "tier": "local",
+      "routes": [
+        "yamanote",
+        "yurikamome"
+      ],
+      "isShinkansen": false
+    },
+    {
+      "id": "shimo-imaichi",
+      "name": "下今市",
+      "ja": "下今市",
+      "lng": 139.69277,
+      "lat": 36.7256,
+      "tier": "major",
+      "routes": [
+        "spacia-x"
+      ],
+      "isShinkansen": false
+    },
+    {
+      "id": "shimonada",
+      "name": "下滩",
+      "ja": "下灘",
+      "lng": 132.58914,
+      "lat": 33.65509,
+      "tier": "major",
+      "routes": [
+        "iyonada-monogatari"
+      ],
+      "isShinkansen": false
+    },
+    {
+      "id": "shimonoseki",
+      "name": "下关",
+      "ja": "下関",
+      "lng": 130.921607,
+      "lat": 33.94915,
+      "tier": "major",
+      "routes": [
+        "twilight-mizukaze"
+      ],
+      "isShinkansen": false
+    },
+    {
+      "id": "shimukappu",
+      "name": "占冠",
+      "ja": "占冠",
+      "lng": 142.40005,
+      "lat": 42.99298,
+      "tier": "major",
+      "routes": [
+        "ozora"
+      ],
+      "isShinkansen": false
+    },
+    {
+      "id": "shin-aomori",
+      "name": "新青森",
+      "ja": "新青森",
+      "lng": 140.69348,
+      "lat": 40.827799,
+      "tier": "hub",
+      "routes": [
+        "hokkaido-shinkansen",
+        "tohoku-shinkansen"
+      ],
+      "isShinkansen": true,
+      "aliases": [
+        "青森新干线",
+        "Shin-Aomori"
+      ],
+      "boundaryNote": "JR 东日本 / JR 北海道分界站：JR 东日本 Pass 不含以北北海道新干线；JR 北海道 Pass 亦不可乘北海道新干线",
+      "boundaryPassIds": [
+        "jr-east",
+        "jr-east-south-hokkaido",
+        "jr-hokkaido"
+      ]
+    },
+    {
+      "id": "shin-hakodate-hokuto",
+      "name": "新函馆北斗",
+      "ja": "新函館北斗",
+      "lng": 140.648775,
+      "lat": 41.904728,
+      "tier": "hub",
+      "routes": [
+        "hokkaido-shinkansen",
+        "hokuto"
+      ],
+      "isShinkansen": true,
+      "aliases": [
+        "函馆新干线",
+        "Shin-Hakodate-Hokuto"
+      ]
+    },
+    {
+      "id": "shin-imamiya",
+      "name": "新今宫",
+      "ja": "新今宮",
+      "lng": 135.50039,
+      "lat": 34.650647,
+      "tier": "major",
+      "routes": [
+        "nankai-rapit"
+      ],
+      "isShinkansen": false
+    },
+    {
+      "id": "shin-kobe",
+      "name": "新神户",
+      "ja": "新神戸",
+      "lng": 135.197035,
+      "lat": 34.70732,
+      "tier": "hub",
+      "routes": [
+        "sanyo-shinkansen"
+      ],
+      "isShinkansen": true
+    },
+    {
+      "id": "shin-omura",
+      "name": "新大村",
+      "ja": "新大村",
+      "lng": 129.957134,
+      "lat": 32.933029,
+      "tier": "major",
+      "routes": [
+        "nishi-kyushu-shinkansen"
+      ],
+      "isShinkansen": true
+    },
+    {
+      "id": "shin-osaka",
+      "name": "新大阪",
+      "ja": "新大阪",
+      "lng": 135.500907,
+      "lat": 34.733768,
+      "tier": "hub",
+      "routes": [
+        "haruka-express",
+        "kuroshio",
+        "sanyo-shinkansen",
+        "super-hakuto",
+        "thunderbird",
+        "tokaido-shinkansen"
+      ],
+      "isShinkansen": true,
+      "aliases": [
+        "大阪新干线",
+        "Shin-Osaka"
+      ],
+      "boundaryNote": "东海道新干线（JR 东海）与山阳新干线（JR 西日本）分界：各 JR 西日本区域 Pass 新干线可由此向西搭乘希望号/瑞穗号",
+      "boundaryPassIds": [
+        "kansai-wide",
+        "kansai-hiroshima",
+        "kansai-hokuriku",
+        "sanyo-sanin",
+        "jr-west-all",
+        "setouchi"
+      ]
+    },
+    {
+      "id": "shin-sapporo",
+      "name": "新札幌",
+      "ja": "新札幌",
+      "lng": 141.472515,
+      "lat": 43.038685,
+      "tier": "major",
+      "routes": [
+        "ozora"
+      ],
+      "isShinkansen": false
+    },
+    {
+      "id": "shin-takashima",
+      "name": "新高岛",
+      "ja": "新高島",
+      "lng": 139.626485,
+      "lat": 35.461955,
+      "tier": "local",
+      "routes": [
+        "minatomirai"
+      ],
+      "isShinkansen": false
+    },
+    {
+      "id": "shin-tosu",
+      "name": "新鸟栖",
+      "ja": "新鳥栖",
+      "lng": 130.490926,
+      "lat": 33.369691,
+      "tier": "major",
+      "routes": [
+        "midori"
+      ],
+      "isShinkansen": false
+    },
+    {
+      "id": "shin-toyosu",
+      "name": "新丰洲",
+      "ja": "新豊洲",
+      "lng": 139.790115,
+      "lat": 35.64871,
+      "tier": "local",
+      "routes": [
+        "yurikamome"
+      ],
+      "isShinkansen": false
+    },
+    {
+      "id": "shin-yamaguchi",
+      "name": "新山口",
+      "ja": "新山口",
+      "lng": 131.396892,
+      "lat": 34.093526,
+      "tier": "hub",
+      "routes": [
+        "sanyo-shinkansen",
+        "sl-yamaguchi"
+      ],
+      "isShinkansen": true
+    },
+    {
+      "id": "shin-yokohama",
+      "name": "新横滨",
+      "ja": "新横浜",
+      "lng": 139.617195,
+      "lat": 35.506982,
+      "tier": "hub",
+      "routes": [
+        "tokaido-shinkansen"
+      ],
+      "isShinkansen": true
+    },
+    {
+      "id": "shin-yubari",
+      "name": "新夕张",
+      "ja": "新夕張",
+      "lng": 142.035975,
+      "lat": 42.936375,
+      "tier": "major",
+      "routes": [
+        "ozora"
+      ],
+      "isShinkansen": false
+    },
+    {
+      "id": "shinagawa",
+      "name": "品川",
+      "ja": "品川",
+      "lng": 139.739441,
+      "lat": 35.628962,
+      "tier": "hub",
+      "routes": [
+        "narita-express",
+        "saphir-odoriko",
+        "tokaido-shinkansen",
+        "yamanote"
+      ],
+      "isShinkansen": true
+    },
+    {
+      "id": "shingu",
+      "name": "新宫",
+      "ja": "新宮",
+      "lng": 135.994445,
+      "lat": 33.72433,
+      "tier": "hub",
+      "routes": [
+        "kuroshio",
+        "nanki"
+      ],
+      "isShinkansen": false
+    },
+    {
+      "id": "shinjo",
+      "name": "新庄",
+      "ja": "新庄",
+      "lng": 140.306105,
+      "lat": 38.762515,
+      "tier": "major",
+      "routes": [
+        "yamagata-shinkansen"
+      ],
+      "isShinkansen": true
+    },
+    {
+      "id": "shinjuku",
+      "name": "新宿",
+      "ja": "新宿",
+      "lng": 139.700233,
+      "lat": 35.690562,
+      "tier": "hub",
+      "routes": [
+        "azusa",
+        "fuji-excursion",
+        "narita-express",
+        "romancecar",
+        "yamanote"
+      ],
+      "isShinkansen": false
+    },
+    {
+      "id": "shintoku",
+      "name": "新得",
+      "ja": "新得",
+      "lng": 142.832655,
+      "lat": 43.08183,
+      "tier": "major",
+      "routes": [
+        "ozora"
+      ],
+      "isShinkansen": false
+    },
+    {
+      "id": "shiodome",
+      "name": "汐留",
+      "ja": "汐留",
+      "lng": 139.760075,
+      "lat": 35.662985,
+      "tier": "local",
+      "routes": [
+        "yurikamome"
+      ],
+      "isShinkansen": false
+    },
+    {
+      "id": "shirahama",
+      "name": "白滨",
+      "ja": "白浜",
+      "lng": 135.387442,
+      "lat": 33.676201,
+      "tier": "hub",
+      "routes": [
+        "kuroshio"
+      ],
+      "isShinkansen": false
+    },
+    {
+      "id": "shiritsu-byoin-mae",
+      "name": "市立病院前",
+      "ja": "市立病院前",
+      "lng": 127.71027,
+      "lat": 26.227335,
+      "tier": "local",
+      "routes": [
+        "yui-rail"
+      ],
+      "isShinkansen": false
+    },
+    {
+      "id": "shizuoka",
+      "name": "静冈",
+      "ja": "静岡",
+      "lng": 138.389372,
+      "lat": 34.97176,
+      "tier": "hub",
+      "routes": [
+        "sunrise-izumo",
+        "sunrise-seto",
+        "tokaido-shinkansen"
+      ],
+      "isShinkansen": true
+    },
+    {
+      "id": "shonan-kaigan-koen",
+      "name": "湘南海岸公园",
+      "ja": "湘南海岸公園",
+      "lng": 139.48332,
+      "lat": 35.3152,
+      "tier": "local",
+      "routes": [
+        "enoden"
+      ],
+      "isShinkansen": false
+    },
+    {
+      "id": "shuri",
+      "name": "首里",
+      "ja": "首里",
+      "lng": 127.725558,
+      "lat": 26.219175,
+      "tier": "local",
+      "routes": [
+        "yui-rail"
+      ],
+      "isShinkansen": false
+    },
+    {
+      "id": "sonobe",
+      "name": "园部",
+      "ja": "園部",
+      "lng": 135.483455,
+      "lat": 35.10217,
+      "tier": "hub",
+      "routes": [
+        "hashidate",
+        "maizuru"
+      ],
+      "isShinkansen": false
+    },
+    {
+      "id": "tabata",
+      "name": "田端",
+      "ja": "田端",
+      "lng": 139.761575,
+      "lat": 35.737475,
+      "tier": "local",
+      "routes": [
+        "yamanote"
+      ],
+      "isShinkansen": false
+    },
+    {
+      "id": "tadotsu",
+      "name": "多度津",
+      "ja": "多度津",
+      "lng": 133.75729,
+      "lat": 34.271245,
+      "tier": "hub",
+      "routes": [
+        "ishizuchi",
+        "nanpu",
+        "sennen-monogatari"
+      ],
+      "isShinkansen": false
+    },
+    {
+      "id": "takamatsu",
+      "name": "高松",
+      "ja": "高松",
+      "lng": 134.045335,
+      "lat": 34.35056,
+      "tier": "hub",
+      "routes": [
+        "ishizuchi",
+        "sunrise-seto"
+      ],
+      "isShinkansen": false
+    },
+    {
+      "id": "takanabe",
+      "name": "高锅",
+      "ja": "高鍋",
+      "lng": 131.533935,
+      "lat": 32.122655,
+      "tier": "major",
+      "routes": [
+        "nichirin"
+      ],
+      "isShinkansen": false
+    },
+    {
+      "id": "takasaki",
+      "name": "高崎",
+      "ja": "高崎",
+      "lng": 139.013024,
+      "lat": 36.322644,
+      "tier": "hub",
+      "routes": [
+        "hokuriku-shinkansen",
+        "joetsu-shinkansen"
+      ],
+      "isShinkansen": true
+    },
+    {
+      "id": "takayama",
+      "name": "高山",
+      "ja": "高山",
+      "lng": 137.2514,
+      "lat": 36.14069,
+      "tier": "hub",
+      "routes": [
+        "hida"
+      ],
+      "isShinkansen": false
+    },
+    {
+      "id": "takeo-onsen",
+      "name": "武雄温泉",
+      "ja": "武雄温泉",
+      "lng": 130.023277,
+      "lat": 33.196451,
+      "tier": "hub",
+      "routes": [
+        "midori",
+        "nishi-kyushu-shinkansen"
+      ],
+      "isShinkansen": true
+    },
+    {
+      "id": "takeshiba",
+      "name": "竹芝",
+      "ja": "竹芝",
+      "lng": 139.762015,
+      "lat": 35.654065,
+      "tier": "local",
+      "routes": [
+        "yurikamome"
+      ],
+      "isShinkansen": false
+    },
+    {
+      "id": "tamatsukuri-onsen",
+      "name": "玉造温泉",
+      "ja": "玉造温泉",
+      "lng": 133.012185,
+      "lat": 35.430715,
+      "tier": "major",
+      "routes": [
+        "yakumo"
+      ],
+      "isShinkansen": false
+    },
+    {
+      "id": "tanesashi-kaigan",
+      "name": "种差海岸",
+      "ja": "種差海岸",
+      "lng": 141.60734,
+      "lat": 40.50692,
+      "tier": "major",
+      "routes": [
+        "tohoku-emotion"
+      ],
+      "isShinkansen": false
+    },
+    {
+      "id": "tango-yura",
+      "name": "丹后由良",
+      "ja": "丹後由良",
+      "lng": 135.27948,
+      "lat": 35.515803,
+      "tier": "major",
+      "routes": [
+        "tango-railway"
+      ],
+      "isShinkansen": false
+    },
+    {
+      "id": "tateno",
+      "name": "立野",
+      "ja": "立野",
+      "lng": 130.96514,
+      "lat": 32.87763,
+      "tier": "major",
+      "routes": [
+        "aso-boy"
+      ],
+      "isShinkansen": false
+    },
+    {
+      "id": "tedako-uranishi",
+      "name": "日子浦西",
+      "ja": "てだこ浦西",
+      "lng": 127.74192,
+      "lat": 26.241737,
+      "tier": "local",
+      "routes": [
+        "yui-rail"
+      ],
+      "isShinkansen": false
+    },
+    {
+      "id": "telecom-center",
+      "name": "电信中心",
+      "ja": "テレコムセンター",
+      "lng": 139.779665,
+      "lat": 35.617725,
+      "tier": "local",
+      "routes": [
+        "yurikamome"
+      ],
+      "isShinkansen": false
+    },
+    {
+      "id": "tengachaya",
+      "name": "天下茶屋",
+      "ja": "天下茶屋",
+      "lng": 135.49666,
+      "lat": 34.637125,
+      "tier": "major",
+      "routes": [
+        "nankai-rapit"
+      ],
+      "isShinkansen": false
+    },
+    {
+      "id": "tennoji",
+      "name": "天王寺",
+      "ja": "天王寺",
+      "lng": 135.51546,
+      "lat": 34.647032,
+      "tier": "hub",
+      "routes": [
+        "haruka-express",
+        "kuroshio"
+      ],
+      "isShinkansen": false
+    },
+    {
+      "id": "toba",
+      "name": "鸟羽",
+      "ja": "鳥羽",
+      "lng": 136.841725,
+      "lat": 34.48725,
+      "tier": "major",
+      "routes": [
+        "shimakaze"
+      ],
+      "isShinkansen": false
+    },
+    {
+      "id": "tobu-nikko",
+      "name": "东武日光",
+      "ja": "東武日光",
+      "lng": 139.61993,
+      "lat": 36.748088,
+      "tier": "major",
+      "routes": [
+        "spacia-x"
+      ],
+      "isShinkansen": false
+    },
+    {
+      "id": "tokamachi",
+      "name": "十日町",
+      "ja": "十日町",
+      "lng": 138.75646,
+      "lat": 37.1348,
+      "tier": "major",
+      "routes": [
+        "shukura"
+      ],
+      "isShinkansen": false
+    },
+    {
+      "id": "tokorozawa",
+      "name": "所泽",
+      "ja": "所沢",
+      "lng": 139.473445,
+      "lat": 35.786685,
+      "tier": "major",
+      "routes": [
+        "seibu-laview"
+      ],
+      "isShinkansen": false
+    },
+    {
+      "id": "tokyo",
+      "name": "东京",
+      "ja": "東京",
+      "lng": 139.767394,
+      "lat": 35.681167,
+      "tier": "hub",
+      "routes": [
+        "akita-shinkansen",
+        "hokuriku-shinkansen",
+        "joetsu-shinkansen",
+        "narita-express",
+        "saphir-odoriko",
+        "sunrise-izumo",
+        "sunrise-seto",
+        "tohoku-shinkansen",
+        "tokaido-shinkansen",
+        "yamagata-shinkansen",
+        "yamanote"
+      ],
+      "isShinkansen": true
+    },
+    {
+      "id": "tokyo-big-sight",
+      "name": "东京国际展览中心",
+      "ja": "東京ビッグサイト",
+      "lng": 139.7913,
+      "lat": 35.63021,
+      "tier": "local",
+      "routes": [
+        "yurikamome"
+      ],
+      "isShinkansen": false
+    },
+    {
+      "id": "tokyo-intl-cruise-terminal",
+      "name": "东京国际邮轮码头",
+      "ja": "東京国際クルーズターミナル",
+      "lng": 139.773103,
+      "lat": 35.621357,
+      "tier": "local",
+      "routes": [
+        "yurikamome"
+      ],
+      "isShinkansen": false
+    },
+    {
+      "id": "tokyo-skytree",
+      "name": "东京晴空塔",
+      "ja": "とうきょうスカイツリー",
+      "lng": 139.809395,
+      "lat": 35.710465,
+      "tier": "major",
+      "routes": [
+        "spacia-x"
+      ],
+      "isShinkansen": false
+    },
+    {
+      "id": "tomakomai",
+      "name": "苫小牧",
+      "ja": "苫小牧",
+      "lng": 141.596137,
+      "lat": 42.639407,
+      "tier": "major",
+      "routes": [
+        "hokuto"
+      ],
+      "isShinkansen": false
+    },
+    {
+      "id": "tomamu",
+      "name": "苫鹉",
+      "ja": "トマム",
+      "lng": 142.611155,
+      "lat": 43.05604,
+      "tier": "major",
+      "routes": [
+        "ozora"
+      ],
+      "isShinkansen": false
+    },
+    {
+      "id": "tonosawa",
+      "name": "塔之泽",
+      "ja": "塔ノ沢",
+      "lng": 139.094025,
+      "lat": 35.23446,
+      "tier": "local",
+      "routes": [
+        "hakone-tozan"
+      ],
+      "isShinkansen": false
+    },
+    {
+      "id": "toro",
+      "name": "塘路",
+      "ja": "塘路",
+      "lng": 144.496785,
+      "lat": 43.151725,
+      "tier": "major",
+      "routes": [
+        "sl-fuyu-shitsugen"
+      ],
+      "isShinkansen": false
+    },
+    {
+      "id": "torokko-arashiyama",
+      "name": "小火车岚山",
+      "ja": "トロッコ嵐山",
+      "lng": 135.67092,
+      "lat": 35.017015,
+      "tier": "local",
+      "routes": [
+        "sagano-romantic"
+      ],
+      "isShinkansen": false
+    },
+    {
+      "id": "torokko-hozukyo",
+      "name": "小火车保津峡",
+      "ja": "トロッコ保津峡",
+      "lng": 135.646235,
+      "lat": 35.026065,
+      "tier": "local",
+      "routes": [
+        "sagano-romantic"
+      ],
+      "isShinkansen": false
+    },
+    {
+      "id": "torokko-kameoka",
+      "name": "小火车龟冈",
+      "ja": "トロッコ亀岡",
+      "lng": 135.606645,
+      "lat": 35.01305,
+      "tier": "local",
+      "routes": [
+        "sagano-romantic"
+      ],
+      "isShinkansen": false
+    },
+    {
+      "id": "torokko-saga",
+      "name": "小火车嵯峨",
+      "ja": "トロッコ嵯峨",
+      "lng": 135.680445,
+      "lat": 35.018605,
+      "tier": "local",
+      "routes": [
+        "sagano-romantic"
+      ],
+      "isShinkansen": false
+    },
+    {
+      "id": "tosu",
+      "name": "鸟栖",
+      "ja": "鳥栖",
+      "lng": 130.519843,
+      "lat": 33.374217,
+      "tier": "hub",
+      "routes": [
+        "midori",
+        "yufuin-no-mori"
+      ],
+      "isShinkansen": false
+    },
+    {
+      "id": "tottori",
+      "name": "鸟取",
+      "ja": "鳥取",
+      "lng": 134.226085,
+      "lat": 35.49422,
+      "tier": "hub",
+      "routes": [
+        "super-hakuto"
+      ],
+      "isShinkansen": false
+    },
+    {
+      "id": "toya",
+      "name": "洞爷",
+      "ja": "洞爺",
+      "lng": 140.763452,
+      "lat": 42.55105,
+      "tier": "major",
+      "routes": [
+        "hokuto"
+      ],
+      "isShinkansen": false
+    },
+    {
+      "id": "toyama",
+      "name": "富山",
+      "ja": "富山",
+      "lng": 137.213258,
+      "lat": 36.701565,
+      "tier": "hub",
+      "routes": [
+        "hida",
+        "hokuriku-shinkansen"
+      ],
+      "isShinkansen": true,
+      "boundaryNote": "高山·北陆地区 Pass 北陆新干线东端边界（仅限敦贺—富山，不含富山以东至上越妙高）",
+      "boundaryPassIds": [
+        "takayama-hokuriku",
+        "kansai-hokuriku",
+        "jr-west-all"
+      ]
+    },
+    {
+      "id": "toyooka",
+      "name": "丰冈",
+      "ja": "豊岡",
+      "lng": 134.813325,
+      "lat": 35.544935,
+      "tier": "major",
+      "routes": [
+        "tango-railway"
+      ],
+      "isShinkansen": false
+    },
+    {
+      "id": "toyosu",
+      "name": "丰洲",
+      "ja": "豊洲",
+      "lng": 139.795435,
+      "lat": 35.653705,
+      "tier": "local",
+      "routes": [
+        "yurikamome"
+      ],
+      "isShinkansen": false
+    },
+    {
+      "id": "tsu",
+      "name": "津",
+      "ja": "津",
+      "lng": 136.510723,
+      "lat": 34.734373,
+      "tier": "hub",
+      "routes": [
+        "hinotori",
+        "nanki"
+      ],
+      "isShinkansen": false,
+      "boundaryNote": "伊势铁道南端分界（河原田—津）：南纪号及近铁交汇站，全国 JR Pass 经伊势铁道段需补私铁车资",
+      "boundaryPassIds": [
+        "all-japan",
+        "ise-kumano-wakayama"
+      ]
+    },
+    {
+      "id": "tsubogawa",
+      "name": "壶川",
+      "ja": "壺川",
+      "lng": 127.67838,
+      "lat": 26.205785,
+      "tier": "local",
+      "routes": [
+        "yui-rail"
+      ],
+      "isShinkansen": false
+    },
+    {
+      "id": "tsuru-bunkadaigakumae",
+      "name": "都留文科大学前",
+      "ja": "都留文科大学前",
+      "lng": 138.89663,
+      "lat": 35.542585,
+      "tier": "major",
+      "routes": [
+        "fuji-excursion"
+      ],
+      "isShinkansen": false
+    },
+    {
+      "id": "tsuruga",
+      "name": "敦贺",
+      "ja": "敦賀",
+      "lng": 136.077164,
+      "lat": 35.644829,
+      "tier": "hub",
+      "routes": [
+        "hokuriku-shinkansen",
+        "thunderbird"
+      ],
+      "isShinkansen": true,
+      "boundaryNote": "北陆新干线与雷鸟号核心换乘站：关西广域 / 关西&北陆 / 山阳&山阴 / 北陆拱形 / 高山·北陆 Pass 关键衔接点",
+      "boundaryPassIds": [
+        "kansai-wide",
+        "kansai-hokuriku",
+        "sanyo-sanin",
+        "jr-west-all",
+        "hokuriku-arch",
+        "takayama-hokuriku"
+      ]
+    },
+    {
+      "id": "tsuruhashi",
+      "name": "鹤桥",
+      "ja": "鶴橋",
+      "lng": 135.530835,
+      "lat": 34.665198,
+      "tier": "major",
+      "routes": [
+        "hinotori"
+      ],
+      "isShinkansen": false
+    },
+    {
+      "id": "tsuwano",
+      "name": "津和野",
+      "ja": "津和野",
+      "lng": 131.77376,
+      "lat": 34.47254,
+      "tier": "major",
+      "routes": [
+        "sl-yamaguchi"
+      ],
+      "isShinkansen": false
+    },
+    {
+      "id": "ueno",
+      "name": "上野",
+      "ja": "上野",
+      "lng": 139.776878,
+      "lat": 35.712927,
+      "tier": "hub",
+      "routes": [
+        "akita-shinkansen",
+        "hokuriku-shinkansen",
+        "joetsu-shinkansen",
+        "shiki-shima",
+        "tohoku-shinkansen",
+        "yamagata-shinkansen",
+        "yamanote"
+      ],
+      "isShinkansen": true
+    },
+    {
+      "id": "ujiyamada",
+      "name": "宇治山田",
+      "ja": "宇治山田",
+      "lng": 136.714022,
+      "lat": 34.48831,
+      "tier": "major",
+      "routes": [
+        "shimakaze"
+      ],
+      "isShinkansen": false
+    },
+    {
+      "id": "urasoe-maeda",
+      "name": "浦添前田",
+      "ja": "浦添前田",
+      "lng": 127.732286,
+      "lat": 26.243837,
+      "tier": "local",
+      "routes": [
+        "yui-rail"
+      ],
+      "isShinkansen": false
+    },
+    {
+      "id": "ureshino-onsen",
+      "name": "嬉野温泉",
+      "ja": "嬉野温泉",
+      "lng": 129.998953,
+      "lat": 33.106605,
+      "tier": "major",
+      "routes": [
+        "nishi-kyushu-shinkansen"
+      ],
+      "isShinkansen": true
+    },
+    {
+      "id": "usuki",
+      "name": "臼杵",
+      "ja": "臼杵",
+      "lng": 131.807645,
+      "lat": 33.118565,
+      "tier": "major",
+      "routes": [
+        "nichirin"
+      ],
+      "isShinkansen": false
+    },
+    {
+      "id": "utazu",
+      "name": "宇多津",
+      "ja": "宇多津",
+      "lng": 133.81375,
+      "lat": 34.30632,
+      "tier": "major",
+      "routes": [
+        "nanpu"
+      ],
+      "isShinkansen": false
+    },
+    {
+      "id": "uto",
+      "name": "宇土",
+      "ja": "宇土",
+      "lng": 130.669071,
+      "lat": 32.694349,
+      "tier": "major",
+      "routes": [
+        "a-train"
+      ],
+      "isShinkansen": false
+    },
+    {
+      "id": "wadazuka",
+      "name": "和田冢",
+      "ja": "和田塚",
+      "lng": 139.54537,
+      "lat": 35.313742,
+      "tier": "local",
+      "routes": [
+        "enoden"
+      ],
+      "isShinkansen": false
+    },
+    {
+      "id": "wakayama",
+      "name": "和歌山",
+      "ja": "和歌山",
+      "lng": 135.191395,
+      "lat": 34.23248,
+      "tier": "hub",
+      "routes": [
+        "kuroshio"
+      ],
+      "isShinkansen": false,
+      "boundaryNote": "关西&广岛 / 山阳&山阴 Pass 纪伊半岛边界（止于和歌山市区，不含白滨 / 新宫）",
+      "boundaryPassIds": [
+        "kansai-hiroshima",
+        "sanyo-sanin",
+        "kansai-wide",
+        "kansai-hokuriku",
+        "jr-west-all",
+        "ise-kumano-wakayama"
+      ]
+    },
+    {
+      "id": "wakura-onsen",
+      "name": "和仓温泉",
+      "ja": "和倉温泉",
+      "lng": 136.925833,
+      "lat": 37.0747,
+      "tier": "major",
+      "routes": [
+        "hanayome-noren"
+      ],
+      "isShinkansen": false
+    },
+    {
+      "id": "yamagata",
+      "name": "山形",
+      "ja": "山形",
+      "lng": 140.327472,
+      "lat": 38.24845,
+      "tier": "hub",
+      "routes": [
+        "yamagata-shinkansen"
+      ],
+      "isShinkansen": true
+    },
+    {
+      "id": "yamaguchi",
+      "name": "山口",
+      "ja": "山口",
+      "lng": 131.48106,
+      "lat": 34.1728,
+      "tier": "major",
+      "routes": [
+        "sl-yamaguchi"
+      ],
+      "isShinkansen": false
+    },
+    {
+      "id": "yamato-yagi",
+      "name": "大和八木",
+      "ja": "大和八木",
+      "lng": 135.791918,
+      "lat": 34.513182,
+      "tier": "hub",
+      "routes": [
+        "hinotori",
+        "shimakaze"
+      ],
+      "isShinkansen": false
+    },
+    {
+      "id": "yanagikoji",
+      "name": "柳小路",
+      "ja": "柳小路",
+      "lng": 139.485225,
+      "lat": 35.32729,
+      "tier": "local",
+      "routes": [
+        "enoden"
+      ],
+      "isShinkansen": false
+    },
+    {
+      "id": "yasugi",
+      "name": "安来",
+      "ja": "安来",
+      "lng": 133.259235,
+      "lat": 35.428015,
+      "tier": "major",
+      "routes": [
+        "yakumo"
+      ],
+      "isShinkansen": false
+    },
+    {
+      "id": "yawatahama",
+      "name": "八幡滨",
+      "ja": "八幡浜",
+      "lng": 132.43618,
+      "lat": 33.45803,
+      "tier": "major",
+      "routes": [
+        "iyonada-monogatari"
+      ],
+      "isShinkansen": false
+    },
+    {
+      "id": "yokkaichi",
+      "name": "四日市",
+      "ja": "四日市",
+      "lng": 136.629877,
+      "lat": 34.962103,
+      "tier": "major",
+      "routes": [
+        "nanki"
+      ],
+      "isShinkansen": false
+    },
+    {
+      "id": "yokohama",
+      "name": "横滨",
+      "ja": "横浜",
+      "lng": 139.622325,
+      "lat": 35.465991,
+      "tier": "hub",
+      "routes": [
+        "minatomirai",
+        "narita-express",
+        "saphir-odoriko",
+        "sunrise-izumo",
+        "sunrise-seto"
+      ],
+      "isShinkansen": false
+    },
+    {
+      "id": "yonago",
+      "name": "米子",
+      "ja": "米子",
+      "lng": 133.33668,
+      "lat": 35.423335,
+      "tier": "hub",
+      "routes": [
+        "yakumo"
+      ],
+      "isShinkansen": false
+    },
+    {
+      "id": "yonezawa",
+      "name": "米泽",
+      "ja": "米沢",
+      "lng": 140.128285,
+      "lat": 37.909415,
+      "tier": "major",
+      "routes": [
+        "yamagata-shinkansen"
+      ],
+      "isShinkansen": true
+    },
+    {
+      "id": "yuda-onsen",
+      "name": "汤田温泉",
+      "ja": "湯田温泉",
+      "lng": 131.460615,
+      "lat": 34.159865,
+      "tier": "major",
+      "routes": [
+        "sl-yamaguchi"
+      ],
+      "isShinkansen": false
+    },
+    {
+      "id": "yufuin",
+      "name": "由布院",
+      "ja": "由布院",
+      "lng": 131.354916,
+      "lat": 33.262452,
+      "tier": "hub",
+      "routes": [
+        "seven-stars",
+        "yufuin-no-mori"
+      ],
+      "isShinkansen": false
+    },
+    {
+      "id": "yuigahama",
+      "name": "由比之滨",
+      "ja": "由比ヶ浜",
+      "lng": 139.541575,
+      "lat": 35.31288,
+      "tier": "local",
+      "routes": [
+        "enoden"
+      ],
+      "isShinkansen": false
+    },
+    {
+      "id": "yurakucho",
+      "name": "有乐町",
+      "ja": "有楽町",
+      "lng": 139.76326,
+      "lat": 35.67504,
+      "tier": "local",
+      "routes": [
+        "yamanote"
+      ],
+      "isShinkansen": false
+    }
+  ]
+}
