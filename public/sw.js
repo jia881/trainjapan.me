@@ -1,6 +1,7 @@
-const CACHE_NAME = 'japan-rail-v6';
+const CACHE_NAME = 'japan-rail-v7';
 const PRECACHE_URLS = [
   '/',
+  '/climate-zones.json',
   '/routes.low.json',
   '/manifest.webmanifest',
   '/icon.svg',
@@ -27,29 +28,48 @@ self.addEventListener('activate', (event) => {
   );
 });
 
-function shouldHandle(request) {
-  if (request.method !== 'GET') return false;
-  const url = new URL(request.url);
-  if (url.origin !== self.location.origin) return false;
-  if (url.pathname.startsWith('/_next/webpack-hmr')) return false;
-  if (
-    url.pathname === '/routes.low.json' ||
-    url.pathname === '/routes.json' ||
-    url.pathname === '/manifest.webmanifest' ||
-    url.pathname === '/icon.svg' ||
-    url.pathname.startsWith('/photo/') ||
-    url.pathname.startsWith('/_next/static/')
-  ) {
-    return true;
-  }
-  return false;
+function isImmutableBundle(pathname) {
+  return pathname.startsWith('/_next/static/');
+}
+
+function isSwrAsset(pathname) {
+  return (
+    pathname === '/climate-zones.json' ||
+    pathname === '/routes.low.json' ||
+    pathname === '/routes.json' ||
+    pathname === '/manifest.webmanifest' ||
+    pathname === '/icon.svg' ||
+    pathname.startsWith('/photo/') ||
+    pathname.startsWith('/images/attractions/')
+  );
 }
 
 self.addEventListener('fetch', (event) => {
   const { request } = event;
-  if (!shouldHandle(request)) return;
+  if (request.method !== 'GET') return;
+  const url = new URL(request.url);
+  if (url.origin !== self.location.origin) return;
+  if (url.pathname.startsWith('/_next/webpack-hmr')) return;
 
-  // Stale-while-revalidate for static map geometry, train photos, and built bundles
+  // CacheFirst for content-hashed immutable Next.js static bundles (JS/CSS/fonts)
+  if (isImmutableBundle(url.pathname)) {
+    event.respondWith(
+      caches.open(CACHE_NAME).then(async (cache) => {
+        const cached = await cache.match(request);
+        if (cached) return cached;
+        const response = await fetch(request);
+        if (response && response.ok && response.type === 'basic') {
+          cache.put(request, response.clone()).catch(() => undefined);
+        }
+        return response;
+      })
+    );
+    return;
+  }
+
+  if (!isSwrAsset(url.pathname)) return;
+
+  // Stale-while-revalidate for map geometry, climate zones, and static photos
   event.respondWith(
     caches.open(CACHE_NAME).then(async (cache) => {
       const cached = await cache.match(request);

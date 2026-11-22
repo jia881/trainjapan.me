@@ -84,7 +84,8 @@ function PoiMarkers({
             <SafeImage
               src={getAttractionCover(poi)}
               alt={title}
-              loading="eager"
+              loading="lazy"
+              fetchPriority="low"
               className="w-full h-full object-cover"
               fallback={
                 <span className="w-full h-full flex items-center justify-center text-muted">

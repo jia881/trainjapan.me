@@ -16,7 +16,7 @@ import { FARE_LEG_BY_ID } from "@/data/fare_legs";
 import { JR_PASSES } from "@/data/jr_passes";
 import { getRouteBounds, loadRoutes } from "@/lib/routesData";
 import { findStationByName, STATION_BY_ID } from "@/lib/stationsData";
-import { findRailPath } from "@/lib/railPathfinder";
+import type { RailPathResult } from "@/lib/railPathfinder";
 import { seasonClock } from "@/lib/seasonClock";
 import {
   parsePlainDate,
@@ -24,31 +24,21 @@ import {
   seasonFromMonth,
   type RailCategory,
 } from "@/data/rail_calendar";
-import type { TripHighlightState } from "@/components/Map";
+import Map, { type TripHighlightState } from "@/components/Map";
 import { getTokyoNowMinutes } from "@/data/live_timetable";
-import PathfinderBar from "@/components/PathfinderBar";
-import TripPanel from "@/components/TripPanel";
-import StationPopover from "@/components/StationPopover";
 import Navbar from "@/components/Navbar";
 import RegionalDock from "@/components/RegionalDock";
 import ControlPanel from "@/components/ControlPanel";
-import AttractionDrawer from "@/components/AttractionDrawer";
-import RouteDrawer from "@/components/RouteDrawer";
 import SearchBox from "@/components/SearchBox";
 import { MapProvider } from "react-map-gl/mapbox";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 
-const Map = dynamic(() => import("@/components/Map"), {
-  ssr: false,
-  loading: () => (
-    <div className="w-full h-full bg-paper flex flex-col items-center justify-center gap-3 select-none">
-      <div className="w-10 h-10 rounded-xl bg-clay text-white flex items-center justify-center font-serif text-xl font-bold animate-pulse">
-        旅
-      </div>
-      <span className="text-[13px] text-muted">正在展开地图…</span>
-    </div>
-  ),
-});
+// Lazy-load secondary drawers and panels that are closed on initial load to shrink critical JS
+const PathfinderBar = dynamic(() => import("@/components/PathfinderBar"), { ssr: false });
+const TripPanel = dynamic(() => import("@/components/TripPanel"), { ssr: false });
+const StationPopover = dynamic(() => import("@/components/StationPopover"), { ssr: false });
+const AttractionDrawer = dynamic(() => import("@/components/AttractionDrawer"), { ssr: false });
+const RouteDrawer = dynamic(() => import("@/components/RouteDrawer"), { ssr: false });
 
 export default function Home() {
   const [isUiVisible, setIsUiVisible] = useState(true);
@@ -236,11 +226,27 @@ export default function Home() {
   const [pathFromId, setPathFromId] = useState<string | null>(null);
   const [pathToId, setPathToId] = useState<string | null>(null);
   const urlReadyRef = useRef(false);
+  const [railPathState, setRailPathState] = useState<{
+    key: string;
+    result: RailPathResult | null;
+  } | null>(null);
+  const railPathKey = pathFromId && pathToId ? `${pathFromId}|${pathToId}` : null;
 
-  const activeRailPath = useMemo(
-    () => (pathFromId && pathToId ? findRailPath(pathFromId, pathToId) : null),
-    [pathFromId, pathToId]
-  );
+  useEffect(() => {
+    if (!pathFromId || !pathToId || !railPathKey) return;
+    let cancelled = false;
+    import("@/lib/railPathfinder")
+      .then(({ findRailPath }) => {
+        if (!cancelled) {
+          setRailPathState({ key: railPathKey, result: findRailPath(pathFromId, pathToId) });
+        }
+      })
+      .catch((err) => console.error('[Pathfinder] Load failed:', err));
+    return () => { cancelled = true; };
+  }, [pathFromId, pathToId, railPathKey]);
+
+  const activeRailPath =
+    railPathKey && railPathState?.key === railPathKey ? railPathState.result : null;
 
   const pathHighlight = useMemo(
     () =>
@@ -699,21 +705,23 @@ export default function Home() {
                   onStartPathfinding={handleStartPathfinding}
                 />
 
-                <PathfinderBar
-                  fromStationId={pathFromId}
-                  toStationId={pathToId}
-                  path={activeRailPath}
-                  onSwap={() => {
-                    setPathFromId(pathToId);
-                    setPathToId(pathFromId);
-                  }}
-                  onClear={() => {
-                    setPathFromId(null);
-                    setPathToId(null);
-                  }}
-                  onSelectRoute={openRouteFromTrip}
-                  onOpenTrip={openTripDrawer}
-                />
+                {(pathFromId || pathToId) && (
+                  <PathfinderBar
+                    fromStationId={pathFromId}
+                    toStationId={pathToId}
+                    path={activeRailPath}
+                    onSwap={() => {
+                      setPathFromId(pathToId);
+                      setPathToId(pathFromId);
+                    }}
+                    onClear={() => {
+                      setPathFromId(null);
+                      setPathToId(null);
+                    }}
+                    onSelectRoute={openRouteFromTrip}
+                    onOpenTrip={openTripDrawer}
+                  />
+                )}
 
                 <ControlPanel
                   season={season}
@@ -768,34 +776,38 @@ export default function Home() {
           </AnimatePresence>
           
           {/* Station Info Popover */}
-          <StationPopover
-            station={selectedRailStation}
-            selectedJrPassId={selectedJrPassId}
-            hasRightDrawerOpen={!!(selectedPOI || selectedRouteId || isTripOpen)}
-            reachabilityOriginId={reachabilityOriginId}
-            onSetReachabilityOrigin={handleSetReachabilityOrigin}
-            pathFromId={pathFromId}
-            pathToId={pathToId}
-            onSetPathFrom={handleSetPathFrom}
-            onSetPathTo={handleSetPathTo}
-            onSelectRoute={openRouteFromTrip}
-            onOpenTrip={openTripDrawer}
-            onClose={() => setSelectedRailStationId(null)}
-          />
+          {selectedRailStation && (
+            <StationPopover
+              station={selectedRailStation}
+              selectedJrPassId={selectedJrPassId}
+              hasRightDrawerOpen={!!(selectedPOI || selectedRouteId || isTripOpen)}
+              reachabilityOriginId={reachabilityOriginId}
+              onSetReachabilityOrigin={handleSetReachabilityOrigin}
+              pathFromId={pathFromId}
+              pathToId={pathToId}
+              onSetPathFrom={handleSetPathFrom}
+              onSetPathTo={handleSetPathTo}
+              onSelectRoute={openRouteFromTrip}
+              onOpenTrip={openTripDrawer}
+              onClose={() => setSelectedRailStationId(null)}
+            />
+          )}
 
           {/* Drawers */}
-          <AttractionDrawer 
-            attraction={selectedPOI}
-            activeSeason={season}
-            liveSakura={liveSakura}
-            liveKoyo={liveKoyo}
-            amedasSnapshot={amedasSnapshot}
-            onSelectRoute={openRouteFromAttraction}
-            onSelectStation={handleSelectRailStation}
-            onOpenTrip={openTripDrawer}
-            onFocusMap={() => { if (isPhone()) clearSelectedPOI(); }}
-            onClose={clearSelectedPOI}
-          />
+          {selectedPOI && (
+            <AttractionDrawer 
+              attraction={selectedPOI}
+              activeSeason={season}
+              liveSakura={liveSakura}
+              liveKoyo={liveKoyo}
+              amedasSnapshot={amedasSnapshot}
+              onSelectRoute={openRouteFromAttraction}
+              onSelectStation={handleSelectRailStation}
+              onOpenTrip={openTripDrawer}
+              onFocusMap={() => { if (isPhone()) clearSelectedPOI(); }}
+              onClose={clearSelectedPOI}
+            />
+          )}
 
           {selectedRouteId && (
             <RouteDrawer
@@ -808,21 +820,23 @@ export default function Home() {
           )}
         </div>
 
-        <TripPanel
-          open={isTripOpen}
-          onClose={closeTrip}
-          onOpenRoute={openRouteFromTrip}
-          onOpenAttraction={openAttractionFromTrip}
-          pendingImport={pendingImport}
-          onResolveImport={resolveImport}
-          focusedTripDay={focusedTripDay}
-          onChangeFocusedDay={setFocusedTripDay}
-          keepMapHighlight={keepMapHighlight}
-          onToggleKeepMapHighlight={() => setKeepMapHighlight((v) => !v)}
-          onFitTrip={handleFitTrip}
-          onHoverLeg={setHoveredTripLegUid}
-          onSyncSeasonToDate={handleSyncSeasonToDate}
-        />
+        {(isTripOpen || !!pendingImport) && (
+          <TripPanel
+            open={isTripOpen}
+            onClose={closeTrip}
+            onOpenRoute={openRouteFromTrip}
+            onOpenAttraction={openAttractionFromTrip}
+            pendingImport={pendingImport}
+            onResolveImport={resolveImport}
+            focusedTripDay={focusedTripDay}
+            onChangeFocusedDay={setFocusedTripDay}
+            keepMapHighlight={keepMapHighlight}
+            onToggleKeepMapHighlight={() => setKeepMapHighlight((v) => !v)}
+            onFitTrip={handleFitTrip}
+            onHoverLeg={setHoveredTripLegUid}
+            onSyncSeasonToDate={handleSyncSeasonToDate}
+          />
+        )}
       </main>
     </MapProvider>
   );

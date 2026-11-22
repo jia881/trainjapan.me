@@ -1,8 +1,9 @@
 "use client";
 
-import { useState, useMemo, useEffect, useRef, useCallback } from 'react';
+import { useState, useMemo, useEffect, useRef, useCallback, useSyncExternalStore } from 'react';
 import MapGL from 'react-map-gl/mapbox';
 import type { MapRef, MapEvent } from 'react-map-gl/mapbox';
+import mapboxgl from 'mapbox-gl';
 import type { CanvasSource, ExpressionSpecification, Map as MapboxMap } from 'mapbox-gl';
 import { Season, ClimateMode, SeasonDataMode, Attraction, RouteCollection, RouteFeature, RouteFeatureProperties, getRouteKey } from '@/hooks/useMapState';
 import { JR_PASSES } from '@/data/jr_passes';
@@ -125,6 +126,9 @@ const FIELD_LAYER = 'season-field';
 const SEASONS: Season[] = ['spring', 'summer', 'autumn', 'winter'];
 // Overlay goes under the basemap's water layers, so the sea and lakes clip it at the coastline
 const OVERLAY_BEFORE_IDS = ['waterway-shadow', 'water-shadow', 'water'];
+const EMPTY_SUBSCRIBE = () => () => {};
+const GET_CLIENT_TRUE = () => true;
+const GET_SERVER_FALSE = () => false;
 
 export default function Map({ 
   season, 
@@ -175,6 +179,7 @@ export default function Map({
     if (map.isStyleLoaded()) apply();
     else map.once('style.load', apply);
   }, [basemapTheme]);
+  const mounted = useSyncExternalStore(EMPTY_SUBSCRIBE, GET_CLIENT_TRUE, GET_SERVER_FALSE);
   const [mapLoaded, setMapLoaded] = useState(false);
   const [hoveredRouteId, setHoveredRouteId] = useState<string | null>(null);
   const [hoveredTrain, setHoveredTrain] = useState<{
@@ -217,9 +222,17 @@ export default function Map({
     return tripHighlight;
   }, [tripHighlight, pathHighlight]);
 
-  // Dual-stage LOD: render lightweight <280KB simplified lines immediately for nationwide view,
-  // then seamlessly upgrade to full MLIT precision when zoomed in (>=7.5), selecting a route/train, or on idle.
+  const needsAnyRoutes =
+    isTransitLayerActive ||
+    !!selectedRouteId ||
+    liveTrainsEnabled ||
+    !!(effectiveHighlight?.active && effectiveHighlight.routeIds.length > 0);
+
+  // Dual-stage on-demand LOD: avoid competing with Mapbox tiles when transit layer is off;
+  // fetch lightweight <170KB routes.low.json immediately when needed (or warm it on idle after map load),
+  // and only fetch full 3.4MB routes.json when zoomed in (>=7.5), selecting a route/train, or transit is active & idle.
   useEffect(() => {
+    if (!needsAnyRoutes || routes) return;
     let cancelled = false;
     loadLowResRoutes()
       .then((data) => {
@@ -229,10 +242,36 @@ export default function Map({
       })
       .catch((err) => console.error('[Map] Failed to load low-res routes:', err));
     return () => { cancelled = true; };
-  }, []);
+  }, [needsAnyRoutes, routes]);
+
+  useEffect(() => {
+    if (!mapLoaded || routes || hasFullRoutesRef.current) return;
+    let cancelled = false;
+    const warmLow = () => {
+      loadLowResRoutes()
+        .then((data) => {
+          if (!cancelled && !hasFullRoutesRef.current) {
+            setRoutes(data as unknown as GeoJSON.FeatureCollection);
+          }
+        })
+        .catch(() => {});
+    };
+    if (typeof window.requestIdleCallback === 'function') {
+      const idleId = window.requestIdleCallback(warmLow, { timeout: 3000 });
+      return () => {
+        cancelled = true;
+        window.cancelIdleCallback(idleId);
+      };
+    }
+    const timer = window.setTimeout(warmLow, 1500);
+    return () => {
+      cancelled = true;
+      window.clearTimeout(timer);
+    };
+  }, [mapLoaded, routes]);
 
   const needsFullRoutesNow =
-    zoomLevel >= 7.5 ||
+    (isTransitLayerActive && zoomLevel >= 7.5) ||
     !!selectedRouteId ||
     liveTrainsEnabled ||
     !!(effectiveHighlight?.active && effectiveHighlight.routeIds.length > 0);
@@ -252,7 +291,7 @@ export default function Map({
   }, [needsFullRoutesNow]);
 
   useEffect(() => {
-    if (hasFullRoutesRef.current || !mapLoaded || !routes) return;
+    if (hasFullRoutesRef.current || !mapLoaded || !routes || !isTransitLayerActive) return;
     let cancelled = false;
     const warm = () => {
       loadRoutes()
@@ -265,18 +304,18 @@ export default function Map({
         .catch(() => {});
     };
     if (typeof window.requestIdleCallback === 'function') {
-      const idleId = window.requestIdleCallback(warm, { timeout: 2500 });
+      const idleId = window.requestIdleCallback(warm, { timeout: 4000 });
       return () => {
         cancelled = true;
         window.cancelIdleCallback(idleId);
       };
     }
-    const timer = window.setTimeout(warm, 1800);
+    const timer = window.setTimeout(warm, 2500);
     return () => {
       cancelled = true;
       window.clearTimeout(timer);
     };
-  }, [mapLoaded, routes]);
+  }, [mapLoaded, routes, isTransitLayerActive]);
 
   const lastFittedRouteRef = useRef<string | null>(null);
   useEffect(() => {
@@ -469,18 +508,24 @@ export default function Map({
       const cache = fieldsRef.current;
 
       if (climateMode === 'season') {
-        cache.bySeason[season] ??= buildField(season, climateZones, cache.land);
-        if (seasonDataMode === 'live') {
-          if (season === 'spring' && liveSakura && livePhenologyFieldsRef.current.springYear !== liveSakura.year) {
+        if (seasonDataMode === 'live' && season === 'spring' && liveSakura) {
+          if (livePhenologyFieldsRef.current.springYear !== liveSakura.year) {
             livePhenologyFieldsRef.current.spring = buildPointsField(extractLiveSakuraPoints(liveSakura), cache.land, 320);
             livePhenologyFieldsRef.current.springYear = liveSakura.year;
-          } else if (season === 'autumn' && liveKoyo && livePhenologyFieldsRef.current.koyoUpdated !== liveKoyo.lastUpdatedLabel) {
+          }
+        } else if (seasonDataMode === 'live' && season === 'autumn' && liveKoyo) {
+          if (livePhenologyFieldsRef.current.koyoUpdated !== liveKoyo.lastUpdatedLabel) {
             livePhenologyFieldsRef.current.autumn = buildPointsField(extractLiveKoyoPoints(liveKoyo), cache.land, 320);
             livePhenologyFieldsRef.current.koyoUpdated = liveKoyo.lastUpdatedLabel;
-          } else if (season === 'summer') {
-            ensureAmedasMetric('temp', cache.land);
-          } else if (season === 'winter' && hasLiveWinterSnow) {
-            ensureAmedasMetric('snow', cache.land);
+          }
+        } else {
+          cache.bySeason[season] ??= buildField(season, climateZones, cache.land);
+          if (seasonDataMode === 'live') {
+            if (season === 'summer') {
+              ensureAmedasMetric('temp', cache.land);
+            } else if (season === 'winter' && hasLiveWinterSnow) {
+              ensureAmedasMetric('snow', cache.land);
+            }
           }
         }
       } else {
@@ -519,19 +564,29 @@ export default function Map({
 
       setOverlayVisibility('visible');
 
-      // Build the other seasons' fields while the browser is idle, so switching season
-      // doesn't stall on the interpolation
+      // Pre-build remaining seasons during idle time, yielding between each season so user input stays responsive
       if (climateMode === 'season') {
-        const scheduleIdle = window.requestIdleCallback ?? ((cb: () => void) => window.setTimeout(cb, 200));
-        const cancelIdle = window.cancelIdleCallback ?? window.clearTimeout;
-        const handles: number[] = [];
-        for (const s of SEASONS) {
-          if (!cache.bySeason[s]) {
-            handles.push(scheduleIdle(() => { cache.bySeason[s] ??= buildField(s, climateZones, cache.land); }));
+        let cancelled = false;
+        const yieldToMain = (): Promise<void> => {
+          const sched = (window as unknown as { scheduler?: { yield?: () => Promise<void> } }).scheduler;
+          if (typeof sched?.yield === 'function') return sched.yield();
+          return new Promise((resolve) => window.setTimeout(resolve, 0));
+        };
+        const runPrewarm = async () => {
+          for (const s of SEASONS) {
+            if (cancelled) return;
+            if (!cache.bySeason[s]) {
+              cache.bySeason[s] = buildField(s, climateZones, cache.land);
+              await yieldToMain();
+            }
           }
-        }
+        };
+        const scheduleIdle = window.requestIdleCallback ?? ((cb: () => void) => window.setTimeout(cb, 2500));
+        const cancelIdle = window.cancelIdleCallback ?? window.clearTimeout;
+        const handle = scheduleIdle(() => { void runPrewarm(); });
         return () => {
-          handles.forEach((h) => cancelIdle(h));
+          cancelled = true;
+          cancelIdle(handle);
         };
       }
       return undefined;
@@ -843,6 +898,17 @@ export default function Map({
 
   
 
+  if (!mounted) {
+    return (
+      <div className="w-full h-full bg-paper flex flex-col items-center justify-center gap-3 select-none">
+        <div className="w-10 h-10 rounded-xl bg-clay text-white flex items-center justify-center font-serif text-xl font-bold animate-pulse">
+          旅
+        </div>
+        <span className="text-[13px] text-muted">正在展开地图…</span>
+      </div>
+    );
+  }
+
   if (!mapboxToken) {
     return (
       <div className="absolute inset-0 w-full h-full bg-neutral-900 flex items-center justify-center p-4">
@@ -861,6 +927,7 @@ export default function Map({
       <MapGL
         ref={setMapRef}
         id="main-map"
+        mapLib={mapboxgl}
         reuseMaps
         language="ja"
         initialViewState={INITIAL_VIEW_STATE}
