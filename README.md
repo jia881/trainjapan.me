@@ -1,15 +1,48 @@
-# 四季の旅 · Japan Rail & Season Map
+# 四季の旅 · TrainJapan.me — Japan Rail & Season Interactive Map
 
-日本全域铁道与四季风物交互图鉴 — 面向日本自由行规划的静态 Web 地图应用。
+An interactive web map for Japan railway travel planning, live seasonal weather/phenology visualization, station-to-station routing, and JR Pass cost optimization — built with Next.js 16, Mapbox GL JS, MLIT N02-24 rail geometry, and live JMA AMeDAS data.
 
-- **在线访问**：[https://trainjapan.me](https://trainjapan.me)
-- **技术栈**：Next.js 16 (App Router / Static Export) · React 19 · TypeScript · Tailwind CSS 4 · Framer Motion · Mapbox GL JS (`react-map-gl`)
+**Live Demo:** [https://trainjapan.me](https://trainjapan.me) · **Language:** [English Overview](#english-overview) | [中文详细说明](#中文详细说明) · **License:** [MIT](./LICENSE)
+
+[![四季の旅 · TrainJapan.me Nationwide Sakura Front & Railway Network](.github/assets/preview-hero.jpg)](https://trainjapan.me)
+
+<table>
+  <tr>
+    <td width="50%">
+      <img src=".github/assets/preview-route.jpg" alt="Tokaido Shinkansen route drawer, scenic seat advice, and sakura overlay" />
+      <p align="center"><sub>Route Detail Drawer · Tokaido Shinkansen, Scenic Seat Guide &amp; Live Sakura Front</sub></p>
+    </td>
+    <td width="50%">
+      <img src=".github/assets/preview-attraction.jpg" alt="Mount Fuji attraction drawer with seasonal calendar and nearby rail lines" />
+      <p align="center"><sub>Attraction Detail · Mount Fuji Calendar, Phenology &amp; Nearby Rail Access</sub></p>
+    </td>
+  </tr>
+</table>
 
 ---
 
-## 网站做什么
+## English Overview
 
-本项目将**日本全国铁道路网**、**四季气候与花期实况**、**车站可达性与换乘寻路**以及**JR Pass 回本测算**整合在同一张交互地图上，帮助旅行者从“看线、选季、算券、排日程”一站完成前期规划：
+### What It Does
+**TrainJapan.me (四季の旅)** combines Japan's nationwide rail network, seasonal climate/bloom forecasts, reachability analysis, and JR Pass fare math into a single static web app:
+
+- **Nationwide Rail Atlas & Scenic Windows**: 66 major routes (Shinkansen, sightseeing limited expresses, sleeper trains, and key private railways, split into 99 lane-aware GeoJSON features) with stops, service tiers, reference fares, 263 curated train photos, and 19 scenic window corridors with left/right seat guidance.
+- **Four Seasons & Live Weather Overlays**: Spring sakura front, summer temperature, autumn foliage front, and winter snowpack — powered by live **JMA AMeDAS** weather observations (temperature, 1h rainfall, snow depth) and live sakura/koyo forecasts, paired with 51 seasonal landmarks and 153 photos.
+- **A→B Rail Pathfinder, Reachability & Live Timetable Simulation**: State-space Dijkstra routing across 327 stations, 1h–4h travel-time reachability from 12 regional gateway cities, and timetable-driven train animation (1× / 60× / 300×).
+- **Multi-Day Trip Planner & JR Pass Optimizer**: 6 built-in itinerary templates, 18 nationwide/regional JR Passes & area passes, 67 common fare segments with partial-coverage surcharges, `.ics` calendar export, shareable URLs, and a regional stamp passport.
+
+### Data Sources & Core Methods
+- **Data**: Japan MLIT National Land Numerical Information **N02-24** railway & station vectors (`327` stations, `66` routes / `99` features); **JMA** 1991–2020 phenology normals (`jma_phenology_normals.json`) and 47-prefecture polygons (`public/climate-zones.json`); client-side **JMA AMeDAS** live observations (`www.jma.go.jp/bosai/amedas`) and live phenology API (`seasons.kooexperience.com/api`); curated JR/private fare & pass tables.
+- **Offline Rail Geometry Pipeline**: Degree-2 topology node contraction (20,621 vertices → 2,767 anchors) with time-cost shortest-path extraction, corridor bundle **min-conflicts** integer lane offset solver + corridor-only segment splitting (`overlapOffset` / `laneSegmentOf`) to eliminate parallel track occlusion, plus build-time iterative Douglas-Peucker LOD (`routes.low.json`).
+- **Client Algorithms & Rendering**: Runtime Mapbox `outdoors-v12` paper-theme layer recoloring (`lib/basemapThemes.ts`); Web Mercator land-mask rasterization with K=8 KNN-IDW spatial interpolation (`lib/seasonField.ts`); state-space Dijkstra with a 14-minute transfer penalty (`lib/railPathfinder.ts`); and binary-search **Weighted Interval Scheduling DP** (`lib/passCalculator.ts`) to find optimal single- or multi-pass savings combinations.
+
+---
+
+## 中文详细说明
+
+### 网站做什么
+
+本项目将**日本全国铁道路网**、**四季气候与花期实况**、**车站可达性与换乘寻路**以及**JR Pass 回本测算**整合在同一张交互地图上，帮助旅行者一站完成日本铁道自由行的前期规划：
 
 1. **日本全域铁道图鉴与观景车窗**
    - 覆盖 **66 条**主力列车路线（新干线、观光特急、寝台列车与代表性私铁，GeoJSON 中按车道段细分为 **99 条**线路特征），提供停靠站、车种分级、运行规律、参考票价及 **263 张**列车实拍图。
@@ -33,12 +66,12 @@
 
 ---
 
-## 使用的数据来源
+### 使用的数据来源
 
 | 数据类别 | 来源与说明 | 仓库对应位置 |
 | :--- | :--- | :--- |
 | **铁道轨道与车站地理数据** | 日本国土交通省 国土数値情報 **MLIT N02-24** 铁路矢量数据（327 座车站、66 条线路 / 99 条线路特征） | `data/routes.json`, `data/rail_stations.json` |
-| **生物季节平年值与气候区划** | 日本气象厅（JMA）**生物季節観測累年値 平年値（1991–2020）** 及 47 都道府县物候与气候多边形 | `data/jma_phenology_normals.json`, `public/climate-zones.json` |
+| **生物季节平年值与气候区划** | 日本气象厅（JMA）**生物季節観測累年値 平年値（1991–2020）** 及 47 都道府县物候与简化气候多边形 | `data/jma_phenology_normals.json`, `public/climate-zones.json` |
 | **实时气象观测（前端直连）** | 日本气象厅 **JMA AMeDAS** 公开防灾实况接口（`www.jma.go.jp/bosai/amedas`） | `lib/amedas.ts` |
 | **花期实况前线（前端直连）** | 樱花与红叶实况前线公开 API（`seasons.kooexperience.com/api`） | `lib/liveSeasons.ts` |
 | **票价、周游券与时刻数据** | 整理自各 JR / 私铁官网及 Yahoo! 乗換案内参考运价（18 种周游券、67 条常见区间、典型时刻与季节运行规则、19 段观景走廊与车站便当） | `data/jr_passes.ts`, `data/fare_legs.ts`, `data/chronotrains.ts`, `data/live_timetable.ts`, `data/rail_calendar.ts`, `data/scenic_corridors.ts`, `data/station_ekiben.ts` |
@@ -47,44 +80,48 @@
 
 ---
 
-## 核心方法与工程实现
+### 核心方法与工程实现
 
-### 1. 离线铁道几何提取与多线共轨防重叠管线
-在构建 `data/routes.json` 时，项目通过一套离线几何处理与校验管线解决公开铁路矢量数据的拓扑断点与共线遮挡问题：
-- **拓扑节点收缩与时间量纲寻路**：对 MLIT N02 原始轨网执行度数=2 链节收缩（将 20,621 个顶点压缩至 2,767 个拓扑锚点，保留换乘节点），结合精确线路名/运营商/走廊过滤、显式断口桥接罚权、带 `cos(lat)` 纬度修正的转向惩罚以及端点正交投影吸附，生成贴合真实轨道的线形。
-- **共用走廊车道求解（Min-Conflicts）与分段贴轨**：识别多条列车共用的铁道走廊束，采用多起点最小冲突局部搜索（min-conflicts）分配各线路整数车道偏移（`overlapOffset`），确保同向/逆向共轨路线在屏幕上互不覆盖；随后按顶点是否位于共用走廊将路线切分为极大连续段（`laneSegmentOf`），实现**共线区并行分道、独行区偏移归零贴轨**。
-- **多级细节（LOD）构建**：构建前由 `scripts/sync_public_data.mjs` 以迭代式 Douglas-Peucker 算法生成轻量化 `public/routes.low.json`，在全国缩略视角优先渲染轻量化路网，放大后无缝加载全精度 `public/routes.json`。
+1. **离线铁道几何提取与多线共轨防重叠管线**
+   - **拓扑节点收缩与时间量纲寻路**：对 MLIT N02 原始轨网执行度数=2 链节收缩（20,621 顶点 → 2,767 锚点，保留换乘节点），结合精确线路名/运营商/走廊过滤、显式断口桥接罚权、带 `cos(lat)` 纬度修正的转向惩罚以及端点正交投影吸附生成贴轨线形。
+   - **共用走廊车道求解（Min-Conflicts）与分段贴轨**：识别共用铁道走廊束，采用多起点最小冲突局部搜索求解整数车道偏移（`overlapOffset`），并按是否在共用走廊切分为极大连续段（`laneSegmentOf`），实现共线区并排分道、独行区偏移归零贴轨。
+   - **多级细节（LOD）构建**：构建前由 `scripts/sync_public_data.mjs` 以迭代式 Douglas-Peucker 算法生成轻量化 `public/routes.low.json`，按需缩放分级加载完整 `public/routes.json`。
 
-### 2. 前端地图可视化与空间插值
-- **运行时底图重着色**：`lib/basemapThemes.ts` 通过 Mapbox GL `setPaintProperty` 动态重设 `outdoors-v12` 各底图图层色彩（和纸 / 生成 / 墨绘等低饱和主题），让前景铁道与四季色带保持高可读性。
-- **Web Mercator 陆地掩膜与 KNN-IDW 空间插值**：`lib/seasonField.ts` 将 47 都道府县多边形光栅化为 Web Mercator 网格掩膜，仅对日本陆地像素执行 K=8 近邻反距离加权插值（IDW，叠加平滑核与最大半径截断以防跨海伪彩），实时绘制 Canvas 气象与物候热力叠层。
+2. **前端地图可视化与空间插值**
+   - **运行时底图重着色**：`lib/basemapThemes.ts` 通过 Mapbox GL `setPaintProperty` 动态重设 `outdoors-v12` 图层色彩（和纸 / 生成 / 墨绘主题），提升前景线路与物候色带可读性。
+   - **Web Mercator 陆地掩膜与 KNN-IDW 空间插值**：`lib/seasonField.ts` 将 47 都道府县简化多边形光栅化为 Web Mercator 陆地掩膜，对日本陆地像素执行 K=8 近邻反距离加权插值（IDW）绘制 Canvas 气象与物候场。
 
-### 3. 客户端寻路与周游券组合优化算法
-- **状态空间 Dijkstra 双站寻路**：`lib/railPathfinder.ts` 在 `(stationId, routeId)` 状态空间中运行 Dijkstra 最短路，引入 14 分钟换乘惩罚抑制无意义换乘，并自动将同线路连续站点合并为可读乘车区间。
-- **加权区间调度动态规划（Weighted Interval Scheduling DP）算券**：`lib/passCalculator.ts` 枚举各周游券在不同起始日与有效天数下的省钱窗口（支持成人/儿童半价规则与部分覆盖补差计算），利用二分查找优化的加权区间调度 DP 求解单券乃至多张互不重叠区域券的最优省钱组合。
+3. **客户端寻路与周游券组合优化算法**
+   - **状态空间 Dijkstra 双站寻路**：`lib/railPathfinder.ts` 在 `(stationId, routeId)` 状态空间中运行 Dijkstra 最短路，引入 14 分钟换乘惩罚抑制无意义换乘并合并同线路连续区间。
+   - **加权区间调度动态规划（Weighted Interval Scheduling DP）算券**：`lib/passCalculator.ts` 枚举各周游券连续有效期省钱窗口（支持成人/儿童半价与部分覆盖补差），通过二分优化的加权区间调度 DP 求解单券与多张互不重叠区域券的最优省钱组合。
 
-### 4. 静态部署与 PWA 缓存
-- 应用以 Next.js `output: "export"` 导出纯静态站点，通过 `.github/workflows/deploy.yml` 在推送到 `master` 时自动构建并发布至 GitHub Pages。
-- `public/sw.js` 对路网 JSON、实拍图片与构建分片采用 Stale-While-Revalidate 缓存策略，提升二次访问速度。
+4. **静态导出与性能/缓存优化**
+   - Next.js 16 `output: "export"` 纯静态导出 + GitHub Actions 自动发布至 GitHub Pages（`https://trainjapan.me`）；次级抽屉与寻路模块按需动态拆分，[public/sw.js](public/sw.js) 对哈希静态资源采用 `CacheFirst`、对地图数据与图片采用 Stale-While-Revalidate。
 
 ---
 
-## 本地运行与构建
+### 本地运行与构建 / Local Development
 
-需要 Node.js `>= 20.9.0` 与一个可用的 Mapbox 公开访问令牌（`pk.` 开头）：
+Requires Node.js `>= 20.9.0` and a Mapbox public access token (`pk.*`):
 
 ```bash
-# 1. 安装依赖
+# 1. Install dependencies / 安装依赖
 npm install
 
-# 2. 配置 Mapbox Token（复制示例文件并填入 NEXT_PUBLIC_MAPBOX_TOKEN）
+# 2. Configure Mapbox Token / 配置 Mapbox 令牌
 cp .env.local.example .env.local
 
-# 3. 启动本地开发服务器
+# 3. Start local dev server / 启动本地开发服务器
 npm run dev
 
-# 4. 生成静态导出产物（输出到 out/）
+# 4. Build static export into out/ / 构建静态产物
 npm run build
 ```
 
-打开 [http://localhost:3000](http://localhost:3000) 即可预览。
+Open [http://localhost:3000](http://localhost:3000) in your browser.
+
+---
+
+### License
+
+Distributed under the [MIT License](./LICENSE).

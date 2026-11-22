@@ -14,8 +14,33 @@ const notoSerif = Noto_Serif_SC({
 });
 
 export const metadata: Metadata = {
+  metadataBase: new URL("https://trainjapan.me"),
   title: "四季の旅 · Japan Tourism Map",
-  description: "日本全域铁道与四季风物诗交互图鉴 - Interactive Japan Tourism & Railway Map",
+  description: "日本全域铁道与四季风物交互图鉴 — 整合新干线/特急路网、JMA 实况气象、樱花红叶前线、双站寻路与 JR Pass 回本测算。Interactive Japan Railway, Live Season & JR Pass Map.",
+  alternates: {
+    canonical: "/",
+  },
+  openGraph: {
+    type: "website",
+    url: "https://trainjapan.me/",
+    siteName: "四季の旅 · TrainJapan.me",
+    title: "四季の旅 · Japan Rail & Season Map",
+    description: "Interactive Japan railway, live JMA weather/sakura & JR Pass calculator map — 日本全域铁道与四季风物交互图鉴",
+    images: [
+      {
+        url: "/og-preview.jpg",
+        width: 1200,
+        height: 630,
+        alt: "四季の旅 · Japan Rail & Season Interactive Map (TrainJapan.me)",
+      },
+    ],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "四季の旅 · Japan Rail & Season Map",
+    description: "Interactive Japan railway, live JMA weather/sakura & JR Pass calculator map — 日本全域铁道与四季风物交互图鉴",
+    images: ["/og-preview.jpg"],
+  },
   manifest: "/manifest.webmanifest",
   icons: {
     icon: "/icon.svg",
