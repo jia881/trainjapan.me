@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { preload } from "react-dom";
 import { Noto_Serif_SC } from "next/font/google";
 import PwaRegistrar from "@/components/PwaRegistrar";
 import "./globals.css";
@@ -27,13 +28,14 @@ export default function RootLayout({
 }: {
   children: React.ReactNode;
 }) {
+  preload("/climate-zones.json", { as: "fetch", crossOrigin: "anonymous" });
+
   return (
     <html lang="zh-CN" className={`h-full antialiased ${notoSerif.variable}`} suppressHydrationWarning>
       <head>
         <link rel="preconnect" href="https://api.mapbox.com" crossOrigin="anonymous" />
         <link rel="dns-prefetch" href="https://api.mapbox.com" />
         <link rel="dns-prefetch" href="https://seasons.kooexperience.com" />
-        <link rel="preload" href="/climate-zones.json" as="fetch" crossOrigin="anonymous" />
       </head>
       <body className="h-full w-full m-0 p-0 overflow-hidden bg-paper text-ink">
         <PwaRegistrar />

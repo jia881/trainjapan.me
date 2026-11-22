@@ -7,7 +7,7 @@ import { useMap } from 'react-map-gl/mapbox';
 import { motion, AnimatePresence } from 'framer-motion';
 import { ATTRACTIONS, Attraction, RouteFeature, getRouteKey } from '@/hooks/useMapState';
 import { ROUTE_TRANSLATIONS } from '@/data/routeTranslations';
-import { getRouteBounds, loadRoutes } from '@/lib/routesData';
+import { getRouteBounds, loadLowResRoutes } from '@/lib/routesData';
 import { getAttractionCover, splitLandmarkName } from '@/lib/landmarks';
 import { RAIL_STATIONS, type RailStation } from '@/lib/stationsData';
 
@@ -101,13 +101,13 @@ export default function SearchBox({
   const listRef = useRef<HTMLUListElement>(null);
   const listboxId = useId();
 
-  // routes.json (~3.3MB) is fetched on first focus (shared with the map)
+  // routes.low.json (~44KB gz) is enough for route search & bounds fitting; full routes load on route selection
   const [routes, setRoutes] = useState<RouteFeature[]>([]);
   const routesRequested = useRef(false);
   const requestRoutes = () => {
     if (routesRequested.current) return;
     routesRequested.current = true;
-    loadRoutes()
+    loadLowResRoutes()
       .then((data) => setRoutes(data.features))
       .catch((err) => {
         routesRequested.current = false;
