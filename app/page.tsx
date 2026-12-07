@@ -124,18 +124,6 @@ export default function Home() {
     }
   }, [liveKoyo]);
 
-  // Initial mount fetch for default spring live phenology (async callback avoids set-state-in-effect)
-  useEffect(() => {
-    let cancelled = false;
-    fetchLiveSakura()
-      .then((snap) => { if (!cancelled) setLiveSakura(snap); })
-      .catch((err) => {
-        console.error('[Sakura] Initial fetch failed:', err);
-        if (!cancelled) setPhenologyError('无法连接 JMC 樱花实况接口');
-      });
-    return () => { cancelled = true; };
-  }, []);
-
   const syncSeasonSource = useCallback((targetSeason: Season, targetDataMode: SeasonDataMode) => {
     if (targetDataMode !== 'live') return;
     if (targetSeason === 'spring') {

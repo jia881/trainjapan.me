@@ -368,12 +368,12 @@ export default function ControlPanel({
                   })}
                 </div>
 
-                {/* Data baseline switcher: Live year/AMeDAS linkage vs 1991-2020 normals */}
+                {/* Data baseline switcher: 1991-2020 normals (default) vs Live year/AMeDAS linkage */}
                 <div className="grid grid-cols-2 p-1 rounded-xl bg-wash">
                   {(
                     [
-                      { value: 'live', label: '当年实况联动' },
                       { value: 'normals', label: '常年基准' },
+                      { value: 'live', label: '当年实况联动' },
                     ] as const
                   ).map((d) => {
                     const active = seasonDataMode === d.value;
