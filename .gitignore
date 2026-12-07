@@ -12,6 +12,8 @@
 
 # testing
 /coverage
+/playwright-report/
+/test-results/
 
 # next.js
 /.next/
@@ -78,6 +80,10 @@ data/osm_raw/failed_tiles.json
 # offline route-generation scripts & raw data (kept locally only)
 /scripts/*
 !/scripts/sync_public_data.mjs
+!/scripts/verify_site.mjs
+!/scripts/data_integrity_check.mjs
+!/scripts/check_export.mjs
+!/scripts/serve_out.mjs
 /data/osm_raw/
 /data/bundles.json
 /data/climate-zones.json

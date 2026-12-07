@@ -1,0 +1,245 @@
+import { expect, test, type Locator, type Page } from '@playwright/test';
+
+const LOCAL_ORIGIN = `http://127.0.0.1:${process.env.SMOKE_PORT || 4173}`;
+const EXTERNAL_HOST_WHITELIST = [
+  'mapbox.com',
+  'jma.go.jp',
+  'n-kishou.com',
+  'weathernews.jp',
+];
+
+function isWhitelistedExternal(urlOrText: string): boolean {
+  const lower = urlOrText.toLowerCase();
+  return EXTERNAL_HOST_WHITELIST.some((host) => lower.includes(host));
+}
+
+async function attachHealthGuards(page: Page) {
+  const pageErrors: string[] = [];
+  const sameOriginFailures: string[] = [];
+  const crossOriginFailedUrls: string[] = [];
+  const consoleErrors: string[] = [];
+
+  await page.route('**/events.mapbox.com/**', (route) =>
+    route.fulfill({ status: 204, body: '' })
+  );
+
+  page.on('pageerror', (err) => {
+    pageErrors.push(err.message || String(err));
+  });
+
+  page.on('requestfailed', (req) => {
+    const url = req.url();
+    const errText = req.failure()?.errorText || 'requestfailed';
+    if (url.startsWith(LOCAL_ORIGIN)) {
+      sameOriginFailures.push(`${req.method()} ${url} -> ${errText}`);
+    } else {
+      crossOriginFailedUrls.push(`${url} (${errText})`);
+    }
+  });
+
+  page.on('response', (res) => {
+    const url = res.url();
+    const status = res.status();
+    if (status < 400) return;
+    if (url.startsWith(LOCAL_ORIGIN)) {
+      sameOriginFailures.push(`HTTP ${status} ${url}`);
+    } else {
+      crossOriginFailedUrls.push(`HTTP ${status} ${url}`);
+    }
+  });
+
+  page.on('console', (msg) => {
+    if (msg.type() !== 'error') return;
+    const text = msg.text();
+    const locUrl = msg.location()?.url || '';
+
+    if (isWhitelistedExternal(text) || isWhitelistedExternal(locUrl)) {
+      return;
+    }
+
+    if (
+      text.startsWith('Failed to load resource') &&
+      sameOriginFailures.length === 0 &&
+      crossOriginFailedUrls.length > 0
+    ) {
+      return;
+    }
+
+    consoleErrors.push(locUrl ? `${text} (${locUrl})` : text);
+  });
+
+  return {
+    assertHealthy() {
+      expect(pageErrors, `Uncaught pageerror detected: ${pageErrors.join(' | ')}`).toEqual([]);
+      expect(
+        sameOriginFailures,
+        `Same-origin resource failures: ${sameOriginFailures.join(' | ')}`
+      ).toEqual([]);
+      expect(consoleErrors, `Console errors detected: ${consoleErrors.join(' | ')}`).toEqual([]);
+    },
+  };
+}
+
+async function expectFirstImageLoaded(container: Locator) {
+  const firstImg = container.locator('img').first();
+  await expect(firstImg).toBeVisible();
+  await expect
+    .poll(
+      async () =>
+        firstImg.evaluate((el) => {
+          const img = el as HTMLImageElement;
+          return img.complete && img.naturalWidth > 0;
+        }),
+      { message: 'Expected drawer cover image to load with naturalWidth > 0' }
+    )
+    .toBe(true);
+}
+
+test.describe('Japan Rail & Season Map smoke checks', () => {
+  test('desktop initial render and health check', async ({ page }) => {
+    await page.setViewportSize({ width: 1440, height: 900 });
+    const guards = await attachHealthGuards(page);
+
+    await page.goto('/', { waitUntil: 'domcontentloaded' });
+
+    await expect(page.getByText('四季の旅')).toBeVisible();
+    await expect(
+      page.getByRole('combobox', { name: '搜索日本铁道路线、车站或四季景点' })
+    ).toBeVisible();
+    await expect(page.getByRole('heading', { name: '图层与季节' })).toBeVisible();
+    await expect(page.locator('nav[aria-label="区域漫游"]')).toBeVisible();
+    await expect(page.getByText('正在展开地图…')).toBeHidden();
+
+    const canvas = page.locator('canvas.mapboxgl-canvas');
+    const missingTokenNotice = page.getByText('Mapbox Token Missing');
+    await expect(canvas.or(missingTokenNotice)).toBeVisible();
+
+    if (await canvas.isVisible()) {
+      const box = await canvas.boundingBox();
+      expect(box).not.toBeNull();
+      expect(box!.width).toBeGreaterThan(0);
+      expect(box!.height).toBeGreaterThan(0);
+    }
+
+    guards.assertHealthy();
+  });
+
+  test('search opens route and attraction drawers with loaded images', async ({ page }) => {
+    await page.setViewportSize({ width: 1440, height: 900 });
+    const guards = await attachHealthGuards(page);
+
+    await page.goto('/', { waitUntil: 'domcontentloaded' });
+
+    const searchInput = page.getByRole('combobox', {
+      name: '搜索日本铁道路线、车站或四季景点',
+    });
+    const listbox = page.getByRole('listbox', { name: '搜索结果' });
+
+    await searchInput.click();
+    await searchInput.fill('东海道');
+    await expect(listbox).toBeVisible();
+
+    const routeOption = listbox
+      .getByRole('option')
+      .filter({ hasText: '东海道新干线' })
+      .first();
+    await expect(routeOption).toBeVisible();
+    await routeOption.click();
+
+    const routeDrawer = page.locator('aside[aria-label="东海道新干线"]');
+    await expect(routeDrawer).toBeVisible();
+    await expectFirstImageLoaded(routeDrawer);
+
+    await routeDrawer.getByRole('button', { name: '关闭详情' }).click();
+    await expect(routeDrawer).toBeHidden();
+
+    await searchInput.click();
+    await searchInput.fill('富士山');
+    await expect(listbox).toBeVisible();
+
+    const poiOption = listbox
+      .getByRole('option')
+      .filter({ hasText: '富士山' })
+      .filter({ hasText: '景点' })
+      .first();
+    await expect(poiOption).toBeVisible();
+    await poiOption.click();
+
+    const poiDrawer = page.locator('aside[aria-label="富士山"]');
+    await expect(poiDrawer).toBeVisible();
+    await expectFirstImageLoaded(poiDrawer);
+
+    await poiDrawer.getByRole('button', { name: '关闭景点详情' }).click();
+    await expect(poiDrawer).toBeHidden();
+
+    guards.assertHealthy();
+  });
+
+  test('season switching, UI visibility toggle, and trip panel interaction', async ({ page }) => {
+    await page.setViewportSize({ width: 1440, height: 900 });
+    const guards = await attachHealthGuards(page);
+
+    await page.goto('/', { waitUntil: 'domcontentloaded' });
+
+    const autumnBtn = page.getByRole('button', { name: '秋', exact: true });
+    const springBtn = page.getByRole('button', { name: '春', exact: true });
+    await autumnBtn.click();
+    await expect(autumnBtn).toHaveAttribute('aria-pressed', 'true');
+    await springBtn.click();
+    await expect(springBtn).toHaveAttribute('aria-pressed', 'true');
+
+    await page.getByRole('button', { name: '隐藏面板' }).click();
+    await expect(page.getByRole('heading', { name: '图层与季节' })).toBeHidden();
+    await page.getByRole('button', { name: '显示面板' }).click();
+    await expect(page.getByRole('heading', { name: '图层与季节' })).toBeVisible();
+
+    await page.getByRole('button', { name: /^我的行程/ }).click();
+    const tripDrawer = page.locator('aside[aria-label="我的行程"]');
+    await expect(tripDrawer).toBeVisible();
+    await tripDrawer.getByRole('button', { name: '关闭行程' }).click();
+    await expect(tripDrawer).toBeHidden();
+
+    guards.assertHealthy();
+  });
+
+  test('regional dock switches active region state', async ({ page }) => {
+    await page.setViewportSize({ width: 1440, height: 900 });
+    const guards = await attachHealthGuards(page);
+
+    await page.goto('/', { waitUntil: 'domcontentloaded' });
+
+    const dock = page.locator('nav[aria-label="区域漫游"]');
+    await expect(dock).toBeVisible();
+
+    const kansaiBtn = dock.getByRole('button', { name: '关西', exact: true });
+    await kansaiBtn.click();
+    await expect(kansaiBtn).toHaveAttribute('aria-pressed', 'true');
+
+    const hokkaidoBtn = dock.getByRole('button', { name: '北海道', exact: true });
+    await hokkaidoBtn.click();
+    await expect(hokkaidoBtn).toHaveAttribute('aria-pressed', 'true');
+
+    guards.assertHealthy();
+  });
+
+  test('mobile viewport renders cleanly without horizontal overflow', async ({ page }) => {
+    await page.setViewportSize({ width: 390, height: 844 });
+    const guards = await attachHealthGuards(page);
+
+    await page.goto('/', { waitUntil: 'domcontentloaded' });
+
+    await expect(
+      page.getByRole('combobox', { name: '搜索日本铁道路线、车站或四季景点' })
+    ).toBeVisible();
+    await expect(page.locator('nav[aria-label="区域漫游"]')).toBeVisible();
+    await expect(page.getByRole('button', { name: /^我的行程/ })).toBeVisible();
+
+    const overflowCheck = await page.evaluate(() => ({
+      scrollWidth: document.documentElement.scrollWidth,
+      innerWidth: window.innerWidth,
+    }));
+    expect(overflowCheck.scrollWidth).toBeLessThanOrEqual(overflowCheck.innerWidth + 1);
+
+    guards.assertHealthy();
+  });
+});

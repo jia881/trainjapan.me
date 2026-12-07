@@ -6,7 +6,13 @@
     "dev": "node scripts/sync_public_data.mjs && next dev",
     "build": "node scripts/sync_public_data.mjs && next build",
     "start": "next start",
-    "lint": "eslint"
+    "lint": "eslint",
+    "typecheck": "tsc --noEmit",
+    "verify:data": "node scripts/data_integrity_check.mjs",
+    "verify:export": "node scripts/check_export.mjs",
+    "test:smoke": "playwright test",
+    "verify:fast": "node scripts/verify_site.mjs --fast",
+    "verify": "node scripts/verify_site.mjs"
   },
   "dependencies": {
     "clsx": "^2.1.1",
@@ -20,6 +26,7 @@
     "tailwind-merge": "^3.7.0"
   },
   "devDependencies": {
+    "@playwright/test": "^1.65.2",
     "@tailwindcss/postcss": "^4",
     "@types/mapbox-gl": "^3.4.1",
     "@types/node": "^20",

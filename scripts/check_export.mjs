@@ -1,0 +1,132 @@
+import { existsSync, readdirSync, readFileSync, statSync } from 'node:fs';
+import { dirname, join } from 'node:path';
+import { fileURLToPath } from 'node:url';
+
+const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
+const OUT_DIR = join(ROOT, 'out');
+const MAX_LOW_ROUTES_BYTES = 350 * 1024;
+
+const failures = [];
+
+function pass(msg) {
+  console.log(`  [PASS] ${msg}`);
+}
+
+function fail(msg) {
+  failures.push(msg);
+  console.error(`  [FAIL] ${msg}`);
+}
+
+function hasAnyFiles(dirPath) {
+  if (!existsSync(dirPath)) return false;
+  const entries = readdirSync(dirPath, { withFileTypes: true });
+  for (const entry of entries) {
+    const full = join(dirPath, entry.name);
+    if (entry.isFile() && statSync(full).size > 0) return true;
+    if (entry.isDirectory() && hasAnyFiles(full)) return true;
+  }
+  return false;
+}
+
+console.log('\n[check_export] 开始校验静态导出目录 out/ ...');
+
+if (!existsSync(OUT_DIR) || !statSync(OUT_DIR).isDirectory()) {
+  fail('out/ 目录不存在，请先执行 npm run build');
+} else {
+  const requiredFiles = [
+    'index.html',
+    'routes.low.json',
+    'routes.json',
+    'climate-zones.json',
+    'CNAME',
+    'icon.svg',
+  ];
+
+  for (const rel of requiredFiles) {
+    const full = join(OUT_DIR, rel);
+    if (!existsSync(full)) {
+      fail(`缺少必选导出文件: out/${rel}`);
+    } else {
+      const size = statSync(full).size;
+      if (size === 0) {
+        fail(`导出文件为空: out/${rel}`);
+      } else {
+        pass(`out/${rel} 存在 (${(size / 1024).toFixed(1)} KB)`);
+      }
+    }
+  }
+
+  const lowPath = join(OUT_DIR, 'routes.low.json');
+  if (existsSync(lowPath)) {
+    const lowSize = statSync(lowPath).size;
+    if (lowSize > MAX_LOW_ROUTES_BYTES) {
+      fail(
+        `out/routes.low.json 体积超限: ${(lowSize / 1024).toFixed(1)} KB > ${(
+          MAX_LOW_ROUTES_BYTES / 1024
+        ).toFixed(0)} KB`
+      );
+    } else {
+      try {
+        const parsed = JSON.parse(readFileSync(lowPath, 'utf8'));
+        if (parsed?.type !== 'FeatureCollection' || !Array.isArray(parsed.features) || parsed.features.length === 0) {
+          fail('out/routes.low.json 不是非空 FeatureCollection');
+        } else {
+          pass(
+            `out/routes.low.json 体积 ${(lowSize / 1024).toFixed(1)} KB <= 350 KB (${parsed.features.length} features)`
+          );
+        }
+      } catch (err) {
+        fail(`out/routes.low.json JSON 解析失败: ${err.message}`);
+      }
+    }
+  }
+
+  const staticDir = join(OUT_DIR, '_next', 'static');
+  if (!hasAnyFiles(staticDir)) {
+    fail('out/_next/static/ 缺少有效构建产物');
+  } else {
+    pass('out/_next/static/ 包含有效构建产物');
+  }
+
+  const indexPath = join(OUT_DIR, 'index.html');
+  if (existsSync(indexPath)) {
+    const html = readFileSync(indexPath, 'utf8');
+    const assetRefs = new Set();
+    const refRe = /(?:href|src)=["'](\/_next\/static\/[^"'?#]+)(?:[?#][^"']*)?["']/g;
+    for (const match of html.matchAll(refRe)) {
+      assetRefs.add(match[1]);
+    }
+
+    if (assetRefs.size === 0) {
+      fail('out/index.html 未匹配到任何 /_next/static/ 资源引用');
+    } else {
+      const missingRefs = [];
+      for (const ref of assetRefs) {
+        let decodedRel;
+        try {
+          decodedRel = decodeURIComponent(ref).replace(/^\/+/, '');
+        } catch {
+          missingRefs.push(`${ref} (URI 解码失败)`);
+          continue;
+        }
+        const diskPath = join(OUT_DIR, decodedRel);
+        if (!existsSync(diskPath) || statSync(diskPath).size === 0) {
+          missingRefs.push(ref);
+        }
+      }
+
+      if (missingRefs.length > 0) {
+        fail(`out/index.html 引用的静态资源未落盘或为空: ${missingRefs.join(', ')}`);
+      } else {
+        pass(`out/index.html 引用的 ${assetRefs.size} 个 /_next/static/ 资源均已真实落盘`);
+      }
+    }
+  }
+}
+
+console.log('');
+if (failures.length > 0) {
+  console.error(`[check_export] 失败: ${failures.length} 项未通过`);
+  process.exit(1);
+}
+console.log('[check_export] 静态导出校验通过');
