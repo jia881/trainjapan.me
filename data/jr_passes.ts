@@ -538,3 +538,7 @@ export const PRIVATE_RAILWAY_IDS: string[] = [
   'minatomirai',  // 横滨高速铁道港未来线
   'yurikamome',   // 百合鸥号
 ];
+
+export const PASS_BY_ID: Record<string, JrPass> = Object.fromEntries(
+  JR_PASSES.map((p) => [p.id, p])
+);

@@ -1,10 +1,14 @@
 "use client";
 
-import { useEffect, useState, useRef } from 'react';
-import { motion, AnimatePresence, useReducedMotion } from 'framer-motion';
+import { useEffect, useState } from 'react';
+import { motion, useReducedMotion } from 'framer-motion';
 import { X, ChevronLeft, ChevronRight, ExternalLink, Heart, Plus, Check, TrainFront, Calendar, Eye, Luggage, Ticket, Stamp, Link2, Mountain, Sparkles, Compass } from 'lucide-react';
 import { useMap } from 'react-map-gl/mapbox';
 import SafeImage from '@/components/SafeImage';
+import MobileSheetHandle from '@/components/ui/MobileSheetHandle';
+import { useEscapeKey } from '@/hooks/useEscapeKey';
+import { useGalleryCarousel } from '@/hooks/useGalleryCarousel';
+import { splitLandmarkName } from '@/lib/landmarks';
 import { ROUTE_TRANSLATIONS } from '@/data/routeTranslations';
 import { FARE_LEGS } from '@/data/fare_legs';
 import { ROUTE_OPERATIONS } from '@/data/rail_calendar';
@@ -76,55 +80,25 @@ export default function RouteDrawer({ routeId, activeSeason = 'spring', onSelect
   const ops = routeId ? ROUTE_OPERATIONS[routeId] : undefined;
   const isOperatingInActiveSeason = ops ? ops.seasons.includes(activeSeason) : true;
   const [routeDetails, setRouteDetails] = useState<RouteDetails | null>(null);
-  const [currentImage, setCurrentImage] = useState(0);
-  const [galleryPaused, setGalleryPaused] = useState(false);
   const [expandedRouteId, setExpandedRouteId] = useState<string | null>(null);
   const [copiedForRoute, setCopiedForRoute] = useState<string | null>(null);
-  const scrollRef = useRef<HTMLDivElement>(null);
-  const sheetTouchStartYRef = useRef<number | null>(null);
   const reduceMotion = useReducedMotion();
 
-  useEffect(() => {
-    if (!routeDetails || routeDetails.images.length <= 1 || reduceMotion || galleryPaused) return;
+  const {
+    currentImage,
+    setCurrentImage,
+    scrollRef,
+    handleScroll,
+    scrollToImage,
+    pauseHandlers,
+  } = useGalleryCarousel({
+    imageCount: routeDetails?.images.length ?? 0,
+    reduceMotion: !!reduceMotion,
+    intervalMs: 5000,
+    resetKey: routeId,
+  });
 
-    const interval = setInterval(() => {
-      if (document.hidden) return;
-      setCurrentImage((prev) => {
-        const next = (prev + 1) % routeDetails.images.length;
-        if (scrollRef.current) {
-          const slideWidth = scrollRef.current.clientWidth;
-          scrollRef.current.scrollTo({ left: next * slideWidth, behavior: 'smooth' });
-        }
-        return next;
-      });
-    }, 5000);
-
-    return () => clearInterval(interval);
-  }, [routeDetails, reduceMotion, galleryPaused]);
-
-  const handleScroll = () => {
-    if (!scrollRef.current) return;
-    const index = Math.round(scrollRef.current.scrollLeft / scrollRef.current.clientWidth);
-    if (index !== currentImage) setCurrentImage(index);
-  };
-
-  const scrollToImage = (index: number) => {
-    if (!scrollRef.current) return;
-    scrollRef.current.scrollTo({ left: index * scrollRef.current.clientWidth, behavior: 'smooth' });
-    setCurrentImage(index);
-  };
-
-  useEffect(() => {
-    const handleKeyDown = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') onClose();
-    };
-    if (routeId) window.addEventListener('keydown', handleKeyDown);
-    return () => window.removeEventListener('keydown', handleKeyDown);
-  }, [routeId, onClose]);
-
-  useEffect(() => {
-    if (scrollRef.current) scrollRef.current.scrollLeft = 0;
-  }, [routeId, routeDetails]);
+  useEscapeKey(!!routeId, onClose);
 
   useEffect(() => {
     if (!routeId) return;
@@ -144,7 +118,7 @@ export default function RouteDrawer({ routeId, activeSeason = 'spring', onSelect
     return () => {
       cancelled = true;
     };
-  }, [routeId]);
+  }, [routeId, setCurrentImage]);
 
   const handleJumpStation = (st: RailStation) => {
     onSelectStation?.(st.id);
@@ -162,7 +136,7 @@ export default function RouteDrawer({ routeId, activeSeason = 'spring', onSelect
 
   const t = routeId ? ROUTE_TRANSLATIONS[routeId] : undefined;
   // Names carry an English suffix like "桥立号 (Hashidate)"; the subtitle already shows it
-  const title = (t?.zh ?? routeDetails?.name ?? '').replace(/\s*[(（][^()（）]*[)）]\s*$/, '');
+  const title = splitLandmarkName(t?.zh ?? routeDetails?.name ?? '').title;
   const isMobile = typeof window !== 'undefined' && window.innerWidth < 640;
   const mobileExpanded = !!routeId && expandedRouteId === routeId;
   const isCopied = !!routeId && copiedForRoute === routeId;
@@ -183,55 +157,33 @@ export default function RouteDrawer({ routeId, activeSeason = 'spring', onSelect
     setCopiedForRoute(routeId);
   };
 
+  if (!routeId || !routeDetails) return null;
+
   return (
-    <AnimatePresence>
-      {routeId && routeDetails && (
         <motion.aside
           aria-label={routeDetails.name}
           initial={hidden}
           animate={{ ...shown, transition: { duration: 0.42, ease: DRAWER_EASE } }}
-          exit={{ ...hidden, transition: { duration: 0.24, ease: DRAWER_EASE } }}
           className={`fixed inset-x-0 bottom-0 sm:inset-x-auto sm:top-0 sm:right-0 sm:bottom-0 ${
             mobileExpanded ? 'h-[90dvh]' : 'h-[52dvh]'
           } sm:h-full w-full sm:w-[440px] z-[100] overflow-y-auto custom-scrollbar bg-paper rounded-t-3xl sm:rounded-none border-t sm:border-t-0 sm:border-l border-line shadow-[0_-18px_42px_-18px_rgb(31_30_29/0.28)] sm:shadow-[-24px_0_48px_-24px_rgb(31_30_29/0.25)] transition-[height] duration-300 ease-out text-ink select-text`}
         >
           {/* Mobile half-sheet grabber & swipe handle */}
-          <div
-            className="sm:hidden sticky top-0 z-20 flex items-center justify-center py-2 bg-paper/95 backdrop-blur-sm border-b border-line/60"
-            onTouchStart={(e) => {
-              sheetTouchStartYRef.current = e.touches[0]?.clientY ?? null;
-            }}
-            onTouchEnd={(e) => {
-              const startY = sheetTouchStartYRef.current;
-              const endY = e.changedTouches[0]?.clientY;
-              sheetTouchStartYRef.current = null;
-              if (startY == null || endY == null) return;
-              const delta = endY - startY;
-              if (delta < -32) setExpandedRouteId(routeId);
-              else if (delta > 36) {
-                if (mobileExpanded) setExpandedRouteId(null);
-                else onClose();
-              }
-            }}
-          >
-            <button
-              type="button"
-              onClick={() => setExpandedRouteId(mobileExpanded ? null : routeId)}
-              aria-label={mobileExpanded ? '收起为半屏详情卡片' : '展开全屏详情卡片'}
-              className="flex items-center gap-2 px-4 py-0.5 text-[11px] font-medium text-muted cursor-pointer"
-            >
-              <span className="w-9 h-1 rounded-full bg-line-strong" />
-              <span>{mobileExpanded ? '点击收起看地图' : '上拉/点击展开完整攻略'}</span>
-            </button>
-          </div>
+          <MobileSheetHandle
+            expanded={mobileExpanded}
+            onExpand={() => setExpandedRouteId(routeId)}
+            onCollapse={() => setExpandedRouteId(null)}
+            onClose={onClose}
+            expandAriaLabel="展开全屏详情卡片"
+            collapseAriaLabel="收起为半屏详情卡片"
+            expandText="上拉/点击展开完整攻略"
+            collapseText="点击收起看地图"
+          />
 
           {/* Cover gallery */}
           <div
             className="relative w-full h-[188px] sm:h-[300px] bg-ink group select-none"
-            onMouseEnter={() => setGalleryPaused(true)}
-            onMouseLeave={() => setGalleryPaused(false)}
-            onFocusCapture={() => setGalleryPaused(true)}
-            onBlurCapture={() => setGalleryPaused(false)}
+            {...pauseHandlers}
           >
             <div
               ref={scrollRef}
@@ -575,8 +527,6 @@ export default function RouteDrawer({ routeId, activeSeason = 'spring', onSelect
             )}
           </div>
         </motion.aside>
-      )}
-    </AnimatePresence>
   );
 }
 

@@ -1,9 +1,9 @@
 'use client';
 
 import { useState } from 'react';
-import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
+import { motion, useReducedMotion } from 'framer-motion';
 import { ArrowRight, ArrowRightLeft, Check, Compass, Plus, TrainFront, X } from 'lucide-react';
-import { formatDurationChinese } from '@/data/chronotrains';
+import { formatDurationChinese } from '@/lib/chronotrainsMeta';
 import type { RailPathResult } from '@/lib/railPathfinder';
 import { STATION_BY_ID } from '@/lib/stationsData';
 import { tripActions, useTrip, type TripLeg } from '@/hooks/useTrip';
@@ -58,12 +58,10 @@ export default function PathfinderBar({
   };
 
   return (
-    <AnimatePresence>
       <motion.section
         aria-label="双站智能铁道寻路"
         initial={reduceMotion ? { opacity: 0 } : { opacity: 0, y: -8, scale: 0.98 }}
         animate={reduceMotion ? { opacity: 1 } : { opacity: 1, y: 0, scale: 1 }}
-        exit={reduceMotion ? { opacity: 0 } : { opacity: 0, y: -6, scale: 0.98 }}
         transition={{ duration: 0.18, ease: [0.22, 1, 0.36, 1] }}
         className="fixed top-[68px] sm:top-[74px] left-1/2 -translate-x-1/2 z-30 w-[min(94vw,460px)] rounded-2xl bg-paper/95 backdrop-blur-md surface border border-hair shadow-xl text-ink overflow-hidden"
       >
@@ -204,6 +202,5 @@ export default function PathfinderBar({
           </div>
         )}
       </motion.section>
-    </AnimatePresence>
   );
 }

@@ -1,5 +1,6 @@
 import { getRouteKey, type RouteCollection } from '@/hooks/useMapState';
 import { STATION_BY_ID } from '@/lib/stationsData';
+import { approxDistSq } from '@/lib/geo';
 
 export interface ScenicCorridor {
   id: string;
@@ -322,14 +323,6 @@ export const ROUTE_ELEVATION_PROFILES: Record<string, ElevationStop[]> = {
     { station: '鹿儿岛中央', elevationM: 6 },
   ],
 };
-
-function approxDistSq(lng1: number, lat1: number, lng2: number, lat2: number): number {
-  const kx = Math.cos(((lat1 + lat2) * 0.5 * Math.PI) / 180) * 111.32;
-  const ky = 111.32;
-  const dx = (lng2 - lng1) * kx;
-  const dy = (lat2 - lat1) * ky;
-  return dx * dx + dy * dy;
-}
 
 function stitchRouteCoords(routes: RouteCollection, targetRouteId: string): [number, number][][] {
   const segs: [number, number][][] = [];

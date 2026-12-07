@@ -2,7 +2,7 @@
 
 import { useSyncExternalStore } from 'react';
 import { FARE_LEG_BY_ID } from '@/data/fare_legs';
-import { parsePlainDate } from '@/data/rail_calendar';
+import { parsePlainDate } from '@/lib/plainDate';
 
 /** One ride in the trip: a known leg from FARE_LEGS, or a custom/pathfinder leg */
 export interface TripLeg {
@@ -113,22 +113,26 @@ function setState(update: (s: TripState) => TripState) {
   listeners.forEach((l) => l());
 }
 
+const onGlobalStorage = (e: StorageEvent) => {
+  if (e.key !== STORAGE_KEY) return;
+  try {
+    state = sanitize(e.newValue ? JSON.parse(e.newValue) : null);
+  } catch {
+    return;
+  }
+  listeners.forEach((l) => l());
+};
+
 function subscribe(listener: () => void) {
+  if (listeners.size === 0 && typeof window !== 'undefined') {
+    window.addEventListener('storage', onGlobalStorage);
+  }
   listeners.add(listener);
-  // Another tab edited the trip
-  const onStorage = (e: StorageEvent) => {
-    if (e.key !== STORAGE_KEY) return;
-    try {
-      state = sanitize(e.newValue ? JSON.parse(e.newValue) : null);
-    } catch {
-      return;
-    }
-    listener();
-  };
-  window.addEventListener('storage', onStorage);
   return () => {
     listeners.delete(listener);
-    window.removeEventListener('storage', onStorage);
+    if (listeners.size === 0 && typeof window !== 'undefined') {
+      window.removeEventListener('storage', onGlobalStorage);
+    }
   };
 }
 

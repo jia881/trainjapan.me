@@ -2,7 +2,7 @@
 
 import { useState, useCallback, useEffect, useMemo, useRef, type CSSProperties } from "react";
 import dynamic from "next/dynamic";
-import { useMapState, Attraction, getRouteKey, type Season, type SeasonDataMode } from "@/hooks/useMapState";
+import { useMapState, ATTRACTION_BY_ID, Attraction, getRouteKey, type Season, type SeasonDataMode } from "@/hooks/useMapState";
 import { getActiveThemeTokens } from "@/lib/landmarks";
 import { fetchAmedasSnapshot, type AmedasSnapshot } from "@/lib/amedas";
 import {
@@ -18,14 +18,15 @@ import { getRouteBounds, loadRoutes } from "@/lib/routesData";
 import { findStationByName, STATION_BY_ID } from "@/lib/stationsData";
 import type { RailPathResult } from "@/lib/railPathfinder";
 import { seasonClock } from "@/lib/seasonClock";
+import { liveTrainClock } from "@/lib/liveTrainClock";
 import {
+  getTokyoNowMinutes,
   parsePlainDate,
   plainDateToDoy,
   seasonFromMonth,
   type RailCategory,
-} from "@/data/rail_calendar";
+} from "@/lib/plainDate";
 import Map, { type TripHighlightState } from "@/components/Map";
-import { getTokyoNowMinutes } from "@/data/live_timetable";
 import Navbar from "@/components/Navbar";
 import RegionalDock from "@/components/RegionalDock";
 import ControlPanel from "@/components/ControlPanel";
@@ -274,14 +275,13 @@ export default function Home() {
   const [liveTrainsEnabled, setLiveTrainsEnabled] = useState(false);
   const [liveTrainsPlaying, setLiveTrainsPlaying] = useState(true);
   const [liveTrainsSpeed, setLiveTrainsSpeed] = useState<1 | 60 | 300>(60);
-  const [liveTrainsMinute, setLiveTrainsMinute] = useState<number>(10 * 60);
 
   const handleToggleLiveTrains = useCallback(() => {
     const next = !liveTrainsEnabled;
     setLiveTrainsEnabled(next);
     if (next) {
       enableTransitLayer();
-      setLiveTrainsMinute(getTokyoNowMinutes());
+      liveTrainClock.set(getTokyoNowMinutes());
       setLiveTrainsPlaying(!prefersReducedMotion);
     }
   }, [liveTrainsEnabled, enableTransitLayer, prefersReducedMotion]);
@@ -292,7 +292,7 @@ export default function Home() {
     const stepMinutes = (liveTrainsSpeed / 60) * (tickMs / 1000);
     const id = window.setInterval(() => {
       if (document.hidden) return;
-      setLiveTrainsMinute((m) => (m + stepMinutes) % 1440);
+      liveTrainClock.set((liveTrainClock.get() + stepMinutes) % 1440);
     }, tickMs);
     return () => window.clearInterval(id);
   }, [liveTrainsEnabled, liveTrainsPlaying, liveTrainsSpeed]);
@@ -301,9 +301,10 @@ export default function Home() {
     const pd = parsePlainDate(isoDate);
     if (!pd) return;
     const nextSeason = seasonFromMonth(pd.month);
-    handleSeasonChange(nextSeason);
-    handleClimateVisibleChange(true);
-    handleClimateModeChange('season');
+    setSeason(nextSeason);
+    setClimateVisible(true);
+    setClimateMode('season');
+    syncSeasonSource(nextSeason, seasonDataMode);
     const rawDoy = plainDateToDoy(pd);
     const clampedDoy =
       nextSeason === 'spring'
@@ -312,7 +313,7 @@ export default function Home() {
           ? Math.max(258, Math.min(365, rawDoy))
           : rawDoy;
     seasonClock.set(clampedDoy);
-  }, [handleSeasonChange, handleClimateVisibleChange, handleClimateModeChange]);
+  }, [setSeason, setClimateVisible, setClimateMode, syncSeasonSource, seasonDataMode]);
 
   const closeTrip = useCallback(() => {
     setIsTripOpen(false);
@@ -401,7 +402,7 @@ export default function Home() {
 
       const poiParam = params.get('poi');
       if (poiParam) {
-        const matchedPoi = attractions.find((a) => String(a.id) === poiParam);
+        const matchedPoi = ATTRACTION_BY_ID[poiParam];
         if (matchedPoi) {
           enableBaseLayer();
           setSelectedPOI(matchedPoi);
@@ -418,7 +419,6 @@ export default function Home() {
       window.removeEventListener('popstate', applySearchParams);
     };
   }, [
-    attractions,
     enableBaseLayer,
     enableTransitLayer,
     setSeason,
@@ -593,7 +593,7 @@ export default function Home() {
       .catch(() => {});
   }, [trip.legs]);
 
-  const openRouteFromTrip = useCallback((routeId: string) => {
+  const openRoute = useCallback((routeId: string) => {
     enableTransitLayer();
     selectRoute(routeId);
   }, [enableTransitLayer, selectRoute]);
@@ -602,11 +602,6 @@ export default function Home() {
     enableBaseLayer();
     selectPOI(poi);
   }, [enableBaseLayer, selectPOI]);
-
-  const openRouteFromAttraction = useCallback((routeId: string) => {
-    enableTransitLayer();
-    selectRoute(routeId);
-  }, [enableTransitLayer, selectRoute]);
 
   const themeTokens = useMemo(
     () => getActiveThemeTokens(season, climateMode, climateVisible),
@@ -660,7 +655,6 @@ export default function Home() {
           reachabilityOriginId={reachabilityOriginId}
           reachabilityMaxMinutes={reachabilityMaxMinutes}
           liveTrainsEnabled={liveTrainsEnabled}
-          liveTrainsMinuteOfDay={liveTrainsMinute}
         />
 
         <div className="contents no-print">
@@ -668,7 +662,7 @@ export default function Home() {
           <Navbar 
             isUiVisible={isUiVisible} 
             setIsUiVisible={setIsUiVisible}
-            onOpenTrip={() => { clearSelectedRoute(); clearSelectedPOI(); setIsTripOpen(true); }}
+            onOpenTrip={openTripDrawer}
             kigo={themeTokens.kigo || undefined}
           />
 
@@ -706,7 +700,7 @@ export default function Home() {
                       setPathFromId(null);
                       setPathToId(null);
                     }}
-                    onSelectRoute={openRouteFromTrip}
+                    onSelectRoute={openRoute}
                     onOpenTrip={openTripDrawer}
                   />
                 )}
@@ -753,8 +747,6 @@ export default function Home() {
                   onToggleLiveTrainsPlaying={() => setLiveTrainsPlaying((p) => !p)}
                   liveTrainsSpeed={liveTrainsSpeed}
                   setLiveTrainsSpeed={setLiveTrainsSpeed}
-                  liveTrainsMinute={liveTrainsMinute}
-                  setLiveTrainsMinute={setLiveTrainsMinute}
                 />
 
                 {/* Bottom Regional Navigation Dock */}
@@ -775,7 +767,7 @@ export default function Home() {
               pathToId={pathToId}
               onSetPathFrom={handleSetPathFrom}
               onSetPathTo={handleSetPathTo}
-              onSelectRoute={openRouteFromTrip}
+              onSelectRoute={openRoute}
               onOpenTrip={openTripDrawer}
               onClose={() => setSelectedRailStationId(null)}
             />
@@ -789,7 +781,7 @@ export default function Home() {
               liveSakura={liveSakura}
               liveKoyo={liveKoyo}
               amedasSnapshot={amedasSnapshot}
-              onSelectRoute={openRouteFromAttraction}
+              onSelectRoute={openRoute}
               onSelectStation={handleSelectRailStation}
               onOpenTrip={openTripDrawer}
               onFocusMap={() => { if (isPhone()) clearSelectedPOI(); }}
@@ -803,7 +795,7 @@ export default function Home() {
               activeSeason={season}
               onSelectStation={handleSelectRailStation}
               onClose={clearSelectedRoute}
-              onOpenTrip={() => { clearSelectedRoute(); clearSelectedPOI(); setIsTripOpen(true); }}
+              onOpenTrip={openTripDrawer}
             />
           )}
         </div>
@@ -812,7 +804,7 @@ export default function Home() {
           <TripPanel
             open={isTripOpen}
             onClose={closeTrip}
-            onOpenRoute={openRouteFromTrip}
+            onOpenRoute={openRoute}
             onOpenAttraction={openAttractionFromTrip}
             pendingImport={pendingImport}
             onResolveImport={resolveImport}

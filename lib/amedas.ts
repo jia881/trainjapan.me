@@ -1,4 +1,5 @@
 import { fetchWithTimeout } from '@/lib/fetchWithTimeout';
+import { findNearestByCoords } from '@/lib/geo';
 import type { AmedasMetric } from '@/lib/seasonPaint';
 import type { GridPoint } from '@/lib/seasonField';
 
@@ -199,7 +200,6 @@ export function toStationsGeoJSON(snapshot: AmedasSnapshot, metric: AmedasMetric
       properties: {
         id: s.id,
         type: s.type,
-        isMajor: s.type === 'A' || s.type === 'B',
         isPrimary: s.type === 'A',
         isActiveEvent,
         name: s.name,
@@ -218,17 +218,5 @@ export function findNearestStation(
   lat: number,
   maxKm = 65
 ): AmedasStationReading | null {
-  const kx = Math.cos((lat * Math.PI) / 180) * 111;
-  let best: AmedasStationReading | null = null;
-  let bestD2 = maxKm * maxKm;
-  for (const s of snapshot.stations) {
-    const dx = (s.lon - lng) * kx;
-    const dy = (s.lat - lat) * 111;
-    const d2 = dx * dx + dy * dy;
-    if (d2 < bestD2) {
-      bestD2 = d2;
-      best = s;
-    }
-  }
-  return best;
+  return findNearestByCoords(snapshot.stations, lng, lat, maxKm);
 }

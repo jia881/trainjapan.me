@@ -5,7 +5,7 @@ import { Marker } from 'react-map-gl/mapbox';
 import { MapPin } from 'lucide-react';
 import SafeImage from '@/components/SafeImage';
 import type { Attraction, Season } from '@/hooks/useMapState';
-import { formatDurationCompact, type AttractionReachability } from '@/data/chronotrains';
+import { formatDurationCompact, type AttractionReachability } from '@/lib/chronotrainsMeta';
 import {
   getAttractionCover,
   getLandmarkBadgeSeason,

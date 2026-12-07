@@ -1,10 +1,10 @@
 "use client";
 
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useMemo, useState } from 'react';
 import { motion, AnimatePresence, useReducedMotion } from 'framer-motion';
 import { Season, ClimateMode, SeasonDataMode } from '@/hooks/useMapState';
 import { seasonClock, useSeasonDoy } from '@/lib/seasonClock';
-import { JR_PASSES } from '@/data/jr_passes';
+import { JR_PASSES, PASS_BY_ID } from '@/data/jr_passes';
 import {
   SAKURA_STOPS,
   MOMIJI_STOPS,
@@ -28,8 +28,12 @@ import {
   type LiveSakuraSnapshot,
 } from '@/lib/liveSeasons';
 import { CloudSun, Landmark, TrainFront, ChevronDown, Play, Pause, Check, RefreshCw, X } from 'lucide-react';
-import { ROUTE_OPERATIONS, type RailCategory } from '@/data/rail_calendar';
+import type { RailCategory } from '@/lib/plainDate';
 import RailExploreControls from '@/components/RailExploreControls';
+import { ToggleSwitch } from '@/components/ui/ToggleSwitch';
+
+type RouteOperationsMap = typeof import('@/data/rail_calendar').ROUTE_OPERATIONS;
+let cachedRouteOps: RouteOperationsMap | null = null;
 
 interface ControlPanelProps {
   season: Season;
@@ -73,8 +77,6 @@ interface ControlPanelProps {
   onToggleLiveTrainsPlaying?: () => void;
   liveTrainsSpeed?: 1 | 60 | 300;
   setLiveTrainsSpeed?: (speed: 1 | 60 | 300) => void;
-  liveTrainsMinute?: number;
-  setLiveTrainsMinute?: (minute: number) => void;
 }
 
 const SEASONS: { value: Season; label: string; theme: string }[] = [
@@ -103,20 +105,6 @@ const doyToDateString = (doy: number) => {
   const date = new Date(2026, 0, Math.floor(doy));
   return `${date.getMonth() + 1}月${date.getDate()}日`;
 };
-
-function Switch({ on }: { on: boolean }) {
-  return (
-    <span
-      aria-hidden
-      className={`relative w-9 h-5 shrink-0 rounded-full transition-colors duration-200 ${on ? 'bg-clay' : 'bg-line-strong'}`}
-    >
-      <span
-        className="absolute top-0.5 left-0.5 w-4 h-4 rounded-full bg-white shadow-[0_1px_2px_rgb(31_30_29/0.25)] transition-transform duration-200 ease-[var(--ease-out)]"
-        style={{ transform: on ? 'translateX(16px)' : 'translateX(0)' }}
-      />
-    </span>
-  );
-}
 
 function SectionLabel({ children, aside }: { children: React.ReactNode; aside?: React.ReactNode }) {
   return (
@@ -183,8 +171,6 @@ export default function ControlPanel({
   onToggleLiveTrainsPlaying,
   liveTrainsSpeed = 60,
   setLiveTrainsSpeed,
-  liveTrainsMinute = 600,
-  setLiveTrainsMinute,
 }: ControlPanelProps) {
   // null = not toggled yet: collapsed on phones (bottom sheet), open on desktop — decided in CSS
   // so the server render and first paint already match the screen size
@@ -196,6 +182,30 @@ export default function ControlPanel({
 
   const [isPlaying, setIsPlaying] = useState(false);
   const [jrPassOpen, setJrPassOpen] = useState(false);
+  const [routeOps, setRouteOps] = useState<RouteOperationsMap | null>(() => cachedRouteOps);
+  const isTransitActive = activeLayers.includes('transit');
+
+  useEffect(() => {
+    if (!isTransitActive || routeOps) return;
+    let cancelled = false;
+    import('@/data/rail_calendar')
+      .then((m) => {
+        cachedRouteOps = m.ROUTE_OPERATIONS;
+        if (!cancelled) setRouteOps(m.ROUTE_OPERATIONS);
+      })
+      .catch(() => {});
+    return () => { cancelled = true; };
+  }, [isTransitActive, routeOps]);
+
+  const hiddenSeasonCount = useMemo(
+    () => (routeOps ? Object.values(routeOps).filter((op) => !op.seasons.includes(season)).length : 0),
+    [routeOps, season]
+  );
+
+  const hasLiveSnow = useMemo(
+    () => !!amedasSnapshot?.stations.some((s) => (s.snow ?? 0) > 0),
+    [amedasSnapshot]
+  );
 
   const changeSeason = (next: Season) => {
     setIsPlaying(false);
@@ -233,9 +243,8 @@ export default function ControlPanel({
 
   const activeSeason = SEASONS.find((s) => s.value === season)!;
   const range = SEASON_RANGE[season];
-  const selectedPass = JR_PASSES.find((p) => p.id === selectedJrPassId);
+  const selectedPass = selectedJrPassId ? PASS_BY_ID[selectedJrPassId] : undefined;
   const activeAmedasInfo = amedasScale(amedasMetric);
-  const hasLiveSnow = !!amedasSnapshot?.stations.some((s) => (s.snow ?? 0) > 0);
   const seasonAside = !climateVisible
     ? '已关闭'
     : climateMode === 'amedas'
@@ -309,7 +318,7 @@ export default function ControlPanel({
                   {climateVisible ? '樱花 / 红叶 / AMeDAS 实况开启中' : '已关闭，仅看和纸底图与铁道'}
                 </div>
               </div>
-              <Switch on={climateVisible} />
+              <ToggleSwitch on={climateVisible} />
             </button>
 
             {climateVisible && (
@@ -506,7 +515,7 @@ export default function ControlPanel({
                       <div className="text-[14px] text-ink">{title}</div>
                       <div className="text-[12px] text-muted truncate">{subtitle}</div>
                     </div>
-                    <Switch on={isActive} />
+                    <ToggleSwitch on={isActive} />
                   </button>
                 );
               })}
@@ -540,9 +549,6 @@ export default function ControlPanel({
 
                     {onToggleOnlyOperatingInSeason && (() => {
                       const seasonLabel = SEASONS.find((s) => s.value === season)?.label ?? '';
-                      const hiddenCount = Object.values(ROUTE_OPERATIONS).filter(
-                        (op) => !op.seasons.includes(season)
-                      ).length;
                       return (
                         <button
                           type="button"
@@ -557,11 +563,11 @@ export default function ControlPanel({
                             </div>
                             <div className="text-[10.5px] text-muted truncate">
                               {onlyOperatingInSeason
-                                ? `已过滤 ${hiddenCount} 条非${seasonLabel}季运行或冬季停运列车`
-                                : `可隐藏冬季/非应季停运列车（共 ${hiddenCount} 条受季别影响）`}
+                                ? `已过滤 ${hiddenSeasonCount} 条非${seasonLabel}季运行或冬季停运列车`
+                                : `可隐藏冬季/非应季停运列车（共 ${hiddenSeasonCount} 条受季别影响）`}
                             </div>
                           </div>
-                          <Switch on={onlyOperatingInSeason} />
+                          <ToggleSwitch on={onlyOperatingInSeason} />
                         </button>
                       );
                     })()}
@@ -652,7 +658,7 @@ export default function ControlPanel({
             )}
           </section>
 
-          {setReachabilityOriginId && setReachabilityMaxMinutes && onToggleLiveTrains && onToggleLiveTrainsPlaying && setLiveTrainsSpeed && setLiveTrainsMinute && (
+          {setReachabilityOriginId && setReachabilityMaxMinutes && onToggleLiveTrains && onToggleLiveTrainsPlaying && setLiveTrainsSpeed && (
             <RailExploreControls
               reachabilityOriginId={reachabilityOriginId}
               setReachabilityOriginId={setReachabilityOriginId}
@@ -664,8 +670,6 @@ export default function ControlPanel({
               onToggleLiveTrainsPlaying={onToggleLiveTrainsPlaying}
               liveTrainsSpeed={liveTrainsSpeed}
               setLiveTrainsSpeed={setLiveTrainsSpeed}
-              liveTrainsMinute={liveTrainsMinute}
-              setLiveTrainsMinute={setLiveTrainsMinute}
             />
           )}
         </div>
@@ -778,24 +782,24 @@ function AmedasPanel({
   selectedStation: AmedasStationReading | null;
   onClearStation: () => void;
 }) {
-  const validStations = snapshot
-    ? snapshot.stations.filter((s) => s[metric] != null)
-    : [];
-  const validCount = validStations.length;
+  const statusSummary = useMemo(() => {
+    const validStations = snapshot
+      ? snapshot.stations.filter((s) => s[metric] != null)
+      : [];
+    const validCount = validStations.length;
 
-  let activeEventCount = 0;
-  let maxStation: AmedasStationReading | null = null;
-  let maxValue = 0;
-  for (const s of validStations) {
-    const val = s[metric] ?? 0;
-    if (val > 0) activeEventCount++;
-    if (!maxStation || val > maxValue) {
-      maxStation = s;
-      maxValue = val;
+    let activeEventCount = 0;
+    let maxStation: AmedasStationReading | null = null;
+    let maxValue = 0;
+    for (const s of validStations) {
+      const val = s[metric] ?? 0;
+      if (val > 0) activeEventCount++;
+      if (!maxStation || val > maxValue) {
+        maxStation = s;
+        maxValue = val;
+      }
     }
-  }
 
-  const statusSummary = (() => {
     if (metric === 'snow' && validCount === 0) {
       return '当前暂无积雪深度上报（冬春降雪期启用）';
     }
@@ -810,7 +814,7 @@ function AmedasPanel({
         : `已接入 ${validCount.toLocaleString()} 站 · 当前各站积雪均为 0cm`;
     }
     return `已接入 ${validCount.toLocaleString()} 个观测站`;
-  })();
+  }, [snapshot, metric]);
 
   return (
     <div className="flex flex-col gap-2">

@@ -90,20 +90,33 @@ export function rasterizeMask(zones: GeoJSON.FeatureCollection): Uint8Array {
 function interpolate(points: GridPoint[], land: Uint32Array, maxKm: number, smoothKm2 = SMOOTH_KM2): Float32Array {
   const { width, height } = FIELD_SIZE;
   const values = new Float32Array(width * height).fill(NaN);
+  const rowLat = new Float64Array(height);
+  const rowKx = new Float64Array(height);
+  for (let py = 0; py < height; py++) {
+    const lat = latFromMercY(Y_TOP - ((py + 0.5) / height) * Y_SPAN);
+    rowLat[py] = lat;
+    rowKx[py] = Math.cos(lat * RAD) * 111;
+  }
+  const colLon = new Float64Array(width);
+  for (let px = 0; px < width; px++) {
+    colLon[px] = FIELD_BOUNDS.west + ((px + 0.5) / width) * X_SPAN;
+  }
   // K nearest kept by insertion into a small sorted buffer: no full sort per pixel
   const bestD = new Float64Array(K);
   const bestV = new Float64Array(K);
   for (const idx of land) {
     const py = Math.floor(idx / width);
     const px = idx - py * width;
-    const lat = latFromMercY(Y_TOP - ((py + 0.5) / height) * Y_SPAN);
-    const lon = FIELD_BOUNDS.west + ((px + 0.5) / width) * X_SPAN;
-    const kx = Math.cos(lat * RAD) * 111;
+    const lat = rowLat[py];
+    const kx = rowKx[py];
+    const lon = colLon[px];
     let n = 0;
     for (const p of points) {
-      const dx = (p.lon - lon) * kx;
       const dy = (p.lat - lat) * 111;
-      const d = dx * dx + dy * dy;
+      const dy2 = dy * dy;
+      if (n === K && dy2 >= bestD[K - 1]) continue;
+      const dx = (p.lon - lon) * kx;
+      const d = dx * dx + dy2;
       if (n === K && d >= bestD[K - 1]) continue;
       let j = n < K ? n++ : K - 1;
       while (j > 0 && bestD[j - 1] > d) { bestD[j] = bestD[j - 1]; bestV[j] = bestV[j - 1]; j--; }

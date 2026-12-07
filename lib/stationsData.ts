@@ -1,6 +1,7 @@
 import rawStations from '@/data/rail_stations.json';
 import { FARE_LEGS, type FareLeg } from '@/data/fare_legs';
-import type { StationReachability } from '@/data/chronotrains';
+import { formatDurationCompact, type StationReachability } from '@/lib/chronotrainsMeta';
+import { approxKm } from '@/lib/geo';
 
 export type StationTier = 'hub' | 'major' | 'local';
 
@@ -60,25 +61,6 @@ export function getStationFareLegs(station: RailStation): FareLeg[] {
     }
   }
   return [...departures, ...arrivals];
-}
-
-const LEGS_COUNT_BY_STATION_ID = new globalThis.Map<string, number>();
-for (const leg of FARE_LEGS) {
-  const fromSt = findStationByName(leg.from);
-  const toSt = findStationByName(leg.to);
-  if (fromSt) {
-    LEGS_COUNT_BY_STATION_ID.set(fromSt.id, (LEGS_COUNT_BY_STATION_ID.get(fromSt.id) ?? 0) + 1);
-  }
-  if (toSt) {
-    LEGS_COUNT_BY_STATION_ID.set(toSt.id, (LEGS_COUNT_BY_STATION_ID.get(toSt.id) ?? 0) + 1);
-  }
-}
-
-function approxKm(lng1: number, lat1: number, lng2: number, lat2: number): number {
-  const rad = Math.PI / 180;
-  const kx = Math.cos(((lat1 + lat2) * 0.5) * rad) * 111.32;
-  const ky = 111.32;
-  return Math.hypot((lng2 - lng1) * kx, (lat2 - lat1) * ky);
 }
 
 export function findNearestRailStation(
@@ -147,15 +129,6 @@ export interface RailStationsGeoJSONOptions {
   reachabilityMaxMinutes?: number | null;
 }
 
-function formatReachMinutes(minutes: number | null): string {
-  if (minutes == null || !Number.isFinite(minutes)) return '无直连';
-  if (minutes === 0) return '出发';
-  if (minutes < 60) return `${minutes}分`;
-  const h = Math.floor(minutes / 60);
-  const m = minutes % 60;
-  return m === 0 ? `${h}h` : `${h}h${m}m`;
-}
-
 export function toRailStationsGeoJSON(
   opts: RailStationsGeoJSONOptions
 ): GeoJSON.FeatureCollection<GeoJSON.Point> {
@@ -216,7 +189,7 @@ export function toRailStationsGeoJSON(
         isReachOrigin
           ? `◎ ${st.name} · 出发`
           : reachabilityMap && reachInBudget && reachMin !== null
-            ? `${st.name} · ${formatReachMinutes(reachMin)}`
+            ? `${st.name} · ${formatDurationCompact(reachMin)}`
             : isBoundaryActive
               ? `${st.name} · 边界`
               : isTripEndpoint
@@ -247,8 +220,6 @@ export function toRailStationsGeoJSON(
           reachInBudget,
           reachLabel: reachabilityMap ? labelText : st.name,
           isFocus,
-          routeCount: st.routes.length,
-          hasLegs: (LEGS_COUNT_BY_STATION_ID.get(st.id) ?? 0) > 0,
         },
       };
     }),

@@ -1,7 +1,7 @@
 'use client';
 
 import { useEffect, useMemo, useState } from 'react';
-import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
+import { motion, useReducedMotion } from 'framer-motion';
 import { AlertTriangle, ArrowRight, Check, Compass, Link2, MapPin, Navigation, Plus, TrainFront, Utensils, X } from 'lucide-react';
 import {
   getStationFareLegs,
@@ -9,14 +9,17 @@ import {
   type RailStation,
 } from '@/lib/stationsData';
 import {
-  computeStationReachability,
   formatDurationChinese,
   resolveReachabilityOrigin,
-} from '@/data/chronotrains';
+} from '@/lib/chronotrainsMeta';
 import { STATION_GUIDES } from '@/data/station_ekiben';
 import { ROUTE_TRANSLATIONS } from '@/data/routeTranslations';
-import { JR_PASSES } from '@/data/jr_passes';
+import { PASS_BY_ID } from '@/data/jr_passes';
 import { useTrip, tripActions } from '@/hooks/useTrip';
+import { useEscapeKey } from '@/hooks/useEscapeKey';
+
+type ChronotrainsModule = typeof import('@/data/chronotrains');
+let cachedChronoMod: ChronotrainsModule | null = null;
 
 interface StationPopoverProps {
   station: RailStation | null;
@@ -32,10 +35,6 @@ interface StationPopoverProps {
   onOpenTrip: () => void;
   onClose: () => void;
 }
-
-const PASS_NAME_MAP: Record<string, string> = Object.fromEntries(
-  JR_PASSES.map((p) => [p.id, p.name])
-);
 
 export default function StationPopover({
   station,
@@ -57,15 +56,21 @@ export default function StationPopover({
   const [addedLegId, setAddedLegId] = useState<string | null>(null);
   const [directionFilter, setDirectionFilter] = useState<'all' | 'from' | 'to'>('all');
   const [copiedStationId, setCopiedStationId] = useState<string | null>(null);
+  const [chronoMod, setChronoMod] = useState<ChronotrainsModule | null>(() => cachedChronoMod);
+
+  useEscapeKey(!!station, onClose);
 
   useEffect(() => {
-    if (!station) return;
-    const handleKey = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') onClose();
-    };
-    window.addEventListener('keydown', handleKey);
-    return () => window.removeEventListener('keydown', handleKey);
-  }, [station, onClose]);
+    if (!reachabilityOriginId || chronoMod) return;
+    let cancelled = false;
+    import('@/data/chronotrains')
+      .then((m) => {
+        cachedChronoMod = m;
+        if (!cancelled) setChronoMod(m);
+      })
+      .catch(() => {});
+    return () => { cancelled = true; };
+  }, [reachabilityOriginId, chronoMod]);
 
   const legs = useMemo(() => (station ? getStationFareLegs(station) : []), [station]);
 
@@ -87,8 +92,8 @@ export default function StationPopover({
   const clampedDay = Math.min(Math.max(1, selectedDay), trip.days);
 
   const reachMap = useMemo(
-    () => (reachabilityOriginId ? computeStationReachability(reachabilityOriginId) : null),
-    [reachabilityOriginId]
+    () => (reachabilityOriginId && chronoMod ? chronoMod.computeStationReachability(reachabilityOriginId) : null),
+    [reachabilityOriginId, chronoMod]
   );
   const stationReach = station && reachMap ? reachMap.get(station.id) ?? null : null;
   const originHub = reachabilityOriginId
@@ -114,15 +119,14 @@ export default function StationPopover({
     setCopiedStationId(station.id);
   };
 
+  if (!station) return null;
+
   return (
-    <AnimatePresence>
-      {station && (
         <motion.aside
           key={station.id}
           aria-label={`${station.name} 车站信息`}
           initial={reduceMotion ? { opacity: 0 } : { opacity: 0, y: 12, scale: 0.98 }}
           animate={reduceMotion ? { opacity: 1 } : { opacity: 1, y: 0, scale: 1 }}
-          exit={reduceMotion ? { opacity: 0 } : { opacity: 0, y: 10, scale: 0.98 }}
           transition={{ duration: 0.18, ease: [0.22, 1, 0.36, 1] }}
           className={`fixed z-30 bottom-[74px] left-3 right-3 sm:left-auto ${
             hasRightDrawerOpen ? 'sm:right-[476px]' : 'sm:right-4'
@@ -277,7 +281,7 @@ export default function StationPopover({
                             : 'bg-paper/80 border-hair text-muted'
                         }`}
                       >
-                        {PASS_NAME_MAP[pid] ?? pid}
+                        {PASS_BY_ID[pid]?.name ?? pid}
                       </span>
                     ))}
                   </div>
@@ -437,7 +441,5 @@ export default function StationPopover({
             )}
           </div>
         </motion.aside>
-      )}
-    </AnimatePresence>
   );
 }

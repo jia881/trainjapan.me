@@ -4,6 +4,8 @@ import { FARE_LEGS, type FareLeg } from '@/data/fare_legs';
 import { ROUTE_TRANSLATIONS } from '@/data/routeTranslations';
 import { STATION_BY_ID, STATION_BY_NAME, type RailStation } from '@/lib/stationsData';
 import { SHINKANSEN_IDS } from '@/lib/routeStyle';
+import { approxKm as approxKmCoords } from '@/lib/geo';
+import { splitLandmarkName } from '@/lib/landmarks';
 
 export interface RailPathLeg {
   fromStation: RailStation;
@@ -45,17 +47,13 @@ const TRANSFER_PENALTY_MIN = 14;
 const LOCAL_BRIDGE_MAX_KM = 75;
 
 function approxKm(a: RailStation, b: RailStation): number {
-  const rad = Math.PI / 180;
-  const kx = Math.cos(((a.lat + b.lat) * 0.5) * rad) * 111.32;
-  const ky = 111.32;
-  return Math.hypot((b.lng - a.lng) * kx, (b.lat - a.lat) * ky);
+  return approxKmCoords(a.lng, a.lat, b.lng, b.lat);
 }
 
 function shortRouteTitle(routeId: string | null): string {
   if (!routeId) return 'JR 在来线 / 快速';
   const t = ROUTE_TRANSLATIONS[routeId]?.zh;
-  if (!t) return routeId;
-  return t.replace(/\s*[(（][^()（）]*[)）]\s*$/, '');
+  return t ? splitLandmarkName(t).title : routeId;
 }
 
 let cachedGraph: Map<string, MultigraphEdge[]> | null = null;

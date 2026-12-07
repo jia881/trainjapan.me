@@ -7,7 +7,7 @@ import { useMap } from 'react-map-gl/mapbox';
 import { motion, AnimatePresence } from 'framer-motion';
 import { ATTRACTIONS, Attraction, RouteFeature, getRouteKey } from '@/hooks/useMapState';
 import { ROUTE_TRANSLATIONS } from '@/data/routeTranslations';
-import { getRouteBounds, loadLowResRoutes } from '@/lib/routesData';
+import { loadLowResRoutes } from '@/lib/routesData';
 import { getAttractionCover, splitLandmarkName } from '@/lib/landmarks';
 import { RAIL_STATIONS, type RailStation } from '@/lib/stationsData';
 
@@ -273,22 +273,10 @@ export default function SearchBox({
       setSelectedPOI(poi);
       map?.flyTo({ center: [poi.lng, poi.lat], zoom: 14, duration: 1800, essential: true });
     } else if (result.type === 'route') {
-      const route = result.data;
       enableTransitLayer();
       clearSelectedPOI();
       setSelectedRailStationId?.(null);
       setSelectedRouteId(result.id);
-      const matching = routes.filter((f) => getRouteKey(f.properties) === result.id);
-      const bounds = getRouteBounds(matching.length > 0 ? matching : [route]);
-      if (bounds && map) {
-        const isWide = typeof window !== 'undefined' && window.innerWidth >= 900;
-        map.fitBounds(bounds, {
-          padding: isWide ? { top: 80, bottom: 80, left: 380, right: 460 } : 48,
-          maxZoom: 12,
-          duration: 1600,
-          essential: true,
-        });
-      }
     } else {
       const st = result.data;
       enableTransitLayer();

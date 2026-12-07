@@ -56,8 +56,8 @@ export interface RouteCollection {
 
 export const ATTRACTIONS: Attraction[] = attractionsRaw as Attraction[];
 
-export const ALL_CATEGORIES: string[] = Array.from(
-  new Set(ATTRACTIONS.map((poi) => poi.category))
+export const ATTRACTION_BY_ID: Record<string, Attraction> = Object.fromEntries(
+  ATTRACTIONS.map((a) => [a.id, a])
 );
 
 export interface UseMapStateOptions {
@@ -108,29 +108,15 @@ export function useMapState(options: UseMapStateOptions = {}) {
     setActiveLayers((current) => (current.includes(layer) ? current : [...current, layer]));
   }, []);
 
-  const isLayerActive = useCallback(
-    (layer: string) => {
-      return activeLayers.includes(layer);
-    },
-    [activeLayers]
-  );
+  const isTransitLayerActive = activeLayers.includes('transit');
 
-  const isTransitLayerActive = isLayerActive('transit');
-
-  const isPOIVisible = useCallback(
+  const isPOIVisibleInSeason = useCallback(
     (poi: Attraction, targetSeason: Season = season, filterBySeason = climateVisible) => {
       const matchesSeason = !filterBySeason || selectedPOI?.id === poi.id || poi.season_tags.includes(targetSeason);
       const matchesCategory = activeLayers.includes(poi.category);
       return matchesSeason && matchesCategory;
     },
     [season, climateVisible, activeLayers, selectedPOI?.id]
-  );
-
-  const isPOIVisibleInSeason = useCallback(
-    (poi: Attraction, targetSeason: Season = season, filterBySeason = climateVisible) => {
-      return isPOIVisible(poi, targetSeason, filterBySeason);
-    },
-    [isPOIVisible, season, climateVisible]
   );
 
   return {
@@ -163,14 +149,11 @@ export function useMapState(options: UseMapStateOptions = {}) {
     clearSelectedRoute,
     toggleLayer,
     enableLayer,
-    isLayerActive,
-    isPOIVisible,
     isPOIVisibleInSeason,
     isTransitLayerActive,
 
     // Data references
     attractions: ATTRACTIONS,
-    allCategories: ALL_CATEGORIES,
   };
 }
 

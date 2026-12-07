@@ -6,7 +6,10 @@ import type { MapRef, MapEvent } from 'react-map-gl/mapbox';
 import mapboxgl from 'mapbox-gl';
 import type { CanvasSource, ExpressionSpecification, Map as MapboxMap } from 'mapbox-gl';
 import { Season, ClimateMode, SeasonDataMode, Attraction, RouteCollection, RouteFeature, RouteFeatureProperties, getRouteKey } from '@/hooks/useMapState';
-import { JR_PASSES } from '@/data/jr_passes';
+import { PASS_BY_ID } from '@/data/jr_passes';
+import type { StationReachability, AttractionReachability } from '@/lib/chronotrainsMeta';
+import type { RailCategory } from '@/lib/plainDate';
+import type { ScenicOverlayData } from '@/data/scenic_corridors';
 import {
   FIELD_CORNERS,
   FIELD_SIZE,
@@ -47,27 +50,7 @@ import LiveTrainsLayer, { LIVE_TRAINS_HIT_LAYER_ID } from '@/components/map/Live
 import PoiMarkers from '@/components/map/PoiMarkers';
 import AmedasLayer from '@/components/map/AmedasLayer';
 import SeasonCitiesLayer from '@/components/map/SeasonCitiesLayer';
-import {
-  buildScenicOverlayGeoJSON,
-  EMPTY_SCENIC_OVERLAY,
-  type ScenicOverlayData,
-} from '@/data/scenic_corridors';
 import { toRailStationsGeoJSON } from '@/lib/stationsData';
-import {
-  computeAttractionReachability,
-  computeStationReachability,
-} from '@/data/chronotrains';
-import {
-  buildRouteTracks,
-  computeActiveTrains,
-  toLiveTrainsGeoJSON,
-  type StitchedTrack,
-} from '@/data/live_timetable';
-import {
-  isRouteOperatingInSeason,
-  matchesRailCategory,
-  type RailCategory,
-} from '@/data/rail_calendar';
 
 export interface TripHighlightState {
   active: boolean;
@@ -106,7 +89,6 @@ interface MapProps {
   reachabilityOriginId?: string | null;
   reachabilityMaxMinutes?: number | null;
   liveTrainsEnabled?: boolean;
-  liveTrainsMinuteOfDay?: number;
   tripHighlight?: TripHighlightState | null;
   pathHighlight?: { routeIds: string[]; stationIds: string[] } | null;
   hasRightDrawer?: boolean;
@@ -118,6 +100,28 @@ const INITIAL_VIEW_STATE = {
   latitude: 35.6895,
   zoom: 5
 };
+
+const EMPTY_FC: GeoJSON.FeatureCollection = { type: 'FeatureCollection', features: [] };
+const EMPTY_POINT_FC: GeoJSON.FeatureCollection<GeoJSON.Point> = { type: 'FeatureCollection', features: [] };
+const EMPTY_LINE_FC: GeoJSON.FeatureCollection<GeoJSON.LineString> = { type: 'FeatureCollection', features: [] };
+const EMPTY_SCENIC_OVERLAY: ScenicOverlayData = { lines: EMPTY_LINE_FC, points: EMPTY_POINT_FC };
+
+type ChronotrainsModule = typeof import('@/data/chronotrains');
+type ScenicCorridorsModule = typeof import('@/data/scenic_corridors');
+type RailCalendarModule = typeof import('@/data/rail_calendar');
+
+let cachedChronotrainsMod: ChronotrainsModule | null = null;
+let cachedScenicMod: ScenicCorridorsModule | null = null;
+let cachedRailCalendarMod: RailCalendarModule | null = null;
+
+function scheduleIdleTask(cb: () => void, timeoutMs: number, fallbackMs: number): () => void {
+  if (typeof window.requestIdleCallback === 'function') {
+    const idleId = window.requestIdleCallback(cb, { timeout: timeoutMs });
+    return () => window.cancelIdleCallback(idleId);
+  }
+  const timer = window.setTimeout(cb, fallbackMs);
+  return () => window.clearTimeout(timer);
+}
 
 const OVERLAY_SOURCE = 'climate-overlay-src';
 const OVERLAY_WASH = 'climate-overlay-wash';
@@ -158,7 +162,6 @@ export default function Map({
   reachabilityOriginId = null,
   reachabilityMaxMinutes = null,
   liveTrainsEnabled = false,
-  liveTrainsMinuteOfDay = 600,
   tripHighlight = null,
   pathHighlight = null,
   hasRightDrawer = false,
@@ -208,6 +211,10 @@ export default function Map({
     return () => { cancelled = true; };
   }, []);
 
+  const [chronotrainsMod, setChronotrainsMod] = useState<ChronotrainsModule | null>(() => cachedChronotrainsMod);
+  const [scenicMod, setScenicMod] = useState<ScenicCorridorsModule | null>(() => cachedScenicMod);
+  const [railCalendarMod, setRailCalendarMod] = useState<RailCalendarModule | null>(() => cachedRailCalendarMod);
+
   const effectiveHighlight = useMemo(() => {
     if (tripHighlight?.active && tripHighlight.routeIds.length > 0) return tripHighlight;
     if (pathHighlight && pathHighlight.routeIds.length > 0) {
@@ -228,72 +235,18 @@ export default function Map({
     liveTrainsEnabled ||
     !!(effectiveHighlight?.active && effectiveHighlight.routeIds.length > 0);
 
-  // Dual-stage on-demand LOD: avoid competing with Mapbox tiles when transit layer is off;
-  // fetch lightweight <170KB routes.low.json immediately when needed (or warm it on idle after map load),
-  // and only fetch full 3.4MB routes.json when zoomed in (>=7.5), selecting a route/train, or transit is active & idle.
-  useEffect(() => {
-    if (!needsAnyRoutes || routes) return;
-    let cancelled = false;
-    loadLowResRoutes()
-      .then((data) => {
-        if (!cancelled && !hasFullRoutesRef.current) {
-          setRoutes(data as unknown as GeoJSON.FeatureCollection);
-        }
-      })
-      .catch((err) => console.error('[Map] Failed to load low-res routes:', err));
-    return () => { cancelled = true; };
-  }, [needsAnyRoutes, routes]);
-
-  useEffect(() => {
-    if (!mapLoaded || routes || hasFullRoutesRef.current) return;
-    let cancelled = false;
-    const warmLow = () => {
-      loadLowResRoutes()
-        .then((data) => {
-          if (!cancelled && !hasFullRoutesRef.current) {
-            setRoutes(data as unknown as GeoJSON.FeatureCollection);
-          }
-        })
-        .catch(() => {});
-    };
-    if (typeof window.requestIdleCallback === 'function') {
-      const idleId = window.requestIdleCallback(warmLow, { timeout: 3000 });
-      return () => {
-        cancelled = true;
-        window.cancelIdleCallback(idleId);
-      };
-    }
-    const timer = window.setTimeout(warmLow, 1500);
-    return () => {
-      cancelled = true;
-      window.clearTimeout(timer);
-    };
-  }, [mapLoaded, routes]);
-
   const needsFullRoutesNow =
     (isTransitLayerActive && zoomLevel >= 7.5) ||
     !!selectedRouteId ||
     liveTrainsEnabled ||
     !!(effectiveHighlight?.active && effectiveHighlight.routeIds.length > 0);
 
+  // Dual-stage on-demand LOD: avoid competing with Mapbox tiles when transit layer is off;
+  // fetch lightweight <170KB routes.low.json immediately when needed, and only fetch full 3.4MB
+  // routes.json when zoomed in (>=7.5), selecting a route/train, or highlighting trips.
   useEffect(() => {
-    if (hasFullRoutesRef.current || !needsFullRoutesNow) return;
     let cancelled = false;
-    loadRoutes()
-      .then((data) => {
-        if (!cancelled) {
-          hasFullRoutesRef.current = true;
-          setRoutes(data as unknown as GeoJSON.FeatureCollection);
-        }
-      })
-      .catch((err) => console.error('[Map] Failed to upgrade full routes:', err));
-    return () => { cancelled = true; };
-  }, [needsFullRoutesNow]);
-
-  useEffect(() => {
-    if (hasFullRoutesRef.current || !mapLoaded || !routes || !isTransitLayerActive) return;
-    let cancelled = false;
-    const warm = () => {
+    if (needsFullRoutesNow && !hasFullRoutesRef.current) {
       loadRoutes()
         .then((data) => {
           if (!cancelled) {
@@ -301,21 +254,97 @@ export default function Map({
             setRoutes(data as unknown as GeoJSON.FeatureCollection);
           }
         })
-        .catch(() => {});
-    };
-    if (typeof window.requestIdleCallback === 'function') {
-      const idleId = window.requestIdleCallback(warm, { timeout: 4000 });
+        .catch((err) => console.error('[Map] Failed to upgrade full routes:', err));
+      return () => { cancelled = true; };
+    }
+    if (needsAnyRoutes && !routes && !hasFullRoutesRef.current) {
+      loadLowResRoutes()
+        .then((data) => {
+          if (!cancelled && !hasFullRoutesRef.current) {
+            setRoutes(data as unknown as GeoJSON.FeatureCollection);
+          }
+        })
+        .catch((err) => console.error('[Map] Failed to load low-res routes:', err));
+      return () => { cancelled = true; };
+    }
+    return undefined;
+  }, [needsAnyRoutes, needsFullRoutesNow, routes]);
+
+  // Idle prewarming: warm routes.low.json after map loads, and upgrade to full routes once transit is active.
+  useEffect(() => {
+    if (!mapLoaded || hasFullRoutesRef.current) return;
+    let cancelled = false;
+    if (!routes) {
+      const cancelIdle = scheduleIdleTask(() => {
+        loadLowResRoutes()
+          .then((data) => {
+            if (!cancelled && !hasFullRoutesRef.current) {
+              setRoutes(data as unknown as GeoJSON.FeatureCollection);
+            }
+          })
+          .catch(() => {});
+      }, 3000, 1500);
       return () => {
         cancelled = true;
-        window.cancelIdleCallback(idleId);
+        cancelIdle();
       };
     }
-    const timer = window.setTimeout(warm, 2500);
-    return () => {
-      cancelled = true;
-      window.clearTimeout(timer);
-    };
+    if (isTransitLayerActive) {
+      const cancelIdle = scheduleIdleTask(() => {
+        loadRoutes()
+          .then((data) => {
+            if (!cancelled) {
+              hasFullRoutesRef.current = true;
+              setRoutes(data as unknown as GeoJSON.FeatureCollection);
+            }
+          })
+          .catch(() => {});
+      }, 4000, 2500);
+      return () => {
+        cancelled = true;
+        cancelIdle();
+      };
+    }
+    return undefined;
   }, [mapLoaded, routes, isTransitLayerActive]);
+
+  useEffect(() => {
+    if (!reachabilityOriginId || chronotrainsMod) return;
+    let cancelled = false;
+    import('@/data/chronotrains')
+      .then((m) => {
+        cachedChronotrainsMod = m;
+        if (!cancelled) setChronotrainsMod(m);
+      })
+      .catch((err) => console.error('[Map] Failed to load chronotrains:', err));
+    return () => { cancelled = true; };
+  }, [reachabilityOriginId, chronotrainsMod]);
+
+  useEffect(() => {
+    if (!selectedRouteId || scenicMod) return;
+    let cancelled = false;
+    import('@/data/scenic_corridors')
+      .then((m) => {
+        cachedScenicMod = m;
+        if (!cancelled) setScenicMod(m);
+      })
+      .catch((err) => console.error('[Map] Failed to load scenic_corridors:', err));
+    return () => { cancelled = true; };
+  }, [selectedRouteId, scenicMod]);
+
+  const isRouteFilterActive = railCategory !== 'all' || onlyOperatingInSeason;
+
+  useEffect(() => {
+    if (!isRouteFilterActive || railCalendarMod) return;
+    let cancelled = false;
+    import('@/data/rail_calendar')
+      .then((m) => {
+        cachedRailCalendarMod = m;
+        if (!cancelled) setRailCalendarMod(m);
+      })
+      .catch((err) => console.error('[Map] Failed to load rail_calendar:', err));
+    return () => { cancelled = true; };
+  }, [isRouteFilterActive, railCalendarMod]);
 
   const lastFittedRouteRef = useRef<string | null>(null);
   useEffect(() => {
@@ -581,12 +610,10 @@ export default function Map({
             }
           }
         };
-        const scheduleIdle = window.requestIdleCallback ?? ((cb: () => void) => window.setTimeout(cb, 2500));
-        const cancelIdle = window.cancelIdleCallback ?? window.clearTimeout;
-        const handle = scheduleIdle(() => { void runPrewarm(); });
+        const cancelIdle = scheduleIdleTask(() => { void runPrewarm(); }, 2500, 2500);
         return () => {
           cancelled = true;
-          cancelIdle(handle);
+          cancelIdle();
         };
       }
       return undefined;
@@ -616,22 +643,20 @@ export default function Map({
     return !(poi.minZoom && zoomLevel < poi.minZoom);
   }), [attractions, isPOIVisibleInSeason, season, isTransitLayerActive, zoomLevel, selectedPOI?.id]);
 
-  const isRouteFilterActive = railCategory !== 'all' || onlyOperatingInSeason;
-
   const routesGeoJSON = useMemo<GeoJSON.FeatureCollection>(() => {
     if (!routes) {
-      return { type: 'FeatureCollection', features: [] };
+      return EMPTY_FC;
     }
     const tripRouteSet = new Set(effectiveHighlight?.active ? effectiveHighlight.routeIds : []);
     if (isTransitLayerActive) {
-      if (!isRouteFilterActive) return routes;
+      if (!isRouteFilterActive || !railCalendarMod) return routes;
       return {
         type: 'FeatureCollection',
         features: routes.features.filter((f) => {
           const rk = getRouteKey(f.properties ?? {});
           if (tripRouteSet.has(rk)) return true;
-          if (!matchesRailCategory(rk, railCategory)) return false;
-          if (onlyOperatingInSeason && !isRouteOperatingInSeason(rk, season)) return false;
+          if (!railCalendarMod.matchesRailCategory(rk, railCategory)) return false;
+          if (onlyOperatingInSeason && !railCalendarMod.isRouteOperatingInSeason(rk, season)) return false;
           return true;
         }),
       };
@@ -642,20 +667,20 @@ export default function Map({
         features: routes.features.filter((f) => tripRouteSet.has(getRouteKey(f.properties ?? {}))),
       };
     }
-    return { type: 'FeatureCollection', features: [] };
-  }, [routes, isTransitLayerActive, isRouteFilterActive, railCategory, onlyOperatingInSeason, season, effectiveHighlight]);
+    return EMPTY_FC;
+  }, [routes, isTransitLayerActive, isRouteFilterActive, railCalendarMod, railCategory, onlyOperatingInSeason, season, effectiveHighlight]);
 
   const scenicOverlay = useMemo<ScenicOverlayData>(() => {
-    if (!routes || (!isTransitLayerActive && !selectedRouteId)) {
+    if (!routes || !selectedRouteId || !scenicMod) {
       return EMPTY_SCENIC_OVERLAY;
     }
-    return buildScenicOverlayGeoJSON(routes as unknown as RouteCollection, selectedRouteId);
-  }, [routes, isTransitLayerActive, selectedRouteId]);
+    return scenicMod.buildScenicOverlayGeoJSON(routes as unknown as RouteCollection, selectedRouteId);
+  }, [routes, selectedRouteId, scenicMod]);
 
   // JR Pass 覆盖路线计算
   const passFilterState = useMemo(() => {
     if (!selectedJrPassId) return null;
-    const pass = JR_PASSES.find(p => p.id === selectedJrPassId);
+    const pass = PASS_BY_ID[selectedJrPassId];
     if (!pass) return null;
     return {
       coveredIds: pass.coveredRouteIds,
@@ -785,19 +810,14 @@ export default function Map({
     return toSeasonCitiesGeoJSON(season, liveSakura, liveKoyo);
   }, [climateVisible, climateMode, seasonDataMode, season, liveSakura, liveKoyo]);
 
-  const reachabilityStationMap = useMemo(
-    () => (reachabilityOriginId ? computeStationReachability(reachabilityOriginId) : null),
-    [reachabilityOriginId]
+  const reachabilityStationMap = useMemo<Map<string, StationReachability> | null>(
+    () => (reachabilityOriginId && chronotrainsMod ? chronotrainsMod.computeStationReachability(reachabilityOriginId) : null),
+    [reachabilityOriginId, chronotrainsMod]
   );
 
-  const reachabilityAttractionMap = useMemo(
-    () => (reachabilityStationMap ? computeAttractionReachability(attractions, reachabilityStationMap) : null),
-    [attractions, reachabilityStationMap]
-  );
-
-  const stitchedTracks = useMemo<ReadonlyMap<string, StitchedTrack> | null>(
-    () => (liveTrainsEnabled && routes ? buildRouteTracks(routes as unknown as RouteCollection) : null),
-    [liveTrainsEnabled, routes]
+  const reachabilityAttractionMap = useMemo<Map<string, AttractionReachability> | null>(
+    () => (reachabilityStationMap && chronotrainsMod ? chronotrainsMod.computeAttractionReachability(attractions, reachabilityStationMap) : null),
+    [attractions, reachabilityStationMap, chronotrainsMod]
   );
 
   const allowedLiveRouteIds = useMemo<ReadonlySet<string> | null>(() => {
@@ -815,34 +835,20 @@ export default function Map({
     return set;
   }, [isTransitLayerActive, passFilterState]);
 
-  const liveTrainsGeoJSON = useMemo<GeoJSON.FeatureCollection<GeoJSON.Point>>(() => {
-    if (!liveTrainsEnabled || !isTransitLayerActive || !stitchedTracks) {
-      return { type: 'FeatureCollection', features: [] };
-    }
-    const list = computeActiveTrains(
-      liveTrainsMinuteOfDay,
-      stitchedTracks,
-      season,
-      railCategory,
-      onlyOperatingInSeason,
-      allowedLiveRouteIds
-    );
-    return toLiveTrainsGeoJSON(list);
-  }, [liveTrainsEnabled, isTransitLayerActive, stitchedTracks, liveTrainsMinuteOfDay, season, railCategory, onlyOperatingInSeason, allowedLiveRouteIds]);
-
   const showRailStations = isTransitLayerActive || !!effectiveHighlight?.active || !!reachabilityOriginId;
 
   const visibleRouteIdsForStations = useMemo<ReadonlySet<string> | null>(() => {
-    if (!isTransitLayerActive || !isRouteFilterActive) return null;
+    if (!isTransitLayerActive || !isRouteFilterActive || !railCalendarMod) return null;
     const set = new Set<string>();
     for (const f of routesGeoJSON.features) {
       const rk = getRouteKey(f.properties ?? {});
       if (rk) set.add(rk);
     }
     return set;
-  }, [isTransitLayerActive, isRouteFilterActive, routesGeoJSON]);
+  }, [isTransitLayerActive, isRouteFilterActive, railCalendarMod, routesGeoJSON]);
 
   const railStationsGeoJSON = useMemo<GeoJSON.FeatureCollection<GeoJSON.Point>>(() => {
+    if (!showRailStations) return EMPTY_POINT_FC;
     const tripIds = new Set(effectiveHighlight?.active ? effectiveHighlight.stationIds : []);
     const hoveredIds = new Set(effectiveHighlight?.active ? effectiveHighlight.hoveredStationIds : []);
     return toRailStationsGeoJSON({
@@ -857,6 +863,7 @@ export default function Map({
       reachabilityMaxMinutes,
     });
   }, [
+    showRailStations,
     selectedRailStationId,
     selectedRouteId,
     selectedJrPassId,
@@ -1068,8 +1075,12 @@ export default function Map({
         />
 
         <LiveTrainsLayer
-          data={liveTrainsGeoJSON}
           visible={liveTrainsEnabled && isTransitLayerActive}
+          routes={routes}
+          season={season}
+          railCategory={railCategory}
+          onlyOperatingInSeason={onlyOperatingInSeason}
+          allowedRouteIds={allowedLiveRouteIds}
         />
 
         {amedasStationsGeoJSON && liveAmedasLayerMetric && (

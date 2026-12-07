@@ -1,12 +1,11 @@
 "use client";
 
-import { useEffect, useMemo, useRef, useState } from 'react';
-import { motion, AnimatePresence, useReducedMotion } from 'framer-motion';
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import dynamic from 'next/dynamic';
+import { motion, useReducedMotion } from 'framer-motion';
 import { X, Plus, Minus, Search, Share2, Check, Heart, TrainFront, MapPin, ChevronDown, ChevronUp, Trash2, LocateFixed, Pin, Calendar, Sparkles, AlertTriangle, ExternalLink, Download } from 'lucide-react';
-import ExportItineraryDialog from '@/components/ExportItineraryDialog';
-import StampPassportTab from '@/components/StampPassportTab';
 import { FARE_LEGS, FARE_LEG_BY_ID, FARES_VERIFIED_AT, LEG_REGIONS, LegRegion } from '@/data/fare_legs';
-import { JR_PASSES } from '@/data/jr_passes';
+import { PASS_BY_ID } from '@/data/jr_passes';
 import { ROUTE_TRANSLATIONS } from '@/data/routeTranslations';
 import { TRIP_TEMPLATES } from '@/data/trip_templates';
 import {
@@ -17,14 +16,18 @@ import {
   formatPlainDateISO,
   getPeakAlertsForTrip,
 } from '@/data/rail_calendar';
-import { ATTRACTIONS, Attraction } from '@/hooks/useMapState';
+import { ATTRACTION_BY_ID, Attraction } from '@/hooks/useMapState';
+import { useEscapeKey } from '@/hooks/useEscapeKey';
+import { splitLandmarkName } from '@/lib/landmarks';
 import {
   useTrip, tripActions, legFare, legTitle, encodeItinerary, MAX_DAYS, SharedItinerary, TripState,
 } from '@/hooks/useTrip';
 import { comparePasses, Plan } from '@/lib/passCalculator';
 
+const ExportItineraryDialog = dynamic(() => import('@/components/ExportItineraryDialog'), { ssr: false });
+const StampPassportTab = dynamic(() => import('@/components/StampPassportTab'), { ssr: false });
+
 const DRAWER_EASE = [0.32, 0.72, 0, 1] as const;
-const PASS_BY_ID = Object.fromEntries(JR_PASSES.map((p) => [p.id, p]));
 const yen = (n: number) => `¥${n.toLocaleString()}`;
 
 type Tab = 'trip' | 'saved' | 'stamp';
@@ -67,15 +70,12 @@ export default function TripPanel({
   const [pickerDay, setPickerDay] = useState<number | null>(null);
   const [exportOpen, setExportOpen] = useState(false);
 
-  useEffect(() => {
-    const onKey = (e: KeyboardEvent) => {
-      if (e.key !== 'Escape' || exportOpen) return;
-      if (pickerDay !== null) setPickerDay(null);
-      else onClose();
-    };
-    if (open) window.addEventListener('keydown', onKey);
-    return () => window.removeEventListener('keydown', onKey);
-  }, [open, pickerDay, exportOpen, onClose]);
+  const handleEscape = useCallback(() => {
+    if (pickerDay !== null) setPickerDay(null);
+    else onClose();
+  }, [pickerDay, onClose]);
+
+  useEscapeKey(open && !exportOpen, handleEscape);
 
   const hidden = reduceMotion ? { opacity: 0 } : { transform: 'translateX(100%)' };
   const shown = reduceMotion ? { opacity: 1 } : { transform: 'translateX(0%)' };
@@ -84,13 +84,11 @@ export default function TripPanel({
 
   return (
     <>
-      <AnimatePresence>
         {open && (
           <motion.aside
             aria-label="我的行程"
             initial={hidden}
             animate={{ ...shown, transition: { duration: 0.42, ease: DRAWER_EASE } }}
-            exit={{ ...hidden, transition: { duration: 0.24, ease: DRAWER_EASE } }}
             className="no-print fixed top-0 right-0 h-full w-full sm:w-[460px] z-[90] flex flex-col bg-paper border-l border-line shadow-[-24px_0_48px_-24px_rgb(31_30_29/0.25)] text-ink"
           >
             {/* Header */}
@@ -211,13 +209,14 @@ export default function TripPanel({
             </div>
           </motion.aside>
         )}
-      </AnimatePresence>
 
-      <ExportItineraryDialog
-        open={exportOpen}
-        trip={trip}
-        onClose={() => setExportOpen(false)}
-      />
+      {exportOpen && (
+        <ExportItineraryDialog
+          open
+          trip={trip}
+          onClose={() => setExportOpen(false)}
+        />
+      )}
     </>
   );
 }
@@ -299,7 +298,10 @@ function Itinerary({
 }) {
   const result = useMemo(() => comparePasses(trip), [trip]);
   const best = result.plans[0];
-  const legResult = Object.fromEntries(best.legs.map((l) => [l.uid, l]));
+  const legResult = useMemo(
+    () => Object.fromEntries(best.legs.map((l) => [l.uid, l])),
+    [best]
+  );
   const [syncedDate, setSyncedDate] = useState<string | null>(null);
   const [showTemplateSwitcher, setShowTemplateSwitcher] = useState(false);
   const activeDays = useMemo(() => {
@@ -986,7 +988,7 @@ function SavedList({ trip, onOpenRoute, onOpenAttraction }: {
   trip: TripState; onOpenRoute: (id: string) => void; onOpenAttraction: (poi: Attraction) => void;
 }) {
   const attractions = trip.savedAttractions
-    .map((id) => ATTRACTIONS.find((a) => a.id === id))
+    .map((id) => ATTRACTION_BY_ID[id])
     .filter((a): a is Attraction => !!a);
 
   if (trip.savedRoutes.length === 0 && attractions.length === 0) {
@@ -1010,7 +1012,7 @@ function SavedList({ trip, onOpenRoute, onOpenAttraction }: {
               <SavedRow
                 key={id}
                 icon={<TrainFront size={16} strokeWidth={1.8} />}
-                title={t?.zh.replace(/\s*[(（][^()（）]*[)）]\s*$/, '') ?? id}
+                title={t ? splitLandmarkName(t.zh).title : id}
                 subtitle={[t?.ja, legCount ? `${legCount} 个常用区间` : ''].filter(Boolean).join(' · ')}
                 onOpen={() => onOpenRoute(id)}
                 onRemove={() => tripActions.toggleSavedRoute(id)}

@@ -6,8 +6,9 @@ import {
 import {
   isRouteOperatingInSeason,
   matchesRailCategory,
-  type RailCategory,
 } from '@/data/rail_calendar';
+import { approxKm } from '@/lib/geo';
+import { formatClockHm, type RailCategory } from '@/lib/plainDate';
 import { STATION_BY_ID } from '@/lib/stationsData';
 
 export type SimulatedTrainKind = 'shinkansen' | 'sleeper' | 'scenic' | 'express';
@@ -499,15 +500,7 @@ export interface StitchedTrack {
 }
 
 function approxKmPt(a: [number, number], b: [number, number]): number {
-  const rad = Math.PI / 180;
-  const kx = Math.cos(((a[1] + b[1]) * 0.5) * rad) * 111.32;
-  const ky = 111.32;
-  return Math.hypot((b[0] - a[0]) * kx, (b[1] - a[1]) * ky);
-}
-
-function closestDistanceSq(pt: [number, number], endpoints: [number, number]): number {
-  const d = approxKmPt(pt, endpoints);
-  return d * d;
+  return approxKm(a[0], a[1], b[0], b[1]);
 }
 
 /**
@@ -559,8 +552,8 @@ export function buildRouteTracks(routes: RouteCollection): Map<string, StitchedT
     if (originAnchor) {
       let bestDist = Infinity;
       for (let i = 0; i < remaining.length; i++) {
-        const dStart = closestDistanceSq(originAnchor, remaining[i][0]);
-        const dEnd = closestDistanceSq(originAnchor, remaining[i][remaining[i].length - 1]);
+        const dStart = approxKmPt(originAnchor, remaining[i][0]);
+        const dEnd = approxKmPt(originAnchor, remaining[i][remaining[i].length - 1]);
         if (dStart < bestDist) {
           bestDist = dStart;
           startIdx = i;
@@ -618,7 +611,7 @@ export function buildRouteTracks(routes: RouteCollection): Map<string, StitchedT
   return out;
 }
 
-function sampleTrack(track: StitchedTrack, fraction: number): { coord: [number, number]; bearingDeg: number } {
+function sampleTrack(track: StitchedTrack, fraction: number): [number, number] {
   const f = Math.max(0, Math.min(1, fraction));
   const targetKm = f * track.totalKm;
   const { cumKm, coords } = track;
@@ -633,36 +626,7 @@ function sampleTrack(track: StitchedTrack, fraction: number): { coord: [number, 
   const t = segLen > 1e-6 ? (targetKm - cumKm[lo]) / segLen : 0;
   const a = coords[lo];
   const b = coords[hi];
-  const lng = a[0] + (b[0] - a[0]) * t;
-  const lat = a[1] + (b[1] - a[1]) * t;
-  const dx = (b[0] - a[0]) * Math.cos(((a[1] + b[1]) * 0.5 * Math.PI) / 180);
-  const dy = b[1] - a[1];
-  const bearingDeg = ((Math.atan2(dx, dy) * 180) / Math.PI + 360) % 360;
-  return { coord: [lng, lat], bearingDeg };
-}
-
-function formatHm(minuteOfDay: number): string {
-  const norm = ((Math.floor(minuteOfDay) % 1440) + 1440) % 1440;
-  const h = Math.floor(norm / 60);
-  const m = norm % 60;
-  return `${String(h).padStart(2, '0')}:${String(m).padStart(2, '0')}`;
-}
-
-export function getTokyoNowMinutes(): number {
-  try {
-    const parts = new Intl.DateTimeFormat('en-GB', {
-      timeZone: 'Asia/Tokyo',
-      hour: '2-digit',
-      minute: '2-digit',
-      second: '2-digit',
-      hour12: false,
-    }).formatToParts(new Date());
-    const getNum = (type: string) => Number(parts.find((p) => p.type === type)?.value ?? 0);
-    return getNum('hour') * 60 + getNum('minute') + getNum('second') / 60;
-  } catch {
-    const d = new Date();
-    return d.getHours() * 60 + d.getMinutes() + d.getSeconds() / 60;
-  }
+  return [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t];
 }
 
 function getServiceDepartures(svc: SimulatedTrainService): number[] {
@@ -684,7 +648,6 @@ export interface ActiveTrainInstance {
   kind: SimulatedTrainKind;
   color: string;
   coord: [number, number];
-  bearingDeg: number;
   fraction: number;
   progressPct: number;
   depLabel: string;
@@ -720,6 +683,38 @@ function nearestTrackFraction(track: StitchedTrack, lng: number, lat: number): n
   return Math.max(0, Math.min(1, bestKm / totalKm));
 }
 
+interface PreparedService {
+  svc: SimulatedTrainService;
+  track: StitchedTrack;
+  origFrac: number;
+  destFrac: number;
+  departures: number[];
+}
+
+const preparedServicesCache = new WeakMap<ReadonlyMap<string, StitchedTrack>, PreparedService[]>();
+
+function getPreparedServices(tracks: ReadonlyMap<string, StitchedTrack>): PreparedService[] {
+  const cached = preparedServicesCache.get(tracks);
+  if (cached) return cached;
+
+  const prepared: PreparedService[] = [];
+  for (const svc of SIMULATED_TRAIN_SERVICES) {
+    const track = tracks.get(svc.routeId);
+    if (!track || track.totalKm <= 0) continue;
+    const origSt = STATION_BY_ID[svc.originStationId];
+    const destSt = STATION_BY_ID[svc.destStationId];
+    prepared.push({
+      svc,
+      track,
+      origFrac: origSt ? nearestTrackFraction(track, origSt.lng, origSt.lat) : 0,
+      destFrac: destSt ? nearestTrackFraction(track, destSt.lng, destSt.lat) : 1,
+      departures: getServiceDepartures(svc),
+    });
+  }
+  preparedServicesCache.set(tracks, prepared);
+  return prepared;
+}
+
 export function computeActiveTrains(
   minuteOfDay: number,
   tracks: ReadonlyMap<string, StitchedTrack>,
@@ -729,22 +724,14 @@ export function computeActiveTrains(
   allowedRouteIds?: ReadonlySet<string> | null
 ): ActiveTrainInstance[] {
   const active: ActiveTrainInstance[] = [];
+  const prepared = getPreparedServices(tracks);
 
-  for (const svc of SIMULATED_TRAIN_SERVICES) {
+  for (const { svc, track, origFrac, destFrac, departures } of prepared) {
     if (allowedRouteIds && !allowedRouteIds.has(svc.routeId)) continue;
     if (!matchesRailCategory(svc.routeId, railCategory)) continue;
     if (onlyOperatingInSeason && !isRouteOperatingInSeason(svc.routeId, season)) continue;
-    const track = tracks.get(svc.routeId);
-    if (!track || track.totalKm <= 0) continue;
 
-    const origSt = STATION_BY_ID[svc.originStationId];
-    const destSt = STATION_BY_ID[svc.destStationId];
-    const origFrac = origSt ? nearestTrackFraction(track, origSt.lng, origSt.lat) : 0;
-    const destFrac = destSt ? nearestTrackFraction(track, destSt.lng, destSt.lat) : 1;
-    const isForward = destFrac >= origFrac;
-
-    const deps = getServiceDepartures(svc);
-    for (const dep of deps) {
+    for (const dep of departures) {
       // Check both today and yesterday departures (handles overnight Sunrise sleepers)
       for (const shift of [0, -1440]) {
         const effDep = dep + shift;
@@ -753,8 +740,7 @@ export function computeActiveTrains(
 
         const progress = elapsed / svc.durationMin;
         const trackFrac = origFrac + (destFrac - origFrac) * progress;
-        const { coord, bearingDeg } = sampleTrack(track, trackFrac);
-        const dirBearing = isForward ? bearingDeg : (bearingDeg + 180) % 360;
+        const coord = sampleTrack(track, trackFrac);
 
         active.push({
           instanceId: `${svc.id}:${dep}:${shift}`,
@@ -765,11 +751,10 @@ export function computeActiveTrains(
           kind: svc.kind,
           color: svc.color,
           coord,
-          bearingDeg: dirBearing,
           fraction: progress,
           progressPct: Math.round(progress * 100),
-          depLabel: formatHm(dep),
-          arrLabel: formatHm(dep + svc.durationMin),
+          depLabel: formatClockHm(dep),
+          arrLabel: formatClockHm(dep + svc.durationMin),
           scheduleNote: svc.scheduleNote,
         });
       }
@@ -798,19 +783,10 @@ export function toLiveTrainsGeoJSON(
         directionLabel: t.directionLabel,
         kind: t.kind,
         color: t.color,
-        bearingDeg: t.bearingDeg,
         progressPct: t.progressPct,
         depLabel: t.depLabel,
         arrLabel: t.arrLabel,
         scheduleNote: t.scheduleNote,
-        shortBadge:
-          t.kind === 'sleeper'
-            ? '寝台'
-            : t.kind === 'shinkansen'
-              ? '新幹線'
-              : t.kind === 'scenic'
-                ? '観光'
-                : '特急',
       },
     })),
   };

@@ -1,5 +1,6 @@
 import normals from '@/data/jma_phenology_normals.json';
 import { fetchWithTimeout } from '@/lib/fetchWithTimeout';
+import { findNearestByCoords } from '@/lib/geo';
 import type { GridPoint } from '@/lib/seasonField';
 
 const SEASONS_API_BASE = 'https://seasons.kooexperience.com/api';
@@ -358,17 +359,5 @@ export function findNearestSeasonCity<T extends { id: string; lat: number; lon: 
   lat: number,
   maxKm = 120
 ): T | null {
-  const kx = Math.cos((lat * Math.PI) / 180) * 111;
-  let best: T | null = null;
-  let bestD2 = maxKm * maxKm;
-  for (const c of cities) {
-    const dx = (c.lon - lng) * kx;
-    const dy = (c.lat - lat) * 111;
-    const d2 = dx * dx + dy * dy;
-    if (d2 < bestD2) {
-      bestD2 = d2;
-      best = c;
-    }
-  }
-  return best;
+  return findNearestByCoords(cities, lng, lat, maxKm);
 }

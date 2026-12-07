@@ -8,7 +8,7 @@ import { FARE_LEG_BY_ID } from '@/data/fare_legs';
 import {
   getAttractionRegion,
   getRegionalStampStats,
-  JAPAN_REGIONS,
+  REGION_BY_ID,
   ROUTE_REGION,
   ROUTE_STAMP_SEAL,
   type RegionId,
@@ -257,7 +257,7 @@ export default function StampPassportTab({
       {regionFilter !== 'all' && (
         <div className="flex items-center justify-between px-3 py-1.5 rounded-lg bg-clay-soft/60 text-[11.5px] text-ink-2">
           <span>
-            当前仅看：{JAPAN_REGIONS.find((r) => r.id === regionFilter)?.label}
+            当前仅看：{REGION_BY_ID[regionFilter]?.label}
           </span>
           <button
             type="button"

@@ -3,20 +3,22 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { Calendar, Check, Copy, Download, FileText, Printer, X } from 'lucide-react';
 import { FARE_LEG_BY_ID, FARES_VERIFIED_AT } from '@/data/fare_legs';
-import { JR_PASSES } from '@/data/jr_passes';
+import { PASS_BY_ID } from '@/data/jr_passes';
 import { ROUTE_TRANSLATIONS } from '@/data/routeTranslations';
 import {
   addDaysToPlainDate,
-  checkDatePeakAllReserved,
-  findMatchingPrivatePasses,
   formatPlainDateCn,
   formatPlainDateISO,
-  getPeakAlertsForTrip,
   parsePlainDate,
+} from '@/lib/plainDate';
+import {
+  checkDatePeakAllReserved,
+  findMatchingPrivatePasses,
+  getPeakAlertsForTrip,
 } from '@/data/rail_calendar';
-import { ATTRACTIONS } from '@/hooks/useMapState';
+import { ATTRACTION_BY_ID } from '@/hooks/useMapState';
 import { legFare, legTitle, TripState } from '@/hooks/useTrip';
-import { comparePasses } from '@/lib/passCalculator';
+import { comparePasses, type LegResult } from '@/lib/passCalculator';
 
 interface ExportItineraryDialogProps {
   open: boolean;
@@ -24,8 +26,6 @@ interface ExportItineraryDialogProps {
   onClose: () => void;
 }
 
-const ATTRACTION_BY_ID = Object.fromEntries(ATTRACTIONS.map((a) => [a.id, a]));
-const PASS_NAME_MAP = Object.fromEntries(JR_PASSES.map((p) => [p.id, p.name]));
 const yen = (n: number) => `¥${n.toLocaleString()}`;
 
 function parseDurationMinutes(raw?: string): number {
@@ -54,10 +54,10 @@ function formatIcsLocalDateTime(year: number, month: number, day: number, totalM
   return `${dt.getFullYear()}${p(dt.getMonth() + 1)}${p(dt.getDate())}T${p(dt.getHours())}${p(dt.getMinutes())}00`;
 }
 
-function buildIcsContent(trip: TripState): string {
-  const result = comparePasses(trip);
-  const best = result.plans[0];
-  const legResultMap = Object.fromEntries(best.legs.map((l) => [l.uid, l]));
+function buildIcsContent(
+  trip: TripState,
+  legResultMap: Record<string, LegResult>
+): string {
 
   const parsedStart = trip.startDate ? parsePlainDate(trip.startDate) : null;
   let baseYear: number;
@@ -101,7 +101,7 @@ function buildIcsContent(trip: TripState): string {
       const descParts: string[] = [];
       if (known) descParts.push(`列车：${known.train}（约 ${known.duration}）`);
       descParts.push(`参考单程票价：${yen(legFare(leg))}`);
-      const passName = lr?.passId ? (PASS_NAME_MAP[lr.passId] ?? lr.passId) : null;
+      const passName = lr?.passId ? (PASS_BY_ID[lr.passId]?.name ?? lr.passId) : null;
       if (passName) {
         descParts.push(`周游券：${passName}${lr.partial ? `（需补 ${yen(lr.cost)}）` : ' 全额覆盖'}`);
       } else {
@@ -349,7 +349,7 @@ export default function ExportItineraryDialog({
   };
 
   const handleDownloadIcs = () => {
-    const ics = buildIcsContent(trip);
+    const ics = buildIcsContent(trip, exportData.legResultMap);
     const blob = new Blob([ics], { type: 'text/calendar;charset=utf-8' });
     const url = URL.createObjectURL(blob);
     const a = document.createElement('a');

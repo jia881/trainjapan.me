@@ -5,8 +5,10 @@ import {
   REACHABLE_HUBS,
   REACHABILITY_BANDS,
   resolveReachabilityOrigin,
-} from '@/data/chronotrains';
-import { getTokyoNowMinutes } from '@/data/live_timetable';
+} from '@/lib/chronotrainsMeta';
+import { formatClockHm, getTokyoNowMinutes } from '@/lib/plainDate';
+import { liveTrainClock, useLiveTrainMinute } from '@/lib/liveTrainClock';
+import { ToggleSwitch } from '@/components/ui/ToggleSwitch';
 
 export interface RailExploreControlsProps {
   reachabilityOriginId: string | null;
@@ -19,8 +21,6 @@ export interface RailExploreControlsProps {
   onToggleLiveTrainsPlaying: () => void;
   liveTrainsSpeed: 1 | 60 | 300;
   setLiveTrainsSpeed: (speed: 1 | 60 | 300) => void;
-  liveTrainsMinute: number;
-  setLiveTrainsMinute: (minute: number) => void;
 }
 
 const BUDGET_OPTIONS: { label: string; value: number | null }[] = [
@@ -37,26 +37,33 @@ const SPEED_OPTIONS: { label: string; value: 1 | 60 | 300 }[] = [
   { label: '300×', value: 300 },
 ];
 
-function formatClockHm(minuteOfDay: number): string {
-  const norm = ((Math.floor(minuteOfDay) % 1440) + 1440) % 1440;
-  const h = Math.floor(norm / 60);
-  const m = norm % 60;
-  return `${String(h).padStart(2, '0')}:${String(m).padStart(2, '0')}`;
+function LiveTrainSubtitle() {
+  const minute = useLiveTrainMinute();
+  return <>{formatClockHm(minute)} JST · 依公开时刻表估算</>;
 }
 
-function MiniSwitch({ on }: { on: boolean }) {
+function LiveTrainClockReadout() {
+  const minute = useLiveTrainMinute();
   return (
-    <span
-      aria-hidden="true"
-      className={`relative w-9 h-5 shrink-0 rounded-full transition-colors duration-200 ${
-        on ? 'bg-clay' : 'bg-line-strong'
-      }`}
-    >
-      <span
-        className="absolute top-0.5 left-0.5 w-4 h-4 rounded-full bg-white shadow-[0_1px_2px_rgb(31_30_29/0.25)] transition-transform duration-200 ease-[var(--ease-out)]"
-        style={{ transform: on ? 'translateX(16px)' : 'translateX(0)' }}
-      />
+    <span className="font-serif text-[16px] font-bold tabular-nums text-ink">
+      {formatClockHm(minute)} <span className="text-[11px] font-sans font-normal text-muted">JST</span>
     </span>
+  );
+}
+
+function LiveTrainSlider() {
+  const minute = useLiveTrainMinute();
+  return (
+    <input
+      type="range"
+      min={0}
+      max={1439}
+      step={1}
+      value={Math.floor(((minute % 1440) + 1440) % 1440)}
+      onChange={(e) => liveTrainClock.set(Number(e.target.value))}
+      aria-label="调整日本标准时间时刻"
+      className="w-full h-1.5 accent-clay cursor-pointer"
+    />
   );
 }
 
@@ -71,8 +78,6 @@ export default function RailExploreControls({
   onToggleLiveTrainsPlaying,
   liveTrainsSpeed,
   setLiveTrainsSpeed,
-  liveTrainsMinute,
-  setLiveTrainsMinute,
 }: RailExploreControlsProps) {
   const activeOrigin = reachabilityOriginId
     ? resolveReachabilityOrigin(reachabilityOriginId)
@@ -117,7 +122,7 @@ export default function RailExploreControls({
                   : 'Chronotrains 式铁路最短耗时着色'}
               </div>
             </div>
-            <MiniSwitch on={!!reachabilityOriginId} />
+            <ToggleSwitch on={!!reachabilityOriginId} />
           </button>
 
           {reachabilityOriginId && (
@@ -212,11 +217,11 @@ export default function RailExploreControls({
               <div className="text-[14px] text-ink">动态列车时刻模拟</div>
               <div className="text-[11.5px] text-muted truncate">
                 {liveTrainsEnabled
-                  ? `${formatClockHm(liveTrainsMinute)} JST · 依公开时刻表估算`
+                  ? <LiveTrainSubtitle />
                   : '默认关闭 · 新干线、观光列车与夜行寝台'}
               </div>
             </div>
-            <MiniSwitch on={liveTrainsEnabled} />
+            <ToggleSwitch on={liveTrainsEnabled} />
           </button>
 
           {liveTrainsEnabled && (
@@ -244,9 +249,7 @@ export default function RailExploreControls({
                   )}
                 </button>
 
-                <span className="font-serif text-[16px] font-bold tabular-nums text-ink">
-                  {formatClockHm(liveTrainsMinute)} <span className="text-[11px] font-sans font-normal text-muted">JST</span>
-                </span>
+                <LiveTrainClockReadout />
 
                 <div className="flex items-center gap-1">
                   {SPEED_OPTIONS.map((sp) => {
@@ -270,22 +273,13 @@ export default function RailExploreControls({
                 </div>
               </div>
 
-              <input
-                type="range"
-                min={0}
-                max={1439}
-                step={1}
-                value={Math.floor(((liveTrainsMinute % 1440) + 1440) % 1440)}
-                onChange={(e) => setLiveTrainsMinute(Number(e.target.value))}
-                aria-label="调整日本标准时间时刻"
-                className="w-full h-1.5 accent-clay cursor-pointer"
-              />
+              <LiveTrainSlider />
 
               {/* Time Presets */}
               <div className="flex items-center gap-1 flex-wrap">
                 <button
                   type="button"
-                  onClick={() => setLiveTrainsMinute(getTokyoNowMinutes())}
+                  onClick={() => liveTrainClock.set(getTokyoNowMinutes())}
                   className="inline-flex items-center gap-1 px-2 py-0.5 rounded-md bg-paper/90 border border-hair text-[11px] text-ink-2 hover:border-clay/40 cursor-pointer"
                 >
                   <RotateCcw size={10} />
@@ -293,14 +287,14 @@ export default function RailExploreControls({
                 </button>
                 <button
                   type="button"
-                  onClick={() => setLiveTrainsMinute(10 * 60)}
+                  onClick={() => liveTrainClock.set(10 * 60)}
                   className="px-2 py-0.5 rounded-md bg-paper/90 border border-hair text-[11px] text-ink-2 hover:border-clay/40 cursor-pointer"
                 >
                   10:00 日间高峰
                 </button>
                 <button
                   type="button"
-                  onClick={() => setLiveTrainsMinute(22 * 60 + 30)}
+                  onClick={() => liveTrainClock.set(22 * 60 + 30)}
                   className="px-2 py-0.5 rounded-md bg-paper/90 border border-hair text-[11px] text-ink-2 hover:border-clay/40 cursor-pointer"
                 >
                   22:30 寝台夜行

@@ -1,9 +1,12 @@
 'use client';
 
-import { useEffect, useMemo, useRef, useState } from 'react';
-import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
+import { useEffect, useMemo, useState } from 'react';
+import { motion, useReducedMotion } from 'framer-motion';
 import { useMap } from 'react-map-gl/mapbox';
 import SafeImage from '@/components/SafeImage';
+import MobileSheetHandle from '@/components/ui/MobileSheetHandle';
+import { useEscapeKey } from '@/hooks/useEscapeKey';
+import { useGalleryCarousel } from '@/hooks/useGalleryCarousel';
 import {
   Calendar,
   Compass,
@@ -29,7 +32,7 @@ import {
 import { useTrip, tripActions } from '@/hooks/useTrip';
 import {
   findNearbyRoutes,
-  loadRoutes,
+  loadLowResRoutes,
   type NearbyRouteHit,
 } from '@/lib/routesData';
 import { findLegsForAttraction } from '@/lib/stationsData';
@@ -81,50 +84,22 @@ function AttractionGallery({
   onClose,
 }: AttractionGalleryProps) {
   const images = useMemo(() => getAttractionGallery(attraction), [attraction]);
-  const [currentImage, setCurrentImage] = useState(0);
-  const [galleryPaused, setGalleryPaused] = useState(false);
-  const scrollRef = useRef<HTMLDivElement>(null);
-
-  useEffect(() => {
-    if (images.length <= 1 || reduceMotion || galleryPaused) return;
-    const interval = setInterval(() => {
-      if (document.hidden) return;
-      setCurrentImage((prev) => {
-        const next = (prev + 1) % images.length;
-        if (scrollRef.current) {
-          scrollRef.current.scrollTo({
-            left: next * scrollRef.current.clientWidth,
-            behavior: 'smooth',
-          });
-        }
-        return next;
-      });
-    }, 5500);
-    return () => clearInterval(interval);
-  }, [images.length, reduceMotion, galleryPaused]);
-
-  const handleScroll = () => {
-    if (!scrollRef.current || scrollRef.current.clientWidth === 0) return;
-    const index = Math.round(scrollRef.current.scrollLeft / scrollRef.current.clientWidth);
-    if (index !== currentImage) setCurrentImage(index);
-  };
-
-  const scrollToImage = (index: number) => {
-    if (!scrollRef.current) return;
-    scrollRef.current.scrollTo({
-      left: index * scrollRef.current.clientWidth,
-      behavior: reduceMotion ? 'auto' : 'smooth',
-    });
-    setCurrentImage(index);
-  };
+  const {
+    currentImage,
+    scrollRef,
+    handleScroll,
+    scrollToImage,
+    pauseHandlers,
+  } = useGalleryCarousel({
+    imageCount: images.length,
+    reduceMotion,
+    intervalMs: 5500,
+  });
 
   return (
     <div
       className="relative h-48 sm:h-64 w-full bg-wash overflow-hidden group select-none"
-      onMouseEnter={() => setGalleryPaused(true)}
-      onMouseLeave={() => setGalleryPaused(false)}
-      onFocusCapture={() => setGalleryPaused(true)}
-      onBlurCapture={() => setGalleryPaused(false)}
+      {...pauseHandlers}
     >
       <div
         ref={scrollRef}
@@ -274,16 +249,8 @@ export default function AttractionDrawer({
   const [selectedDay, setSelectedDay] = useState<number>(1);
   const [lastAddedKey, setLastAddedKey] = useState<string | null>(null);
   const [expandedAttractionId, setExpandedAttractionId] = useState<string | null>(null);
-  const sheetTouchStartYRef = useRef<number | null>(null);
 
-  useEffect(() => {
-    if (!attraction) return;
-    const handleKeyDown = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') onClose();
-    };
-    window.addEventListener('keydown', handleKeyDown);
-    return () => window.removeEventListener('keydown', handleKeyDown);
-  }, [attraction, onClose]);
+  useEscapeKey(!!attraction, onClose);
 
   const handleFocusAttraction = () => {
     if (!attraction) return;
@@ -303,7 +270,7 @@ export default function AttractionDrawer({
   useEffect(() => {
     if (!attraction || routes.length > 0) return;
     let cancelled = false;
-    loadRoutes()
+    loadLowResRoutes()
       .then((fc) => {
         if (!cancelled) setRoutes(fc.features);
       })
@@ -362,47 +329,28 @@ export default function AttractionDrawer({
       : activeSeason;
   const theme = SEASON_THEME_CONFIG[primarySeason] ?? SEASON_THEME_CONFIG.spring;
 
+  if (!attraction || !nameParts) return null;
+
   return (
-    <AnimatePresence>
-      {attraction && nameParts && (
         <motion.aside
           aria-label={nameParts.title}
           initial={hidden}
           animate={{ ...shown, transition: { duration: 0.42, ease: DRAWER_EASE } }}
-          exit={{ ...hidden, transition: { duration: 0.24, ease: DRAWER_EASE } }}
           className={`fixed inset-x-0 bottom-0 sm:inset-x-auto sm:top-0 sm:right-0 sm:bottom-0 ${
             mobileExpanded ? 'h-[90dvh]' : 'h-[52dvh]'
           } sm:h-full w-full sm:w-[420px] z-[100] overflow-y-auto custom-scrollbar bg-paper rounded-t-3xl sm:rounded-none border-t sm:border-t-0 sm:border-l border-line shadow-[0_-18px_42px_-18px_rgb(31_30_29/0.28)] sm:shadow-[-24px_0_48px_-24px_rgb(31_30_29/0.25)] transition-[height] duration-300 ease-out text-ink select-text`}
         >
           {/* Mobile half-sheet grabber & swipe handle */}
-          <div
-            className="sm:hidden sticky top-0 z-20 flex items-center justify-center py-2 bg-paper/95 backdrop-blur-sm border-b border-line/60"
-            onTouchStart={(e) => {
-              sheetTouchStartYRef.current = e.touches[0]?.clientY ?? null;
-            }}
-            onTouchEnd={(e) => {
-              const startY = sheetTouchStartYRef.current;
-              const endY = e.changedTouches[0]?.clientY;
-              sheetTouchStartYRef.current = null;
-              if (startY == null || endY == null) return;
-              const delta = endY - startY;
-              if (delta < -32) setExpandedAttractionId(attraction.id);
-              else if (delta > 36) {
-                if (mobileExpanded) setExpandedAttractionId(null);
-                else onClose();
-              }
-            }}
-          >
-            <button
-              type="button"
-              onClick={() => setExpandedAttractionId(mobileExpanded ? null : attraction.id)}
-              aria-label={mobileExpanded ? '收起为半屏景点卡片' : '展开完整景点详情'}
-              className="flex items-center gap-2 px-4 py-0.5 text-[11px] font-medium text-muted cursor-pointer"
-            >
-              <span className="w-9 h-1 rounded-full bg-line-strong" />
-              <span>{mobileExpanded ? '点击收起看地图' : '上拉/点击展开完整详情'}</span>
-            </button>
-          </div>
+          <MobileSheetHandle
+            expanded={mobileExpanded}
+            onExpand={() => setExpandedAttractionId(attraction.id)}
+            onCollapse={() => setExpandedAttractionId(null)}
+            onClose={onClose}
+            expandAriaLabel="展开完整景点详情"
+            collapseAriaLabel="收起为半屏景点卡片"
+            expandText="上拉/点击展开完整详情"
+            collapseText="点击收起看地图"
+          />
 
           {/* Multi-photo gallery */}
           <AttractionGallery
@@ -695,7 +643,5 @@ export default function AttractionDrawer({
             </div>
           </div>
         </motion.aside>
-      )}
-    </AnimatePresence>
   );
 }
