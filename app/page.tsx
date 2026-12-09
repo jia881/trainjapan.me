@@ -3,6 +3,7 @@
 import { useState, useCallback, useEffect, useMemo, useRef, type CSSProperties } from "react";
 import dynamic from "next/dynamic";
 import { useMapState, ATTRACTION_BY_ID, Attraction, getRouteKey, type Season, type SeasonDataMode } from "@/hooks/useMapState";
+import { useExtraMessages } from "@/lib/i18n/ui";
 import { getActiveThemeTokens } from "@/lib/landmarks";
 import { fetchAmedasSnapshot, type AmedasSnapshot } from "@/lib/amedas";
 import {
@@ -27,6 +28,7 @@ import {
   type RailCategory,
 } from "@/lib/plainDate";
 import Map, { type TripHighlightState } from "@/components/Map";
+import SplashScreen from "@/components/SplashScreen";
 import Navbar from "@/components/Navbar";
 import RegionalDock from "@/components/RegionalDock";
 import ControlPanel from "@/components/ControlPanel";
@@ -43,6 +45,9 @@ const RouteDrawer = dynamic(() => import("@/components/RouteDrawer"), { ssr: fal
 
 export default function Home() {
   const [isUiVisible, setIsUiVisible] = useState(true);
+  const [isMapReady, setIsMapReady] = useState(false);
+  const handleMapReady = useCallback(() => setIsMapReady(true), []);
+  const ex = useExtraMessages();
 
   const { 
     season, 
@@ -91,11 +96,11 @@ export default function Home() {
       setAmedasSnapshot(snap);
     } catch (err) {
       console.error('[AMeDAS] Fetch failed:', err);
-      setAmedasError('无法连接 JMA AMeDAS 实况接口，请稍后重试');
+      setAmedasError(ex.errors.amedasFetch);
     } finally {
       setAmedasLoading(false);
     }
-  }, []);
+  }, [ex.errors.amedasFetch]);
 
   const loadSakura = useCallback(async () => {
     if (liveSakura) return;
@@ -105,11 +110,11 @@ export default function Home() {
       setLiveSakura(await fetchLiveSakura());
     } catch (err) {
       console.error('[Sakura] Fetch failed:', err);
-      setPhenologyError('无法连接 JMC 樱花实况接口');
+      setPhenologyError(ex.errors.sakuraFetch);
     } finally {
       setPhenologyLoading(false);
     }
-  }, [liveSakura]);
+  }, [liveSakura, ex.errors.sakuraFetch]);
 
   const loadKoyo = useCallback(async () => {
     if (liveKoyo) return;
@@ -119,11 +124,11 @@ export default function Home() {
       setLiveKoyo(await fetchLiveKoyo());
     } catch (err) {
       console.error('[Koyo] Fetch failed:', err);
-      setPhenologyError('无法连接 JMC 红叶实况接口');
+      setPhenologyError(ex.errors.koyoFetch);
     } finally {
       setPhenologyLoading(false);
     }
-  }, [liveKoyo]);
+  }, [liveKoyo, ex.errors.koyoFetch]);
 
   const syncSeasonSource = useCallback((targetSeason: Season, targetDataMode: SeasonDataMode) => {
     if (targetDataMode !== 'live') return;
@@ -655,6 +660,12 @@ export default function Home() {
           reachabilityOriginId={reachabilityOriginId}
           reachabilityMaxMinutes={reachabilityMaxMinutes}
           liveTrainsEnabled={liveTrainsEnabled}
+          onMapReady={handleMapReady}
+        />
+
+        <SplashScreen
+          isMapReady={isMapReady}
+          kigo={themeTokens.kigo || undefined}
         />
 
         <div className="contents no-print">

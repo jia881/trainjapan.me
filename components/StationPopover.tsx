@@ -9,14 +9,19 @@ import {
   type RailStation,
 } from '@/lib/stationsData';
 import {
-  formatDurationChinese,
   resolveReachabilityOrigin,
 } from '@/lib/chronotrainsMeta';
 import { STATION_GUIDES } from '@/data/station_ekiben';
-import { ROUTE_TRANSLATIONS } from '@/data/routeTranslations';
 import { PASS_BY_ID } from '@/data/jr_passes';
 import { useTrip, tripActions } from '@/hooks/useTrip';
 import { useEscapeKey } from '@/hooks/useEscapeKey';
+import { useLocale, useMessages } from '@/hooks/useLocale';
+import { useExtraMessages } from '@/lib/i18n/ui';
+import {
+  formatDurationLocalized,
+  getLocalizedRouteName,
+  getLocalizedStationName,
+} from '@/lib/i18n/helpers';
 
 type ChronotrainsModule = typeof import('@/data/chronotrains');
 let cachedChronoMod: ChronotrainsModule | null = null;
@@ -51,6 +56,9 @@ export default function StationPopover({
   onClose,
 }: StationPopoverProps) {
   const trip = useTrip();
+  const locale = useLocale();
+  const t = useMessages();
+  const ex = useExtraMessages();
   const reduceMotion = useReducedMotion();
   const [selectedDay, setSelectedDay] = useState<number>(1);
   const [addedLegId, setAddedLegId] = useState<string | null>(null);
@@ -120,63 +128,64 @@ export default function StationPopover({
   };
 
   if (!station) return null;
+  const stationTitle = `${getLocalizedStationName(station, locale)}${t.search.stationSuffix}`;
 
   return (
         <motion.aside
           key={station.id}
-          aria-label={`${station.name} 车站信息`}
+          aria-label={`${stationTitle} ${t.station.ariaSuffix}`}
           initial={reduceMotion ? { opacity: 0 } : { opacity: 0, y: 12, scale: 0.98 }}
           animate={reduceMotion ? { opacity: 1 } : { opacity: 1, y: 0, scale: 1 }}
           transition={{ duration: 0.18, ease: [0.22, 1, 0.36, 1] }}
-          className={`fixed z-30 bottom-[74px] left-3 right-3 sm:left-auto ${
-            hasRightDrawerOpen ? 'sm:right-[476px]' : 'sm:right-4'
-          } sm:w-[360px] max-w-[calc(100vw-1.5rem)] max-h-[54vh] sm:max-h-[62vh] flex flex-col bg-paper/95 backdrop-blur-md surface rounded-2xl border border-hair shadow-xl overflow-hidden text-ink`}
+          className={`fixed z-30 bottom-[78px] left-3 right-3 sm:left-auto ${
+            hasRightDrawerOpen ? 'sm:right-[476px]' : 'sm:right-5'
+          } sm:w-[368px] max-w-[calc(100vw-1.5rem)] max-h-[54vh] sm:max-h-[62vh] flex flex-col glass-panel rounded-3xl overflow-hidden text-ink`}
         >
           {/* Header */}
-          <div className="px-4 pt-3.5 pb-3 border-b border-hair flex items-start justify-between gap-2 shrink-0">
+          <div className="px-4 pt-3.5 pb-3 border-b border-line bg-white/45 flex items-start justify-between gap-2 shrink-0">
             <div className="min-w-0">
               <div className="flex items-center flex-wrap gap-1.5">
                 <h3 className="text-[16px] font-serif font-bold text-ink truncate">
-                  {station.name}站
+                  {stationTitle}
                 </h3>
                 <span className="text-[11px] text-muted">{station.ja}</span>
                 {station.isShinkansen && (
                   <span className="px-1.5 py-0.5 rounded bg-emerald-500/12 text-emerald-800 border border-emerald-500/25 text-[10px] font-medium">
-                    新干线
+                    {t.station.shinkansenBadge}
                   </span>
                 )}
                 {station.tier === 'hub' && !station.isShinkansen && (
                   <span className="px-1.5 py-0.5 rounded bg-wash border border-hair text-[10px] text-muted font-medium">
-                    换乘枢纽
+                    {t.station.hubBadge}
                   </span>
                 )}
               </div>
               <p className="mt-0.5 text-[11px] text-muted flex items-center gap-1">
                 <MapPin size={10} className="shrink-0" />
                 <span>
-                  {station.lat.toFixed(4)}°N, {station.lng.toFixed(4)}°E · MLIT 官方站位
+                  {station.lat.toFixed(4)}°N, {station.lng.toFixed(4)}°E · {t.station.mlitTag}
                 </span>
               </p>
             </div>
-            <div className="flex items-center gap-1 shrink-0">
+            <div className="flex items-center gap-1.5 shrink-0">
               <button
                 type="button"
                 onClick={handleCopyShareLink}
-                aria-label="分享车站链接"
-                className={`tactile-btn h-7 px-2 rounded-full border text-[11px] font-medium flex items-center gap-1 cursor-pointer transition-colors ${
+                aria-label={t.station.shareAria}
+                className={`tactile-btn h-8 px-2.5 rounded-full text-[11.5px] font-medium flex items-center gap-1 cursor-pointer transition-colors ${
                   isCopied
-                    ? 'bg-emerald-600 text-white border-emerald-600'
-                    : 'bg-wash hover:bg-paper text-ink-2 border-hair'
+                    ? 'bg-emerald-600 text-white'
+                    : 'glass-frosted text-ink-2 hover:text-ink'
                 }`}
               >
                 {isCopied ? <Check size={11} /> : <Link2 size={11} />}
-                <span>{isCopied ? '已复制' : '分享'}</span>
+                <span>{isCopied ? t.station.copied : t.station.share}</span>
               </button>
               <button
                 type="button"
                 onClick={onClose}
-                aria-label="关闭车站卡片"
-                className="tactile-btn w-7 h-7 rounded-full hover:bg-wash flex items-center justify-center text-muted hover:text-ink shrink-0"
+                aria-label={t.station.closeAria}
+                className="tactile-btn w-8 h-8 rounded-full glass-frosted flex items-center justify-center text-muted hover:text-ink shrink-0 cursor-pointer"
               >
                 <X size={15} />
               </button>
@@ -187,36 +196,36 @@ export default function StationPopover({
           <div className="p-3.5 space-y-3 overflow-y-auto overscroll-contain">
             {/* A -> B Pathfinder Quick Bar */}
             {(onSetPathFrom || onSetPathTo) && (
-              <div className="rounded-xl px-2.5 py-2 border border-hair bg-wash/75 flex items-center justify-between gap-2 text-[11.5px]">
+              <div className="rounded-2xl px-3 py-2 glass-frosted flex items-center justify-between gap-2 text-[11.5px]">
                 <span className="inline-flex items-center gap-1 font-medium text-ink-2 shrink-0">
                   <Navigation size={11} className="text-clay" />
-                  铁道寻路
+                  {t.station.pathfinderLabel}
                 </span>
                 <div className="flex items-center gap-1.5">
                   {onSetPathFrom && (
                     <button
                       type="button"
                       onClick={() => onSetPathFrom(station.id)}
-                      className={`tactile-btn px-2 py-1 rounded-md text-[11px] font-medium border cursor-pointer transition-colors ${
+                      className={`tactile-btn h-7 px-2.5 rounded-full text-[11px] font-medium cursor-pointer transition-colors ${
                         pathFromId === station.id
-                          ? 'bg-clay text-white border-clay'
-                          : 'bg-paper hover:border-clay/45 text-ink border-hair'
+                          ? 'glass-tinted text-white'
+                          : 'glass-frosted text-ink hover:text-clay'
                       }`}
                     >
-                      {pathFromId === station.id ? '✓ 已设起点' : '设为寻路起点'}
+                      {pathFromId === station.id ? t.station.originSet : t.station.setOrigin}
                     </button>
                   )}
                   {onSetPathTo && (
                     <button
                       type="button"
                       onClick={() => onSetPathTo(station.id)}
-                      className={`tactile-btn px-2 py-1 rounded-md text-[11px] font-medium border cursor-pointer transition-colors ${
+                      className={`tactile-btn h-7 px-2.5 rounded-full text-[11px] font-medium cursor-pointer transition-colors ${
                         pathToId === station.id
-                          ? 'bg-emerald-600 text-white border-emerald-600'
-                          : 'bg-paper hover:border-emerald-500/45 text-ink border-hair'
+                          ? 'bg-emerald-600 text-white'
+                          : 'glass-frosted text-ink hover:text-emerald-700'
                       }`}
                     >
-                      {pathToId === station.id ? '✓ 已设终点' : '设为寻路终点'}
+                      {pathToId === station.id ? t.station.destSet : t.station.setDest}
                     </button>
                   )}
                 </div>
@@ -233,9 +242,12 @@ export default function StationPopover({
                   <span className="text-ink-2 truncate">
                     {stationReach && originHub
                       ? isCurrentReachOrigin
-                        ? `当前可达圈出发起点（${originHub.name}）`
-                        : `距${originHub.name}铁路最快：${formatDurationChinese(stationReach.minutes)}`
-                      : '可从此站测算全网铁路可达圈'}
+                        ? ex.stationExtra.reachOriginCurrent(t.explore.hubs[originHub.id] ?? originHub.name)
+                        : ex.stationExtra.reachOriginDuration(
+                            t.explore.hubs[originHub.id] ?? originHub.name,
+                            formatDurationLocalized(stationReach.minutes ?? 0, locale)
+                          )
+                      : t.station.reachHintIdle}
                   </span>
                 </div>
                 {canBeReachabilityOrigin && onSetReachabilityOrigin && !isCurrentReachOrigin && (
@@ -245,7 +257,7 @@ export default function StationPopover({
                     className="shrink-0 inline-flex items-center gap-1 px-2 py-0.5 rounded-md bg-paper border border-hair hover:border-clay/40 text-[11px] font-medium text-clay cursor-pointer"
                   >
                     <Compass size={11} />
-                    <span>设为可达起点</span>
+                    <span>{t.station.setReachOrigin}</span>
                   </button>
                 )}
               </div>
@@ -266,7 +278,7 @@ export default function StationPopover({
                     className={isBoundaryForCurrentPass ? 'text-amber-600 shrink-0' : 'text-clay shrink-0'}
                   />
                   <span>
-                    {isBoundaryForCurrentPass ? '当前周游券边界 / 补票节点' : '周游券分界与私铁衔接提示'}
+                    {isBoundaryForCurrentPass ? ex.stationExtra.boundaryActiveTitle : ex.stationExtra.boundaryDefaultTitle}
                   </span>
                 </div>
                 <p>{station.boundaryNote}</p>
@@ -294,11 +306,11 @@ export default function StationPopover({
               <div>
                 <div className="text-[11px] font-medium text-muted mb-1.5 flex items-center gap-1">
                   <TrainFront size={12} className="text-clay" />
-                  <span>关联收录路线（{station.routes.length} 条，点击查看详情）</span>
+                  <span>{ex.stationExtra.connectingRoutes(station.routes.length)}</span>
                 </div>
                 <div className="flex flex-wrap gap-1.5">
                   {station.routes.map((routeId) => {
-                    const label = ROUTE_TRANSLATIONS[routeId]?.zh ?? routeId;
+                    const label = getLocalizedRouteName(routeId, locale, routeId);
                     return (
                       <button
                         key={routeId}
@@ -320,7 +332,7 @@ export default function StationPopover({
               <div className="rounded-xl p-2.5 border border-amber-500/25 bg-amber-500/[0.06] space-y-2 text-[11.5px]">
                 <div className="flex items-center gap-1.5 font-semibold text-ink">
                   <Utensils size={12} className="text-amber-700 shrink-0" />
-                  <span>🍱 名物驿便与站内贴士</span>
+                  <span>{ex.stationExtra.ekibenTitle}</span>
                 </div>
                 {guide.ekiben && (
                   <div className="rounded-lg bg-paper/90 border border-hair px-2.5 py-1.5 space-y-0.5">
@@ -351,19 +363,19 @@ export default function StationPopover({
               <div className="space-y-2">
                 <div className="flex items-center justify-between gap-2 flex-wrap">
                   <span className="text-[11px] font-medium text-muted">
-                    快捷行程区间（{filteredLegs.length}）
+                    {ex.stationExtra.quickLegs(filteredLegs.length)}
                   </span>
                   <div className="flex items-center gap-1.5">
                     {trip.days > 1 && (
                       <select
-                        aria-label="选择加入行程的天数"
+                        aria-label={ex.stationExtra.selectDayAria}
                         value={clampedDay}
                         onChange={(e) => setSelectedDay(Number(e.target.value))}
                         className="text-[11px] bg-wash border border-hair rounded-md px-1.5 py-0.5 text-ink focus:outline-none focus:border-clay"
                       >
                         {Array.from({ length: trip.days }, (_, i) => i + 1).map((d) => (
                           <option key={d} value={d}>
-                            加入第 {d} 天
+                            {ex.stationExtra.addDayOption(d)}
                           </option>
                         ))}
                       </select>
@@ -380,7 +392,7 @@ export default function StationPopover({
                               : 'text-muted hover:text-ink'
                           }`}
                         >
-                          {mode === 'all' ? '全部' : mode === 'from' ? '出发' : '抵达'}
+                          {mode === 'all' ? ex.stationExtra.dirAll : mode === 'from' ? ex.stationExtra.dirFrom : ex.stationExtra.dirTo}
                         </button>
                       ))}
                     </div>
@@ -410,7 +422,7 @@ export default function StationPopover({
                             className="tactile-btn shrink-0 inline-flex items-center gap-1 px-2 py-1 rounded-lg bg-emerald-600 text-white text-[11px] font-medium"
                           >
                             <Check size={11} />
-                            <span>去行程</span>
+                            <span>{ex.stationExtra.goTrip}</span>
                           </button>
                         ) : (
                           <button
@@ -419,7 +431,7 @@ export default function StationPopover({
                             className="tactile-btn shrink-0 inline-flex items-center gap-1 px-2 py-1 rounded-lg bg-clay/10 hover:bg-clay text-clay hover:text-white border border-clay/30 text-[11px] font-medium transition-colors"
                           >
                             <Plus size={11} />
-                            <span>第{clampedDay}天</span>
+                            <span>{ex.stationExtra.dayBadge(clampedDay)}</span>
                           </button>
                         )}
                       </div>
@@ -429,13 +441,13 @@ export default function StationPopover({
               </div>
             ) : (
               <div className="text-[11.5px] text-muted bg-wash/60 border border-hair rounded-xl px-3 py-2 flex items-center justify-between gap-2">
-                <span>暂无以此站为端点的预设区间，可在行程面板手动新增自定义路段。</span>
+                <span>{ex.stationExtra.noLegsHint}</span>
                 <button
                   type="button"
                   onClick={onOpenTrip}
                   className="shrink-0 text-clay font-medium hover:underline"
                 >
-                  打开行程
+                  {ex.stationExtra.openTrip}
                 </button>
               </div>
             )}

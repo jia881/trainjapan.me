@@ -3,10 +3,16 @@
 import { useState } from 'react';
 import { motion, useReducedMotion } from 'framer-motion';
 import { ArrowRight, ArrowRightLeft, Check, Compass, Plus, TrainFront, X } from 'lucide-react';
-import { formatDurationChinese } from '@/lib/chronotrainsMeta';
 import type { RailPathResult } from '@/lib/railPathfinder';
 import { STATION_BY_ID } from '@/lib/stationsData';
 import { tripActions, useTrip, type TripLeg } from '@/hooks/useTrip';
+import { useLocale, useMessages } from '@/hooks/useLocale';
+import {
+  formatDurationLocalized,
+  getLocalizedRouteName,
+  getLocalizedStationName,
+} from '@/lib/i18n/helpers';
+import { GlassButton } from '@/components/ui/GlassButton';
 
 interface PathfinderBarProps {
   fromStationId: string | null;
@@ -28,6 +34,8 @@ export default function PathfinderBar({
   onOpenTrip,
 }: PathfinderBarProps) {
   const trip = useTrip();
+  const locale = useLocale();
+  const t = useMessages();
   const reduceMotion = useReducedMotion();
   const [selectedDay, setSelectedDay] = useState(1);
   const [addedPathKey, setAddedPathKey] = useState<string | null>(null);
@@ -59,17 +67,17 @@ export default function PathfinderBar({
 
   return (
       <motion.section
-        aria-label="双站智能铁道寻路"
+        aria-label={t.pathfinder.sectionAria}
         initial={reduceMotion ? { opacity: 0 } : { opacity: 0, y: -8, scale: 0.98 }}
         animate={reduceMotion ? { opacity: 1 } : { opacity: 1, y: 0, scale: 1 }}
         transition={{ duration: 0.18, ease: [0.22, 1, 0.36, 1] }}
-        className="fixed top-[68px] sm:top-[74px] left-1/2 -translate-x-1/2 z-30 w-[min(94vw,460px)] rounded-2xl bg-paper/95 backdrop-blur-md surface border border-hair shadow-xl text-ink overflow-hidden"
+        className="fixed top-[72px] sm:top-[80px] left-1/2 -translate-x-1/2 z-30 w-[min(94vw,460px)] rounded-3xl glass-panel text-ink overflow-hidden"
       >
-        <div className="px-3.5 py-2.5 flex items-center justify-between gap-2 border-b border-hair bg-wash/55">
+        <div className="px-4 py-3 flex items-center justify-between gap-2 border-b border-line bg-white/45">
           <div className="flex items-center gap-1.5 min-w-0">
             <Compass size={14} className="text-clay shrink-0" />
             <span className="text-[12.5px] font-semibold text-ink truncate">
-              {fromSt ? `${fromSt.name}站` : '未设起点'}
+              {fromSt ? `${getLocalizedStationName(fromSt, locale)}${t.search.stationSuffix}` : t.pathfinder.unsetOrigin}
             </span>
             <button
               type="button"
@@ -77,20 +85,20 @@ export default function PathfinderBar({
                 setAddedPathKey(null);
                 onSwap();
               }}
-              aria-label="对调起点与终点"
-              title="对调起点与终点"
+              aria-label={t.pathfinder.swapAria}
+              title={t.pathfinder.swapAria}
               className="tactile-btn p-1 rounded-md hover:bg-paper text-muted hover:text-clay cursor-pointer shrink-0"
             >
               <ArrowRightLeft size={12} />
             </button>
             <span className="text-[12.5px] font-semibold text-ink truncate">
-              {toSt ? `${toSt.name}站` : '未设终点（点地图车站选定）'}
+              {toSt ? `${getLocalizedStationName(toSt, locale)}${t.search.stationSuffix}` : t.pathfinder.unsetDest}
             </span>
           </div>
           <button
             type="button"
             onClick={onClear}
-            aria-label="关闭铁道寻路"
+            aria-label={t.pathfinder.closeAria}
             className="tactile-btn w-6 h-6 rounded-full hover:bg-paper text-muted hover:text-ink flex items-center justify-center shrink-0 cursor-pointer"
           >
             <X size={14} />
@@ -102,15 +110,15 @@ export default function PathfinderBar({
             <div className="flex items-baseline justify-between gap-2 text-[12px]">
               <div className="flex items-center gap-2 min-w-0">
                 <span className="font-semibold text-ink tabular-nums">
-                  {formatDurationChinese(path.totalMinutes)}
+                  {formatDurationLocalized(path.totalMinutes, locale)}
                 </span>
                 <span className="text-muted">·</span>
                 <span className="text-ink-2">
-                  {path.transfers === 0 ? '直达免换乘' : `换乘 ${path.transfers} 次`}
+                  {path.transfers === 0 ? t.pathfinder.direct : t.pathfinder.transfers(path.transfers)}
                 </span>
               </div>
               <span className="text-[12px] font-semibold text-clay tabular-nums shrink-0">
-                约 ¥{path.totalFare.toLocaleString('zh-CN')}
+                {t.pathfinder.approxFare}¥{path.totalFare.toLocaleString()}
               </span>
             </div>
 
@@ -122,9 +130,9 @@ export default function PathfinderBar({
                 >
                   <div className="min-w-0">
                     <div className="flex items-center gap-1 font-medium text-ink truncate">
-                      <span>{leg.fromStation.name}</span>
+                      <span>{getLocalizedStationName(leg.fromStation, locale)}</span>
                       <ArrowRight size={10} className="text-muted shrink-0" />
-                      <span>{leg.toStation.name}</span>
+                      <span>{getLocalizedStationName(leg.toStation, locale)}</span>
                     </div>
                     <div className="text-[10.5px] text-muted truncate flex items-center gap-1">
                       <TrainFront size={10} className="text-clay shrink-0" />
@@ -134,16 +142,16 @@ export default function PathfinderBar({
                           onClick={() => onSelectRoute(leg.routeId!)}
                           className="hover:text-clay hover:underline truncate cursor-pointer"
                         >
-                          {leg.trainName}
+                          {getLocalizedRouteName(leg.routeId, locale, leg.trainName)}
                         </button>
                       ) : (
                         <span className="truncate">{leg.trainName}</span>
                       )}
-                      <span>· {leg.minutes} 分</span>
+                      <span>· {leg.minutes} {t.pathfinder.minUnit}</span>
                     </div>
                   </div>
                   <span className="text-[11px] font-medium text-ink-2 tabular-nums shrink-0">
-                    ¥{leg.estimatedFare.toLocaleString('zh-CN')}
+                    ¥{leg.estimatedFare.toLocaleString()}
                   </span>
                 </li>
               ))}
@@ -151,19 +159,19 @@ export default function PathfinderBar({
 
             <div className="flex items-center justify-between gap-2 pt-0.5">
               <span className="text-[10.5px] text-muted truncate">
-                参考耗时与通常期票价（含预留换乘）
+                {t.pathfinder.fareNote}
               </span>
               <div className="flex items-center gap-1.5 shrink-0">
                 {trip.days > 1 && !justAdded && (
                   <select
-                    aria-label="选择加入行程第几天"
+                    aria-label={t.pathfinder.selectDayAria}
                     value={clampedDay}
                     onChange={(e) => setSelectedDay(Number(e.target.value))}
-                    className="h-7 px-1.5 rounded-lg bg-wash border border-hair text-[11px] text-ink focus:outline-none focus:border-clay"
+                    className="h-8 px-2 rounded-full glass-frosted text-[11.5px] text-ink focus:outline-none focus:border-clay"
                   >
                     {Array.from({ length: trip.days }, (_, i) => i + 1).map((d) => (
                       <option key={d} value={d}>
-                        第{d}天
+                        {t.pathfinder.dayOption(d)}
                       </option>
                     ))}
                   </select>
@@ -172,20 +180,20 @@ export default function PathfinderBar({
                   <button
                     type="button"
                     onClick={onOpenTrip}
-                    className="tactile-btn inline-flex items-center gap-1 h-7 px-2.5 rounded-lg bg-emerald-600 text-white text-[11.5px] font-medium cursor-pointer"
+                    className="tactile-btn inline-flex items-center gap-1 h-8 px-3 rounded-full bg-emerald-600 text-white text-[12px] font-medium cursor-pointer shadow-xs"
                   >
                     <Check size={12} />
-                    <span>去查看 Pass 算价</span>
+                    <span>{t.pathfinder.viewPassBtn}</span>
                   </button>
                 ) : (
-                  <button
-                    type="button"
+                  <GlassButton
+                    material="tinted"
+                    size="sm"
                     onClick={handleAddToTrip}
-                    className="tactile-btn inline-flex items-center gap-1 h-7 px-2.5 rounded-lg bg-clay hover:bg-clay-deep text-white text-[11.5px] font-medium cursor-pointer"
                   >
                     <Plus size={12} />
-                    <span>加入第{clampedDay}天行程</span>
-                  </button>
+                    <span>{t.pathfinder.addDayBtn(clampedDay)}</span>
+                  </GlassButton>
                 )}
               </div>
             </div>
@@ -194,11 +202,11 @@ export default function PathfinderBar({
           <div className="px-3.5 py-2.5 text-[11.5px] text-muted">
             {fromSt && toSt
               ? fromSt.id === toSt.id
-                ? '起点与终点相同，请选择不同的目的地车站。'
-                : '两站之间暂无铁路直连路径（例如跨海冲绳需搭机接驳）。'
+                ? t.pathfinder.sameStationErr
+                : t.pathfinder.noPathErr
               : fromSt
-                ? `已设起点 ${fromSt.name}站 — 点击地图另一座车站（或搜索）设为终点，即可自动规划换乘。`
-                : `已设终点 ${toSt?.name ?? ''}站 — 再选定起点站即可计算最优换乘。`}
+                ? t.pathfinder.needDestHint(getLocalizedStationName(fromSt, locale))
+                : t.pathfinder.needOriginHint(toSt ? getLocalizedStationName(toSt, locale) : '')}
           </div>
         )}
       </motion.section>

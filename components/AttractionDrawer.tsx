@@ -20,7 +20,6 @@ import {
   Plus,
   Check,
   Navigation,
-  Stamp,
 } from 'lucide-react';
 import type { Attraction, RouteFeature, Season } from '@/hooks/useMapState';
 import {
@@ -43,7 +42,14 @@ import {
   type LiveSakuraSnapshot,
 } from '@/lib/liveSeasons';
 import { findNearestStation, type AmedasSnapshot } from '@/lib/amedas';
-import { ROUTE_TRANSLATIONS } from '@/data/routeTranslations';
+import { useLocale, useMessages } from '@/hooks/useLocale';
+import { useLocalizedData } from '@/hooks/useLocalizedData';
+import { useExtraMessages } from '@/lib/i18n/ui';
+import {
+  getLocalizedAttractionName,
+  getLocalizedRouteName,
+  getLocalizedStationName,
+} from '@/lib/i18n/helpers';
 
 interface AttractionDrawerProps {
   attraction: Attraction | null;
@@ -65,10 +71,8 @@ interface AttractionGalleryProps {
   title: string;
   theme: (typeof SEASON_THEME_CONFIG)[Season];
   isSaved: boolean;
-  isVisited: boolean;
   reduceMotion: boolean;
   onToggleSave: () => void;
-  onToggleVisited: () => void;
   onClose: () => void;
 }
 
@@ -77,12 +81,11 @@ function AttractionGallery({
   title,
   theme,
   isSaved,
-  isVisited,
   reduceMotion,
   onToggleSave,
-  onToggleVisited,
   onClose,
 }: AttractionGalleryProps) {
+  const t = useMessages();
   const images = useMemo(() => getAttractionGallery(attraction), [attraction]);
   const {
     currentImage,
@@ -129,32 +132,20 @@ function AttractionGallery({
           type="button"
           onClick={onToggleSave}
           aria-pressed={isSaved}
-          className={`tactile-btn h-9 px-3 rounded-full backdrop-blur-md flex items-center gap-1.5 text-[13px] font-medium shadow-sm ${
-            isSaved ? 'bg-white text-clay' : 'bg-black/35 hover:bg-black/55 text-white'
+          className={`tactile-btn h-9 px-3.5 rounded-full flex items-center gap-1.5 text-[13px] font-medium cursor-pointer ${
+            isSaved ? 'glass-clear text-clay' : 'glass-clear-dark text-white'
           }`}
         >
           <Heart size={15} fill={isSaved ? 'currentColor' : 'none'} />
-          {isSaved ? '已收藏' : '收藏'}
-        </button>
-
-        <button
-          type="button"
-          onClick={onToggleVisited}
-          aria-pressed={isVisited}
-          className={`tactile-btn h-9 px-3 rounded-full backdrop-blur-md flex items-center gap-1.5 text-[13px] font-medium shadow-sm ${
-            isVisited ? 'bg-amber-600 text-white' : 'bg-black/35 hover:bg-black/55 text-white'
-          }`}
-        >
-          <Stamp size={14} />
-          {isVisited ? '已访印章' : '打卡印章'}
+          {isSaved ? t.drawer.saved : t.drawer.save}
         </button>
       </div>
 
       <button
         type="button"
         onClick={onClose}
-        aria-label="关闭景点详情"
-        className="tactile-btn absolute top-4 right-4 w-9 h-9 rounded-full bg-black/35 hover:bg-black/55 backdrop-blur-md text-white flex items-center justify-center shadow-sm"
+        aria-label={t.drawer.closeAttractionAria}
+        className="tactile-btn absolute top-4 right-4 w-9 h-9 rounded-full glass-clear-dark text-white flex items-center justify-center cursor-pointer"
       >
         <X size={18} />
       </button>
@@ -164,7 +155,7 @@ function AttractionGallery({
           <button
             type="button"
             onClick={() => scrollToImage((currentImage - 1 + images.length) % images.length)}
-            className="tactile-btn absolute top-1/2 left-3 -translate-y-1/2 w-8 h-8 rounded-full bg-black/35 hover:bg-black/55 backdrop-blur-md text-white flex items-center justify-center opacity-85 sm:opacity-0 sm:group-hover:opacity-100 focus-visible:opacity-100 transition-opacity"
+            className="tactile-btn absolute top-1/2 left-3 -translate-y-1/2 w-9 h-9 rounded-full glass-clear-dark text-white flex items-center justify-center opacity-85 sm:opacity-0 sm:group-hover:opacity-100 focus-visible:opacity-100 transition-opacity cursor-pointer"
             aria-label="上一张景点照片"
           >
             <ChevronLeft size={18} />
@@ -172,7 +163,7 @@ function AttractionGallery({
           <button
             type="button"
             onClick={() => scrollToImage((currentImage + 1) % images.length)}
-            className="tactile-btn absolute top-1/2 right-3 -translate-y-1/2 w-8 h-8 rounded-full bg-black/35 hover:bg-black/55 backdrop-blur-md text-white flex items-center justify-center opacity-85 sm:opacity-0 sm:group-hover:opacity-100 focus-visible:opacity-100 transition-opacity"
+            className="tactile-btn absolute top-1/2 right-3 -translate-y-1/2 w-9 h-9 rounded-full glass-clear-dark text-white flex items-center justify-center opacity-85 sm:opacity-0 sm:group-hover:opacity-100 focus-visible:opacity-100 transition-opacity cursor-pointer"
             aria-label="下一张景点照片"
           >
             <ChevronRight size={18} />
@@ -240,8 +231,11 @@ export default function AttractionDrawer({
   onClose,
 }: AttractionDrawerProps) {
   const trip = useTrip();
+  const locale = useLocale();
+  const t = useMessages();
+  const ex = useExtraMessages();
+  const locData = useLocalizedData();
   const isSaved = !!attraction && trip.savedAttractions.includes(attraction.id);
-  const isVisited = !!attraction && trip.visitedAttractions.includes(attraction.id);
   const reduceMotion = useReducedMotion();
   const { 'main-map': mainMap, current: currentMap } = useMap();
   const map = mainMap ?? currentMap;
@@ -329,16 +323,24 @@ export default function AttractionDrawer({
       : activeSeason;
   const theme = SEASON_THEME_CONFIG[primarySeason] ?? SEASON_THEME_CONFIG.spring;
 
-  if (!attraction || !nameParts) return null;
+  const locPoi = attraction ? locData?.attractions?.[attraction.id] : undefined;
+  const displayName = attraction
+    ? locPoi?.name
+      ? { title: splitLandmarkName(locPoi.name).title, subtitle: splitLandmarkName(locPoi.name).subtitle ?? nameParts?.subtitle ?? null }
+      : getLocalizedAttractionName(attraction.name, locale)
+    : null;
+  const displayDesc = locPoi?.description ?? attraction?.description ?? '';
+
+  if (!attraction || !nameParts || !displayName) return null;
 
   return (
         <motion.aside
-          aria-label={nameParts.title}
+          aria-label={displayName.title}
           initial={hidden}
           animate={{ ...shown, transition: { duration: 0.42, ease: DRAWER_EASE } }}
           className={`fixed inset-x-0 bottom-0 sm:inset-x-auto sm:top-0 sm:right-0 sm:bottom-0 ${
             mobileExpanded ? 'h-[90dvh]' : 'h-[52dvh]'
-          } sm:h-full w-full sm:w-[420px] z-[100] overflow-y-auto custom-scrollbar bg-paper rounded-t-3xl sm:rounded-none border-t sm:border-t-0 sm:border-l border-line shadow-[0_-18px_42px_-18px_rgb(31_30_29/0.28)] sm:shadow-[-24px_0_48px_-24px_rgb(31_30_29/0.25)] transition-[height] duration-300 ease-out text-ink select-text`}
+          } sm:h-full w-full sm:w-[420px] z-[100] overflow-y-auto custom-scrollbar glass-panel rounded-t-3xl sm:rounded-none transition-[height] duration-300 ease-out text-ink select-text`}
         >
           {/* Mobile half-sheet grabber & swipe handle */}
           <MobileSheetHandle
@@ -346,23 +348,21 @@ export default function AttractionDrawer({
             onExpand={() => setExpandedAttractionId(attraction.id)}
             onCollapse={() => setExpandedAttractionId(null)}
             onClose={onClose}
-            expandAriaLabel="展开完整景点详情"
-            collapseAriaLabel="收起为半屏景点卡片"
-            expandText="上拉/点击展开完整详情"
-            collapseText="点击收起看地图"
+            expandAriaLabel={t.drawer.expandAttraction}
+            collapseAriaLabel={t.drawer.collapseAttraction}
+            expandText={t.drawer.expandAttraction}
+            collapseText={t.drawer.collapseAttraction}
           />
 
           {/* Multi-photo gallery */}
           <AttractionGallery
             key={attraction.id}
             attraction={attraction}
-            title={nameParts.title}
+            title={displayName.title}
             theme={theme}
             isSaved={isSaved}
-            isVisited={isVisited}
             reduceMotion={!!reduceMotion}
             onToggleSave={() => tripActions.toggleSavedAttraction(attraction.id)}
-            onToggleVisited={() => tripActions.toggleVisitedAttraction(attraction.id)}
             onClose={onClose}
           />
 
@@ -371,27 +371,27 @@ export default function AttractionDrawer({
             <div className="flex items-start justify-between gap-3">
               <div className="min-w-0">
                 <h2 className="text-2xl font-serif font-bold tracking-tight text-ink leading-snug">
-                  {nameParts.title}
+                  {displayName.title}
                 </h2>
-                {nameParts.subtitle && (
+                {displayName.subtitle && (
                   <p className="text-xs font-medium text-muted tracking-wide mt-0.5">
-                    {nameParts.subtitle}
+                    {displayName.subtitle}
                   </p>
                 )}
               </div>
               <button
                 type="button"
                 onClick={handleFocusAttraction}
-                className="shrink-0 inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-line bg-wash/70 hover:bg-wash text-xs font-medium text-ink transition-colors cursor-pointer"
+                className="tactile-btn shrink-0 inline-flex items-center gap-1.5 h-8 px-3 rounded-full glass-frosted text-xs font-medium text-ink transition-colors cursor-pointer"
               >
                 <Compass size={13} className="text-clay" />
-                <span>地图定位</span>
+                <span>{t.drawer.focusMap}</span>
               </button>
             </div>
 
             {/* Editorial intro */}
             <p className="text-sm leading-relaxed text-ink-2">
-              {attraction.description}
+              {displayDesc}
             </p>
 
             {/* 12-month best-season strip */}
@@ -399,11 +399,11 @@ export default function AttractionDrawer({
               <div className="flex items-center justify-between text-xs">
                 <span className="inline-flex items-center gap-1.5 font-medium text-ink">
                   <Calendar size={13} className="text-clay" />
-                  四季观赏月历
+                  {ex.drawerExtra.seasonCalendarTitle}
                 </span>
                 <span className="text-[11px] text-muted">
                   {attraction.season_tags
-                    .map((t) => SEASON_THEME_CONFIG[t as Season]?.sealLabel ?? t)
+                    .map((tag) => ex.drawerExtra.seasonSealLabels[tag as Season] ?? tag)
                     .join(' · ')}
                 </span>
               </div>
@@ -485,14 +485,13 @@ export default function AttractionDrawer({
                 <div className="flex items-center justify-between text-xs">
                   <span className="inline-flex items-center gap-1.5 font-medium text-ink">
                     <TrainFront size={13} className="text-clay" />
-                    周边直达与邻近铁道
+                    {ex.drawerExtra.nearbyRailTitle}
                   </span>
-                  <span className="text-[11px] text-muted">点击查看线路详情</span>
                 </div>
                 <div className="space-y-1.5">
                   {nearbyRoutes.map((hit) => {
                     const label = splitLandmarkName(
-                      ROUTE_TRANSLATIONS[hit.id]?.zh ?? hit.id
+                      getLocalizedRouteName(hit.id, locale, hit.id)
                     ).title;
                     return (
                       <button
@@ -511,12 +510,12 @@ export default function AttractionDrawer({
                           </span>
                           {hit.isShinkansen && (
                             <span className="text-[10px] px-1.5 py-0.5 rounded bg-wash text-muted shrink-0">
-                              新干线
+                              {t.station.shinkansenBadge}
                             </span>
                           )}
                         </span>
                         <span className="flex items-center gap-1 text-[11px] text-muted tabular-nums shrink-0">
-                          {hit.distanceKm < 1.5 ? '附近经过' : `距 ${hit.distanceKm} km`}
+                          {ex.drawerExtra.distanceKm(String(hit.distanceKm))}
                           <ChevronRight
                             size={13}
                             className="text-faint group-hover:translate-x-0.5 transition-transform"
@@ -535,18 +534,18 @@ export default function AttractionDrawer({
                 <div className="flex items-center justify-between gap-2 text-xs">
                   <span className="inline-flex items-center gap-1.5 font-medium text-ink">
                     <Navigation size={13} className="text-clay" />
-                    快捷加入铁道行程
+                    {ex.drawerExtra.nearbyLegsTitle}
                   </span>
                   {trip.days > 1 && suggestedLegs.length > 0 && (
                     <select
-                      aria-label="选择加入行程天数"
+                      aria-label={ex.stationExtra.selectDayAria}
                       value={clampedDay}
                       onChange={(e) => setSelectedDay(Number(e.target.value))}
                       className="text-[11px] bg-wash border border-line rounded-md px-1.5 py-0.5 text-ink focus:outline-none focus:border-clay"
                     >
                       {Array.from({ length: trip.days }, (_, i) => i + 1).map((d) => (
                         <option key={d} value={d}>
-                          第 {d} 天
+                          {t.pathfinder.dayOption(d)}
                         </option>
                       ))}
                     </select>
@@ -555,7 +554,7 @@ export default function AttractionDrawer({
 
                 {nearestStation && (
                   <p className="text-[11px] text-muted">
-                    最近铁道车站：
+                    {t.search.badgeStation}:{' '}
                     {onSelectStation ? (
                       <button
                         type="button"
@@ -576,12 +575,14 @@ export default function AttractionDrawer({
                         }}
                         className="font-medium text-clay hover:underline cursor-pointer"
                       >
-                        {nearestStation.station.name}站
+                        {getLocalizedStationName(nearestStation.station, locale)}{t.search.stationSuffix}
                       </button>
                     ) : (
-                      <span className="font-medium text-ink-2">{nearestStation.station.name}站</span>
+                      <span className="font-medium text-ink-2">
+                        {getLocalizedStationName(nearestStation.station, locale)}{t.search.stationSuffix}
+                      </span>
                     )}
-                    （{nearestStation.station.ja} · 距直线约 {nearestStation.distanceKm.toFixed(1)} km）
+                    （{nearestStation.station.ja} · {ex.drawerExtra.distanceKm(nearestStation.distanceKm.toFixed(1))}）
                   </p>
                 )}
 

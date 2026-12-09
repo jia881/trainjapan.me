@@ -1,0 +1,1415 @@
+{
+  "attractions": {
+    "mount-fuji": {
+      "name": "후지산",
+      "description": "일본 최고봉이자 국가적 상징으로 시즈오카현과 야마나시현에 걸쳐 있습니다."
+    },
+    "kinkaku-ji": {
+      "name": "긴카쿠지 (금각사)",
+      "description": "교토의 대표적인 고찰이자 세계문화유산으로 사리전 외벽이 순금박으로 덮여 있습니다."
+    },
+    "fushimi-inari": {
+      "name": "후시미 이나리 타이샤",
+      "description": "교토 후시미구에 위치한 신사로 산길을 따라 이어진 수만 개의 주홍빛 센본토리이로 유명합니다."
+    },
+    "shirakawa-go": {
+      "name": "시라카와고",
+      "description": "기후현의 세계문화유산으로 폭설에 견디는 전통 갓쇼즈쿠리 합장촌락으로 유명합니다."
+    },
+    "mount-yoshino": {
+      "name": "요시노산",
+      "description": "약 3만 그루의 산벚나무가 산 전체를 물들이는 일본 최고의 벚꽃 명소입니다."
+    },
+    "itsukushima-shrine": {
+      "name": "이쓰쿠시마 신사",
+      "description": "히로시마 미야지마에 위치한 세계유산으로 만조 시 바다 위에 떠 있는 듯한 대도리이가 장관입니다."
+    },
+    "tokyo-tower": {
+      "name": "도쿄 타워",
+      "description": "1958년 완공된 높이 333m의 붉고 흰 철탑으로 도쿄를 대표하는 랜드마크입니다."
+    },
+    "shibuya-crossing": {
+      "name": "시부야 스크램블 교차로",
+      "description": "한 번의 녹색 신호에 수천 명이 동시에 건너는 세계에서 가장 유명한 교차로입니다."
+    },
+    "senso-ji": {
+      "name": "센소지",
+      "description": "가미나리몬의 거대한 붉은 제등과 나카미세 거리로 유명한 도쿄에서 가장 오래된 사찰입니다."
+    },
+    "arashiyama-bamboo": {
+      "name": "아라시야마 대나무 숲",
+      "description": "교토 아라시야마에 펼쳐진 울창한 대나무 숲길로 사계절 산책 명소로 사랑받습니다."
+    },
+    "todai-ji": {
+      "name": "도다이지 (동대사)",
+      "description": "세계 최대 규모의 목조 건축물인 대불전과 거대한 청동 대불로 유명한 나라의 세계유산입니다."
+    },
+    "himeji-castle": {
+      "name": "히메지성",
+      "description": "백로성이라는 별칭으로 불리며 일본 최초로 유네스코 세계문화유산에 등재된 국보 성곽입니다."
+    },
+    "osaka-castle": {
+      "name": "오사카성",
+      "description": "오사카의 상징적인 성곽으로 봄철 벚꽃과 가을 단풍 명소로 사랑받는 역사 공원입니다."
+    },
+    "jigokudani": {
+      "name": "지고쿠다니 야생 원숭이 공원",
+      "description": "나가노현 설산 계곡에서 눈을 맞으며 온천욕을 즐기는 야생 일본원숭이를 만날 수 있는 곳입니다."
+    },
+    "dotonbori": {
+      "name": "도톤보리",
+      "description": "글리코 사인과 화려한 네온사인이 운하에 비치는 오사카 최대의 미식·번화가입니다."
+    },
+    "yakushima": {
+      "name": "야쿠시마",
+      "description": "수천 년 된 조몬스기 삼나무와 이끼 낀 원시림이 보존된 가고시마현의 세계자연유산입니다."
+    },
+    "oirase-stream": {
+      "name": "오이라세 계류",
+      "description": "도와다호에서 흘러나오는 맑은 계곡물과 폭포가 어우러진 아오모리현 최고의 신록·단풍 명소입니다."
+    },
+    "sapporo-tv-tower": {
+      "name": "삿포로 TV 타워",
+      "description": "오도리 공원 동쪽 끝에 우뚝 서서 삿포로 눈축제와 시내를 한눈에 조망하는 랜드마크입니다."
+    },
+    "naoshima": {
+      "name": "나오시마",
+      "description": "쿠사마 야요이의 호박과 지중미술관 등 세계적인 현대미술 작품이 어우러진 세토내해의 예술 섬입니다."
+    },
+    "kenroku-en": {
+      "name": "겐로쿠엔",
+      "description": "겨울철 유키즈리 설경과 사계절 정원미로 이름난 가나자와의 일본 3대 명원입니다."
+    },
+    "motomachi-chukagai": {
+      "name": "요코하마 차이나타운",
+      "description": "화려한 패루와 수백 개의 중식당이 늘어선 일본 최대 규모의 차이나타운입니다."
+    },
+    "washuzan": {
+      "name": "와슈잔",
+      "description": "세토내해의 다도해 절경과 세토대교를 한눈에 내려다보는 오카야마현 구라시키시의 전망 명소입니다."
+    },
+    "kiyomizu-dera": {
+      "name": "기요미즈데라 (청수사)",
+      "description": "절벽 위 목조 무대에서 교토 시내와 봄 벚꽃·가을 단풍을 내려다보는 세계유산 사찰입니다."
+    },
+    "amanohashidate": {
+      "name": "아마노하시다테",
+      "description": "미야즈만을 가로지르는 약 3.6km의 소나무 모래톱으로 일본 3대 절경 중 하나입니다."
+    },
+    "matsushima": {
+      "name": "마쓰시마",
+      "description": "260여 개의 크고 작은 섬이 만 안에 떠 있는 미야기현의 일본 3대 절경 중 하나입니다."
+    },
+    "mount-hakodate": {
+      "name": "하코다테산",
+      "description": "양쪽 바다에 둘러싸인 부채꼴 모양의 야경으로 유명한 홋카이도 하코다테의 전망 명소입니다."
+    },
+    "otaru-canal": {
+      "name": "오타루 운하",
+      "description": "석조 창고군과 가스등이 낭만적인 풍경을 자아내는 홋카이도 대표 관광 명소입니다."
+    },
+    "biei-blue-pond": {
+      "name": "비에이 청의 호수",
+      "description": "신비로운 코발트블루 수면과 자작나무가 어우러진 홋카이도 비에이의 절경입니다."
+    },
+    "kushiro-wetland": {
+      "name": "구시로 습원",
+      "description": "천연기념물 두루미가 서식하는 일본 최대 규모의 습원 국립공원입니다."
+    },
+    "ginzan-onsen": {
+      "name": "긴잔 온천",
+      "description": "다이쇼 시대 감성의 목조 료칸과 가스등이 설경과 어우러지는 야마가타현의 온천 마을입니다."
+    },
+    "hirosaki-castle": {
+      "name": "히로사키성",
+      "description": "만개한 벚꽃과 해자를 가득 채우는 꽃잎 융단으로 유명한 아오모리현의 현존 천수각입니다."
+    },
+    "zao-snow-monsters": {
+      "name": "자오 수빙 (스노우 몬스터)",
+      "description": "한겨울 매서운 눈보라가 전나무를 얼어붙게 만들어 빚어내는 거대한 수빙 군락입니다."
+    },
+    "nikko-toshogu": {
+      "name": "닛코 도쇼구",
+      "description": "도쿠가와 이에야스를 모신 화려한 조각과 요메이몬으로 유명한 도치기현의 세계유산입니다."
+    },
+    "kamakura-daibutsu": {
+      "name": "가마쿠라 대불 & 하세",
+      "description": "에노덴 연선 고도 가마쿠라를 상징하는 국보 청동 대불과 수국 사찰 지역입니다."
+    },
+    "arakurayama-sengen": {
+      "name": "아라쿠라야마 센겐 공원",
+      "description": "오층탑(추레이토), 벚꽃, 후지산을 한 프레임에 담을 수 있는 야마나시현의 대표 명소입니다."
+    },
+    "lake-ashi-hakone": {
+      "name": "하코네 아시노코 호수",
+      "description": "하코네 신사의 호수 위 도리이와 후지산 조망, 해적선 유람으로 유명한 칼데라 호수입니다."
+    },
+    "tateyama-kurobe": {
+      "name": "다테야마 구로베 설벽",
+      "description": "봄철 최대 20m에 달하는 거대한 설벽 사이를 걸을 수 있는 일본 북알프스 산악 루트입니다."
+    },
+    "takayama-old-town": {
+      "name": "다카야마 옛 거리",
+      "description": "에도 시대 목조 상가와 양조장이 잘 보존된 기후현의 작은 교토입니다."
+    },
+    "matsumoto-castle": {
+      "name": "마쓰모토성",
+      "description": "검은 칠 외벽과 북알프스 설산을 배경으로 한 국보 현존 천수각입니다."
+    },
+    "ise-jingu": {
+      "name": "이세 신궁",
+      "description": "울창한 삼나무 숲에 둘러싸인 일본 최고 권위의 신사입니다."
+    },
+    "nachi-falls": {
+      "name": "구마노 나치 타이샤 & 나치 폭포",
+      "description": "낙차 133m의 웅장한 폭포와 주홍빛 삼층탑이 어우러진 기이 반도의 세계유산입니다."
+    },
+    "kurashiki-bikan": {
+      "name": "구라시키 미관지구",
+      "description": "하얀 벽의 전통 창고와 버드나무가 운하를 따라 늘어선 오카야마현의 역사 지구입니다."
+    },
+    "izumo-taisha": {
+      "name": "이즈모 타이샤",
+      "description": "인연을 맺어주는 신과 거대한 금줄(시메나와)로 유명한 시마네현의 유서 깊은 신사입니다."
+    },
+    "ritsurin-garden": {
+      "name": "리쓰린 공원",
+      "description": "시운산을 배경으로 6개의 연못과 13개의 언덕이 조화를 이루는 다카마쓰의 국가 특별명승 정원입니다."
+    },
+    "dogo-onsen": {
+      "name": "도고 온천 본관",
+      "description": "일본에서 가장 오래된 역사를 자랑하는 에히메현 마쓰야마시의 중요문화재 온천 본관입니다."
+    },
+    "yufuin": {
+      "name": "유후인 긴린코 호수",
+      "description": "아침 물안개가 피어오르는 긴린코 호수와 유후다케 산자락의 인기 온천 마을입니다."
+    },
+    "mount-aso": {
+      "name": "아소산 & 구사센리",
+      "description": "세계 최대 규모의 칼데라와 드넓은 초원이 펼쳐진 구마모토현의 화산 절경입니다."
+    },
+    "takachiho-gorge": {
+      "name": "다카치호 협곡",
+      "description": "주상절리 절벽과 마나이 폭포 아래를 보트로 둘러보는 미야자키현의 신비로운 협곡입니다."
+    },
+    "sakurajima-kagoshima": {
+      "name": "사쿠라지마 & 이부스키",
+      "description": "가고시마만을 마주한 활화산 사쿠라지마와 천연 모래찜질 온천으로 유명한 이부스키 지역입니다."
+    },
+    "shuri-castle": {
+      "name": "슈리성",
+      "description": "류큐 왕국의 정치·문화 중심지였던 오키나와 나하의 세계유산 성터입니다."
+    },
+    "churaumi-okinawa": {
+      "name": "오키나와 츄라우미 수족관 & 고우리섬",
+      "description": "고래상어가 유영하는 초대형 수조와 에메랄드빛 바다가 어우러진 오키나와 북부 명소입니다."
+    }
+  },
+  "jrPasses": {
+    "all-japan": {
+      "name": "JR 전국 패스 (All Japan)",
+      "duration": "7 / 14 / 21일",
+      "note": "일본 전국 JR 노선 무제한 이용(노조미·미즈호는 별도 추가권 필요)."
+    },
+    "jr-east": {
+      "name": "JR 동일본 패스 (도호쿠)",
+      "duration": "5 / 10일",
+      "note": "도쿄~도호쿠·아오모리 지역 신칸센 및 특급열차 자유 이용."
+    },
+    "jr-east-south-hokkaido": {
+      "name": "JR 동일본·남홋카이도 패스",
+      "duration": "6일",
+      "note": "도쿄~도호쿠~하코다테·삿포로 종단 노선 이용 가능."
+    },
+    "jr-tokyo-wide": {
+      "name": "JR 도쿄 와이드 패스",
+      "duration": "3일",
+      "note": "도쿄 출발 후지산·가루이자와·닛코·이즈·에치고유자와 여행에 최적."
+    },
+    "jr-hokkaido": {
+      "name": "JR 홋카이도 레일 패스",
+      "duration": "5 / 7 / 10일",
+      "note": "홋카이도 내 JR 특급·쾌속·보통열차 무제한(홋카이도 신칸센 제외)."
+    },
+    "kansai-wide": {
+      "name": "간사이 와이드 패스",
+      "duration": "5일",
+      "note": "신오사카~오카야마 신칸센 및 기노사키·시라하마·아마노하시다테 이용."
+    },
+    "kansai-hiroshima": {
+      "name": "간사이 & 히로시마 패스",
+      "duration": "5일",
+      "note": "신오사카~히로시마 신칸센(노조미 포함) 및 미야지마 페리 이용 가능."
+    },
+    "kansai-hokuriku": {
+      "name": "간사이 & 호쿠리쿠 패스",
+      "duration": "7일",
+      "note": "간사이공항·교토·오사카에서 가나자와·도야마·오카야마까지 폭넓게 커버."
+    },
+    "sanyo-sanin": {
+      "name": "산요 & 산인 패스",
+      "duration": "7일",
+      "note": "신오사카~하카타 산요 신칸센과 이즈모·돗토리 특급열차 무제한."
+    },
+    "jr-west-all": {
+      "name": "JR 서일본 올에어리어 패스",
+      "duration": "7일",
+      "note": "산요 신칸센 및 호쿠리쿠 신칸센 등 JR 서일본 전 노선 이용 가능."
+    },
+    "setouchi": {
+      "name": "세토우치 에어리어 패스",
+      "duration": "7일",
+      "note": "세토내해 연안 신칸센·특급열차 및 주요 페리 항로 이용."
+    },
+    "hokuriku-arch": {
+      "name": "호쿠리쿠 아치 패스",
+      "duration": "7일",
+      "note": "도쿄~가루이자와·가나자와·쓰루가~교토·오사카를 잇는 아치형 패스."
+    },
+    "takayama-hokuriku": {
+      "name": "다카야마·호쿠리쿠 패스",
+      "duration": "5일",
+      "note": "나고야·오사카 출발 다카야마·시라카와고 버스·가나자와 주유 패스."
+    },
+    "ise-kumano-wakayama": {
+      "name": "이세·구마노·와카야마 패스",
+      "duration": "5일",
+      "note": "나고야·오사카에서 이세 신궁·구마노 고도·시라하마 일주 가능."
+    },
+    "all-shikoku": {
+      "name": "올 시코쿠 레일 패스",
+      "duration": "3 / 7일",
+      "note": "JR 시코쿠 전 노선 및 주요 사철·노면전차 무제한 이용."
+    },
+    "jr-kyushu-all": {
+      "name": "전규슈 레일 패스",
+      "duration": "3 / 5 / 7일",
+      "note": "규슈·니시큐슈 신칸센 및 유후인노모리 등 D&S 관광열차 이용."
+    },
+    "jr-kyushu-north": {
+      "name": "북규슈 레일 패스",
+      "duration": "3 / 5일",
+      "note": "하카타·나가사키·유후인·구마모토·아소·벳푸 지역 커버."
+    },
+    "jr-kyushu-south": {
+      "name": "남규슈 레일 패스",
+      "duration": "3일",
+      "note": "구마모토·가고시마·이부스키·미야자키 지역 철도 여행에 최적."
+    }
+  },
+  "tripTemplates": {
+    "kyushu-loop": {
+      "name": "남규슈 화산 & 히가나다 4일 일주",
+      "subtitle": "하카타→벳푸→미야자키→기리시마·사쿠라지마→이부스키→하카타"
+    },
+    "golden-route": {
+      "name": "도카이도·간사이 클래식 7일 골든루트",
+      "subtitle": "나리타공항→후지산 가와구치코→교토→나라→오사카→간사이공항"
+    },
+    "hokuriku-arch": {
+      "name": "호쿠리쿠 아치·설국 고도 7일 횡단",
+      "subtitle": "도쿄→가루이자와→가나자와 겐로쿠엔→와쿠라 온천→쓰루가→오사카"
+    },
+    "sanin-shikoku": {
+      "name": "산요산인 야쿠모 × 시코쿠 난푸 6일",
+      "subtitle": "신오사카→오카야마→이즈모 타이샤→고치 오보케→히로시마→하카타"
+    },
+    "hokkaido-grand": {
+      "name": "홋카이도 오조라 습원 & 하코다테 5일",
+      "subtitle": "신치토세→오타루 운하→구시로 SL 습원→삿포로→하코다테"
+    },
+    "setouchi-shikoku": {
+      "name": "시코쿠 모노가타리 열차 & 세토내해 4일",
+      "subtitle": "오카야마→다카마쓰→마쓰야마 이요나다→오보케→고치"
+    }
+  },
+  "routeDetails": {
+    "tokaido-shinkansen": {
+      "duration": "약 2시간 30분 (东京 - 新大阪, 希望号)",
+      "fare": "약 14,000 엔 (东京-大阪)",
+      "operator": "JR 东海",
+      "frequency": "每시간 最多 12 班 (仅限希望号)",
+      "reservation": "자유석 / 지정석",
+      "passCoverage": "JR 전국 패스 (乘坐希望号 Nozomi 需购买专用追加券)",
+      "stops": [
+        "Tokyo (東京)",
+        "Shinagawa (品川)",
+        "Shin Yokohama (新横浜)",
+        "Nagoya (名古屋)",
+        "Kyoto (京都)",
+        "Shin Osaka (新大阪)"
+      ]
+    },
+    "sanyo-shinkansen": {
+      "duration": "약 2시간 25분 (新大阪 - 博多, 希望号)",
+      "fare": "약 15,000 엔 (新大阪-博多)",
+      "operator": "JR 西日本",
+      "frequency": "每시간 약 6 班",
+      "reservation": "자유석 / 지정석",
+      "passCoverage": "JR 전국 패스 (乘坐希望号/瑞穗号需购买专用追加券), 关西广域(新大阪-冈山) / 关西&北陆(新大阪-冈山) / 关西&广岛(新大阪-广岛) / 山阳&山阴 / 濑户内 / JR 서일본全地区 Pass (以上区域 Pass 均含希望号/瑞穗号)",
+      "stops": [
+        "Shin Osaka (新大阪)",
+        "Shin Kobe (新神戸)",
+        "Okayama (岡山)",
+        "Hiroshima (広島)",
+        "Kokura (小倉)",
+        "Hakata (博多)"
+      ]
+    },
+    "tohoku-shinkansen": {
+      "duration": "약 3시간  (东京 - 新青森, 隼号)",
+      "fare": "약 11,000 엔 (东京-仙台)",
+      "operator": "JR 东日本",
+      "frequency": "每시간  3-5 班",
+      "reservation": "전석 지정석 (隼号) / 자유석(其他)",
+      "passCoverage": "JR 전국 패스, JR 동일본铁路周游券, JR 동일본·南北海道周游券",
+      "stops": [
+        "Tokyo (東京)",
+        "Ueno (上野)",
+        "Omiya (大宮)",
+        "Sendai (仙台)",
+        "Morioka (盛岡)",
+        "Shin Aomori (新青森)"
+      ]
+    },
+    "hokkaido-shinkansen": {
+      "duration": "약 1시간  (新青森 - 新函馆北斗)",
+      "fare": "약 23,000 엔 (东京-新函馆北斗)",
+      "operator": "JR 北海道",
+      "frequency": "매일  13 班왕복",
+      "reservation": "전석 지정석",
+      "passCoverage": "JR 전국 패스, JR 동일본·南北海道铁路周游券 (JR 홋카이도 Pass 不可使用)",
+      "stops": [
+        "Shin Aomori (新青森)",
+        "Oku Tsugaru Imabetsu (奥津軽いまべつ)",
+        "Kikonai (木古内)",
+        "Shin Hakodate Hokuto (新函館北斗)"
+      ]
+    },
+    "kyushu-shinkansen": {
+      "duration": "약 1시간 20분 (博多 - 鹿儿岛中央, 瑞穗号)",
+      "fare": "약 10,000 엔 (博多-鹿儿岛中央)",
+      "operator": "JR 九州",
+      "frequency": "每시간  2-3 班",
+      "reservation": "자유석 / 지정석",
+      "passCoverage": "JR 전국 패스, 全九州 / 北九州(博多-熊本) / 南九州(熊本-鹿儿岛中央) Pass",
+      "stops": [
+        "Hakata (博多)",
+        "Kurume (久留米)",
+        "Kumamoto (熊本)",
+        "Sendai Kyushu (川内)",
+        "Kagoshima Chuo (鹿児島中央)"
+      ]
+    },
+    "joetsu-shinkansen": {
+      "duration": "약 1시간 40분 (东京 - 新潟, 朱鹭号)",
+      "fare": "약 10,500 엔 (东京-新潟)",
+      "operator": "JR 东日本",
+      "frequency": "每시간  2-3 班",
+      "reservation": "자유석 / 지정석",
+      "passCoverage": "JR 전국 패스, JR 동일본铁路周游券, JR 동일본·南北海道周游券, JR东京广域周游券(至越后汤泽/GALA汤泽)",
+      "stops": [
+        "Tokyo (東京)",
+        "Omiya (大宮)",
+        "Takasaki (高崎)",
+        "Echigo Yuzawa (越後湯沢)",
+        "Niigata (新潟)"
+      ]
+    },
+    "hokuriku-shinkansen": {
+      "duration": "약 2시간 30분 (东京 - 金泽, 光辉号)",
+      "fare": "약 14,000 엔 (东京-金泽)",
+      "operator": "JR 东日本 / JR 西日本",
+      "frequency": "每시간  2-3 班",
+      "reservation": "전석 지정석 (光辉号) / 자유석(其他)",
+      "passCoverage": "JR 전국 패스, 北陆拱形周游券, JR 동일본 Pass(东京-上越妙高), 东京广域 / 东日本·南北海道(东京-佐久平), 关西&北陆 / JR 서일본全地区(敦贺-上越妙高), 高山·北陆(敦贺-富山)",
+      "stops": [
+        "Tokyo (東京)",
+        "Nagano (長野)",
+        "Toyama (富山)",
+        "Kanazawa (金沢)",
+        "Fukui (福井)",
+        "Tsuruga (敦賀)"
+      ]
+    },
+    "haruka-express": {
+      "duration": "약 1시간 20분 (京都 - 关西机场)",
+      "fare": "약 3,000 엔 (关西机场-京都)",
+      "operator": "JR 西日本",
+      "frequency": "每半시간  1 班",
+      "reservation": "자유석 / 지정석",
+      "passCoverage": "JR 전국 패스, 关西广域 / 关西&广岛 / 山阳&山阴 / 关西&北陆 / 濑户内 / JR 서일본全地区 / 高山·北陆 / 北陆拱形 Pass；伊势·熊野·和歌山 Pass 仅限关西机场-新大阪(不含京都)",
+      "stops": [
+        "Kyoto (京都)",
+        "Shin Osaka (新大阪)",
+        "Tennoji (天王寺)",
+        "Kansai Airport (関西空港)"
+      ]
+    },
+    "yufuin-no-mori": {
+      "duration": "약 2시간 15분 (博多 - 由布院)",
+      "fare": "약 5,000 엔 (博多-由布院)",
+      "operator": "JR 九州",
+      "frequency": "매일  3-4 班왕복",
+      "reservation": "전석 지정석",
+      "passCoverage": "JR 전국 패스, 全九州 / 北九州 Pass (不含南九州 Pass)",
+      "stops": [
+        "Hakata (博多)",
+        "Tosu (鳥栖)",
+        "Kurume (久留米)",
+        "Hita (日田)",
+        "Amagase (天ヶ瀬)",
+        "Bungo Mori (豊後森)",
+        "Yufuin (由布院)"
+      ]
+    },
+    "akita-shinkansen": {
+      "duration": "약 3시간 50분 (东京 - 秋田)",
+      "fare": "약 18,000 엔 (东京-秋田)",
+      "operator": "JR 东日本",
+      "frequency": "每시간  1 班",
+      "reservation": "전석 지정석 (小町号)",
+      "passCoverage": "JR 전국 패스, JR 동일본铁路周游券, JR 동일본·南北海道周游券",
+      "stops": [
+        "Tokyo (東京)",
+        "Sendai (仙台)",
+        "Morioka (盛岡)",
+        "Kakunodate (角館)",
+        "Omagari (大曲)",
+        "Akita (秋田)"
+      ]
+    },
+    "yamagata-shinkansen": {
+      "duration": "약 2시간 45분 (东京 - 山形)",
+      "fare": "약 12,000 엔 (东京-山形)",
+      "operator": "JR 东日本",
+      "frequency": "每시간  1 班",
+      "reservation": "전석 지정석 (翼号)",
+      "passCoverage": "JR 전국 패스, JR 동일본铁路周游券, JR 동일본·南北海道周游券",
+      "stops": [
+        "Tokyo (東京)",
+        "Fukushima (福島)",
+        "Yonezawa (米沢)",
+        "Yamagata (山形)",
+        "Shinjo (新庄)"
+      ]
+    },
+    "resort-shirakami": {
+      "duration": "약 5시간  (秋田 - 弘前/青森)",
+      "fare": "약 4,000 엔 (青森-秋田)",
+      "operator": "JR 东日本",
+      "frequency": "매일  1-3 班왕복",
+      "reservation": "전석 지정석",
+      "passCoverage": "JR 전국 패스, JR 동일본铁路周游券, JR 동일본·南北海道周游券",
+      "stops": [
+        "Akita (秋田)",
+        "Higashi Noshiro (東能代)",
+        "Juniko (十二湖)",
+        "Fukaura (深浦)",
+        "Senjojiki (千畳敷)",
+        "Hirosaki (弘前)",
+        "Aomori (青森)"
+      ]
+    },
+    "sunrise-izumo": {
+      "duration": "약 12시간  (东京 - 出云市)",
+      "fare": "基本车资+特急+卧铺费",
+      "operator": "JR 东日本 / JR 东海 / JR 西日本",
+      "frequency": "매일  1 班왕복 (夜行列车)",
+      "reservation": "전석 지정석 (需提前预약 卧铺)",
+      "passCoverage": "JR 전국 패스 (Nobinobi座席免费，单间需补卧铺及特急费)",
+      "stops": [
+        "Tokyo (東京)",
+        "Yokohama (横浜)",
+        "Shizuoka (静岡)",
+        "Okayama (岡山)",
+        "Matsue (松江)",
+        "Izumoshi (出雲市)"
+      ]
+    },
+    "nishi-kyushu-shinkansen": {
+      "duration": "약 23분 (武雄温泉 - 长崎)",
+      "fare": "약 3,000 엔 (武雄温泉-长崎)",
+      "operator": "JR 九州",
+      "frequency": "每시간  1-2 班",
+      "reservation": "자유석 / 지정석",
+      "passCoverage": "JR 전국 패스, 北九州/全九州版铁路周游券",
+      "stops": [
+        "Takeo Onsen (武雄温泉)",
+        "Ureshino Onsen (嬉野温泉)",
+        "Shin Omura (新大村)",
+        "Isahaya (諫早)",
+        "Nagasaki (長崎)"
+      ]
+    },
+    "aso-boy": {
+      "duration": "약 1시간 30분 (熊本 - 宫地)",
+      "fare": "약 3,500 엔 (别府/大分-阿苏)",
+      "operator": "JR 九州",
+      "frequency": "主要在周末和节假日运行",
+      "reservation": "전석 지정석",
+      "passCoverage": "JR 전국 패스, 全九州 / 北九州 / 南九州 Pass",
+      "stops": [
+        "Kumamoto (熊本)",
+        "Tateno (立野)",
+        "Aso (阿蘇)",
+        "Miyaji (宮地)"
+      ]
+    },
+    "kuroshio": {
+      "duration": "약 4시간 15분 (新大阪 - 新宫) / 약 2시간 30분 (至白滨)",
+      "fare": "약 7,790 엔 (新大阪 - 新宫) / 약 6,000 엔 (至白滨)",
+      "operator": "JR 西日本",
+      "frequency": "每시간  1-2 班",
+      "reservation": "전석 지정석",
+      "passCoverage": "JR 전국 패스, 关西广域 / 关西&北陆 / JR 서일본全地区 / 伊势·熊野·和歌山 Pass (全线)；关西&广岛 / 山阳&山阴 Pass 仅限新大阪-和歌山(不含白滨/新宫)",
+      "stops": [
+        "Shin Osaka (新大阪)",
+        "Tennoji (天王寺)",
+        "Wakayama (和歌山)",
+        "Kii Tanabe (紀伊田辺)",
+        "Shirahama (白浜)",
+        "Shingu (新宮)"
+      ]
+    },
+    "saphir-odoriko": {
+      "duration": "약 2시간 30분 (东京 - 伊豆急下田)",
+      "fare": "약 9,000 엔起",
+      "operator": "JR 东日本",
+      "frequency": "매일  1-2 班왕복",
+      "reservation": "全车绿色车厢 (头等舱) 及特等单间",
+      "passCoverage": "JR东京广域周游券(含伊豆急区间，需另补绿色车厢券)；JR 전국 패스 / JR 동일본 / 东日本·南北海道(止于伊东，伊东以远及绿色车厢费另付)",
+      "stops": [
+        "Tokyo (東京)",
+        "Shinagawa (品川)",
+        "Yokohama (横浜)",
+        "Atami (熱海)",
+        "Ito (伊東)",
+        "Izukyu Shimoda (伊豆急下田)"
+      ]
+    },
+    "thunderbird": {
+      "duration": "약 1시간 20분 (大阪 - 敦贺)",
+      "fare": "약 4,800 엔 (大阪-敦贺)",
+      "operator": "JR 西日本",
+      "frequency": "每시간  1-2 班",
+      "reservation": "전석 지정석 (部分班次含자유석)",
+      "passCoverage": "JR 전국 패스, 关西广域 / 关西&北陆 / 山阳&山阴 / JR 서일본全地区 / 北陆拱形 / 高山·北陆 Pass (不含关西&广岛 Pass)",
+      "stops": [
+        "Osaka (大阪)",
+        "Shin Osaka (新大阪)",
+        "Kyoto (京都)",
+        "Omi Imazu (近江今津)",
+        "Tsuruga (敦賀)"
+      ]
+    },
+    "azusa": {
+      "duration": "약 2시간 30분 (新宿 - 松本)",
+      "fare": "약 7,000 엔 (新宿-松本)",
+      "operator": "JR 东日本",
+      "frequency": "每시간  1-2 班",
+      "reservation": "전석 지정석 (部分设未지정석票)",
+      "passCoverage": "JR 전국 패스, JR 동일본铁路周游券；JR东京广域 / JR 동일본·南北海道周游券止于小渊泽(不含松本)",
+      "stops": [
+        "Shinjuku (新宿)",
+        "Hachioji (八王子)",
+        "Kofu (甲府)",
+        "Chino (茅野)",
+        "Matsumoto (松本)"
+      ]
+    },
+    "sonic": {
+      "duration": "약 2시간  (博多 - 大分)",
+      "fare": "약 4,000 엔 (博多-别府/大分)",
+      "operator": "JR 九州",
+      "frequency": "每半시간  1 班",
+      "reservation": "자유석 / 지정석",
+      "passCoverage": "JR 전국 패스, 北九州/全九州版铁路周游券",
+      "stops": [
+        "Hakata (博多)",
+        "Kokura (小倉)",
+        "Nakatsu (中津)",
+        "Beppu (別府)",
+        "Oita (大分)"
+      ]
+    },
+    "spacia-x": {
+      "duration": "약 1시간 50분 (浅草 - 东武日光)",
+      "fare": "약 3,500 엔起 (浅草-日光)",
+      "operator": "도부 철도",
+      "frequency": "매일  2-4 班왕복",
+      "reservation": "전석 지정석",
+      "passCoverage": "적용 불가 JR Pass",
+      "stops": [
+        "Asakusa (浅草)",
+        "Tokyo Skytree (とうきょうスカイツリー)",
+        "Kasukabe (春日部)",
+        "Shimo Imaichi (下今市)",
+        "Tobu Nikko (東武日光)",
+        "Kinugawa Onsen (鬼怒川温泉)"
+      ]
+    },
+    "romancecar": {
+      "duration": "약 1시간 15분 (新宿 - 箱根汤本)",
+      "fare": "약 2,500 엔 (新宿-箱根汤本)",
+      "operator": "오다큐 전철",
+      "frequency": "每시간  1-3 班",
+      "reservation": "전석 지정석",
+      "passCoverage": "적용 불가 JR Pass",
+      "stops": [
+        "Shinjuku (新宿)",
+        "Machida (町田)",
+        "Odawara (小田原)",
+        "Hakone Yumoto (箱根湯本)"
+      ]
+    },
+    "a-train": {
+      "duration": "약 40분 (熊本 - 三角)",
+      "fare": "약 2,500 엔 (熊本-三角)",
+      "operator": "JR 九州",
+      "frequency": "周末及节假日运行",
+      "reservation": "전석 지정석",
+      "passCoverage": "JR 전국 패스, 全九州 / 北九州 / 南九州 Pass",
+      "stops": [
+        "Kumamoto (熊本)",
+        "Uto (宇土)",
+        "Misumi (三角)"
+      ]
+    },
+    "shukura": {
+      "duration": "약 2시간 30분 (上越妙高 - 十日町/新潟)",
+      "fare": "乘车券+지정석券",
+      "operator": "JR 东日本",
+      "frequency": "周末及特定日期运行",
+      "reservation": "전석 지정석",
+      "passCoverage": "JR 동일본铁路周游券(全包)；JR 전국 패스 / 东日本·南北海道 Pass 需另付에치고 토키메키 철도(直江津-新井)车资",
+      "stops": [
+        "Joetsu Myoko (上越妙高)",
+        "Nagaoka (長岡)",
+        "Tokamachi (十日町)",
+        "Niigata (新潟)"
+      ]
+    },
+    "high-rail-1375": {
+      "duration": "약 2시간  (小渊泽 - 小诸)",
+      "fare": "乘车券+지정석券",
+      "operator": "JR 东日本",
+      "frequency": "周末及特定日期运行",
+      "reservation": "전석 지정석",
+      "passCoverage": "JR 전국 패스, JR 동일본铁路周游券, JR 동일본·南北海道周游券, JR东京广域周游券",
+      "stops": [
+        "Kobuchizawa (小淵沢)",
+        "Kiyosato (清里)",
+        "Nobeyama (野辺山)",
+        "Komoro (小諸)"
+      ]
+    },
+    "ibusuki-tamatebako": {
+      "duration": "약 55분 (鹿儿岛中央 - 指宿)",
+      "fare": "약 2,500 엔 (鹿儿岛中央-指宿)",
+      "operator": "JR 九州",
+      "frequency": "매일  3 班왕복",
+      "reservation": "전석 지정석",
+      "passCoverage": "JR 전국 패스, 全九州 / 南九州 Pass",
+      "stops": [
+        "Kagoshima Chuo (鹿児島中央)",
+        "Kiire (喜入)",
+        "Ibusuki (指宿)"
+      ]
+    },
+    "umisachi-yamasachi": {
+      "duration": "약 1시간 30분 (宫崎 - 南乡)",
+      "fare": "약 2,000 엔 (宫崎-南乡)",
+      "operator": "JR 九州",
+      "frequency": "周末及节假日运行",
+      "reservation": "지정석为主",
+      "passCoverage": "JR 전국 패스, 全九州 / 南九州 Pass",
+      "stops": [
+        "Miyazaki (宮崎)",
+        "Aoshima (青島)",
+        "Obi (飫肥)",
+        "Nango (南郷)"
+      ]
+    },
+    "seven-stars": {
+      "duration": "多日巡游路线 (1泊2日九州周游 / 3泊4日行程)",
+      "fare": "약 60万 - 150万 엔",
+      "operator": "JR 九州",
+      "frequency": "每周发车 (1晚或3晚行程)",
+      "reservation": "需提前半年申请抽选",
+      "passCoverage": "적용 불가任何铁路通票",
+      "stops": [
+        "Hakata (博多)",
+        "Nagasaki (長崎)",
+        "Yufuin (由布院)",
+        "Oita (大分)",
+        "Aso (阿蘇)"
+      ]
+    },
+    "twilight-mizukaze": {
+      "duration": "多日巡游路线",
+      "fare": "약 30万 - 120万 엔",
+      "operator": "JR 西日本",
+      "frequency": "定期发车 (山阳/山阴行程)",
+      "reservation": "需提前数月申请抽选",
+      "passCoverage": "적용 불가任何铁路通票",
+      "stops": [
+        "Kyoto (京都)",
+        "Osaka (大阪)",
+        "Izumoshi (出雲市)",
+        "Miyajimaguchi (宮島口)",
+        "Shimonoseki (下関)"
+      ]
+    },
+    "shiki-shima": {
+      "duration": "多日巡游路线",
+      "fare": "약 40万 - 100万 엔",
+      "operator": "JR 东日本",
+      "frequency": "定期发车 (东北/北海道行程)",
+      "reservation": "需提前申请抽选",
+      "passCoverage": "적용 불가任何铁路通票",
+      "stops": [
+        "Ueno (上野)",
+        "Nikko (日光)",
+        "Hakodate (函館)",
+        "Noboribetsu (登別)",
+        "Aomori (青森)"
+      ]
+    },
+    "hinotori": {
+      "duration": "약 2시간  (大阪难波 - 긴테쓰名古屋)",
+      "fare": "약 5,000 엔 (大阪难波-긴테쓰名古屋)",
+      "operator": "긴키닛폰 철도",
+      "frequency": "每시간  1-2 班",
+      "reservation": "전석 지정석",
+      "passCoverage": "적용 불가 JR Pass",
+      "stops": [
+        "Osaka Namba (大阪難波)",
+        "Osaka Uehommachi (大阪上本町)",
+        "Tsuruhashi (鶴橋)",
+        "Yamato Yagi (大和八木)",
+        "Tsu (津)",
+        "Kintetsu Nagoya (近鉄名古屋)"
+      ]
+    },
+    "shimakaze": {
+      "duration": "약 2시간 20분 (大阪/京都/名古屋 - 贤岛)",
+      "fare": "약 6,000 엔 (大阪/京都/名古屋-贤岛)",
+      "operator": "긴키닛폰 철도",
+      "frequency": "每周약 6 天运行",
+      "reservation": "전석 지정석",
+      "passCoverage": "적용 불가 JR Pass",
+      "stops": [
+        "Osaka Namba (大阪難波)",
+        "Yamato Yagi (大和八木)",
+        "Iseshi (伊勢市)",
+        "Ujiyamada (宇治山田)",
+        "Toba (鳥羽)",
+        "Kashikojima (賢島)"
+      ]
+    },
+    "aoniyoshi": {
+      "duration": "약 35/80분 (大阪难波 - 奈良 - 京都)",
+      "fare": "약 2,000 엔 (大阪-奈良-京都)",
+      "operator": "긴키닛폰 철도",
+      "frequency": "매일 多班次运行",
+      "reservation": "전석 지정석",
+      "passCoverage": "적용 불가 JR Pass",
+      "stops": [
+        "Osaka Namba (大阪難波)",
+        "Kintetsu Nara (近鉄奈良)",
+        "Kyoto (京都)"
+      ]
+    },
+    "hanayome-noren": {
+      "duration": "약 1시간 20분 (金泽 - 和仓温泉)",
+      "fare": "乘车券+特急지정석券",
+      "operator": "JR 西日本",
+      "frequency": "周六日及10-11月节假日运行 (2026年10月起매일 2왕복)",
+      "reservation": "전석 지정석",
+      "passCoverage": "JR 전국 패스, 关西&北陆 / JR 서일본全地区 / 北陆拱形周游券 (金泽-津幡 IR石川铁道须直通乘车；七尾-和仓温泉为JR线)",
+      "stops": [
+        "Kanazawa (金沢)",
+        "Hakui (羽咋)",
+        "Nanao (七尾)",
+        "Wakura Onsen (和倉温泉)"
+      ]
+    },
+    "setsugekka": {
+      "duration": "약 3시간  (上越妙高 - 糸鱼川)",
+      "fare": "약 20,000 엔 (包含法式/和式全餐)",
+      "operator": "에치고 토키메키 철도",
+      "frequency": "周末及节假日运行",
+      "reservation": "需提前在官网预약 套餐",
+      "passCoverage": "적용 불가 JR Pass",
+      "stops": [
+        "Joetsu Myoko (上越妙高)",
+        "Nihongi (二本木)",
+        "Myoko Kogen (妙高高原)",
+        "Itoigawa (糸魚川)"
+      ]
+    },
+    "tohoku-emotion": {
+      "duration": "약 1시간 50분 (八户 - 久慈)",
+      "fare": "餐饮套餐制 (약 8,000+ 엔)",
+      "operator": "JR 东日本",
+      "frequency": "周末及节假日运行",
+      "reservation": "需提前作为旅游产品购买",
+      "passCoverage": "不可直接使用通票",
+      "stops": [
+        "Hachinohe (八戸)",
+        "Tanesashi Kaigan (種差海岸)",
+        "Kuji (久慈)"
+      ]
+    },
+    "iyonada-monogatari": {
+      "duration": "약 2시간  (松山 - 伊予大洲/八幡滨)",
+      "fare": "약 3,000 - 4,000 엔",
+      "operator": "JR 四国",
+      "frequency": "周末及节假日运行",
+      "reservation": "全车绿色车厢지정석",
+      "passCoverage": "JR 전국 패스, JR 시코쿠铁路周游券, 濑户内地区 Pass (全车绿色车厢仅抵基本运价，均需另付特急+绿色车厢费)",
+      "stops": [
+        "Matsuyama (松山)",
+        "Shimonada (下灘)",
+        "Iyo Ozu (伊予大洲)",
+        "Yawatahama (八幡浜)"
+      ]
+    },
+    "sennen-monogatari": {
+      "duration": "약 2시간 30분 (多度津 - 大步危)",
+      "fare": "약 4,000 엔",
+      "operator": "JR 四国",
+      "frequency": "周末及节假日运行",
+      "reservation": "全车绿色车厢지정석",
+      "passCoverage": "JR 전국 패스, JR 시코쿠铁路周游券 (全车绿色车厢仅抵基本运价，需另付特急+绿色车厢费)",
+      "stops": [
+        "Tadotsu (多度津)",
+        "Kotohira (琴平)",
+        "Awa Ikeda (阿波池田)",
+        "Oboke (大歩危)"
+      ]
+    },
+    "sunrise-seto": {
+      "duration": "약 9시간 30분 (东京 - 高松)",
+      "fare": "基本车资+特急+卧铺费",
+      "operator": "JR 东日本 / JR 东海 / JR 西日本 / JR 四国",
+      "frequency": "매일  1 班왕복 (夜行列车)",
+      "reservation": "전석 지정석",
+      "passCoverage": "JR 전국 패스 (Nobinobi座席免费，单间需补卧铺及特急费)",
+      "stops": [
+        "Tokyo (東京)",
+        "Yokohama (横浜)",
+        "Shizuoka (静岡)",
+        "Okayama (岡山)",
+        "Sakaide (坂出)",
+        "Takamatsu (高松)"
+      ]
+    },
+    "hida": {
+      "duration": "약 2시간 30분 (名古屋 - 高山)",
+      "fare": "약 6,000 엔 (名古屋-高山)",
+      "operator": "JR 东海 / JR 西日本",
+      "frequency": "每 1-2 시간  1 班",
+      "reservation": "자유석 / 지정석",
+      "passCoverage": "JR 전국 패스, 高山北陆区域周游券, 阿尔卑斯·高山·松本区域周游券",
+      "stops": [
+        "Nagoya (名古屋)",
+        "Gifu (岐阜)",
+        "Mino Ota (美濃太田)",
+        "Gero (下呂)",
+        "Takayama (高山)",
+        "Toyama (富山)"
+      ]
+    },
+    "nanki": {
+      "duration": "약 3시간 30분 (名古屋 - 纪伊胜浦)",
+      "fare": "약 7,000 엔 (名古屋-纪伊胜浦)",
+      "operator": "JR 东海",
+      "frequency": "매일  4 班왕복",
+      "reservation": "자유석 / 지정석",
+      "passCoverage": "JR 전국 패스 (河原田-津为伊势铁道，需另付车资), 伊势·熊野·和歌山周游券 (含伊势铁道)",
+      "stops": [
+        "Nagoya (名古屋)",
+        "Yokkaichi (四日市)",
+        "Tsu (津)",
+        "Matsusaka (松阪)",
+        "Owase (尾鷲)",
+        "Kumanoshi (熊野市)",
+        "Shingu (新宮)",
+        "Kii Katsuura (紀伊勝浦)"
+      ]
+    },
+    "super-hakuto": {
+      "duration": "약 2시간 30분 (京都 - 鸟取/仓吉)",
+      "fare": "약 8,000 엔 (京都-鸟取)",
+      "operator": "치즈 급행 / JR 西日本",
+      "frequency": "每 2 시간  1 班",
+      "reservation": "자유석 / 지정석",
+      "passCoverage": "关西广域 / 山阳&山阴 / JR 서일본全地区 Pass(全包)；JR 전국 패스 需另付치즈 급행(上郡-智头)；关西&广岛 / 关西&北陆 Pass 仅限京都-上郡JR段(不含鸟取)",
+      "stops": [
+        "Kyoto (京都)",
+        "Shin Osaka (新大阪)",
+        "Osaka (大阪)",
+        "Himeji (姫路)",
+        "Tottori (鳥取)",
+        "Kurayoshi (倉吉)"
+      ]
+    },
+    "hokuto": {
+      "duration": "약 3시간 40분 (函馆 - 札幌)",
+      "fare": "약 9,000 엔 (札幌-函馆)",
+      "operator": "JR 北海道",
+      "frequency": "每 1-2 시간  1 班",
+      "reservation": "전석 지정석",
+      "passCoverage": "JR 전국 패스, 北海道铁路周游券, JR 동일본·南北海道周游券",
+      "stops": [
+        "Hakodate (函館)",
+        "Shin Hakodate Hokuto (新函館北斗)",
+        "Onuma Koen (大沼公園)",
+        "Toya (洞爺)",
+        "Noboribetsu (登別)",
+        "Tomakomai (苫小牧)",
+        "Minami Chitose (南千歳)",
+        "Sapporo (札幌)"
+      ]
+    },
+    "sl-yamaguchi": {
+      "duration": "약 2시간  (新山口 - 津和野)",
+      "fare": "乘车券+지정석券",
+      "operator": "JR 西日本",
+      "frequency": "特定季节的周末及节假日运行",
+      "reservation": "전석 지정석",
+      "passCoverage": "JR 전국 패스, 山阳&山阴地区 Pass, JR 서일본全地区 Pass (不含关西&广岛 / 濑户内 Pass)",
+      "stops": [
+        "Shin Yamaguchi (新山口)",
+        "Yuda Onsen (湯田温泉)",
+        "Yamaguchi (山口)",
+        "Chomonkyo (長門峡)",
+        "Tsuwano (津和野)"
+      ]
+    },
+    "sl-fuyu-shitsugen": {
+      "duration": "약 1시간 30분 (钏路 - 标茶)",
+      "fare": "乘车券+지정석券",
+      "operator": "JR 北海道",
+      "frequency": "冬季限定 (1-3月)",
+      "reservation": "전석 지정석",
+      "passCoverage": "JR 전국 패스, 北海道铁路周游券",
+      "stops": [
+        "Kushiro (釧路)",
+        "Higashi Kushiro (東釧路)",
+        "Kushiro Shitsugen (釧路湿原)",
+        "Toro (塘路)",
+        "Kayanuma (茅沼)",
+        "Shibecha (標茶)"
+      ]
+    },
+    "sagano-romantic": {
+      "duration": "약 25분 (小火车嵯峨 - 小火车龟冈)",
+      "fare": "편도 880 엔",
+      "operator": "사가노 관광철도",
+      "frequency": "약 每시간  1 班 (冬季停运)",
+      "reservation": "전석 지정석 (强烈建议提前预약 )",
+      "passCoverage": "적용 불가任何 JR 通票 (需单独购票)",
+      "stops": [
+        "Torokko Saga (トロッコ嵯峨)",
+        "Torokko Arashiyama (トロッコ嵐山)",
+        "Torokko Hozukyo (トロッコ保津峡)",
+        "Torokko Kameoka (トロッコ亀岡)"
+      ]
+    },
+    "seibu-laview": {
+      "duration": "약 1시간 20분 (池袋 - 西武秩父)",
+      "fare": "약 1,500 엔 (池袋-西武秩父, 含特急券)",
+      "operator": "세이부 철도",
+      "frequency": "每시간  1-2 班",
+      "reservation": "전석 지정석",
+      "passCoverage": "적용 불가 JR Pass",
+      "stops": [
+        "Ikebukuro (池袋)",
+        "Tokorozawa (所沢)",
+        "Irumashi (入間市)",
+        "Hanno (飯能)",
+        "Seibu Chichibu (西武秩父)"
+      ]
+    },
+    "nankai-rapit": {
+      "duration": "약 35분 (难波 - 关西机场)",
+      "fare": "약 1,500 엔 (关西机场-难波)",
+      "operator": "난카이 전철",
+      "frequency": "每半시간  1 班",
+      "reservation": "전석 지정석",
+      "passCoverage": "적용 불가 JR Pass",
+      "stops": [
+        "Namba (難波)",
+        "Shin Imamiya (新今宮)",
+        "Tengachaya (天下茶屋)",
+        "Izumisano (泉佐野)",
+        "Rinku Town (りんくうタウン)",
+        "Kansai Airport (関西空港)"
+      ]
+    },
+    "fuji-excursion": {
+      "duration": "약 1시간 50분 (新宿 - 河口湖)",
+      "fare": "약 4,000 엔 (新宿-河口湖)",
+      "operator": "JR 东日本 / 후지급행",
+      "frequency": "매일  3-4 班왕복",
+      "reservation": "전석 지정석",
+      "passCoverage": "JR东京广域周游券(含富士急区间)；JR 전국 패스 / JR 동일본 / 东日本·南北海道(大月-河口湖为후지급행，需另付车资)",
+      "stops": [
+        "Shinjuku (新宿)",
+        "Otsuki (大月)",
+        "Tsuru Bunkadaigakumae (都留文科大学前)",
+        "Mt Fuji (富士山)",
+        "Fujikyu Highland (富士急ハイランド)",
+        "Kawaguchiko (河口湖)"
+      ]
+    },
+    "hakone-tozan": {
+      "duration": "약 40분 (小田原/箱根汤本 - 强罗)",
+      "fare": "약 400 - 800 엔 (按距离计费)",
+      "operator": "하코네 등산철도",
+      "frequency": "每 15-20 분 1 班",
+      "reservation": "无需预약 (普通电车)",
+      "passCoverage": "적용 불가 JR Pass (적용 가능箱根周游券)",
+      "stops": [
+        "Hakone Yumoto (箱根湯本)",
+        "Tonosawa (塔ノ沢)",
+        "Ohiradai (大平台)",
+        "Miyanoshita (宮ノ下)",
+        "Kowakidani (小涌谷)",
+        "Chokoku No Mori (彫刻の森)",
+        "Gora (強羅)"
+      ]
+    },
+    "hashidate": {
+      "duration": "약 2시간 10분 (京都 - 天桥立)",
+      "fare": "약 4,790 엔 (京都-天桥立)",
+      "operator": "JR 西日本 / 교토 단고 철도",
+      "frequency": "매일  5 왕복",
+      "reservation": "전석 지정석",
+      "passCoverage": "关西广域 / 关西&广岛 / 关西&北陆 / 山阳&山阴 / JR 서일본全地区 Pass(全包)；JR 전국 패스 需另付福知山以北교토 단고 철도车资",
+      "stops": [
+        "Kyoto (京都)",
+        "Nijo (二条)",
+        "Kameoka (亀岡)",
+        "Sonobe (園部)",
+        "Ayabe (綾部)",
+        "Fukuchiyama (福知山)",
+        "Oe (大江)",
+        "Miyazu (宮津)",
+        "Amanohashidate (天橋立)"
+      ]
+    },
+    "maizuru": {
+      "duration": "약 1시간 35분 (京都 - 东舞鹤)",
+      "fare": "약 3,500 엔 (京都-东舞鹤)",
+      "operator": "JR 西日本",
+      "frequency": "매일 数班",
+      "reservation": "전석 지정석",
+      "passCoverage": "JR 전국 패스, 关西广域 / 关西&广岛 / 关西&北陆 / 山阳&山阴 / JR 서일본全地区 Pass",
+      "stops": [
+        "Kyoto (京都)",
+        "Nijo (二条)",
+        "Kameoka (亀岡)",
+        "Sonobe (園部)",
+        "Ayabe (綾部)",
+        "Nishi Maizuru (西舞鶴)",
+        "Higashi Maizuru (東舞鶴)"
+      ]
+    },
+    "tango-railway": {
+      "duration": "약 1시간  (西舞鹤 - 天桥立)",
+      "fare": "650 엔 (西舞鹤-天桥立普通票) + 特别列车整理券",
+      "operator": "교토 단고 철도 (Willer Trains)",
+      "frequency": "관광열차매일 固定班次",
+      "reservation": "黑松号/赤松号需提前预약 ",
+      "passCoverage": "关西广域 / 关西&广岛 / 关西&北陆 / 山阳&山阴 / JR 서일본全地区 Pass (JR 전국 패스 적용 불가)",
+      "stops": [
+        "Nishi Maizuru (西舞鶴)",
+        "Tango Yura (丹後由良)",
+        "Miyazu (宮津)",
+        "Amanohashidate (天橋立)",
+        "Toyooka (豊岡)"
+      ]
+    },
+    "yamanote": {
+      "duration": "环线一周약 59 ~ 64 분 (全长 34.5 公里)",
+      "fare": "160 엔起 (2026年3月运价调整后，支持 IC 卡)",
+      "operator": "JR 东日本",
+      "frequency": "高峰期약 2~3 분一班，平峰期약 3~5 분一班",
+      "reservation": "全列자유석 (普通通勤列车无需预약 )",
+      "passCoverage": "JR 전국 패스、JR 동일본、东日本·南北海道、东京广域、北陆拱形等东日本/关东적용 가능 JR 通票均可乘坐",
+      "stops": [
+        "Tokyo (東京)",
+        "Yurakucho (有楽町)",
+        "Shimbashi (新橋)",
+        "Hamamatsucho (浜松町)",
+        "Shinagawa (品川)",
+        "Shibuya (渋谷)",
+        "Harajuku (原宿)",
+        "Shinjuku (新宿)",
+        "Ikebukuro (池袋)",
+        "Tabata (田端)",
+        "Ueno (上野)",
+        "Akihabara (秋葉原)",
+        "Kanda (神田)"
+      ]
+    },
+    "narita-express": {
+      "duration": "약 53분 (成田机场 - 东京) / 약 75분 (成田机场 - 新宿)",
+      "fare": "약 3,070 ~ 3,250 엔 (成田机场-东京/新宿，含特急지정석费；왕복套票약 5,000 엔)",
+      "operator": "JR 东日本",
+      "frequency": "약 30 분一班 (高峰期每시간 2~3班)",
+      "reservation": "전석 지정석 (乘车需提前预약 座位或持지정석特急券)",
+      "passCoverage": "JR 전국 패스、JR 동일본、东日本·南北海道、东京广域、北陆拱形 Pass 均可免费搭乘并划定지정석",
+      "stops": [
+        "Narita Airport (成田空港)",
+        "Airport Terminal 2 (空港第2ビル)",
+        "Chiba (千葉)",
+        "Tokyo (東京)",
+        "Shinagawa (品川)",
+        "Shibuya (渋谷)",
+        "Shinjuku (新宿)",
+        "Yokohama (横浜)",
+        "Ofuna (大船)"
+      ]
+    },
+    "enoden": {
+      "duration": "편도약 34 분 (全长 10.0 公里, 镰仓 - 藤泽)",
+      "fare": "200 ~ 310 엔 (根据乘车区间里程，支持全国 IC 卡)",
+      "operator": "에노시마 전철株式会社 (사철)",
+      "frequency": "약 12 ~ 14 분一班 (全天高密度发车)",
+      "reservation": "全车자유석 (路面电车通勤制，无需预약 )",
+      "passCoverage": "사철路线：JR Pass 적용 불가；推荐购买江之电一日券“Noriorikun (のりおりくん)”（成人 800 엔）或小田急江之岛·镰仓周游券",
+      "stops": [
+        "Kamakura (鎌倉)",
+        "Wadazuka (和田塚)",
+        "Yuigahama (由比ヶ浜)",
+        "Hase (長谷)",
+        "Gokurakuji (極楽寺)",
+        "Inamuragasaki (稲村ヶ崎)",
+        "Shichirigahama (七里ヶ浜)",
+        "Kamakurakokomae (鎌倉高校前)",
+        "Koshigoe (腰越)",
+        "Enoshima (江ノ島)",
+        "Shonan Kaigan Koen (湘南海岸公園)",
+        "Kugenuma (鵠沼)",
+        "Yanagikoji (柳小路)",
+        "Ishigami (石上)",
+        "Fujisawa (藤沢)"
+      ]
+    },
+    "ishizuchi": {
+      "duration": "약 2시간 30분 (高松 - 松山)",
+      "fare": "약 4,800 엔 (자유석) / 6,000 엔 (지정석)",
+      "operator": "JR 四国",
+      "frequency": "매일 약 26 班 (약 每시간  1 班)",
+      "reservation": "普通车자유석 / 지정석 (部分列车设绿色车厢)",
+      "passCoverage": "JR 전국 패스, JR 시코쿠铁路周游券, 濑户内地区 Pass (可乘普通车지정석/자유석)",
+      "stops": [
+        "Takamatsu (高松)",
+        "Sakaide (坂出)",
+        "Marugame (丸亀)",
+        "Tadotsu (多度津)",
+        "Kanonji (観音寺)",
+        "Kawanoe (川之江)",
+        "Iyo Mishima (伊予三島)",
+        "Niihama (新居浜)",
+        "Iyo Saijo (伊予西条)",
+        "Nyugawa (壬生川)",
+        "Imabari (今治)",
+        "Iyo Hojo (伊予北条)",
+        "Matsuyama (松山)"
+      ]
+    },
+    "yui-rail": {
+      "duration": "약 37 분 (那霸机场 - 日子浦西)",
+      "fare": "230 - 370 엔 (1日乘车券 800 엔)",
+      "operator": "오키나와 도시 모노레일株式会社",
+      "frequency": "약 4-8 분/班 (高频发车)",
+      "reservation": "全车자유석 (无지정석)",
+      "passCoverage": "不可使用 JR Pass (支持全国交通系 IC 卡及 OKICA)",
+      "stops": [
+        "Naha Airport (那覇空港)",
+        "Akamine (赤嶺)",
+        "Oroku (小禄)",
+        "Onoyama Koen (奥武山公園)",
+        "Tsubogawa (壺川)",
+        "Asahibashi (旭橋)",
+        "Kencho Mae (県庁前)",
+        "Miebashi (美栄橋)",
+        "Makishi (牧志)",
+        "Asato (安里)",
+        "Omoromachi (おもろまち)",
+        "Furujima (古島)",
+        "Shiritsu Byoin Mae (市立病院前)",
+        "Gibo (儀保)",
+        "Shuri (首里)",
+        "Ishimine (石嶺)",
+        "Kyozuka (経塚)",
+        "Urasoe Maeda (浦添前田)",
+        "Tedako Uranishi (てだこ浦西)"
+      ]
+    },
+    "minatomirai": {
+      "duration": "약 8 분 (全长 4.1 公里, 横滨 - 元町·中华街)",
+      "fare": "220 ~ 270 엔 (根据区间里程，支持全国交通 IC 卡)",
+      "operator": "요코하마 고속철도株式会社 (사철)",
+      "frequency": "약 3 ~ 6 분一班 (早晚高峰及白天高密度直通发车)",
+      "reservation": "全车자유석 (通勤电车，无需预약 )",
+      "passCoverage": "사철路线：JR 전국 패스 적용 불가；推荐购买“港未来线一日乘车券（みなとみらい線一日乗車券）”（成人 460 엔）或东急电铁“东急港未来通票”",
+      "stops": [
+        "Yokohama (横浜)",
+        "Shin Takashima (新高島)",
+        "Minatomirai (みなとみらい)",
+        "Bashamichi (馬車道)",
+        "Nihon Odori (日本大通り)",
+        "Motomachi Chukagai (元町・中華街)"
+      ]
+    },
+    "yurikamome": {
+      "duration": "편도약 31 분 (全长 14.7 公里, 新桥 - 丰洲)",
+      "fare": "190 ~ 390 엔 (根据区间里程，支持全国交通 IC 卡)",
+      "operator": "株式会社유리카모메 (株式会社ゆりかもめ / 사철·第三部门)",
+      "frequency": "약 4 ~ 6 분一班 (全天高密度发车)",
+      "reservation": "全车자유석 (城市轻轨制，无需预약 ；最前排展望席先到先得)",
+      "passCoverage": "사철路线：JR Pass 적용 불가；推荐购买“유리카모메号一日乘车券（ゆりかもめ一日乗車券）”（成人 820 엔）或“东京大都会通票 (Tokyo Free Kippu)”",
+      "stops": [
+        "Shimbashi (新橋)",
+        "Shiodome (汐留)",
+        "Takeshiba (竹芝)",
+        "Hinode (日の出)",
+        "Shibaura Futo (芝浦ふ頭)",
+        "Odaiba Kaihinkoen (お台場海浜公園)",
+        "Daiba (台場)",
+        "Tokyo Intl Cruise Terminal (東京国際クルーズターミナル)",
+        "Telecom Center (テレコムセンター)",
+        "Aomi (青海)",
+        "Tokyo Big Sight (東京ビッグサイト)",
+        "Ariake (有明)",
+        "Ariake Tennis No Mori (有明テニスの森)",
+        "Shijo Mae (市場前)",
+        "Shin Toyosu (新豊洲)",
+        "Toyosu (豊洲)"
+      ]
+    },
+    "nichirin": {
+      "duration": "약 3시간 15분 (大分 - 宫崎 / 宫崎机场)",
+      "fare": "6,910 엔 (자유석) / 7,640 엔 (지정석，大分-宫崎通常期)",
+      "operator": "JR 九州",
+      "frequency": "매일 약 10 往复 (含直通博多/小仓的「日轮喜凯亚」)",
+      "reservation": "普通车자유석 / 지정석 / 绿色车厢 (DX Green)",
+      "passCoverage": "JR 전국 패스, 全九州铁路周游券 (All Kyushu), 南九州铁路周游券 (Southern Kyushu，大分-宫崎机场全线적용 가능)",
+      "stops": [
+        "Oita (大分)",
+        "Usuki (臼杵)",
+        "Saiki (佐伯)",
+        "Nobeoka (延岡)",
+        "Hyugashi (日向市)",
+        "Takanabe (高鍋)",
+        "Miyazaki (宮崎)",
+        "Minami Miyazaki (南宮崎)",
+        "Miyazaki Airport (宮崎空港)"
+      ]
+    },
+    "kirishima": {
+      "duration": "약 2시간 10분 (宫崎 - 鹿儿岛中央)",
+      "fare": "4,660 엔 (자유석) / 5,190 엔 (지정석，宫崎-鹿儿岛中央通常期)",
+      "operator": "JR 九州",
+      "frequency": "매일  9 往复 (另含国分-鹿儿岛中央区间车共 10 往复)",
+      "reservation": "普通车자유석 / 지정석 / 绿色车厢",
+      "passCoverage": "JR 전국 패스, 全九州铁路周游券 (All Kyushu), 南九州铁路周游券 (Southern Kyushu)",
+      "stops": [
+        "Miyazaki (宮崎)",
+        "Minami Miyazaki (南宮崎)",
+        "Miyakonojo (都城)",
+        "Kirishima Jingu (霧島神宮)",
+        "Kokubu (国分)",
+        "Hayato (隼人)",
+        "Kagoshima (鹿児島)",
+        "Kagoshima Chuo (鹿児島中央)"
+      ]
+    },
+    "ozora": {
+      "duration": "약 4시간  (札幌 - 钏路)",
+      "fare": "10,320 엔 (전석 지정석，札幌-钏路通常期)",
+      "operator": "JR 北海道",
+      "frequency": "매일  6 往复",
+      "reservation": "전석 지정석 (普通车지정석 / 绿色车厢)",
+      "passCoverage": "JR 전국 패스, JR 홋카이도铁路周游券 (Hokkaido Rail Pass)",
+      "stops": [
+        "Sapporo (札幌)",
+        "Shin Sapporo (新札幌)",
+        "Minami Chitose (南千歳)",
+        "Oiwake (追分)",
+        "Shin Yubari (新夕張)",
+        "Shimukappu (占冠)",
+        "Tomamu (トマム)",
+        "Shintoku (新得)",
+        "Obihiro (帯広)",
+        "Ikeda Hokkaido (池田)",
+        "Kushiro (釧路)"
+      ]
+    },
+    "nanpu": {
+      "duration": "약 2시간 30분 (冈山 - 高知)",
+      "fare": "5,940 엔 (자유석) / 6,470 엔 (지정석，冈山-高知通常期)",
+      "operator": "JR 四国 / JR 西日本",
+      "frequency": "매일 약 14 往复",
+      "reservation": "자유석 / 지정석 / 绿色车厢 (面包超人席位全车指定)",
+      "passCoverage": "JR 전국 패스, JR 시코쿠铁路周游券 (儿岛以南全线적용 가능；经儿岛왕복冈山需补 JR 西日本段약 ¥510)",
+      "stops": [
+        "Okayama (岡山)",
+        "Kojima (児島)",
+        "Utazu (宇多津)",
+        "Marugame (丸亀)",
+        "Tadotsu (多度津)",
+        "Kotohira (琴平)",
+        "Awa Ikeda (阿波池田)",
+        "Oboke (大歩危)",
+        "Gomen (後免)",
+        "Kochi (高知)"
+      ]
+    },
+    "yakumo": {
+      "duration": "약 3시간 10분 (冈山 - 出云市)",
+      "fare": "7,020 엔 (전석 지정석，冈山-出云市通常期)",
+      "operator": "JR 西日本",
+      "frequency": "每시간  1 班 (매일  15 往复)",
+      "reservation": "전석 지정석 (普通지정석 / 半包厢 / 绿色车厢)",
+      "passCoverage": "JR 전국 패스, 山阳&山阴地区 Pass, JR 서일본全地区 Pass",
+      "stops": [
+        "Okayama (岡山)",
+        "Kurashiki (倉敷)",
+        "Bitchu Takahashi (備中高梁)",
+        "Niimi (新見)",
+        "Yonago (米子)",
+        "Yasugi (安来)",
+        "Matsue (松江)",
+        "Tamatsukuri Onsen (玉造温泉)",
+        "Izumoshi (出雲市)"
+      ]
+    },
+    "midori": {
+      "duration": "약 1시간 50분 (博多 - 佐世保；至武雄温泉약 1시간 05分)",
+      "fare": "4,220 엔 (자유석) / 4,750 엔 (지정석，博多-佐世保通常期)",
+      "operator": "JR 九州",
+      "frequency": "每시간  1 班 (매일 약 16 往复)",
+      "reservation": "자유석 / 지정석 / 绿色车厢",
+      "passCoverage": "JR 전국 패스, 全九州铁路周游券, 北九州铁路周游券 (Northern Kyushu)",
+      "stops": [
+        "Hakata (博多)",
+        "Tosu (鳥栖)",
+        "Shin Tosu (新鳥栖)",
+        "Saga (佐賀)",
+        "Kohoku (江北)",
+        "Takeo Onsen (武雄温泉)",
+        "Arita (有田)",
+        "Haiki (早岐)",
+        "Sasebo (佐世保)"
+      ]
+    }
+  }
+}

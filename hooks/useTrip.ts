@@ -26,9 +26,6 @@ export interface TripState {
   legs: TripLeg[];
   savedRoutes: string[];
   savedAttractions: string[];
-  /** Personal Eki-Stamp check-ins persisted locally (never overwritten by share links) */
-  riddenRoutes: string[];
-  visitedAttractions: string[];
 }
 
 export const MAX_DAYS = 30;
@@ -44,8 +41,6 @@ const EMPTY: TripState = {
   legs: [],
   savedRoutes: [],
   savedAttractions: [],
-  riddenRoutes: [],
-  visitedAttractions: [],
 };
 
 let state: TripState = EMPTY;
@@ -86,8 +81,6 @@ function sanitize(raw: Partial<TripState> | null | undefined): TripState {
     legs,
     savedRoutes: strings(raw.savedRoutes),
     savedAttractions: strings(raw.savedAttractions),
-    riddenRoutes: strings(raw.riddenRoutes),
-    visitedAttractions: strings(raw.visitedAttractions),
   };
 }
 
@@ -154,11 +147,6 @@ const toggle = (list: string[], id: string) => (list.includes(id) ? list.filter(
 export const tripActions = {
   toggleSavedRoute: (id: string) => setState((s) => ({ ...s, savedRoutes: toggle(s.savedRoutes, id) })),
   toggleSavedAttraction: (id: string) => setState((s) => ({ ...s, savedAttractions: toggle(s.savedAttractions, id) })),
-  toggleRiddenRoute: (id: string) => setState((s) => ({ ...s, riddenRoutes: toggle(s.riddenRoutes, id) })),
-  toggleVisitedAttraction: (id: string) =>
-    setState((s) => ({ ...s, visitedAttractions: toggle(s.visitedAttractions, id) })),
-  markRoutesRidden: (ids: string[]) =>
-    setState((s) => ({ ...s, riddenRoutes: Array.from(new Set([...s.riddenRoutes, ...ids])) })),
 
   setDays: (days: number) =>
     setState((s) => {
@@ -211,7 +199,7 @@ export const tripActions = {
   removeLeg: (uid: string) => setState((s) => ({ ...s, legs: s.legs.filter((l) => l.uid !== uid) })),
   clearLegs: () => setState((s) => ({ ...s, legs: [] })),
 
-  /** Replaces the itinerary (not the saved/stamped progress) with a shared one */
+  /** Replaces the itinerary (not the saved list) with a shared one */
   importItinerary: (shared: SharedItinerary) =>
     setState((s) => {
       const next = sanitize({ ...s, ...shared, legs: shared.legs.map((l) => ({ ...l, uid: newUid() })) });
@@ -219,8 +207,6 @@ export const tripActions = {
         ...next,
         savedRoutes: s.savedRoutes,
         savedAttractions: s.savedAttractions,
-        riddenRoutes: s.riddenRoutes,
-        visitedAttractions: s.visitedAttractions,
       };
     }),
 };

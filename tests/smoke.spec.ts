@@ -102,13 +102,13 @@ test.describe('Japan Rail & Season Map smoke checks', () => {
 
     await page.goto('/', { waitUntil: 'domcontentloaded' });
 
-    await expect(page.getByText('四季の旅')).toBeVisible();
+    await expect(page.getByRole('status', { name: '正在展开地图…' })).toBeHidden();
+    await expect(page.locator('header').getByText('四季の旅')).toBeVisible();
     await expect(
       page.getByRole('combobox', { name: '搜索日本铁道路线、车站或四季景点' })
     ).toBeVisible();
     await expect(page.getByRole('heading', { name: '图层与季节' })).toBeVisible();
     await expect(page.locator('nav[aria-label="区域漫游"]')).toBeVisible();
-    await expect(page.getByText('正在展开地图…')).toBeHidden();
 
     const canvas = page.locator('canvas.mapboxgl-canvas');
     const missingTokenNotice = page.getByText('Mapbox Token Missing');
@@ -129,6 +129,7 @@ test.describe('Japan Rail & Season Map smoke checks', () => {
     const guards = await attachHealthGuards(page);
 
     await page.goto('/', { waitUntil: 'domcontentloaded' });
+    await expect(page.getByRole('status', { name: '正在展开地图…' })).toBeHidden();
 
     const searchInput = page.getByRole('combobox', {
       name: '搜索日本铁道路线、车站或四季景点',
@@ -218,6 +219,47 @@ test.describe('Japan Rail & Season Map smoke checks', () => {
     const hokkaidoBtn = dock.getByRole('button', { name: '北海道', exact: true });
     await hokkaidoBtn.click();
     await expect(hokkaidoBtn).toHaveAttribute('aria-pressed', 'true');
+
+    guards.assertHealthy();
+  });
+
+  test('language switcher cycles zh-TW, ja, ko, en and restores zh-CN', async ({ page }) => {
+    await page.setViewportSize({ width: 1440, height: 900 });
+    const guards = await attachHealthGuards(page);
+
+    await page.goto('/', { waitUntil: 'domcontentloaded' });
+
+    // Stamp feature should be removed from TripPanel
+    await page.getByRole('button', { name: /^我的行程/ }).click();
+    const tripDrawer = page.locator('aside[aria-label="我的行程"]');
+    await expect(tripDrawer).toBeVisible();
+    await expect(tripDrawer.getByRole('tab')).toHaveCount(2);
+    await tripDrawer.getByRole('button', { name: '关闭行程' }).click();
+
+    // Switch to Traditional Chinese
+    await page.getByRole('button', { name: '切换界面语言' }).click();
+    await page.getByRole('menuitemradio', { name: '繁體中文' }).click();
+    await expect(page.getByRole('heading', { name: '圖層與季節' })).toBeVisible();
+
+    // Switch to Japanese
+    await page.getByRole('button', { name: '切換介面語言' }).click();
+    await page.getByRole('menuitemradio', { name: '日本語' }).click();
+    await expect(page.getByRole('heading', { name: 'レイヤーと季節' })).toBeVisible();
+
+    // Switch to Korean
+    await page.getByRole('button', { name: '表示言語を切り替え' }).click();
+    await page.getByRole('menuitemradio', { name: '한국어' }).click();
+    await expect(page.getByRole('heading', { name: '레이어 및 계절' })).toBeVisible();
+
+    // Switch to English
+    await page.getByRole('button', { name: '언어 전환' }).click();
+    await page.getByRole('menuitemradio', { name: 'English' }).click();
+    await expect(page.getByRole('heading', { name: 'Layers & Seasons' })).toBeVisible();
+
+    // Switch back to Simplified Chinese
+    await page.getByRole('button', { name: 'Switch language' }).click();
+    await page.getByRole('menuitemradio', { name: '简体中文' }).click();
+    await expect(page.getByRole('heading', { name: '图层与季节' })).toBeVisible();
 
     guards.assertHealthy();
   });

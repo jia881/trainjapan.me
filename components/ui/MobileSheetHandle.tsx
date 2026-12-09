@@ -27,7 +27,7 @@ export default function MobileSheetHandle({
 
   return (
     <div
-      className="sm:hidden sticky top-0 z-20 flex items-center justify-center py-2 bg-paper/95 backdrop-blur-sm border-b border-line/60"
+      className="sm:hidden sticky top-0 z-20 flex items-center justify-center py-2.5 bg-paper/78 backdrop-blur-xl border-b border-white/60 shadow-[inset_0_-1px_0_rgb(31_30_29/0.06)]"
       onTouchStart={(e) => {
         touchStartYRef.current = e.touches[0]?.clientY ?? null;
       }}

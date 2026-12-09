@@ -10,6 +10,13 @@ import { ROUTE_TRANSLATIONS } from '@/data/routeTranslations';
 import { loadLowResRoutes } from '@/lib/routesData';
 import { getAttractionCover, splitLandmarkName } from '@/lib/landmarks';
 import { RAIL_STATIONS, type RailStation } from '@/lib/stationsData';
+import { useLocale, useMessages } from '@/hooks/useLocale';
+import { useLocalizedData } from '@/hooks/useLocalizedData';
+import {
+  getLocalizedAttractionName,
+  getLocalizedRouteName,
+  getLocalizedStationName,
+} from '@/lib/i18n/helpers';
 
 interface SearchBoxProps {
   enableBaseLayer: () => void;
@@ -100,6 +107,9 @@ export default function SearchBox({
   const inputRef = useRef<HTMLInputElement>(null);
   const listRef = useRef<HTMLUListElement>(null);
   const listboxId = useId();
+  const locale = useLocale();
+  const t = useMessages();
+  const locData = useLocalizedData();
 
   // routes.low.json (~44KB gz) is enough for route search & bounds fitting; full routes load on route selection
   const [routes, setRoutes] = useState<RouteFeature[]>([]);
@@ -145,8 +155,8 @@ export default function SearchBox({
           pathResults.push({
             type: 'path',
             id: `${fromSt.id}->${toSt.id}`,
-            name: `🧭 铁道寻路：${fromSt.name} → ${toSt.name}`,
-            description: '自动规划最快换乘路径 · 支持一键加入行程单',
+            name: `${t.search.pathTitlePrefix}${getLocalizedStationName(fromSt, locale)} → ${getLocalizedStationName(toSt, locale)}`,
+            description: t.search.pathDesc,
             fromId: fromSt.id,
             toId: toSt.id,
           });
@@ -154,45 +164,53 @@ export default function SearchBox({
       }
     }
 
-    const poiResults: SearchResult[] = ATTRACTIONS.filter(
-      (poi) =>
+    const poiResults: SearchResult[] = ATTRACTIONS.filter((poi) => {
+      const locPoi = locData?.attractions?.[poi.id];
+      return (
         poi.name.toLowerCase().includes(lowerQuery) ||
-        poi.description.toLowerCase().includes(lowerQuery)
-    ).map((poi) => ({
-      type: 'poi',
-      id: poi.id,
-      name: poi.name,
-      description: poi.description,
-      data: poi,
-      category: poi.category,
-    }));
+        poi.description.toLowerCase().includes(lowerQuery) ||
+        (locPoi?.name?.toLowerCase().includes(lowerQuery) ?? false) ||
+        (locPoi?.description?.toLowerCase().includes(lowerQuery) ?? false)
+      );
+    }).map((poi) => {
+      const locPoi = locData?.attractions?.[poi.id];
+      return {
+        type: 'poi',
+        id: poi.id,
+        name: locPoi?.name ?? poi.name,
+        description: locPoi?.description ?? poi.description,
+        data: poi,
+        category: poi.category,
+      };
+    });
 
     const seenRoutes = new Set<string>();
     const routeResults: SearchResult[] = [];
     for (const route of routes) {
       const rid = getRouteKey(route.properties);
       if (!rid || seenRoutes.has(rid)) continue;
-      const t = ROUTE_TRANSLATIONS[rid];
+      const tr = ROUTE_TRANSLATIONS[rid];
       const rawName = route.properties?.name ?? '';
       const matches =
         rawName.toLowerCase().includes(lowerQuery) ||
         (route.properties?.description?.toLowerCase().includes(lowerQuery) ?? false) ||
-        (!!t &&
-          (t.zh.toLowerCase().includes(lowerQuery) ||
-            t.ja.toLowerCase().includes(lowerQuery) ||
-            t.en.toLowerCase().includes(lowerQuery)));
+        (!!tr &&
+          (tr.zh.toLowerCase().includes(lowerQuery) ||
+            tr.zhHant.toLowerCase().includes(lowerQuery) ||
+            tr.ja.toLowerCase().includes(lowerQuery) ||
+            tr.ko.toLowerCase().includes(lowerQuery) ||
+            tr.en.toLowerCase().includes(lowerQuery)));
       if (!matches) continue;
       seenRoutes.add(rid);
-      const displayName =
-        (!rawName || rawName === rid || route.properties.isPassSegment) && t
-          ? t.zh
-          : rawName || rid;
-      const fallbackDesc = t ? `${t.ja} · ${t.en}` : '';
+      const displayName = tr
+        ? getLocalizedRouteName(rid, locale, rawName)
+        : rawName || rid;
+      const fallbackDesc = tr ? `${tr.ja} · ${tr.en}` : '';
       routeResults.push({
         type: 'route',
         id: rid,
         name: displayName,
-        description: route.properties.description || fallbackDesc,
+        description: locale === 'zh-CN' ? (route.properties.description || fallbackDesc) : fallbackDesc,
         data: route,
         color: route.properties.color,
       });
@@ -228,21 +246,22 @@ export default function SearchBox({
     const stationResults: SearchResult[] = matchedStations.map((st) => {
       const routeLabels = st.routes
         .slice(0, 3)
-        .map((rid) => splitLandmarkName(ROUTE_TRANSLATIONS[rid]?.zh ?? rid).title)
+        .map((rid) => splitLandmarkName(getLocalizedRouteName(rid, locale, rid)).title)
         .join(' · ');
+      const primarySt = getLocalizedStationName(st, locale);
       return {
         type: 'station',
         id: st.id,
-        name: `${st.name}站 (${st.ja})`,
+        name: locale === 'ja' ? `${primarySt}${t.search.stationSuffix}` : `${primarySt}${t.search.stationSuffix} (${st.ja})`,
         description: routeLabels
-          ? `${st.isShinkansen ? '新干线 · ' : ''}${routeLabels}`
-          : 'MLIT 官方铁道站位',
+          ? `${st.isShinkansen ? t.search.shinkansenPrefix : ''}${routeLabels}`
+          : t.search.mlitStationFallback,
         data: st,
       };
     });
 
     return [...pathResults, ...poiResults, ...routeResults, ...stationResults];
-  }, [query, routes, onStartPathfinding]);
+  }, [query, routes, onStartPathfinding, locale, t, locData]);
 
   const clampedIndex = results.length > 0 ? Math.min(activeIndex, results.length - 1) : -1;
   const showDropdown = isOpen && query.trim() !== '';
@@ -317,19 +336,19 @@ export default function SearchBox({
     showDropdown && clampedIndex >= 0 ? `${listboxId}-opt-${clampedIndex}` : undefined;
 
   return (
-    <div className="fixed top-3 left-16 right-16 sm:top-5 sm:left-1/2 sm:right-auto sm:-translate-x-1/2 sm:w-[440px] z-40 pointer-events-auto">
+    <div className="fixed top-3 left-[68px] right-[68px] sm:top-5 sm:left-1/2 sm:right-auto sm:-translate-x-1/2 sm:w-[440px] z-40 pointer-events-auto">
       <div
-        className={`relative rounded-2xl overflow-hidden surface transition-[border-color,box-shadow] duration-150 ${
+        className={`relative rounded-full glass-clear transition-[border-color,box-shadow] duration-150 ${
           isFocused
-            ? 'border-clay/45! ring-2 ring-clay/15 shadow-[0_12px_32px_-12px_rgb(31_30_29/0.22)]!'
+            ? 'border-clay/50! ring-2 ring-clay/20 shadow-[0_14px_36px_-12px_rgb(31_30_29/0.26)]!'
             : ''
         }`}
       >
-        <div className="flex items-center h-11 px-3.5">
+        <div className="flex items-center h-12 px-4">
           <Search
             aria-hidden="true"
             className={`w-4 h-4 mr-2.5 shrink-0 transition-colors ${
-              isFocused ? 'text-clay' : 'text-faint'
+              isFocused ? 'text-clay' : 'text-muted'
             }`}
             strokeWidth={2}
           />
@@ -337,13 +356,13 @@ export default function SearchBox({
             ref={inputRef}
             type="text"
             role="combobox"
-            aria-label="搜索日本铁道路线、车站或四季景点"
+            aria-label={t.search.ariaLabel}
             aria-expanded={showDropdown}
             aria-controls={showDropdown ? listboxId : undefined}
             aria-autocomplete="list"
             aria-activedescendant={activeOptionId}
-            className="flex-1 min-w-0 bg-transparent border-none outline-none text-ink text-[14px] placeholder:text-faint"
-            placeholder="搜索线路、车站或景点"
+            className="flex-1 min-w-0 bg-transparent border-none outline-none text-ink text-[14px] placeholder:text-muted/80"
+            placeholder={t.search.placeholder}
             value={query}
             onChange={(e) => {
               setQuery(e.target.value);
@@ -366,7 +385,7 @@ export default function SearchBox({
           {query ? (
             <button
               type="button"
-              aria-label="清空搜索词"
+              aria-label={t.search.clearAria}
               onMouseDown={(e) => e.preventDefault()}
               onClick={() => {
                 setQuery('');
@@ -374,109 +393,114 @@ export default function SearchBox({
                 setIsOpen(false);
                 inputRef.current?.focus();
               }}
-              className="w-6 h-6 rounded-full hover:bg-wash text-muted hover:text-ink flex items-center justify-center ml-1 shrink-0 cursor-pointer"
+              className="w-7 h-7 rounded-full hover:bg-white/60 text-muted hover:text-ink flex items-center justify-center ml-1 shrink-0 cursor-pointer transition-colors"
             >
               <X size={14} />
             </button>
           ) : (
-            <kbd className="hidden sm:flex items-center gap-0.5 text-[11px] text-faint border border-line rounded-md px-1.5 py-0.5 ml-2 shrink-0 pointer-events-none font-sans">
+            <kbd className="hidden sm:flex items-center gap-0.5 text-[11px] text-muted glass-frosted rounded-full px-2 py-0.5 ml-2 shrink-0 pointer-events-none font-sans">
               <Command size={10} />K
             </kbd>
           )}
         </div>
-
-        <AnimatePresence>
-          {showDropdown && (
-            <motion.div
-              initial={{ opacity: 0, height: 0 }}
-              animate={{ opacity: 1, height: 'auto' }}
-              exit={{ opacity: 0, height: 0 }}
-              transition={{ duration: 0.18, ease: [0.23, 1, 0.32, 1] }}
-              className="border-t border-line max-h-[55vh] overflow-y-auto custom-scrollbar"
-              onMouseDown={(e) => e.preventDefault()}
-            >
-              {results.length > 0 ? (
-                <ul
-                  ref={listRef}
-                  id={listboxId}
-                  role="listbox"
-                  aria-label="搜索结果"
-                  className="p-1.5"
-                >
-                  {results.map((result, idx) => {
-                    const isActive = idx === clampedIndex;
-                    const poiData = result.type === 'poi' ? result.data : null;
-                    const { title, subtitle } = splitLandmarkName(result.name);
-                    const badgeLabel =
-                      result.type === 'path'
-                        ? '寻路'
-                        : result.type === 'route'
-                          ? '线路'
-                          : result.type === 'station'
-                            ? '车站'
-                            : '景点';
-                    return (
-                      <li
-                        id={`${listboxId}-opt-${idx}`}
-                        role="option"
-                        aria-selected={isActive}
-                        key={`${result.type}-${result.id}`}
-                        className={`flex items-center gap-3 px-2.5 py-2 rounded-xl cursor-pointer transition-colors ${
-                          isActive ? 'bg-wash ring-1 ring-clay/25' : 'hover:bg-wash'
-                        }`}
-                        onMouseEnter={() => setActiveIndex(idx)}
-                        onClick={() => handleSelect(result)}
-                      >
-                        <div className="w-8 h-8 shrink-0 rounded-full overflow-hidden flex items-center justify-center bg-wash border border-line">
-                          {result.type === 'path' ? (
-                            <Compass size={14} className="text-clay" strokeWidth={2} />
-                          ) : result.type === 'route' ? (
-                            <span
-                              className="w-2.5 h-2.5 rounded-full"
-                              style={{ backgroundColor: result.color || 'var(--color-muted)' }}
-                            />
-                          ) : result.type === 'station' ? (
-                            <TrainFront size={14} className="text-clay" strokeWidth={2} />
-                          ) : (
-                            <SafeImage
-                              src={poiData ? getAttractionCover(poiData) : undefined}
-                              alt={title}
-                              loading="lazy"
-                              fetchPriority="low"
-                              className="w-full h-full object-cover"
-                              fallback={<MapPin size={14} className="text-clay" strokeWidth={2} />}
-                            />
-                          )}
-                        </div>
-                        <div className="flex-1 min-w-0">
-                          <div className="text-[14px] text-ink truncate">
-                            {title}
-                            {subtitle && (
-                              <span className="ml-1.5 text-[11px] text-faint font-normal">
-                                {subtitle}
-                              </span>
-                            )}
-                          </div>
-                          {result.description && (
-                            <div className="text-[12px] text-muted truncate">
-                              {result.description}
-                            </div>
-                          )}
-                        </div>
-                        <span className="text-[11px] text-faint shrink-0">{badgeLabel}</span>
-                      </li>
-                    );
-                  })}
-                </ul>
-              ) : (
-                <div role="status" className="px-4 py-8 text-center text-muted text-[13px]">
-                  没有找到与「{query}」相关的线路、车站或景点
-                </div>
-              )}
-            </motion.div>
-          )}
-        </AnimatePresence>
       </div>
+
+      <AnimatePresence>
+        {showDropdown && (
+          <motion.div
+            initial={{ opacity: 0, y: -6, scale: 0.985 }}
+            animate={{ opacity: 1, y: 0, scale: 1 }}
+            exit={{ opacity: 0, y: -6, scale: 0.985 }}
+            transition={{ duration: 0.18, ease: [0.23, 1, 0.32, 1] }}
+            className="mt-2 rounded-3xl glass-panel max-h-[55vh] overflow-y-auto custom-scrollbar"
+            onMouseDown={(e) => e.preventDefault()}
+          >
+            {results.length > 0 ? (
+              <ul
+                ref={listRef}
+                id={listboxId}
+                role="listbox"
+                aria-label={t.search.listboxAria}
+                className="p-2 space-y-0.5"
+              >
+                {results.map((result, idx) => {
+                  const isActive = idx === clampedIndex;
+                  const poiData = result.type === 'poi' ? result.data : null;
+                  const { title, subtitle } =
+                    result.type === 'poi'
+                      ? getLocalizedAttractionName(result.name, locale)
+                      : splitLandmarkName(result.name);
+                  const badgeLabel =
+                    result.type === 'path'
+                      ? t.search.badgePath
+                      : result.type === 'route'
+                        ? t.search.badgeRoute
+                        : result.type === 'station'
+                          ? t.search.badgeStation
+                          : t.search.badgePoi;
+                  return (
+                    <li
+                      id={`${listboxId}-opt-${idx}`}
+                      role="option"
+                      aria-selected={isActive}
+                      key={`${result.type}-${result.id}`}
+                      className={`flex items-center gap-3 px-3 py-2 rounded-2xl cursor-pointer transition-colors ${
+                        isActive ? 'glass-frosted ring-1 ring-clay/25' : 'hover:bg-white/60'
+                      }`}
+                      onMouseEnter={() => setActiveIndex(idx)}
+                      onClick={() => handleSelect(result)}
+                    >
+                      <div className="w-8 h-8 shrink-0 rounded-full overflow-hidden flex items-center justify-center bg-white/80 border border-line">
+                        {result.type === 'path' ? (
+                          <Compass size={14} className="text-clay" strokeWidth={2} />
+                        ) : result.type === 'route' ? (
+                          <span
+                            className="w-2.5 h-2.5 rounded-full"
+                            style={{ backgroundColor: result.color || 'var(--color-muted)' }}
+                          />
+                        ) : result.type === 'station' ? (
+                          <TrainFront size={14} className="text-clay" strokeWidth={2} />
+                        ) : (
+                          <SafeImage
+                            src={poiData ? getAttractionCover(poiData) : undefined}
+                            alt={title}
+                            loading="lazy"
+                            fetchPriority="low"
+                            className="w-full h-full object-cover"
+                            fallback={<MapPin size={14} className="text-clay" strokeWidth={2} />}
+                          />
+                        )}
+                      </div>
+                      <div className="flex-1 min-w-0">
+                        <div className="text-[14px] text-ink truncate">
+                          {title}
+                          {subtitle && (
+                            <span className="ml-1.5 text-[11px] text-faint font-normal">
+                              {subtitle}
+                            </span>
+                          )}
+                        </div>
+                        {result.description && (
+                          <div className="text-[12px] text-muted truncate">
+                            {result.description}
+                          </div>
+                        )}
+                      </div>
+                      <span className="text-[11px] text-muted shrink-0 px-2 py-0.5 rounded-full bg-ink/5">
+                        {badgeLabel}
+                      </span>
+                    </li>
+                  );
+                })}
+              </ul>
+            ) : (
+              <div role="status" className="px-4 py-8 text-center text-muted text-[13px]">
+                {t.search.emptyPrefix}{query}{t.search.emptySuffix}
+              </div>
+            )}
+          </motion.div>
+        )}
+      </AnimatePresence>
     </div>
   );
 }

@@ -13,10 +13,16 @@
   --color-muted: #75716a;
   --color-faint: #a29e95;
   --color-line: rgb(31 30 29 / 0.08);
+  --color-hair: rgb(31 30 29 / 0.08);
   --color-line-strong: rgb(31 30 29 / 0.14);
   --color-clay: #c4623f;
   --color-clay-deep: #a44e30;
   --color-clay-soft: #f7ebe4;
+  --glass-rim: rgb(255 255 255 / 0.74);
+  --glass-rim-subtle: rgb(255 255 255 / 0.48);
+  --glass-shadow-sm: 0 2px 8px -2px rgb(31 30 29 / 0.08), 0 1px 2px rgb(31 30 29 / 0.05);
+  --glass-shadow-md: 0 12px 32px -12px rgb(31 30 29 / 0.22), 0 2px 6px -2px rgb(31 30 29 / 0.07);
+  --glass-shadow-lg: 0 22px 52px -18px rgb(31 30 29 / 0.26), 0 4px 12px -4px rgb(31 30 29 / 0.08);
 }
 
 @theme inline {
@@ -49,15 +55,141 @@
   }
 }
 
-/* Floating paper surface used by every overlay on top of the map */
-.surface {
-  background: rgb(252 251 248 / 0.97);
-  backdrop-filter: blur(24px) saturate(140%);
-  -webkit-backdrop-filter: blur(24px) saturate(140%);
-  border: 1px solid var(--color-line);
+/*
+ * Liquid Glass Material System (Light Washi Edition)
+ * Follows liquidglass.onemorethink.dev/docs/layout:
+ * - Clear glass on controls directly over the live Mapbox canvas or imagery
+ * - Tinted glass for primary CTA & active accents (bound to seasonal --color-clay)
+ * - Plain, low-noise translucent panels for sidebars, inspectors & drawers
+ */
+.surface,
+.glass-clear {
+  background: linear-gradient(
+    165deg,
+    rgb(255 255 255 / 0.74) 0%,
+    rgb(250 249 245 / 0.58) 100%
+  );
+  backdrop-filter: blur(22px) saturate(190%) brightness(1.04);
+  -webkit-backdrop-filter: blur(22px) saturate(190%) brightness(1.04);
+  border: 1px solid rgb(255 255 255 / 0.72);
   box-shadow:
-    0 1px 2px rgb(31 30 29 / 0.04),
-    0 12px 32px -12px rgb(31 30 29 / 0.18);
+    inset 0 1px 0 rgb(255 255 255 / 0.9),
+    inset 0 -1px 0 rgb(31 30 29 / 0.06),
+    0 0 0 1px rgb(31 30 29 / 0.06),
+    var(--glass-shadow-md);
+}
+
+.glass-clear-dark {
+  background: linear-gradient(
+    165deg,
+    rgb(22 21 20 / 0.46) 0%,
+    rgb(22 21 20 / 0.30) 100%
+  );
+  backdrop-filter: blur(18px) saturate(175%);
+  -webkit-backdrop-filter: blur(18px) saturate(175%);
+  border: 1px solid rgb(255 255 255 / 0.28);
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 0.34),
+    inset 0 -1px 0 rgb(0 0 0 / 0.22),
+    0 8px 24px -8px rgb(0 0 0 / 0.35);
+}
+
+.glass-tinted {
+  background: linear-gradient(
+    180deg,
+    color-mix(in srgb, var(--color-clay) 88%, white) 0%,
+    color-mix(in srgb, var(--color-clay-deep) 92%, var(--color-clay)) 100%
+  );
+  backdrop-filter: blur(20px) saturate(180%);
+  -webkit-backdrop-filter: blur(20px) saturate(180%);
+  border: 1px solid color-mix(in srgb, var(--color-clay-deep) 35%, rgb(255 255 255 / 0.55));
+  color: #fffdf9;
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 0.44),
+    inset 0 -1px 0 rgb(0 0 0 / 0.16),
+    0 8px 22px -8px color-mix(in srgb, var(--color-clay-deep) 56%, transparent);
+}
+
+.glass-tinted:hover:not(:disabled) {
+  background: linear-gradient(
+    180deg,
+    color-mix(in srgb, var(--color-clay) 92%, white) 0%,
+    var(--color-clay-deep) 100%
+  );
+}
+
+.glass-frosted {
+  background: linear-gradient(
+    180deg,
+    rgb(255 255 255 / 0.86) 0%,
+    rgb(248 246 241 / 0.72) 100%
+  );
+  border: 1px solid rgb(31 30 29 / 0.09);
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 0.92),
+    0 1px 2px rgb(31 30 29 / 0.04);
+}
+
+.glass-frosted:hover:not(:disabled) {
+  background: linear-gradient(
+    180deg,
+    rgb(255 255 255 / 0.96) 0%,
+    rgb(250 249 245 / 0.86) 100%
+  );
+  border-color: rgb(31 30 29 / 0.14);
+}
+
+.glass-panel {
+  background: rgb(251 250 247 / 0.90);
+  backdrop-filter: blur(28px) saturate(165%);
+  -webkit-backdrop-filter: blur(28px) saturate(165%);
+  border: 1px solid rgb(255 255 255 / 0.76);
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 0.88),
+    0 0 0 1px rgb(31 30 29 / 0.07),
+    var(--glass-shadow-lg);
+}
+
+.glass-track {
+  background: rgb(31 30 29 / 0.055);
+  border: 1px solid rgb(31 30 29 / 0.06);
+  box-shadow: inset 0 1px 2px rgb(31 30 29 / 0.05);
+}
+
+.glass-lens {
+  background: linear-gradient(
+    180deg,
+    rgb(255 255 255 / 0.96) 0%,
+    rgb(252 251 248 / 0.84) 100%
+  );
+  border: 1px solid rgb(255 255 255 / 0.92);
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 1),
+    0 2px 8px -2px rgb(31 30 29 / 0.16),
+    0 0 0 1px rgb(31 30 29 / 0.05);
+}
+
+.glass-lens-ink {
+  background: linear-gradient(
+    180deg,
+    rgb(44 42 40 / 0.92) 0%,
+    rgb(26 25 24 / 0.96) 100%
+  );
+  border: 1px solid rgb(255 255 255 / 0.18);
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 0.24),
+    0 4px 12px -4px rgb(31 30 29 / 0.42);
+}
+
+@supports not (backdrop-filter: blur(1px)) {
+  .surface,
+  .glass-clear,
+  .glass-panel {
+    background: rgb(250 249 245 / 0.97);
+  }
+  .glass-clear-dark {
+    background: rgb(24 23 22 / 0.82);
+  }
 }
 
 /* Carved Japanese vermilion hanko seal effect */
@@ -87,7 +219,7 @@
   transform: scale(0.97);
 }
 
-/* Range slider */
+/* Liquid Glass range slider: wide glass lens thumb */
 input[type="range"] {
   -webkit-appearance: none;
   appearance: none;
@@ -100,41 +232,53 @@ input[type="range"]:focus {
 }
 
 input[type="range"]::-webkit-slider-runnable-track {
-  height: 4px;
+  height: 6px;
   border-radius: 9999px;
-  background: var(--color-line-strong);
+  background: rgb(31 30 29 / 0.10);
+  box-shadow: inset 0 1px 2px rgb(31 30 29 / 0.08);
 }
 
 input[type="range"]::-moz-range-track {
-  height: 4px;
+  height: 6px;
   border-radius: 9999px;
-  background: var(--color-line-strong);
+  background: rgb(31 30 29 / 0.10);
+  box-shadow: inset 0 1px 2px rgb(31 30 29 / 0.08);
 }
 
 input[type="range"]::-webkit-slider-thumb {
   -webkit-appearance: none;
   appearance: none;
-  width: 16px;
+  width: 24px;
   height: 16px;
   border-radius: 9999px;
-  background: #fff;
-  border: 2px solid var(--color-clay);
-  margin-top: -6px;
-  box-shadow: 0 1px 3px rgb(31 30 29 / 0.2);
-  transition: transform 160ms var(--ease-out);
+  background: linear-gradient(180deg, rgb(255 255 255 / 0.96) 0%, rgb(250 249 245 / 0.82) 100%);
+  border: 1.5px solid color-mix(in srgb, var(--color-clay) 62%, white);
+  margin-top: -5px;
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 0.95),
+    0 2px 8px -1px rgb(31 30 29 / 0.24),
+    0 0 0 1px rgb(31 30 29 / 0.05);
+  transition: transform 180ms var(--ease-out), box-shadow 180ms var(--ease-out);
 }
 
 input[type="range"]::-moz-range-thumb {
-  width: 12px;
-  height: 12px;
+  width: 24px;
+  height: 16px;
   border-radius: 9999px;
-  background: #fff;
-  border: 2px solid var(--color-clay);
-  box-shadow: 0 1px 3px rgb(31 30 29 / 0.2);
+  background: linear-gradient(180deg, rgb(255 255 255 / 0.96) 0%, rgb(250 249 245 / 0.82) 100%);
+  border: 1.5px solid color-mix(in srgb, var(--color-clay) 62%, white);
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 0.95),
+    0 2px 8px -1px rgb(31 30 29 / 0.24);
+}
+
+input[type="range"]:hover::-webkit-slider-thumb {
+  transform: scale(1.06, 1.04);
 }
 
 input[type="range"]:active::-webkit-slider-thumb {
-  transform: scale(1.15);
+  transform: scale(1.16, 1.08);
+  border-color: var(--color-clay);
 }
 
 input[type="range"]:focus-visible::-webkit-slider-thumb {
@@ -172,9 +316,14 @@ input[type="range"]:focus-visible::-webkit-slider-thumb {
 }
 
 .mapboxgl-ctrl-attrib {
-  background-color: rgb(250 249 245 / 0.75) !important;
+  background-color: rgb(255 255 255 / 0.62) !important;
+  backdrop-filter: blur(14px) saturate(160%);
+  -webkit-backdrop-filter: blur(14px) saturate(160%);
+  border: 1px solid rgb(255 255 255 / 0.65) !important;
   color: var(--color-muted) !important;
-  border-radius: 6px !important;
+  border-radius: 9999px !important;
+  padding: 2px 10px !important;
+  box-shadow: 0 2px 8px -2px rgb(31 30 29 / 0.12) !important;
 }
 
 .mapboxgl-ctrl-attrib a {
@@ -213,6 +362,61 @@ dialog::backdrop {
 
 .print-sheet {
   display: none;
+}
+
+/* Splash screen ambient rail flow & sakura petal drift (GPU-only transform/opacity/stroke-dashoffset) */
+@keyframes splash-rail-flow {
+  from {
+    stroke-dashoffset: 64;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+.splash-rail-flow {
+  animation: splash-rail-flow 3.6s linear infinite;
+}
+
+@keyframes splash-petal-drift {
+  0% {
+    transform: translate3d(18px, -16px, 0) rotate(-14deg);
+    opacity: 0;
+  }
+  18% {
+    opacity: 1;
+  }
+  82% {
+    opacity: 0.85;
+  }
+  100% {
+    transform: translate3d(-48px, 44px, 0) rotate(36deg);
+    opacity: 0;
+  }
+}
+
+.splash-petal-drift {
+  animation-name: splash-petal-drift;
+  animation-timing-function: ease-in-out;
+  animation-iteration-count: infinite;
+  will-change: transform, opacity;
+}
+
+@keyframes splash-node-pulse {
+  0% {
+    transform: scale(1);
+    opacity: 0.6;
+  }
+  100% {
+    transform: scale(2.6);
+    opacity: 0;
+  }
+}
+
+.splash-node-pulse {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: splash-node-pulse 2.2s ease-out infinite;
 }
 
 @media print {

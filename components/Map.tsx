@@ -39,6 +39,7 @@ import {
 import { seasonClock } from '@/lib/seasonClock';
 import { getRouteBounds, loadLowResRoutes, loadRoutes } from '@/lib/routesData';
 import { applyBasemapTheme, resolveBasemapTheme } from '@/lib/basemapThemes';
+import { useMessages } from '@/hooks/useLocale';
 import RouteLayers from '@/components/map/RouteLayers';
 import {
   ScenicCorridorAura,
@@ -92,6 +93,7 @@ interface MapProps {
   tripHighlight?: TripHighlightState | null;
   pathHighlight?: { routeIds: string[]; stationIds: string[] } | null;
   hasRightDrawer?: boolean;
+  onMapReady?: () => void;
 }
 
 
@@ -165,6 +167,7 @@ export default function Map({
   tripHighlight = null,
   pathHighlight = null,
   hasRightDrawer = false,
+  onMapReady,
 }: MapProps) {
   // Uncontrolled camera: zoom quantized in 0.2 steps (supporting fractional thresholds like 7.2
   // for Kyushu/Shikoku/Hokuriku docks while avoiding 60fps React re-renders during smooth pan/zoom).
@@ -196,6 +199,7 @@ export default function Map({
     y: number;
   } | null>(null);
   const [climateZones, setClimateZones] = useState<GeoJSON.FeatureCollection | null>(null);
+  const t = useMessages();
   const [routes, setRoutes] = useState<GeoJSON.FeatureCollection | null>(null);
   const hasFullRoutesRef = useRef(false);
   // Fetch climate zones once
@@ -893,6 +897,12 @@ export default function Map({
 
   const mapboxToken = process.env.NEXT_PUBLIC_MAPBOX_TOKEN;
 
+  useEffect(() => {
+    if (mapLoaded || (mounted && !mapboxToken)) {
+      onMapReady?.();
+    }
+  }, [mapLoaded, mounted, mapboxToken, onMapReady]);
+
   const handleLoad = useCallback((evt: MapEvent) => {
     const map = evt.target as MapboxMap & { setLanguage?: (l: string) => void; getLanguage?: () => string };
     if (typeof map.setLanguage === 'function') {
@@ -906,14 +916,7 @@ export default function Map({
   
 
   if (!mounted) {
-    return (
-      <div className="w-full h-full bg-paper flex flex-col items-center justify-center gap-3 select-none">
-        <div className="w-10 h-10 rounded-xl bg-clay text-white flex items-center justify-center font-serif text-xl font-bold animate-pulse">
-          旅
-        </div>
-        <span className="text-[13px] text-muted">正在展开地图…</span>
-      </div>
-    );
+    return <div className="w-full h-full bg-paper" aria-hidden="true" />;
   }
 
   if (!mapboxToken) {
@@ -1111,7 +1114,7 @@ export default function Map({
       </MapGL>
       {hoveredTrain && (
         <div
-          className="pointer-events-none fixed z-50 max-w-[260px] rounded-xl surface px-3 py-2 text-[11.5px] text-ink shadow-lg"
+          className="pointer-events-none fixed z-50 max-w-[260px] rounded-2xl glass-clear px-3.5 py-2.5 text-[11.5px] text-ink"
           style={{
             left: Math.max(
               12,
@@ -1132,7 +1135,7 @@ export default function Map({
             <span className="tabular-nums font-medium text-clay">{hoveredTrain.progressPct}%</span>
           </div>
           <div className="text-[11px] text-muted tabular-nums mt-0.5">
-            {hoveredTrain.depLabel} 发 → {hoveredTrain.arrLabel} 着
+            {hoveredTrain.depLabel} {t.map.depLabel} → {hoveredTrain.arrLabel} {t.map.arrLabel}
           </div>
           <div className="text-[10.5px] text-faint mt-1 leading-snug">{hoveredTrain.scheduleNote}</div>
         </div>

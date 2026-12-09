@@ -8,7 +8,14 @@ import {
 } from '@/lib/chronotrainsMeta';
 import { formatClockHm, getTokyoNowMinutes } from '@/lib/plainDate';
 import { liveTrainClock, useLiveTrainMinute } from '@/lib/liveTrainClock';
+import { useMessages } from '@/hooks/useLocale';
+import { useExtraMessages } from '@/lib/i18n/ui';
 import { ToggleSwitch } from '@/components/ui/ToggleSwitch';
+import { GlassButton } from '@/components/ui/GlassButton';
+import {
+  GlassButtonGroup,
+  GlassButtonGroupItem,
+} from '@/components/ui/GlassButtonGroup';
 
 export interface RailExploreControlsProps {
   reachabilityOriginId: string | null;
@@ -39,7 +46,8 @@ const SPEED_OPTIONS: { label: string; value: 1 | 60 | 300 }[] = [
 
 function LiveTrainSubtitle() {
   const minute = useLiveTrainMinute();
-  return <>{formatClockHm(minute)} JST · 依公开时刻表估算</>;
+  const ex = useExtraMessages();
+  return <>{ex.exploreExtra.liveSubtitle(formatClockHm(minute))}</>;
 }
 
 function LiveTrainClockReadout() {
@@ -53,6 +61,7 @@ function LiveTrainClockReadout() {
 
 function LiveTrainSlider() {
   const minute = useLiveTrainMinute();
+  const t = useMessages();
   return (
     <input
       type="range"
@@ -61,7 +70,7 @@ function LiveTrainSlider() {
       step={1}
       value={Math.floor(((minute % 1440) + 1440) % 1440)}
       onChange={(e) => liveTrainClock.set(Number(e.target.value))}
-      aria-label="调整日本标准时间时刻"
+      aria-label={t.explore.liveSliderAria}
       className="w-full h-1.5 accent-clay cursor-pointer"
     />
   );
@@ -79,20 +88,22 @@ export default function RailExploreControls({
   liveTrainsSpeed,
   setLiveTrainsSpeed,
 }: RailExploreControlsProps) {
+  const t = useMessages();
   const activeOrigin = reachabilityOriginId
     ? resolveReachabilityOrigin(reachabilityOriginId)
     : null;
+  const activeOriginLabel = activeOrigin ? (t.explore.hubs[activeOrigin.id] ?? activeOrigin.name) : '';
   const isCustomOrigin =
     !!activeOrigin && !REACHABLE_HUBS.some((h) => h.id === activeOrigin.id);
 
   return (
-    <section className="flex flex-col gap-2" aria-label="铁道可达圈与时刻表模拟">
+    <section className="flex flex-col gap-2" aria-label={t.explore.sectionAria}>
       <div className="flex items-baseline justify-between px-1">
-        <h3 className="text-[12px] font-medium text-muted">铁道探索</h3>
-        <span className="text-[11px] text-faint">可达圈 · 时刻推演</span>
+        <h3 className="text-[12px] font-medium text-muted">{t.explore.title}</h3>
+        <span className="text-[11px] text-faint">{t.explore.subtitle}</span>
       </div>
 
-      <div className="flex flex-col rounded-xl border border-line bg-white/60 divide-y divide-line overflow-hidden">
+      <div className="flex flex-col rounded-2xl glass-frosted divide-y divide-line overflow-hidden">
         {/* 1. Chronotrains Reachable Circles */}
         <div className="flex flex-col">
           <button
@@ -115,11 +126,11 @@ export default function RailExploreControls({
               className={reachabilityOriginId ? 'text-clay shrink-0' : 'text-faint shrink-0'}
             />
             <div className="flex-1 min-w-0">
-              <div className="text-[14px] text-ink">城市出发可达圈</div>
+              <div className="text-[14px] text-ink">{t.explore.reachTitle}</div>
               <div className="text-[11.5px] text-muted truncate">
                 {activeOrigin
-                  ? `以 ${activeOrigin.name} 为起点着色全网耗时`
-                  : 'Chronotrains 式铁路最短耗时着色'}
+                  ? t.explore.reachActiveSub(activeOriginLabel)
+                  : t.explore.reachIdleSub}
               </div>
             </div>
             <ToggleSwitch on={!!reachabilityOriginId} />
@@ -129,15 +140,16 @@ export default function RailExploreControls({
             <div className="px-3 pb-3 pt-2 bg-wash/45 border-t border-line/70 flex flex-col gap-2.5">
               {isCustomOrigin && activeOrigin && (
                 <div className="px-2 py-1 rounded-lg bg-clay/10 border border-clay/25 text-[11px] text-clay font-medium flex items-center justify-between">
-                  <span>当前地图选定起点：{activeOrigin.name}站</span>
-                  <span className="text-[10px] text-muted">也可切换下方代表城市</span>
+                  <span>{t.explore.customOriginLabel(activeOriginLabel)}</span>
+                  <span className="text-[10px] text-muted">{t.explore.customOriginHint}</span>
                 </div>
               )}
 
               {/* 12 regional representative cities (North -> South) */}
-              <div className="grid grid-cols-4 gap-1">
+              <div className="grid grid-cols-4 gap-1.5">
                 {REACHABLE_HUBS.map((hub) => {
                   const selected = !!activeOrigin && hub.id === activeOrigin.id;
+                  const hubLabel = t.explore.hubs[hub.id] ?? hub.name;
                   return (
                     <button
                       key={hub.id}
@@ -145,21 +157,21 @@ export default function RailExploreControls({
                       onClick={() => setReachabilityOriginId(hub.id)}
                       aria-pressed={selected}
                       title={hub.subtitle}
-                      className={`px-1.5 py-1 rounded-lg text-[11.5px] font-medium transition-colors cursor-pointer ${
+                      className={`h-7 px-1.5 rounded-full text-[11.5px] font-medium transition-colors cursor-pointer truncate ${
                         selected
-                          ? 'bg-clay text-white shadow-xs'
-                          : 'bg-paper/90 border border-hair text-ink-2 hover:border-clay/40'
+                          ? 'glass-tinted text-white'
+                          : 'glass-frosted text-ink-2 hover:text-ink'
                       }`}
                     >
-                      {hub.name}
+                      {hubLabel}
                     </button>
                   );
                 })}
               </div>
 
               {/* Time budget filter */}
-              <div className="flex items-center gap-1 flex-wrap">
-                <span className="text-[11px] text-muted mr-1">筛选:</span>
+              <div className="flex items-center gap-1.5 flex-wrap">
+                <span className="text-[11px] text-muted mr-0.5">{t.explore.filterLabel}</span>
                 {BUDGET_OPTIONS.map((opt) => {
                   const selected = reachabilityMaxMinutes === opt.value;
                   return (
@@ -168,13 +180,13 @@ export default function RailExploreControls({
                       type="button"
                       onClick={() => setReachabilityMaxMinutes(opt.value)}
                       aria-pressed={selected}
-                      className={`px-2 py-0.5 rounded-md text-[11px] tabular-nums transition-colors cursor-pointer ${
+                      className={`h-6 px-2.5 rounded-full text-[11px] tabular-nums transition-colors cursor-pointer ${
                         selected
-                          ? 'bg-ink text-white font-medium'
-                          : 'bg-paper/80 border border-hair text-muted hover:text-ink'
+                          ? 'glass-lens-ink text-white font-medium'
+                          : 'glass-frosted text-muted hover:text-ink'
                       }`}
                     >
-                      {opt.label}
+                      {opt.value === null ? t.explore.budgetAll : opt.label}
                     </button>
                   );
                 })}
@@ -193,7 +205,7 @@ export default function RailExploreControls({
                 ))}
               </div>
               <p className="text-[10.5px] text-faint leading-relaxed">
-                依 JR 与私铁公开最短车程计算；冲绳无跨海铁路直连。
+                {t.explore.reachFootnote}
               </p>
             </div>
           )}
@@ -214,11 +226,11 @@ export default function RailExploreControls({
               className={liveTrainsEnabled ? 'text-clay shrink-0' : 'text-faint shrink-0'}
             />
             <div className="flex-1 min-w-0">
-              <div className="text-[14px] text-ink">动态列车时刻模拟</div>
+              <div className="text-[14px] text-ink">{t.explore.liveTitle}</div>
               <div className="text-[11.5px] text-muted truncate">
                 {liveTrainsEnabled
                   ? <LiveTrainSubtitle />
-                  : '默认关闭 · 新干线、观光列车与夜行寝台'}
+                  : t.explore.liveIdleSub}
               </div>
             </div>
             <ToggleSwitch on={liveTrainsEnabled} />
@@ -227,82 +239,72 @@ export default function RailExploreControls({
           {liveTrainsEnabled && (
             <div className="px-3 pb-3 pt-2 bg-wash/45 border-t border-line/70 flex flex-col gap-2.5">
               <div className="flex items-center justify-between gap-2">
-                <button
-                  type="button"
+                <GlassButton
+                  material={liveTrainsPlaying ? 'tinted' : 'frosted'}
+                  size="sm"
+                  iconOnly
                   onClick={onToggleLiveTrainsPlaying}
-                  className={`tactile-btn inline-flex items-center gap-1.5 h-7 px-2.5 rounded-lg text-[11.5px] font-medium cursor-pointer ${
-                    liveTrainsPlaying
-                      ? 'bg-clay text-white'
-                      : 'bg-ink text-white'
-                  }`}
+                  aria-label={liveTrainsPlaying ? t.explore.livePauseAria : t.explore.livePlayAria}
+                  title={liveTrainsPlaying ? t.control.pause : t.control.play}
                 >
                   {liveTrainsPlaying ? (
-                    <>
-                      <Pause size={11} fill="currentColor" />
-                      <span>暂停</span>
-                    </>
+                    <Pause size={12} fill="currentColor" />
                   ) : (
-                    <>
-                      <Play size={11} fill="currentColor" />
-                      <span>播放</span>
-                    </>
+                    <Play size={12} fill="currentColor" className="ml-0.5" />
                   )}
-                </button>
+                </GlassButton>
 
                 <LiveTrainClockReadout />
 
-                <div className="flex items-center gap-1">
+                <GlassButtonGroup material="frosted" size="sm" aria-label={t.explore.liveSpeedAria}>
                   {SPEED_OPTIONS.map((sp) => {
                     const active = liveTrainsSpeed === sp.value;
                     return (
-                      <button
+                      <GlassButtonGroupItem
                         key={sp.value}
-                        type="button"
+                        size="sm"
+                        active={active}
                         onClick={() => setLiveTrainsSpeed(sp.value)}
                         aria-pressed={active}
-                        className={`px-1.5 py-0.5 rounded text-[10.5px] tabular-nums cursor-pointer transition-colors ${
-                          active
-                            ? 'bg-clay/15 text-clay font-medium border border-clay/30'
-                            : 'text-muted hover:text-ink hover:bg-paper'
-                        }`}
+                        className="tabular-nums !px-2 text-[11px]"
                       >
                         {sp.label}
-                      </button>
+                      </GlassButtonGroupItem>
                     );
                   })}
-                </div>
+                </GlassButtonGroup>
               </div>
 
               <LiveTrainSlider />
 
               {/* Time Presets */}
-              <div className="flex items-center gap-1 flex-wrap">
+              <div className="flex items-center gap-1.5 flex-wrap">
                 <button
                   type="button"
                   onClick={() => liveTrainClock.set(getTokyoNowMinutes())}
-                  className="inline-flex items-center gap-1 px-2 py-0.5 rounded-md bg-paper/90 border border-hair text-[11px] text-ink-2 hover:border-clay/40 cursor-pointer"
+                  className="inline-flex items-center gap-1 h-6 px-2.5 rounded-full glass-frosted text-[11px] text-ink-2 hover:text-ink cursor-pointer"
                 >
                   <RotateCcw size={10} />
-                  <span>此时东京</span>
+                  <span>{t.explore.presetNow}</span>
                 </button>
                 <button
                   type="button"
                   onClick={() => liveTrainClock.set(10 * 60)}
-                  className="px-2 py-0.5 rounded-md bg-paper/90 border border-hair text-[11px] text-ink-2 hover:border-clay/40 cursor-pointer"
+                  className="h-6 px-2.5 rounded-full glass-frosted text-[11px] text-ink-2 hover:text-ink cursor-pointer"
                 >
-                  10:00 日间高峰
+                  {t.explore.presetDay}
                 </button>
                 <button
                   type="button"
                   onClick={() => liveTrainClock.set(22 * 60 + 30)}
-                  className="px-2 py-0.5 rounded-md bg-paper/90 border border-hair text-[11px] text-ink-2 hover:border-clay/40 cursor-pointer"
+                  className="h-6 px-2.5 rounded-full glass-frosted text-[11px] text-ink-2 hover:text-ink cursor-pointer"
                 >
-                  22:30 寝台夜行
+                  {t.explore.presetNight}
                 </button>
               </div>
 
               <p className="text-[10.5px] text-faint leading-relaxed">
-                依公开时刻表沿 MLIT 轨道推演位置，非实时 GPS；悬停或点击列车可查看详情。
+                {t.explore.liveFootnote}
               </p>
             </div>
           )}

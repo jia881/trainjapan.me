@@ -22,15 +22,18 @@ import { splitLandmarkName } from '@/lib/landmarks';
 import {
   useTrip, tripActions, legFare, legTitle, encodeItinerary, MAX_DAYS, SharedItinerary, TripState,
 } from '@/hooks/useTrip';
+import { useLocale, useMessages } from '@/hooks/useLocale';
+import { useLocalizedData } from '@/hooks/useLocalizedData';
+import { useExtraMessages } from '@/lib/i18n/ui';
+import { getLocalizedAttractionName, getLocalizedRouteName } from '@/lib/i18n/helpers';
 import { comparePasses, Plan } from '@/lib/passCalculator';
 
 const ExportItineraryDialog = dynamic(() => import('@/components/ExportItineraryDialog'), { ssr: false });
-const StampPassportTab = dynamic(() => import('@/components/StampPassportTab'), { ssr: false });
 
 const DRAWER_EASE = [0.32, 0.72, 0, 1] as const;
 const yen = (n: number) => `¥${n.toLocaleString()}`;
 
-type Tab = 'trip' | 'saved' | 'stamp';
+type Tab = 'trip' | 'saved';
 
 interface TripPanelProps {
   open: boolean;
@@ -65,6 +68,8 @@ export default function TripPanel({
   onSyncSeasonToDate,
 }: TripPanelProps) {
   const trip = useTrip();
+  const t = useMessages();
+  const ex = useExtraMessages();
   const reduceMotion = useReducedMotion();
   const [tab, setTab] = useState<Tab>('trip');
   const [pickerDay, setPickerDay] = useState<number | null>(null);
@@ -80,36 +85,35 @@ export default function TripPanel({
   const hidden = reduceMotion ? { opacity: 0 } : { transform: 'translateX(100%)' };
   const shown = reduceMotion ? { opacity: 1 } : { transform: 'translateX(0%)' };
   const savedCount = trip.savedRoutes.length + trip.savedAttractions.length;
-  const stampCount = trip.riddenRoutes.length + trip.visitedAttractions.length;
 
   return (
     <>
         {open && (
           <motion.aside
-            aria-label="我的行程"
+            aria-label={t.trip.ariaLabel}
             initial={hidden}
             animate={{ ...shown, transition: { duration: 0.42, ease: DRAWER_EASE } }}
-            className="no-print fixed top-0 right-0 h-full w-full sm:w-[460px] z-[90] flex flex-col bg-paper border-l border-line shadow-[-24px_0_48px_-24px_rgb(31_30_29/0.25)] text-ink"
+            className="no-print fixed top-0 right-0 h-full w-full sm:w-[460px] z-[90] flex flex-col glass-panel text-ink"
           >
             {/* Header */}
             <div className="shrink-0 px-5 pt-5 pb-3 flex items-center justify-between gap-3">
-              <h2 className="font-serif text-[22px] font-bold">我的行程</h2>
-              <div className="flex items-center gap-1">
+              <h2 className="font-serif text-[22px] font-bold">{t.trip.title}</h2>
+              <div className="flex items-center gap-2">
                 {tab === 'trip' && (trip.legs.length > 0 || trip.savedAttractions.length > 0) && (
                   <button
                     type="button"
                     onClick={() => setExportOpen(true)}
-                    className="tactile-btn h-9 px-3 rounded-full hover:bg-wash text-ink-2 flex items-center gap-1.5 text-[13px] cursor-pointer"
+                    className="tactile-btn h-9 px-3.5 rounded-full glass-frosted text-ink-2 hover:text-ink flex items-center gap-1.5 text-[13px] font-medium cursor-pointer"
                   >
                     <Download size={14} />
-                    <span>导出</span>
+                    <span>{t.trip.exportBtn}</span>
                   </button>
                 )}
                 {tab === 'trip' && trip.legs.length > 0 && <ShareButton trip={trip} />}
                 <button
                   onClick={onClose}
-                  aria-label="关闭行程"
-                  className="tactile-btn w-9 h-9 rounded-full hover:bg-wash text-ink-2 flex items-center justify-center"
+                  aria-label={t.trip.closeAria}
+                  className="tactile-btn w-9 h-9 rounded-full glass-frosted text-ink-2 hover:text-ink flex items-center justify-center cursor-pointer"
                 >
                   <X size={18} />
                 </button>
@@ -119,59 +123,70 @@ export default function TripPanel({
             <div className="shrink-0 px-5 pb-3">
               <div
                 role="tablist"
-                aria-label="行程面板视图"
-                className="grid grid-cols-3 p-1 rounded-xl bg-wash"
+                aria-label={t.trip.tablistAria}
+                className="relative grid grid-cols-2 p-1 h-10 rounded-full glass-track"
               >
                 {([
-                  ['trip', '行程 · Pass'],
-                  ['saved', `收藏${savedCount ? ` ${savedCount}` : ''}`],
-                  ['stamp', `足迹${stampCount ? ` ${stampCount}` : ''}`],
-                ] as const).map(([value, label], idx, arr) => (
-                  <button
-                    key={value}
-                    id={`trip-tab-${value}`}
-                    type="button"
-                    role="tab"
-                    tabIndex={tab === value ? 0 : -1}
-                    aria-selected={tab === value}
-                    onClick={() => { setTab(value); setPickerDay(null); }}
-                    onKeyDown={(e) => {
-                      let nextIdx: number | null = null;
-                      if (e.key === 'ArrowRight') nextIdx = (idx + 1) % arr.length;
-                      else if (e.key === 'ArrowLeft') nextIdx = (idx - 1 + arr.length) % arr.length;
-                      else if (e.key === 'Home') nextIdx = 0;
-                      else if (e.key === 'End') nextIdx = arr.length - 1;
-                      if (nextIdx !== null) {
-                        e.preventDefault();
-                        const nextVal = arr[nextIdx][0];
-                        setTab(nextVal);
-                        setPickerDay(null);
-                        document.getElementById(`trip-tab-${nextVal}`)?.focus();
-                      }
-                    }}
-                    className={`relative h-9 rounded-lg text-[13px] font-medium transition-colors cursor-pointer ${
-                      tab === value
-                        ? 'bg-white text-ink shadow-[0_1px_3px_rgb(31_30_29/0.12)] after:content-[""] after:absolute after:inset-x-3 after:bottom-0.5 after:border-b-2 after:border-clay'
-                        : 'text-muted hover:text-ink-2'
-                    }`}
-                  >
-                    {label}
-                  </button>
-                ))}
+                  ['trip', t.trip.tabTrip],
+                  ['saved', `${t.trip.tabSaved}${savedCount ? ` ${savedCount}` : ''}`],
+                ] as const).map(([value, label], idx, arr) => {
+                  const isActive = tab === value;
+                  return (
+                    <button
+                      key={value}
+                      id={`trip-tab-${value}`}
+                      type="button"
+                      role="tab"
+                      tabIndex={isActive ? 0 : -1}
+                      aria-selected={isActive}
+                      onClick={() => { setTab(value); setPickerDay(null); }}
+                      onKeyDown={(e) => {
+                        let nextIdx: number | null = null;
+                        if (e.key === 'ArrowRight') nextIdx = (idx + 1) % arr.length;
+                        else if (e.key === 'ArrowLeft') nextIdx = (idx - 1 + arr.length) % arr.length;
+                        else if (e.key === 'Home') nextIdx = 0;
+                        else if (e.key === 'End') nextIdx = arr.length - 1;
+                        if (nextIdx !== null) {
+                          e.preventDefault();
+                          const nextVal = arr[nextIdx][0];
+                          setTab(nextVal);
+                          setPickerDay(null);
+                          document.getElementById(`trip-tab-${nextVal}`)?.focus();
+                        }
+                      }}
+                      className={`relative h-full rounded-full text-[13px] font-medium transition-colors cursor-pointer ${
+                        isActive ? 'text-ink font-semibold' : 'text-muted hover:text-ink-2'
+                      }`}
+                    >
+                      {isActive && (
+                        <motion.span
+                          layoutId="trip-tab-pill"
+                          transition={
+                            reduceMotion
+                              ? { duration: 0 }
+                              : { type: 'spring', stiffness: 460, damping: 34, mass: 0.7 }
+                          }
+                          className="absolute inset-0 rounded-full glass-lens"
+                        />
+                      )}
+                      <span className="relative z-10">{label}</span>
+                    </button>
+                  );
+                })}
               </div>
             </div>
 
             {pendingImport && (
               <div className="shrink-0 mx-5 mb-3 rounded-xl border border-clay/30 bg-clay-soft px-4 py-3 flex flex-col gap-2">
                 <p className="text-[13px] text-ink-2 leading-relaxed">
-                  这是别人分享的行程（{pendingImport.days} 天 · {pendingImport.legs.length} 段乘车）。导入后会替换你当前的行程，收藏不受影响。
+                  {ex.tripExtra.sharedNotice(pendingImport.days, pendingImport.legs.length)}
                 </p>
                 <div className="flex gap-2">
                   <button onClick={() => onResolveImport(true)} className="tactile-btn h-8 px-3 rounded-lg bg-clay hover:bg-clay-deep text-white text-[13px] font-medium">
-                    导入行程
+                    {t.trip.importBtn}
                   </button>
                   <button onClick={() => onResolveImport(false)} className="tactile-btn h-8 px-3 rounded-lg hover:bg-white/70 text-ink-2 text-[13px]">
-                    忽略
+                    {t.trip.ignoreBtn}
                   </button>
                 </div>
               </div>
@@ -182,13 +197,7 @@ export default function TripPanel({
               aria-labelledby={`trip-tab-${tab}`}
               className="flex-1 min-h-0 overflow-y-auto custom-scrollbar select-text"
             >
-              {tab === 'stamp' ? (
-                <StampPassportTab
-                  trip={trip}
-                  onOpenRoute={onOpenRoute}
-                  onOpenAttraction={onOpenAttraction}
-                />
-              ) : tab === 'saved' ? (
+              {tab === 'saved' ? (
                 <SavedList trip={trip} onOpenRoute={onOpenRoute} onOpenAttraction={onOpenAttraction} />
               ) : pickerDay !== null ? (
                 <LegPicker day={pickerDay} onDone={() => setPickerDay(null)} />
@@ -223,6 +232,7 @@ export default function TripPanel({
 
 function ShareButton({ trip }: { trip: TripState }) {
   const [copied, setCopied] = useState(false);
+  const ex = useExtraMessages();
   const share = async () => {
     const url = `${location.origin}${location.pathname}#trip=${encodeItinerary(trip)}`;
     try {
@@ -230,16 +240,16 @@ function ShareButton({ trip }: { trip: TripState }) {
       setCopied(true);
       setTimeout(() => setCopied(false), 1800);
     } catch {
-      window.prompt('复制这个链接分享行程：', url);
+      window.prompt(ex.tripExtra.shareTripBtn, url);
     }
   };
   return (
     <button
       onClick={share}
-      className="tactile-btn h-9 px-3 rounded-full hover:bg-wash text-ink-2 flex items-center gap-1.5 text-[13px]"
+      className="tactile-btn h-9 px-3 rounded-full glass-frosted text-ink-2 hover:text-ink flex items-center gap-1.5 text-[13px] cursor-pointer"
     >
       {copied ? <Check size={15} className="text-clay" /> : <Share2 size={15} />}
-      {copied ? '链接已复制' : '分享'}
+      {copied ? ex.tripExtra.linkCopied : ex.tripExtra.shareTripBtn}
     </button>
   );
 }
@@ -296,13 +306,14 @@ function Itinerary({
   onHoverLeg?: (uid: string | null) => void;
   onSyncSeasonToDate?: (isoDate: string) => void;
 }) {
+  const ex = useExtraMessages();
+  const locData = useLocalizedData();
   const result = useMemo(() => comparePasses(trip), [trip]);
   const best = result.plans[0];
   const legResult = useMemo(
     () => Object.fromEntries(best.legs.map((l) => [l.uid, l])),
     [best]
   );
-  const [syncedDate, setSyncedDate] = useState<string | null>(null);
   const [showTemplateSwitcher, setShowTemplateSwitcher] = useState(false);
   const activeDays = useMemo(() => {
     const s = new Set<number>();
@@ -329,9 +340,9 @@ function Itinerary({
   return (
     <div className="px-5 pb-8 flex flex-col gap-6">
       <div className="grid grid-cols-3 gap-2">
-        <Stepper label="行程天数" value={trip.days} min={1} max={MAX_DAYS} onChange={tripActions.setDays} suffix=" 天" />
-        <Stepper label="成人" value={trip.adults} min={trip.children === 0 ? 1 : 0} max={9} onChange={(v) => tripActions.setTravellers(v, trip.children)} />
-        <Stepper label="儿童 6–11 岁" value={trip.children} min={trip.adults === 0 ? 1 : 0} max={9} onChange={(v) => tripActions.setTravellers(trip.adults, v)} />
+        <Stepper label={ex.tripExtra.daysLabel} value={trip.days} min={1} max={MAX_DAYS} onChange={tripActions.setDays} suffix={` ${ex.tripExtra.dayUnit}`} />
+        <Stepper label={ex.tripExtra.adultLabel} value={trip.adults} min={trip.children === 0 ? 1 : 0} max={9} onChange={(v) => tripActions.setTravellers(v, trip.children)} />
+        <Stepper label={ex.tripExtra.childLabel} value={trip.children} min={trip.adults === 0 ? 1 : 0} max={9} onChange={(v) => tripActions.setTravellers(trip.adults, v)} />
       </div>
 
       {/* Departure Date + Map Phenology Sync + Peak Season Warning */}
@@ -339,10 +350,10 @@ function Itinerary({
         <div className="flex items-center justify-between gap-2 flex-wrap">
           <label className="flex items-center gap-2 text-[12px] text-ink-2">
             <Calendar size={13} className="text-clay shrink-0" />
-            <span>出发日期</span>
+            <span>{ex.tripExtra.startDateLabel}</span>
             <input
               type="date"
-              aria-label="行程出发日期"
+              aria-label={ex.tripExtra.startDateLabel}
               value={trip.startDate ?? ''}
               onChange={(e) => tripActions.setStartDate(e.target.value || undefined)}
               className="h-7 px-2 rounded-lg border border-line bg-paper text-[12px] text-ink tabular-nums focus:outline-none focus:border-clay"
@@ -354,12 +365,11 @@ function Itinerary({
                 type="button"
                 onClick={() => {
                   onSyncSeasonToDate(trip.startDate!);
-                  setSyncedDate(trip.startDate!);
                 }}
                 className="tactile-btn inline-flex items-center gap-1 h-7 px-2.5 rounded-lg bg-clay/10 hover:bg-clay text-clay hover:text-white border border-clay/30 text-[11px] font-medium transition-colors"
               >
                 <Sparkles size={11} />
-                <span>{syncedDate === trip.startDate ? '已同步地图花期' : '同步地图花期'}</span>
+                <span>{ex.tripExtra.syncSeasonBtn}</span>
               </button>
             )}
             {trip.startDate && (
@@ -367,11 +377,10 @@ function Itinerary({
                 type="button"
                 onClick={() => {
                   tripActions.setStartDate(undefined);
-                  setSyncedDate(null);
                 }}
                 className="text-[11px] text-muted hover:text-ink px-1.5 py-1"
               >
-                清空
+                {ex.tripExtra.clearDate}
               </button>
             )}
           </div>
@@ -424,19 +433,22 @@ function Itinerary({
             <div className="flex items-center justify-between gap-2">
               <span className="inline-flex items-center gap-1 text-[12px] font-semibold text-ink">
                 <Sparkles size={13} className="text-clay shrink-0" />
-                <span>✨ 经典铁道行程模板 · 一键套用</span>
+                <span>{ex.tripExtra.quickTemplatesTitle}</span>
               </span>
-              <span className="text-[10.5px] text-muted">自动匹配天数与线路</span>
             </div>
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
-              {TRIP_TEMPLATES.map((tpl) => (
+              {TRIP_TEMPLATES.map((tpl) => {
+                const locTpl = locData?.tripTemplates?.[tpl.id];
+                const tplTitle = locTpl?.name ?? tpl.title;
+                const tplSub = locTpl?.subtitle ?? tpl.highlight;
+                return (
                 <button
                   key={tpl.id}
                   type="button"
                   onClick={() => {
                     if (
                       trip.legs.length > 0 &&
-                      !window.confirm(`套用「${tpl.title}」将替换当前行程安排，确认继续？`)
+                      !window.confirm(`${ex.tripExtra.applyTemplate}: ${tplTitle}?`)
                     ) {
                       return;
                     }
@@ -447,14 +459,14 @@ function Itinerary({
                 >
                   <div className="flex items-center justify-between gap-1.5">
                     <span className="px-1.5 py-0.5 rounded bg-clay/10 text-clay text-[10px] font-medium">
-                      {tpl.regionLabel} · {tpl.days}天
+                      {tpl.days} {ex.tripExtra.dayUnit}
                     </span>
-                    <span className="text-[10px] text-muted truncate">{tpl.recommendedPass}</span>
                   </div>
-                  <div className="text-[12.5px] font-semibold text-ink leading-snug">{tpl.title}</div>
-                  <div className="text-[11px] text-muted line-clamp-2 leading-relaxed">{tpl.highlight}</div>
+                  <div className="text-[12.5px] font-semibold text-ink leading-snug">{tplTitle}</div>
+                  <div className="text-[11px] text-muted line-clamp-2 leading-relaxed">{tplSub}</div>
                 </button>
-              ))}
+                );
+              })}
             </div>
           </div>
         )}
@@ -772,46 +784,58 @@ function FareInput({ leg, value, reference }: { leg: string; value: number; refe
   );
 }
 
-function planLabel(plan: Plan) {
-  if (plan.windows.length === 0) return '全部单独购票';
-  return plan.windows.map((w) => `${w.pass.name} ${w.days} 天`).join(' + ');
-}
-
 function Verdict({ result }: { result: ReturnType<typeof comparePasses> }) {
+  const ex = useExtraMessages();
+  const locData = useLocalizedData();
   const best = result.plans[0];
   const others = result.plans.slice(1);
   const [showOthers, setShowOthers] = useState(false);
   const noPass = best.windows.length === 0;
+  const formatPlan = (plan: Plan) =>
+    plan.windows.length === 0
+      ? ex.tripExtra.noPassNeeded
+      : plan.windows
+          .map((w) => `${locData?.jrPasses?.[w.pass.id]?.name ?? w.pass.name} ${w.days} ${ex.tripExtra.dayUnit}`)
+          .join(' + ');
 
   return (
     <section className="rounded-2xl bg-ink text-white px-4 py-4 flex flex-col gap-3">
       <div className="flex flex-col gap-0.5">
-        <span className="text-[12px] text-white/60">{noPass ? '计算结果' : '推荐方案'}</span>
+        <span className="text-[12px] text-white/60">{ex.tripExtra.recommendedPass}</span>
         <span className="font-serif text-[18px] font-bold leading-snug">
-          {noPass ? '不买 Pass，单独购票最划算' : planLabel(best)}
+          {noPass ? ex.tripExtra.noPassNeeded : formatPlan(best)}
         </span>
         {!noPass && (
           <span className="text-[12px] text-white/70">
-            {best.windows.map((w) => `${w.pass.name}：第 ${w.start} 天起用（至第 ${w.end} 天）`).join('；')}
+            {best.windows
+              .map(
+                (w) =>
+                  `${locData?.jrPasses?.[w.pass.id]?.name ?? w.pass.name}: ${ex.tripExtra.dayHeader(w.start)} – ${ex.tripExtra.dayHeader(w.end)}`
+              )
+              .join(' · ')}
           </span>
         )}
       </div>
       <div className="grid grid-cols-3 gap-2 tabular-nums">
-        <Figure label="单买车票" value={yen(result.baseline)} />
-        <Figure label="方案总花费" value={yen(best.total)} />
-        <Figure label={noPass ? '最接近的 Pass' : '节省'} value={noPass ? closestGap(result) : yen(best.savings)} accent={!noPass} />
+        <Figure label={ex.tripExtra.totalRegularFare} value={yen(result.baseline)} />
+        <Figure label={ex.tripExtra.recommendedPass} value={yen(best.total)} />
+        <Figure
+          label={noPass ? ex.tripExtra.passCompareTitle : ex.tripExtra.savesMoney('').trim()}
+          value={noPass ? closestGap(result) : yen(best.savings)}
+          accent={!noPass}
+        />
       </div>
       {others.length > 0 && (
         <div className="border-t border-white/15 pt-2">
-          <button onClick={() => setShowOthers((v) => !v)} className="w-full flex items-center justify-between text-[12px] text-white/70 hover:text-white">
-            其他方案
+          <button onClick={() => setShowOthers((v) => !v)} className="w-full flex items-center justify-between text-[12px] text-white/70 hover:text-white cursor-pointer">
+            <span>{ex.tripExtra.passCompareTitle}</span>
             <ChevronDown size={14} className={`transition-transform ${showOthers ? 'rotate-180' : ''}`} />
           </button>
           {showOthers && (
             <ul className="mt-2 flex flex-col gap-1.5">
               {others.map((p, i) => (
                 <li key={i} className="flex items-baseline justify-between gap-3 text-[12px]">
-                  <span className="text-white/85 min-w-0">{planLabel(p)}</span>
+                  <span className="text-white/85 min-w-0">{formatPlan(p)}</span>
                   <span className="shrink-0 tabular-nums text-white/70">{yen(p.total)}</span>
                 </li>
               ))}
@@ -839,28 +863,31 @@ function Figure({ label, value, accent }: { label: string; value: string; accent
 }
 
 function PassTable({ result }: { result: ReturnType<typeof comparePasses> }) {
+  const ex = useExtraMessages();
+  const locData = useLocalizedData();
   const rows = result.perPass.filter((p) => p.best);
   const none = result.perPass.filter((p) => !p.best);
   return (
     <section className="flex flex-col gap-2">
-      <h3 className="font-serif text-[16px] font-bold">各 Pass 对比</h3>
+      <h3 className="font-serif text-[16px] font-bold">{ex.tripExtra.passCompareTitle}</h3>
       {rows.length === 0 ? (
-        <p className="text-[13px] text-muted">你的行程里没有任何 Pass 能覆盖的区间。</p>
+        <p className="text-[13px] text-muted">{ex.tripExtra.passCompareEmpty}</p>
       ) : (
         <ul className="rounded-xl border border-line bg-white/60 divide-y divide-line">
           {rows.map(({ pass, best, coveredRides }) => {
             const w = best!;
+            const passName = locData?.jrPasses?.[pass.id]?.name ?? pass.name;
             return (
               <li key={pass.id} className="px-3 py-2.5 flex items-center gap-3">
                 <span className="w-2 h-2 rounded-full shrink-0" style={{ backgroundColor: pass.color }} />
                 <div className="flex-1 min-w-0">
-                  <div className="text-[13px] text-ink truncate">{pass.name} · {w.days} 天</div>
+                  <div className="text-[13px] text-ink truncate">{passName} · {w.days} {ex.tripExtra.dayUnit}</div>
                   <div className="text-[11px] text-muted tabular-nums">
-                    第 {w.start} 天起用 · 行程中 {coveredRides} 段可用 · {yen(w.price)}
+                    {ex.tripExtra.dayHeader(w.start)} · {coveredRides} · {yen(w.price)}
                   </div>
                 </div>
                 <span className={`shrink-0 text-[13px] tabular-nums font-medium ${w.savings > 0 ? 'text-[#2f7d4f]' : 'text-muted'}`}>
-                  {w.savings > 0 ? `省 ${yen(w.savings)}` : `亏 ${yen(-w.savings)}`}
+                  {w.savings > 0 ? `-${yen(w.savings)}` : `+${yen(-w.savings)}`}
                 </span>
               </li>
             );
@@ -869,7 +896,7 @@ function PassTable({ result }: { result: ReturnType<typeof comparePasses> }) {
       )}
       {none.length > 0 && rows.length > 0 && (
         <p className="text-[11px] text-faint">
-          {none.map((p) => p.pass.name).join('、')} 不覆盖你行程中的任何区间。
+          {none.map((p) => locData?.jrPasses?.[p.pass.id]?.name ?? p.pass.name).join(' · ')}
         </p>
       )}
     </section>
@@ -987,6 +1014,9 @@ function LegPicker({ day, onDone }: { day: number; onDone: () => void }) {
 function SavedList({ trip, onOpenRoute, onOpenAttraction }: {
   trip: TripState; onOpenRoute: (id: string) => void; onOpenAttraction: (poi: Attraction) => void;
 }) {
+  const locale = useLocale();
+  const ex = useExtraMessages();
+  const locData = useLocalizedData();
   const attractions = trip.savedAttractions
     .map((id) => ATTRACTION_BY_ID[id])
     .filter((a): a is Attraction => !!a);
@@ -995,7 +1025,7 @@ function SavedList({ trip, onOpenRoute, onOpenAttraction }: {
     return (
       <div className="px-5 py-10 flex flex-col items-center gap-2 text-center">
         <Heart size={22} className="text-faint" />
-        <p className="text-[13px] text-muted leading-relaxed">还没有收藏。<br />在线路或景点详情里点 ♡ 就会出现在这里。</p>
+        <p className="text-[13px] text-muted leading-relaxed">{ex.tripExtra.savedEmpty}</p>
       </div>
     );
   }
@@ -1004,16 +1034,16 @@ function SavedList({ trip, onOpenRoute, onOpenAttraction }: {
     <div className="px-5 pb-8 flex flex-col gap-6">
       {trip.savedRoutes.length > 0 && (
         <section className="flex flex-col gap-1">
-          <h3 className="font-serif text-[16px] font-bold mb-1">线路</h3>
+          <h3 className="font-serif text-[16px] font-bold mb-1">{ex.tripExtra.savedRoutesTitle}</h3>
           {trip.savedRoutes.map((id) => {
-            const t = ROUTE_TRANSLATIONS[id];
-            const legCount = FARE_LEGS.filter((l) => l.routeIds.includes(id)).length;
+            const tr = ROUTE_TRANSLATIONS[id];
+            const title = splitLandmarkName(getLocalizedRouteName(id, locale, id)).title;
             return (
               <SavedRow
                 key={id}
                 icon={<TrainFront size={16} strokeWidth={1.8} />}
-                title={t ? splitLandmarkName(t.zh).title : id}
-                subtitle={[t?.ja, legCount ? `${legCount} 个常用区间` : ''].filter(Boolean).join(' · ')}
+                title={title}
+                subtitle={tr?.ja}
                 onOpen={() => onOpenRoute(id)}
                 onRemove={() => tripActions.toggleSavedRoute(id)}
               />
@@ -1023,17 +1053,22 @@ function SavedList({ trip, onOpenRoute, onOpenAttraction }: {
       )}
       {attractions.length > 0 && (
         <section className="flex flex-col gap-1">
-          <h3 className="font-serif text-[16px] font-bold mb-1">景点</h3>
-          {attractions.map((a) => (
-            <SavedRow
-              key={a.id}
-              icon={<MapPin size={16} strokeWidth={1.8} />}
-              title={a.name}
-              subtitle={a.description}
-              onOpen={() => onOpenAttraction(a)}
-              onRemove={() => tripActions.toggleSavedAttraction(a.id)}
-            />
-          ))}
+          <h3 className="font-serif text-[16px] font-bold mb-1">{ex.tripExtra.savedAttractionsTitle}</h3>
+          {attractions.map((a) => {
+            const locPoi = locData?.attractions?.[a.id];
+            const title = locPoi?.name ?? getLocalizedAttractionName(a.name, locale).title;
+            const desc = locPoi?.description ?? a.description;
+            return (
+              <SavedRow
+                key={a.id}
+                icon={<MapPin size={16} strokeWidth={1.8} />}
+                title={title}
+                subtitle={desc}
+                onOpen={() => onOpenAttraction(a)}
+                onRemove={() => tripActions.toggleSavedAttraction(a.id)}
+              />
+            );
+          })}
         </section>
       )}
     </div>

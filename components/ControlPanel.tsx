@@ -31,6 +31,12 @@ import { CloudSun, Landmark, TrainFront, ChevronDown, Play, Pause, Check, Refres
 import type { RailCategory } from '@/lib/plainDate';
 import RailExploreControls from '@/components/RailExploreControls';
 import { ToggleSwitch } from '@/components/ui/ToggleSwitch';
+import { GlassTabs } from '@/components/ui/GlassTabs';
+import { GlassButton } from '@/components/ui/GlassButton';
+import { useLocale, useMessages } from '@/hooks/useLocale';
+import { useLocalizedData } from '@/hooks/useLocalizedData';
+import { useExtraMessages, type ExtraMessages } from '@/lib/i18n/ui';
+import { formatDoyLocalized } from '@/lib/i18n/helpers';
 
 type RouteOperationsMap = typeof import('@/data/rail_calendar').ROUTE_OPERATIONS;
 let cachedRouteOps: RouteOperationsMap | null = null;
@@ -79,18 +85,6 @@ interface ControlPanelProps {
   setLiveTrainsSpeed?: (speed: 1 | 60 | 300) => void;
 }
 
-const SEASONS: { value: Season; label: string; theme: string }[] = [
-  { value: 'spring', label: '春', theme: '樱花前线' },
-  { value: 'summer', label: '夏', theme: '避暑气温' },
-  { value: 'autumn', label: '秋', theme: '红叶前线' },
-  { value: 'winter', label: '冬', theme: '雪国积雪' },
-];
-
-const LAYERS = [
-  { value: 'base', title: '四季风物诗', subtitle: '名胜、祭典与时令风景', Icon: Landmark },
-  { value: 'transit', title: '特急与新干线', subtitle: '新干线、观光列车与私铁', Icon: TrainFront },
-];
-
 const SEASON_RANGE: Partial<Record<Season, { min: number; max: number; label: string }>> = {
   // Okinawa's hikanzakura peaks in early February; southern Kanto / Kyushu maples in mid December
   spring: { min: 15, max: 151, label: '樱花开花推移' },
@@ -101,11 +95,6 @@ const SEASON_RANGE: Partial<Record<Season, { min: number; max: number; label: st
 const SEASON_START: Partial<Record<Season, number>> = { spring: 60, autumn: 258 }; // 3月1日, 9月15日
 const PLAY_DAYS_PER_MS = 10 / 1000;
 
-const doyToDateString = (doy: number) => {
-  const date = new Date(2026, 0, Math.floor(doy));
-  return `${date.getMonth() + 1}月${date.getDate()}日`;
-};
-
 function SectionLabel({ children, aside }: { children: React.ReactNode; aside?: React.ReactNode }) {
   return (
     <div className="flex items-baseline justify-between px-1">
@@ -114,20 +103,6 @@ function SectionLabel({ children, aside }: { children: React.ReactNode; aside?: 
     </div>
   );
 }
-
-const AMEDAS_METRICS: { value: AmedasMetric; label: string }[] = [
-  { value: 'temp', label: '实时气温' },
-  { value: 'precipitation1h', label: '1h 降水' },
-  { value: 'snow', label: '积雪深' },
-];
-
-const RAIL_CATEGORY_OPTIONS: { value: RailCategory; label: string }[] = [
-  { value: 'all', label: '全部' },
-  { value: 'shinkansen', label: '新干线' },
-  { value: 'scenic_sleeper', label: '观光·寝台' },
-  { value: 'limited_express', label: 'JR特急' },
-  { value: 'private_urban', label: '私铁·都市' },
-];
 
 export default function ControlPanel({
   season,
@@ -176,6 +151,10 @@ export default function ControlPanel({
   // so the server render and first paint already match the screen size
   const [userCollapsed, setUserCollapsed] = useState<boolean | null>(null);
   const reduceMotion = useReducedMotion();
+  const locale = useLocale();
+  const t = useMessages();
+  const ex = useExtraMessages();
+  const locData = useLocalizedData();
   const isAuto = userCollapsed === null;
   const toggleCollapsed = () =>
     setUserCollapsed((prev) => !(prev ?? window.matchMedia('(max-width: 639px)').matches));
@@ -241,42 +220,79 @@ export default function ControlPanel({
     return () => cancelAnimationFrame(raf);
   }, [isPlaying, season]);
 
-  const activeSeason = SEASONS.find((s) => s.value === season)!;
-  const range = SEASON_RANGE[season];
+  const localizedSeasons = useMemo(
+    () => [
+      { value: 'spring' as const, label: t.control.seasonSpring, theme: t.control.themeSpring },
+      { value: 'summer' as const, label: t.control.seasonSummer, theme: t.control.themeSummer },
+      { value: 'autumn' as const, label: t.control.seasonAutumn, theme: t.control.themeAutumn },
+      { value: 'winter' as const, label: t.control.seasonWinter, theme: t.control.themeWinter },
+    ],
+    [t]
+  );
+
+  const localizedLayers = useMemo(
+    () => [
+      { value: 'base', title: t.control.layerBaseTitle, subtitle: t.control.layerBaseSub, Icon: Landmark },
+      { value: 'transit', title: t.control.layerTransitTitle, subtitle: t.control.layerTransitSub, Icon: TrainFront },
+    ],
+    [t]
+  );
+
+  const localizedRailCategories = useMemo(
+    () => [
+      { value: 'all' as const, label: t.control.railAll },
+      { value: 'shinkansen' as const, label: t.control.railShinkansen },
+      { value: 'scenic_sleeper' as const, label: t.control.railScenic },
+      { value: 'limited_express' as const, label: t.control.railLimited },
+      { value: 'private_urban' as const, label: t.control.railPrivate },
+    ],
+    [t]
+  );
+
+  const activeSeason = localizedSeasons.find((s) => s.value === season)!;
+  const rawRange = SEASON_RANGE[season];
+  const range = rawRange
+    ? {
+        ...rawRange,
+        label: season === 'spring' ? t.control.timelineSpring : t.control.timelineAutumn,
+      }
+    : undefined;
   const selectedPass = selectedJrPassId ? PASS_BY_ID[selectedJrPassId] : undefined;
+  const localizedSelectedPass = selectedPass ? locData?.jrPasses?.[selectedPass.id] : undefined;
+  const selectedPassName = localizedSelectedPass?.name ?? selectedPass?.name;
   const activeAmedasInfo = amedasScale(amedasMetric);
   const seasonAside = !climateVisible
-    ? '已关闭'
+    ? t.control.closed
     : climateMode === 'amedas'
       ? 'JMA AMeDAS'
       : seasonDataMode === 'live'
-        ? (season === 'spring' || season === 'autumn' ? 'JMC 实况联动' : 'JMA 实况联动')
-        : `${activeSeason.theme} · 常年`;
+        ? (season === 'spring' || season === 'autumn' ? t.control.liveJmc : t.control.liveJma)
+        : `${activeSeason.theme} · ${t.control.normalsSuffix}`;
   const summary = (
     <>
       {!climateVisible
-        ? '底图 · 气象已隐藏'
+        ? t.control.summaryHidden
         : climateMode === 'amedas'
-          ? `实况 · ${activeAmedasInfo.label}`
+          ? `${t.control.summaryLivePrefix} · ${activeAmedasInfo.label}`
           : <>{activeSeason.label} · {range ? <DoyDate /> : activeSeason.theme}</>}
-      {selectedPass && ` · ${selectedPass.name}`}
+      {selectedPassName && ` · ${selectedPassName}`}
     </>
   );
 
   return (
     <aside
-      className="fixed z-20 surface rounded-2xl text-ink
-        left-3 right-3 bottom-[100px]
-        sm:left-5 sm:right-auto sm:bottom-auto sm:top-[76px] sm:w-[340px]"
+      className="fixed z-20 glass-panel rounded-3xl text-ink
+        left-3 right-3 bottom-[104px]
+        sm:left-5 sm:right-auto sm:bottom-auto sm:top-[80px] sm:w-[344px]"
     >
       {/* Header */}
       <button
         onClick={toggleCollapsed}
         aria-expanded={userCollapsed === null ? undefined : !userCollapsed}
-        className="w-full flex items-center justify-between gap-3 px-4 h-12 text-left select-none"
+        className="w-full flex items-center justify-between gap-3 px-4 h-12 text-left select-none cursor-pointer"
       >
         <div className="min-w-0 flex items-baseline gap-2.5">
-          <h2 className="font-serif text-[15px] font-bold tracking-wide shrink-0">图层与季节</h2>
+          <h2 className="font-serif text-[15px] font-bold tracking-wide shrink-0">{t.control.panelTitle}</h2>
           {(isAuto || userCollapsed) && (
             <span className={`text-[12px] text-muted truncate ${isAuto ? 'sm:hidden' : ''}`}>{summary}</span>
           )}
@@ -290,11 +306,11 @@ export default function ControlPanel({
       </button>
 
       {!userCollapsed && (
-        <div className={`${isAuto ? 'max-sm:hidden' : ''} px-3 pb-4 flex flex-col gap-5 max-h-[min(58vh,520px)] sm:max-h-[calc(100vh-180px)] overflow-y-auto custom-scrollbar border-t border-line pt-4`}>
+        <div className={`${isAuto ? 'max-sm:hidden' : ''} px-4 pb-4 flex flex-col gap-5 max-h-[min(58vh,520px)] sm:max-h-[calc(100dvh-168px)] overflow-y-auto custom-scrollbar border-t border-line pt-4`}>
           {/* Seasons & Live JMA AMeDAS (promoted to primary section) */}
-          <section className="flex flex-col gap-2">
+          <section className="flex flex-col gap-3">
             <SectionLabel aside={seasonAside}>
-              季节与气象
+              {t.control.seasonSection}
             </SectionLabel>
 
             {/* Master toggle for weather / seasonal overlay */}
@@ -307,15 +323,17 @@ export default function ControlPanel({
                 if (!next) setIsPlaying(false);
                 setClimateVisible(next);
               }}
-              className="flex items-center gap-3 px-3 py-2.5 rounded-xl border border-line bg-white/60 text-left hover:bg-wash/70 transition-colors"
+              className="flex items-center gap-3 px-3.5 py-2.5 rounded-2xl glass-frosted text-left transition-colors cursor-pointer"
             >
               <CloudSun size={18} strokeWidth={1.8} className={climateVisible ? 'text-clay' : 'text-faint'} />
               <div className="flex-1 min-w-0">
                 <div className="text-[14px] text-ink">
-                  {climateVisible ? (climateMode === 'amedas' ? '实时气象叠加' : '四季前线叠加') : '四季与气象叠加'}
+                  {climateVisible
+                    ? (climateMode === 'amedas' ? t.control.climateMasterActiveAmedas : t.control.climateMasterActiveSeason)
+                    : t.control.climateMasterIdle}
                 </div>
                 <div className="text-[12px] text-muted truncate">
-                  {climateVisible ? '樱花 / 红叶 / AMeDAS 实况开启中' : '已关闭，仅看和纸底图与铁道'}
+                  {climateVisible ? t.control.climateMasterActiveSub : t.control.climateMasterIdleSub}
                 </div>
               </div>
               <ToggleSwitch on={climateVisible} />
@@ -324,82 +342,69 @@ export default function ControlPanel({
             {climateVisible && (
               <>
                 {/* Mode switcher: Seasonal Linkage vs Live JMA AMeDAS */}
-                <div className="grid grid-cols-2 p-1 rounded-xl bg-wash">
-              {(
-                [
-                  { value: 'season', label: '四季实况' },
-                  { value: 'amedas', label: '实时气象' },
-                ] as const
-              ).map((m) => {
-                const active = climateMode === m.value;
-                return (
-                  <button
-                    key={m.value}
-                    onClick={() => {
-                      if (m.value === 'amedas') setIsPlaying(false);
-                      setClimateMode(m.value);
-                    }}
-                    aria-pressed={active}
-                    className={`h-8 rounded-lg text-[12px] font-medium transition-colors ${
-                      active ? 'bg-white text-ink shadow-[0_1px_2px_rgb(31_30_29/0.10)]' : 'text-muted hover:text-ink'
-                    }`}
-                  >
-                    {m.label}
-                  </button>
-                );
-              })}
-            </div>
+                <GlassTabs
+                  value={climateMode}
+                  onValueChange={(next) => {
+                    if (next === 'amedas') setIsPlaying(false);
+                    setClimateMode(next);
+                  }}
+                  layoutId="climate-mode-pill"
+                  size="sm"
+                  fullWidth
+                  ariaLabel={t.control.modeAria}
+                  options={[
+                    { value: 'season', label: t.control.modeSeason },
+                    { value: 'amedas', label: t.control.modeAmedas },
+                  ]}
+                />
 
             {climateMode === 'season' ? (
               <>
-                <div className="relative grid grid-cols-4 p-1 rounded-xl bg-wash">
-                  {SEASONS.map((s) => {
+                <div className="relative grid grid-cols-4 p-1 rounded-full glass-track h-10">
+                  {localizedSeasons.map((s) => {
                     const isActive = season === s.value;
                     return (
                       <button
                         key={s.value}
+                        type="button"
                         onClick={() => changeSeason(s.value)}
                         aria-pressed={isActive}
-                        className={`relative h-9 rounded-lg font-serif text-[15px] font-bold transition-colors duration-150 ${
-                          isActive ? 'text-clay' : 'text-faint hover:text-ink-2'
+                        className={`relative h-full rounded-full ${
+                          locale === 'en' ? 'text-[12.5px] font-semibold' : 'font-serif text-[15px] font-bold'
+                        } transition-colors duration-150 cursor-pointer ${
+                          isActive ? 'text-clay' : 'text-muted hover:text-ink'
                         }`}
                       >
                         {isActive && (
                           <motion.span
                             layoutId="season-pill"
-                            transition={reduceMotion ? { duration: 0 } : { type: 'spring', duration: 0.35, bounce: 0.15 }}
-                            className="absolute inset-0 rounded-lg bg-white shadow-[0_1px_3px_rgb(31_30_29/0.12)]"
+                            transition={
+                              reduceMotion
+                                ? { duration: 0 }
+                                : { type: 'spring', stiffness: 460, damping: 34, mass: 0.7 }
+                            }
+                            className="absolute inset-0 rounded-full glass-lens"
                           />
                         )}
-                        <span className="relative">{s.label}</span>
+                        <span className="relative z-10">{s.label}</span>
                       </button>
                     );
                   })}
                 </div>
 
                 {/* Data baseline switcher: 1991-2020 normals (default) vs Live year/AMeDAS linkage */}
-                <div className="grid grid-cols-2 p-1 rounded-xl bg-wash">
-                  {(
-                    [
-                      { value: 'normals', label: '常年基准' },
-                      { value: 'live', label: '当年实况联动' },
-                    ] as const
-                  ).map((d) => {
-                    const active = seasonDataMode === d.value;
-                    return (
-                      <button
-                        key={d.value}
-                        onClick={() => setSeasonDataMode(d.value)}
-                        aria-pressed={active}
-                        className={`h-7 rounded-lg text-[11.5px] font-medium transition-colors ${
-                          active ? 'bg-white text-ink shadow-[0_1px_2px_rgb(31_30_29/0.08)]' : 'text-muted hover:text-ink'
-                        }`}
-                      >
-                        {d.label}
-                      </button>
-                    );
-                  })}
-                </div>
+                <GlassTabs
+                  value={seasonDataMode}
+                  onValueChange={setSeasonDataMode}
+                  layoutId="season-data-pill"
+                  size="sm"
+                  fullWidth
+                  ariaLabel={t.control.baselineAria}
+                  options={[
+                    { value: 'normals', label: t.control.baselineNormals },
+                    { value: 'live', label: t.control.baselineLive },
+                  ]}
+                />
 
                 <AnimatePresence mode="wait" initial={false}>
                   <motion.div
@@ -413,28 +418,36 @@ export default function ControlPanel({
 
                     {season === 'spring' && (
                       <Legend
-                        title="花期"
+                        title={t.control.legendSakura}
                         stops={SAKURA_STOPS}
-                        ticks={[{ at: -8, label: '初绽' }, { at: 0, label: '满开' }, { at: 6, label: '樱吹雪' }]}
+                        ticks={[
+                          { at: -8, label: t.control.legendSakuraTicks[0] },
+                          { at: 0, label: t.control.legendSakuraTicks[1] },
+                          { at: 6, label: t.control.legendSakuraTicks[2] },
+                        ]}
                       />
                     )}
                     {season === 'autumn' && (
                       <Legend
-                        title="叶色"
+                        title={t.control.legendMomiji}
                         stops={MOMIJI_STOPS}
-                        ticks={[{ at: -14, label: '黄叶' }, { at: 0, label: '见顷' }, { at: 20, label: '落叶' }]}
+                        ticks={[
+                          { at: -14, label: t.control.legendMomijiTicks[0] },
+                          { at: 0, label: t.control.legendMomijiTicks[1] },
+                          { at: 20, label: t.control.legendMomijiTicks[2] },
+                        ]}
                       />
                     )}
                     {season === 'summer' && (
                       seasonDataMode === 'live' && amedasSnapshot ? (
                         <Legend
-                          title="实时气温 (°C)"
+                          title={t.control.legendSummerLive}
                           stops={AMEDAS_TEMP_STOPS}
                           ticks={[{ at: -5, label: '-5°' }, { at: 10, label: '10°' }, { at: 24, label: '24°' }, { at: 35, label: '35°' }]}
                         />
                       ) : (
                         <Legend
-                          title="8月常年平均气温"
+                          title={t.control.legendSummerNormals}
                           stops={SUMMER_STOPS}
                           ticks={[{ at: 19, label: '≤19°' }, { at: 22, label: '22°' }, { at: 25, label: '25°' }, { at: 29, label: '≥29°' }]}
                         />
@@ -443,13 +456,13 @@ export default function ControlPanel({
                     {season === 'winter' && (
                       seasonDataMode === 'live' && hasLiveSnow ? (
                         <Legend
-                          title="实时积雪深度 (cm)"
+                          title={t.control.legendWinterLive}
                           stops={AMEDAS_SNOW_STOPS}
                           ticks={[{ at: 0, label: '0' }, { at: 30, label: '30' }, { at: 100, label: '100' }, { at: 250, label: '250+' }]}
                         />
                       ) : (
                         <Legend
-                          title="年累计降雪量 (cm)"
+                          title={t.control.legendWinterNormals}
                           stops={SNOW_STOPS}
                           ticks={[{ at: 0, label: '0' }, { at: 150, label: '150' }, { at: 300, label: '300' }, { at: 600, label: '600+' }]}
                         />
@@ -494,10 +507,10 @@ export default function ControlPanel({
           </section>
 
           {/* Layers */}
-          <section className="flex flex-col gap-2">
-            <SectionLabel>地图图层</SectionLabel>
-            <div className="flex flex-col rounded-xl border border-line bg-white/60 divide-y divide-line overflow-hidden">
-              {LAYERS.map(({ value, title, subtitle, Icon }) => {
+          <section className="flex flex-col gap-3">
+            <SectionLabel>{t.control.layersSection}</SectionLabel>
+            <div className="flex flex-col rounded-2xl glass-frosted divide-y divide-line overflow-hidden">
+              {localizedLayers.map(({ value, title, subtitle, Icon }) => {
                 const isActive = activeLayers.includes(value);
                 return (
                   <button
@@ -508,7 +521,7 @@ export default function ControlPanel({
                       toggleLayer(value);
                       if (value === 'transit' && isActive) setSelectedJrPassId(null);
                     }}
-                    className="flex items-center gap-3 px-3 py-2.5 text-left hover:bg-wash/70 transition-colors"
+                    className="flex items-center gap-3 px-3.5 py-2.5 text-left hover:bg-white/60 transition-colors cursor-pointer"
                   >
                     <Icon size={18} strokeWidth={1.8} className={isActive ? 'text-clay' : 'text-faint'} />
                     <div className="flex-1 min-w-0">
@@ -523,11 +536,11 @@ export default function ControlPanel({
 
             {/* Rail category + seasonal operating filter + Collapsible JR Pass filter */}
             {activeLayers.includes('transit') && (
-              <div className="flex flex-col gap-2 mt-1">
+              <div className="flex flex-col gap-2.5">
                 {setRailCategory && (
-                  <div className="rounded-xl border border-line bg-white/60 p-2 flex flex-col gap-2">
-                    <div className="flex flex-wrap gap-1">
-                      {RAIL_CATEGORY_OPTIONS.map((opt) => {
+                  <div className="rounded-2xl glass-frosted p-2.5 flex flex-col gap-2.5">
+                    <div className="flex flex-wrap gap-1.5">
+                      {localizedRailCategories.map((opt) => {
                         const active = railCategory === opt.value;
                         return (
                           <button
@@ -535,10 +548,10 @@ export default function ControlPanel({
                             type="button"
                             onClick={() => setRailCategory(opt.value)}
                             aria-pressed={active}
-                            className={`px-2.5 py-1 rounded-lg text-[11.5px] font-medium transition-colors cursor-pointer ${
+                            className={`h-7 px-2.5 rounded-full text-[11.5px] font-medium transition-colors cursor-pointer ${
                               active
-                                ? 'bg-clay text-white shadow-xs'
-                                : 'bg-wash/80 text-ink-2 hover:bg-wash hover:text-ink'
+                                ? 'glass-tinted text-white'
+                                : 'bg-ink/5 text-ink-2 hover:bg-ink/8 hover:text-ink'
                             }`}
                           >
                             {opt.label}
@@ -548,23 +561,23 @@ export default function ControlPanel({
                     </div>
 
                     {onToggleOnlyOperatingInSeason && (() => {
-                      const seasonLabel = SEASONS.find((s) => s.value === season)?.label ?? '';
+                      const seasonLabel = activeSeason.label;
                       return (
                         <button
                           type="button"
                           role="switch"
                           aria-checked={onlyOperatingInSeason}
                           onClick={onToggleOnlyOperatingInSeason}
-                          className="flex items-center justify-between gap-2 px-1 py-0.5 text-left rounded-lg hover:bg-wash/60 transition-colors"
+                          className="flex items-center justify-between gap-2 px-1 py-0.5 text-left rounded-xl hover:bg-white/50 transition-colors cursor-pointer"
                         >
                           <div className="min-w-0">
                             <div className="text-[12px] font-medium text-ink">
-                              仅显示{seasonLabel}季运行路线
+                              {t.control.onlyOperatingPrefix}{seasonLabel}{t.control.onlyOperatingSuffix}
                             </div>
                             <div className="text-[10.5px] text-muted truncate">
                               {onlyOperatingInSeason
-                                ? `已过滤 ${hiddenSeasonCount} 条非${seasonLabel}季运行或冬季停运列车`
-                                : `可隐藏冬季/非应季停运列车（共 ${hiddenSeasonCount} 条受季别影响）`}
+                                ? ex.controlExtra.onlySeasonActive(hiddenSeasonCount, seasonLabel)
+                                : ex.controlExtra.onlySeasonIdle(hiddenSeasonCount)}
                             </div>
                           </div>
                           <ToggleSwitch on={onlyOperatingInSeason} />
@@ -574,7 +587,7 @@ export default function ControlPanel({
                   </div>
                 )}
 
-                <div className="flex items-center gap-1.5 px-3 py-2 rounded-xl border border-line bg-white/60">
+                <div className="flex items-center gap-2 px-3.5 py-2.5 rounded-2xl glass-frosted">
                   <button
                     type="button"
                     onClick={() => setJrPassOpen((v) => !v)}
@@ -583,7 +596,7 @@ export default function ControlPanel({
                   >
                     <div className="min-w-0">
                       <div className="flex items-center gap-1.5 text-[11.5px] text-muted">
-                        <span>JR Pass 适用范围</span>
+                        <span>{t.control.jrPassLabel}</span>
                         {selectedPass && (
                           <span
                             className="w-2 h-2 rounded-full shrink-0"
@@ -592,7 +605,7 @@ export default function ControlPanel({
                         )}
                       </div>
                       <div className="text-[13px] font-medium text-ink truncate">
-                        {selectedPass ? selectedPass.name : `选择周游券 (${JR_PASSES.length} 种)`}
+                        {selectedPassName ? selectedPassName : t.control.jrPassPlaceholder(JR_PASSES.length)}
                       </div>
                     </div>
                     <ChevronDown
@@ -604,31 +617,32 @@ export default function ControlPanel({
                     <button
                       type="button"
                       onClick={() => setSelectedJrPassId(null)}
-                      className="shrink-0 text-[11px] font-medium text-clay hover:text-clay-deep px-2 py-1 rounded-md bg-clay-soft/80 cursor-pointer"
+                      className="shrink-0 text-[11px] font-medium text-clay hover:text-clay-deep px-2.5 py-1 rounded-full bg-clay-soft/85 cursor-pointer"
                     >
-                      清除
+                      {t.control.clear}
                     </button>
                   )}
                 </div>
 
                 {jrPassOpen && (
-                  <div className="grid grid-cols-2 gap-1">
+                  <div className="grid grid-cols-2 gap-1.5">
                     {JR_PASSES.map((pass) => {
                       const isPassActive = selectedJrPassId === pass.id;
+                      const passName = locData?.jrPasses?.[pass.id]?.name ?? pass.name;
                       return (
                         <button
                           key={pass.id}
                           onClick={() => setSelectedJrPassId(isPassActive ? null : pass.id)}
                           aria-pressed={isPassActive}
-                          className={`tactile-btn flex items-center gap-2 px-2.5 py-2 rounded-lg border text-left ${
+                          className={`tactile-btn flex items-center gap-2 px-2.5 py-2 rounded-xl border text-left cursor-pointer ${
                             isPassActive
-                              ? 'bg-white border-ink/25 shadow-[0_1px_2px_rgb(31_30_29/0.06)]'
-                              : 'border-transparent hover:bg-wash'
+                              ? 'glass-lens border-clay/30!'
+                              : 'border-transparent hover:bg-white/60'
                           }`}
                         >
                           <span className="w-2 h-2 rounded-full shrink-0" style={{ backgroundColor: pass.color }} />
                           <div className="flex-1 min-w-0">
-                            <div className="text-[13px] text-ink leading-snug truncate">{pass.name}</div>
+                            <div className="text-[13px] text-ink leading-snug truncate">{passName}</div>
                             <div className="text-[11px] text-muted tabular-nums">¥{pass.price.adult.toLocaleString()}</div>
                           </div>
                           {isPassActive && <Check size={14} className="text-clay shrink-0" strokeWidth={2.4} />}
@@ -639,18 +653,24 @@ export default function ControlPanel({
                 )}
 
                 {selectedPass && (
-                  <div className="rounded-xl bg-wash px-3.5 py-3 flex flex-col gap-1.5">
+                  <div className="rounded-2xl bg-ink/4 border border-line px-3.5 py-3 flex flex-col gap-1.5">
                     <div className="flex items-baseline justify-between gap-2">
-                      <span className="font-serif text-[14px] font-bold">{selectedPass.name}</span>
-                      <span className="text-[12px] text-muted shrink-0">{selectedPass.duration}</span>
+                      <span className="font-serif text-[14px] font-bold">{selectedPassName}</span>
+                      <span className="text-[12px] text-muted shrink-0">
+                        {localizedSelectedPass?.duration ?? selectedPass.duration}
+                      </span>
                     </div>
                     <div className="text-[12px] text-ink-2 tabular-nums">
-                      成人 ¥{selectedPass.price.adult.toLocaleString()} · 儿童 ¥{selectedPass.price.child.toLocaleString()}
+                      {t.control.adult} ¥{selectedPass.price.adult.toLocaleString()} · {t.control.child} ¥{selectedPass.price.child.toLocaleString()}
                     </div>
-                    {selectedPass.note && <p className="text-[12px] text-muted leading-relaxed">{selectedPass.note}</p>}
+                    {(localizedSelectedPass?.note ?? selectedPass.note) && (
+                      <p className="text-[12px] text-muted leading-relaxed">
+                        {localizedSelectedPass?.note ?? selectedPass.note}
+                      </p>
+                    )}
                     <p className="text-[11px] text-faint">
-                      核对于 {selectedPass.verifiedAt}
-                      {selectedPass.verifiedSource === 'secondary' ? ' · 第三方资料，购票前请以官网为准' : ' · 来源：官网'}
+                      {ex.controlExtra.verifiedAt(selectedPass.verifiedAt)}
+                      {selectedPass.verifiedSource === 'secondary' ? ex.controlExtra.sourceSecondary : ex.controlExtra.sourceOfficial}
                     </p>
                   </div>
                 )}
@@ -680,7 +700,8 @@ export default function ControlPanel({
 
 /** Current date of the season clock; re-renders on its own as the clock moves */
 function DoyDate() {
-  return <>{doyToDateString(useSeasonDoy())}</>;
+  const locale = useLocale();
+  return <>{formatDoyLocalized(useSeasonDoy(), locale)}</>;
 }
 
 function SeasonTimeline({ range, isPlaying, setIsPlaying }: {
@@ -689,34 +710,39 @@ function SeasonTimeline({ range, isPlaying, setIsPlaying }: {
   setIsPlaying: (playing: boolean) => void;
 }) {
   const doy = useSeasonDoy();
+  const locale = useLocale();
+  const t = useMessages();
   const todayDoy = getTodayDoy();
   const todayInRange = todayDoy >= range.min && todayDoy <= range.max;
   return (
-    <div className="mt-2 rounded-xl border border-line bg-white/60 px-3.5 py-3 flex flex-col gap-2.5">
+    <div className="mt-2.5 rounded-2xl glass-frosted px-3.5 py-3 flex flex-col gap-2.5">
       <div className="flex items-center gap-3">
-        <button
+        <GlassButton
+          material={isPlaying ? 'tinted' : 'frosted'}
+          size="sm"
+          iconOnly
           onClick={() => setIsPlaying(!isPlaying)}
-          aria-label={isPlaying ? '暂停' : '播放推移'}
-          className={`tactile-btn w-8 h-8 shrink-0 rounded-full flex items-center justify-center ${
-            isPlaying ? 'bg-clay text-white' : 'bg-ink text-white'
-          }`}
+          aria-label={isPlaying ? t.control.pause : t.control.play}
+          className="shrink-0"
         >
           {isPlaying ? <Pause size={13} fill="currentColor" /> : <Play size={13} fill="currentColor" className="ml-0.5" />}
-        </button>
+        </GlassButton>
         <div className="flex-1 min-w-0">
           <div className="text-[12px] text-muted">{range.label}</div>
-          <div className="font-serif text-[17px] font-bold tabular-nums leading-tight">{doyToDateString(doy)}</div>
+          <div className="font-serif text-[17px] font-bold tabular-nums leading-tight">{formatDoyLocalized(doy, locale)}</div>
         </div>
         {todayInRange && (
-          <button
+          <GlassButton
+            material="frosted"
+            size="sm"
             onClick={() => {
               setIsPlaying(false);
               seasonClock.set(todayDoy);
             }}
-            className="tactile-btn h-6 px-2 rounded-md border border-line bg-white/80 hover:bg-wash text-[11px] font-medium text-ink-2 shrink-0"
+            className="shrink-0 !h-7 !px-2.5 text-[11px]"
           >
-            今日
-          </button>
+            {t.control.today}
+          </GlassButton>
         )}
       </div>
       <input
@@ -733,8 +759,8 @@ function SeasonTimeline({ range, isPlaying, setIsPlaying }: {
         className="w-full"
       />
       <div className="flex justify-between text-[11px] text-faint tabular-nums -mt-1">
-        <span>{doyToDateString(range.min)}</span>
-        <span>{doyToDateString(range.max)}</span>
+        <span>{formatDoyLocalized(range.min, locale)}</span>
+        <span>{formatDoyLocalized(range.max, locale)}</span>
       </div>
     </div>
   );
@@ -744,7 +770,7 @@ function Legend({ title, stops, ticks }: { title: string; stops: PaletteStop[]; 
   const min = stops[0].at;
   const span = stops[stops.length - 1].at - min;
   return (
-    <div className="mt-2 rounded-xl border border-line bg-white/60 px-3.5 py-3 flex flex-col gap-2">
+    <div className="mt-2.5 rounded-2xl glass-frosted px-3.5 py-3 flex flex-col gap-2">
       <span className="text-[12px] text-muted">{title}</span>
       <div className="h-2 w-full rounded-full ring-1 ring-inset ring-line" style={{ background: legendGradient(stops) }} />
       {/* Ticks sit at their value's position, since the scales are not linear */}
@@ -782,6 +808,8 @@ function AmedasPanel({
   selectedStation: AmedasStationReading | null;
   onClearStation: () => void;
 }) {
+  const t = useMessages();
+  const ex = useExtraMessages();
   const statusSummary = useMemo(() => {
     const validStations = snapshot
       ? snapshot.stations.filter((s) => s[metric] != null)
@@ -801,47 +829,48 @@ function AmedasPanel({
     }
 
     if (metric === 'snow' && validCount === 0) {
-      return '当前暂无积雪深度上报（冬春降雪期启用）';
+      return ex.controlExtra.amedasNoSnow;
     }
     if (metric === 'precipitation1h') {
       return activeEventCount > 0 && maxStation
-        ? `已接入 ${validCount.toLocaleString()} 站 · ${activeEventCount} 站有降水（最高 ${maxStation.name} ${maxValue.toFixed(1)}mm）`
-        : `已接入 ${validCount.toLocaleString()} 站 · 日本全境当前无降水 (0mm)`;
+        ? ex.controlExtra.amedasRainActive(validCount, activeEventCount, maxStation.name, maxValue.toFixed(1))
+        : ex.controlExtra.amedasRainNone(validCount);
     }
     if (metric === 'snow') {
       return activeEventCount > 0 && maxStation
-        ? `已接入 ${validCount.toLocaleString()} 站 · ${activeEventCount} 站有积雪（最深 ${maxStation.name} ${Math.round(maxValue)}cm）`
-        : `已接入 ${validCount.toLocaleString()} 站 · 当前各站积雪均为 0cm`;
+        ? ex.controlExtra.amedasSnowActive(validCount, activeEventCount, maxStation.name, Math.round(maxValue))
+        : ex.controlExtra.amedasSnowNone(validCount);
     }
-    return `已接入 ${validCount.toLocaleString()} 个观测站`;
-  }, [snapshot, metric]);
+    return ex.controlExtra.amedasStationsCount(validCount);
+  }, [snapshot, metric, ex]);
+
+  const localizedMetrics = useMemo(
+    () => [
+      { value: 'temp' as const, label: t.control.amedasTemp },
+      { value: 'precipitation1h' as const, label: t.control.amedasRain },
+      { value: 'snow' as const, label: t.control.amedasSnow },
+    ],
+    [t]
+  );
 
   return (
-    <div className="flex flex-col gap-2">
+    <div className="flex flex-col gap-2.5">
       {/* Live metric tabs */}
-      <div className="grid grid-cols-3 p-1 rounded-xl bg-wash">
-        {AMEDAS_METRICS.map((m) => {
-          const active = metric === m.value;
-          return (
-            <button
-              key={m.value}
-              onClick={() => setMetric(m.value)}
-              aria-pressed={active}
-              className={`h-8 rounded-lg text-[12px] font-medium transition-colors ${
-                active ? 'bg-white text-ink shadow-[0_1px_2px_rgb(31_30_29/0.10)]' : 'text-muted hover:text-ink'
-              }`}
-            >
-              {m.label}
-            </button>
-          );
-        })}
-      </div>
+      <GlassTabs
+        value={metric}
+        onValueChange={setMetric}
+        layoutId="amedas-metric-pill"
+        size="sm"
+        fullWidth
+        ariaLabel={t.control.amedasMetricAria}
+        options={localizedMetrics}
+      />
 
       {/* Observation status & refresh */}
-      <div className="rounded-xl border border-line bg-white/60 px-3.5 py-2.5 flex items-center justify-between gap-2">
+      <div className="rounded-2xl glass-frosted px-3.5 py-2.5 flex items-center justify-between gap-2">
         <div className="min-w-0">
           {loading && !snapshot ? (
-            <div className="text-[12px] text-muted">正在获取 JMA AMeDAS 实况…</div>
+            <div className="text-[12px] text-muted">{t.control.amedasLoading}</div>
           ) : error && !snapshot ? (
             <div className="text-[12px] text-clay leading-snug">{error}</div>
           ) : snapshot ? (
@@ -858,7 +887,7 @@ function AmedasPanel({
         <button
           onClick={onRefresh}
           disabled={loading}
-          aria-label="刷新实时气象"
+          aria-label={ex.controlExtra.refreshAmedasAria}
           className="tactile-btn w-7 h-7 shrink-0 rounded-lg border border-line bg-white/80 hover:bg-wash text-ink-2 flex items-center justify-center disabled:opacity-50"
         >
           <RefreshCw size={13} className={loading ? 'animate-spin' : ''} />
@@ -867,21 +896,21 @@ function AmedasPanel({
 
       {metric === 'temp' && (
         <Legend
-          title="实时气温 (°C)"
+          title={ex.controlExtra.legendTemp}
           stops={AMEDAS_TEMP_STOPS}
           ticks={[{ at: -5, label: '-5°' }, { at: 10, label: '10°' }, { at: 24, label: '24°' }, { at: 35, label: '35°' }]}
         />
       )}
       {metric === 'precipitation1h' && (
         <Legend
-          title="1小时降水量 (mm)"
+          title={ex.controlExtra.legendRain1h}
           stops={AMEDAS_RAIN_STOPS}
           ticks={[{ at: 0, label: '0' }, { at: 3, label: '3' }, { at: 10, label: '10' }, { at: 30, label: '30+' }]}
         />
       )}
       {metric === 'snow' && (
         <Legend
-          title="实时积雪深度 (cm)"
+          title={ex.controlExtra.legendSnow}
           stops={AMEDAS_SNOW_STOPS}
           ticks={[{ at: 0, label: '0' }, { at: 30, label: '30' }, { at: 100, label: '100' }, { at: 250, label: '250+' }]}
         />
@@ -892,7 +921,7 @@ function AmedasPanel({
         <StationReadoutCard station={selectedStation} onClose={onClearStation} />
       ) : (
         <p className="text-[11px] text-faint px-1 leading-relaxed">
-          地图圆点为全国 AMeDAS 观测站（缩放 &lt; 8 显示 56 座气象台及有降水站点，放大后显示全部测站），点击可查看详情 · 来源：JMA
+          {ex.controlExtra.amedasHint}
         </p>
       )}
     </div>
@@ -900,6 +929,7 @@ function AmedasPanel({
 }
 
 function StationReadoutCard({ station, onClose }: { station: AmedasStationReading; onClose: () => void }) {
+  const ex = useExtraMessages();
   return (
     <div className="rounded-xl bg-wash px-3.5 py-2.5 flex flex-col gap-1.5">
       <div className="flex items-start justify-between gap-2">
@@ -911,29 +941,29 @@ function StationReadoutCard({ station, onClose }: { station: AmedasStationReadin
             )}
           </div>
           <div className="text-[11px] text-muted">
-            {station.type === 'A' ? '气象台观测所' : 'AMeDAS 观测站'}
-            {station.alt != null ? ` · 海拔 ${station.alt}m` : ''}
+            {station.type === 'A' ? ex.controlExtra.stationTypeA : ex.controlExtra.stationTypeB}
+            {station.alt != null ? ex.controlExtra.altitude(station.alt) : ''}
           </div>
         </div>
         <button
           onClick={onClose}
-          aria-label="关闭站点详情"
+          aria-label={ex.controlExtra.closeStationDetailAria}
           className="w-6 h-6 rounded-md text-faint hover:text-ink flex items-center justify-center shrink-0"
         >
           <X size={13} />
         </button>
       </div>
       <div className="grid grid-cols-2 gap-x-3 gap-y-1 text-[12px] tabular-nums pt-0.5">
-        <div><span className="text-muted">气温：</span>{station.temp != null ? `${station.temp.toFixed(1)} °C` : '—'}</div>
-        <div><span className="text-muted">1h 降水：</span>{station.precipitation1h != null ? `${station.precipitation1h.toFixed(1)} mm` : '—'}</div>
+        <div><span className="text-muted">{ex.controlExtra.tempLabel}</span>{station.temp != null ? `${station.temp.toFixed(1)} °C` : '—'}</div>
+        <div><span className="text-muted">{ex.controlExtra.rain1hLabel}</span>{station.precipitation1h != null ? `${station.precipitation1h.toFixed(1)} mm` : '—'}</div>
         <div>
-          <span className="text-muted">风况：</span>
+          <span className="text-muted">{ex.controlExtra.windLabel}</span>
           {station.wind != null
             ? `${station.windDirection ?? ''} ${station.wind.toFixed(1)} m/s`.trim()
             : '—'}
         </div>
         <div>
-          <span className="text-muted">{station.snow != null ? '积雪：' : '湿度：'}</span>
+          <span className="text-muted">{station.snow != null ? ex.controlExtra.snowLabel : ex.controlExtra.humidityLabel}</span>
           {station.snow != null
             ? `${Math.round(station.snow)} cm`
             : station.humidity != null
@@ -942,16 +972,16 @@ function StationReadoutCard({ station, onClose }: { station: AmedasStationReadin
         </div>
       </div>
       <div className="text-[10.5px] text-faint">
-        点击地图上其他观测点可切换 · 数据源 JMA AMeDAS
+        {ex.controlExtra.amedasCardFooter}
       </div>
     </div>
   );
 }
 
-function formatDiffLabel(days: number | null | undefined): string {
-  if (days == null) return '常年同期';
-  if (days === 0) return '与常年持平';
-  return days < 0 ? `比常年早 ${Math.abs(days)} 天` : `比常年晚 ${days} 天`;
+function formatDiffLabel(days: number | null | undefined, ex: ExtraMessages): string {
+  if (days == null) return ex.controlExtra.diffNormal;
+  if (days === 0) return ex.controlExtra.diffSame;
+  return days < 0 ? ex.controlExtra.diffEarlier(Math.abs(days)) : ex.controlExtra.diffLater(days);
 }
 
 function SeasonLiveDetails({
@@ -985,17 +1015,18 @@ function SeasonLiveDetails({
   onClearStation: () => void;
   hasLiveSnow: boolean;
 }) {
+  const ex = useExtraMessages();
   if (season === 'spring') {
     return (
       <div className="mt-2 flex flex-col gap-2">
         <div className="rounded-xl border border-line bg-white/60 px-3.5 py-2 text-[11.5px] text-muted leading-snug">
           {phenologyLoading && !liveSakura ? (
-            '正在同步 JMC 当季樱花实况…'
+            ex.controlExtra.sakuraLoading
           ) : phenologyError && !liveSakura ? (
-            <span className="text-clay">{phenologyError}（当前回退常年值）</span>
+            <span className="text-clay">{phenologyError}{ex.controlExtra.fallbackNormals}</span>
           ) : liveSakura ? (
             <span className="tabular-nums">
-              {liveSakura.year} JMC 樱花实况 · 已接入 {liveSakura.cities.length} 站（{formatDiffLabel(liveSakura.avgDiffDays)}）
+              {ex.controlExtra.sakuraStatus(liveSakura.year, liveSakura.cities.length, formatDiffLabel(liveSakura.avgDiffDays, ex))}
             </span>
           ) : null}
         </div>
@@ -1006,21 +1037,21 @@ function SeasonLiveDetails({
                 {selectedSakuraCity.name}
                 <span className="font-sans text-[12px] font-normal text-muted ml-1.5">{selectedSakuraCity.enName}</span>
               </div>
-              <button onClick={onClearSeasonCity} aria-label="关闭城市花期" className="w-6 h-6 rounded-md text-faint hover:text-ink flex items-center justify-center shrink-0">
+              <button onClick={onClearSeasonCity} aria-label={ex.controlExtra.closeSakuraAria} className="w-6 h-6 rounded-md text-faint hover:text-ink flex items-center justify-center shrink-0">
                 <X size={13} />
               </button>
             </div>
             <div className="grid grid-cols-2 gap-x-3 gap-y-0.5 text-[12px] tabular-nums">
-              <div><span className="text-muted">开花：</span>{formatCnMonthDay(selectedSakuraCity.bloomDate) ?? '—'}</div>
-              <div><span className="text-muted">满开：</span>{formatCnMonthDay(selectedSakuraCity.fullBloomDate) ?? '—'}</div>
+              <div><span className="text-muted">{ex.controlExtra.bloomLabel}</span>{formatCnMonthDay(selectedSakuraCity.bloomDate) ?? '—'}</div>
+              <div><span className="text-muted">{ex.controlExtra.fullBloomLabel}</span>{formatCnMonthDay(selectedSakuraCity.fullBloomDate) ?? '—'}</div>
             </div>
             <div className="text-[11px] text-muted">
-              {formatDiffLabel(selectedSakuraCity.diffDays)}
-              {selectedSakuraCity.fullBloomNormal ? `（平年 ${selectedSakuraCity.fullBloomNormal}）` : ''}
+              {formatDiffLabel(selectedSakuraCity.diffDays, ex)}
+              {selectedSakuraCity.fullBloomNormal ? ex.controlExtra.normalPrefix(selectedSakuraCity.fullBloomNormal) : ''}
             </div>
           </div>
         ) : liveSakura ? (
-          <p className="text-[11px] text-faint px-1">点击地图上任意樱花观测城市查看 {liveSakura.year} 实况日期 · 来源：JMC</p>
+          <p className="text-[11px] text-faint px-1">{ex.controlExtra.sakuraClickHint(liveSakura.year)}</p>
         ) : null}
       </div>
     );
@@ -1031,12 +1062,12 @@ function SeasonLiveDetails({
       <div className="mt-2 flex flex-col gap-2">
         <div className="rounded-xl border border-line bg-white/60 px-3.5 py-2 text-[11.5px] text-muted leading-snug">
           {phenologyLoading && !liveKoyo ? (
-            '正在同步 JMC 当季红叶实况…'
+            ex.controlExtra.koyoLoading
           ) : phenologyError && !liveKoyo ? (
-            <span className="text-clay">{phenologyError}（当前回退常年值）</span>
+            <span className="text-clay">{phenologyError}{ex.controlExtra.fallbackNormals}</span>
           ) : liveKoyo ? (
             <span className="tabular-nums">
-              {liveKoyo.year} JMC 红叶实况（更新 {liveKoyo.lastUpdatedLabel}）· {liveKoyo.cities.length} 站（平均{formatDiffLabel(liveKoyo.avgDiffDays)}）
+              {ex.controlExtra.koyoStatus(liveKoyo.year, liveKoyo.lastUpdatedLabel, liveKoyo.cities.length, formatDiffLabel(liveKoyo.avgDiffDays, ex))}
             </span>
           ) : null}
         </div>
@@ -1047,21 +1078,21 @@ function SeasonLiveDetails({
                 {selectedKoyoCity.name}
                 <span className="font-sans text-[12px] font-normal text-muted ml-1.5">{selectedKoyoCity.enName}</span>
               </div>
-              <button onClick={onClearSeasonCity} aria-label="关闭城市红叶" className="w-6 h-6 rounded-md text-faint hover:text-ink flex items-center justify-center shrink-0">
+              <button onClick={onClearSeasonCity} aria-label={ex.controlExtra.closeKoyoAria} className="w-6 h-6 rounded-md text-faint hover:text-ink flex items-center justify-center shrink-0">
                 <X size={13} />
               </button>
             </div>
             <div className="grid grid-cols-2 gap-x-3 gap-y-0.5 text-[12px] tabular-nums">
-              <div><span className="text-muted">红叶见顷：</span>{formatCnMonthDay(selectedKoyoCity.mapleDate) ?? '—'}</div>
-              <div><span className="text-muted">银杏见顷：</span>{formatCnMonthDay(selectedKoyoCity.ginkgoDate) ?? '—'}</div>
+              <div><span className="text-muted">{ex.controlExtra.mapleLabel}</span>{formatCnMonthDay(selectedKoyoCity.mapleDate) ?? '—'}</div>
+              <div><span className="text-muted">{ex.controlExtra.ginkgoLabel}</span>{formatCnMonthDay(selectedKoyoCity.ginkgoDate) ?? '—'}</div>
             </div>
             <div className="text-[11px] text-muted">
-              {formatDiffLabel(selectedKoyoCity.mapleDiffDays)}
+              {formatDiffLabel(selectedKoyoCity.mapleDiffDays, ex)}
               {selectedKoyoCity.mapleSpecies ? ` · ${selectedKoyoCity.mapleSpecies}` : ''}
             </div>
           </div>
         ) : liveKoyo ? (
-          <p className="text-[11px] text-faint px-1">点击地图上红叶城市查看 {liveKoyo.year} 预计见顷期 · 来源：JMC</p>
+          <p className="text-[11px] text-faint px-1">{ex.controlExtra.koyoClickHint(liveKoyo.year)}</p>
         ) : null}
       </div>
     );
@@ -1071,16 +1102,16 @@ function SeasonLiveDetails({
     <div className="mt-2 flex flex-col gap-2">
       <div className="rounded-xl border border-line bg-white/60 px-3.5 py-2 text-[11.5px] text-muted leading-snug">
         {amedasLoading && !amedasSnapshot ? (
-          '正在同步 JMA AMeDAS 实况…'
+          ex.controlExtra.amedasSyncing
         ) : amedasError && !amedasSnapshot ? (
-          <span className="text-clay">{amedasError}（当前显示常年均值）</span>
+          <span className="text-clay">{amedasError}{ex.controlExtra.amedasFallbackNote}</span>
         ) : amedasSnapshot ? (
           season === 'summer' ? (
-            <span className="tabular-nums">{amedasSnapshot.observedLabel} · 联动 JMA 实时气温场</span>
+            <span className="tabular-nums">{amedasSnapshot.observedLabel}{ex.controlExtra.amedasSummerLive}</span>
           ) : hasLiveSnow ? (
-            <span className="tabular-nums">{amedasSnapshot.observedLabel} · 联动 JMA 实时积雪分布</span>
+            <span className="tabular-nums">{amedasSnapshot.observedLabel}{ex.controlExtra.amedasSnowLive}</span>
           ) : (
-            <span className="tabular-nums">{amedasSnapshot.observedLabel} · 当前暂无积雪上报，已回退常年降雪基准</span>
+            <span className="tabular-nums">{amedasSnapshot.observedLabel}{ex.controlExtra.amedasSnowFallback}</span>
           )
         ) : null}
       </div>

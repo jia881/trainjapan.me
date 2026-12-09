@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from 'react';
 import { motion, useReducedMotion } from 'framer-motion';
-import { X, ChevronLeft, ChevronRight, ExternalLink, Heart, Plus, Check, TrainFront, Calendar, Eye, Luggage, Ticket, Stamp, Link2, Mountain, Sparkles, Compass } from 'lucide-react';
+import { X, ChevronLeft, ChevronRight, ExternalLink, Heart, Plus, Check, TrainFront, Calendar, Eye, Luggage, Ticket, Link2, Mountain, Sparkles, Compass } from 'lucide-react';
 import { useMap } from 'react-map-gl/mapbox';
 import SafeImage from '@/components/SafeImage';
 import MobileSheetHandle from '@/components/ui/MobileSheetHandle';
@@ -10,6 +10,10 @@ import { useEscapeKey } from '@/hooks/useEscapeKey';
 import { useGalleryCarousel } from '@/hooks/useGalleryCarousel';
 import { splitLandmarkName } from '@/lib/landmarks';
 import { ROUTE_TRANSLATIONS } from '@/data/routeTranslations';
+import { useLocale, useMessages } from '@/hooks/useLocale';
+import { useLocalizedData } from '@/hooks/useLocalizedData';
+import { useExtraMessages } from '@/lib/i18n/ui';
+import { getLocalizedRouteName } from '@/lib/i18n/helpers';
 import { FARE_LEGS } from '@/data/fare_legs';
 import { ROUTE_OPERATIONS } from '@/data/rail_calendar';
 import { SCENIC_CORRIDORS, ROUTE_ELEVATION_PROFILES, type ElevationStop } from '@/data/scenic_corridors';
@@ -65,18 +69,14 @@ function SectionTitle({ children }: { children: React.ReactNode }) {
   return <h3 className="font-serif text-[16px] font-bold text-ink">{children}</h3>;
 }
 
-const SEASON_LABELS: Record<Season, string> = {
-  spring: '春季',
-  summer: '夏季',
-  autumn: '秋季',
-  winter: '冬季',
-};
-
 export default function RouteDrawer({ routeId, activeSeason = 'spring', onSelectStation, onClose, onOpenTrip }: RouteDrawerProps) {
   const trip = useTrip();
+  const locale = useLocale();
+  const msg = useMessages();
+  const ex = useExtraMessages();
+  const locData = useLocalizedData();
   const { 'main-map': map } = useMap();
   const isSaved = !!routeId && trip.savedRoutes.includes(routeId);
-  const isRidden = !!routeId && trip.riddenRoutes.includes(routeId);
   const ops = routeId ? ROUTE_OPERATIONS[routeId] : undefined;
   const isOperatingInActiveSeason = ops ? ops.seasons.includes(activeSeason) : true;
   const [routeDetails, setRouteDetails] = useState<RouteDetails | null>(null);
@@ -136,7 +136,9 @@ export default function RouteDrawer({ routeId, activeSeason = 'spring', onSelect
 
   const t = routeId ? ROUTE_TRANSLATIONS[routeId] : undefined;
   // Names carry an English suffix like "桥立号 (Hashidate)"; the subtitle already shows it
-  const title = splitLandmarkName(t?.zh ?? routeDetails?.name ?? '').title;
+  const title = routeId
+    ? splitLandmarkName(getLocalizedRouteName(routeId, locale, routeDetails?.name ?? '')).title
+    : '';
   const isMobile = typeof window !== 'undefined' && window.innerWidth < 640;
   const mobileExpanded = !!routeId && expandedRouteId === routeId;
   const isCopied = !!routeId && copiedForRoute === routeId;
@@ -158,6 +160,10 @@ export default function RouteDrawer({ routeId, activeSeason = 'spring', onSelect
   };
 
   if (!routeId || !routeDetails) return null;
+  const locRoute = locData?.routeDetails?.[routeId];
+  const displayStops = locRoute?.stops ?? routeDetails.stops;
+  const displayAmenities = locRoute?.amenities ?? routeDetails.amenities;
+  const activeSeasonFull = ex.drawerExtra.seasonFullLabels[activeSeason];
 
   return (
         <motion.aside
@@ -166,7 +172,7 @@ export default function RouteDrawer({ routeId, activeSeason = 'spring', onSelect
           animate={{ ...shown, transition: { duration: 0.42, ease: DRAWER_EASE } }}
           className={`fixed inset-x-0 bottom-0 sm:inset-x-auto sm:top-0 sm:right-0 sm:bottom-0 ${
             mobileExpanded ? 'h-[90dvh]' : 'h-[52dvh]'
-          } sm:h-full w-full sm:w-[440px] z-[100] overflow-y-auto custom-scrollbar bg-paper rounded-t-3xl sm:rounded-none border-t sm:border-t-0 sm:border-l border-line shadow-[0_-18px_42px_-18px_rgb(31_30_29/0.28)] sm:shadow-[-24px_0_48px_-24px_rgb(31_30_29/0.25)] transition-[height] duration-300 ease-out text-ink select-text`}
+          } sm:h-full w-full sm:w-[440px] z-[100] overflow-y-auto custom-scrollbar glass-panel rounded-t-3xl sm:rounded-none transition-[height] duration-300 ease-out text-ink select-text`}
         >
           {/* Mobile half-sheet grabber & swipe handle */}
           <MobileSheetHandle
@@ -174,10 +180,10 @@ export default function RouteDrawer({ routeId, activeSeason = 'spring', onSelect
             onExpand={() => setExpandedRouteId(routeId)}
             onCollapse={() => setExpandedRouteId(null)}
             onClose={onClose}
-            expandAriaLabel="展开全屏详情卡片"
-            collapseAriaLabel="收起为半屏详情卡片"
-            expandText="上拉/点击展开完整攻略"
-            collapseText="点击收起看地图"
+            expandAriaLabel={msg.drawer.expandRoute}
+            collapseAriaLabel={msg.drawer.collapseRoute}
+            expandText={msg.drawer.expandRoute}
+            collapseText={msg.drawer.collapseRoute}
           />
 
           {/* Cover gallery */}
@@ -210,46 +216,34 @@ export default function RouteDrawer({ routeId, activeSeason = 'spring', onSelect
 
             <button
               onClick={onClose}
-              className="tactile-btn absolute top-4 right-4 w-9 h-9 rounded-full bg-black/35 hover:bg-black/55 backdrop-blur-md text-white flex items-center justify-center"
-              aria-label="关闭详情"
+              className="tactile-btn absolute top-4 right-4 w-9 h-9 rounded-full glass-clear-dark text-white flex items-center justify-center cursor-pointer"
+              aria-label={msg.drawer.closeRouteAria}
             >
               <X size={18} />
             </button>
 
-            <div className="absolute top-4 left-4 flex items-center gap-1.5 flex-wrap max-w-[calc(100%-72px)]">
+            <div className="absolute top-4 left-4 flex items-center gap-2 flex-wrap max-w-[calc(100%-72px)]">
               <button
                 onClick={() => routeId && tripActions.toggleSavedRoute(routeId)}
                 aria-pressed={isSaved}
-                className={`tactile-btn h-9 px-3 rounded-full backdrop-blur-md flex items-center gap-1.5 text-[13px] font-medium ${
-                  isSaved ? 'bg-white text-clay' : 'bg-black/35 hover:bg-black/55 text-white'
+                className={`tactile-btn h-9 px-3.5 rounded-full flex items-center gap-1.5 text-[13px] font-medium cursor-pointer ${
+                  isSaved ? 'glass-clear text-clay' : 'glass-clear-dark text-white'
                 }`}
               >
                 <Heart size={15} fill={isSaved ? 'currentColor' : 'none'} />
-                {isSaved ? '已收藏' : '收藏'}
-              </button>
-
-              <button
-                type="button"
-                onClick={() => routeId && tripActions.toggleRiddenRoute(routeId)}
-                aria-pressed={isRidden}
-                className={`tactile-btn h-9 px-3 rounded-full backdrop-blur-md flex items-center gap-1.5 text-[13px] font-medium ${
-                  isRidden ? 'bg-amber-600 text-white shadow-sm' : 'bg-black/35 hover:bg-black/55 text-white'
-                }`}
-              >
-                <Stamp size={14} />
-                {isRidden ? '已乘印章' : '打卡印章'}
+                {isSaved ? msg.drawer.saved : msg.drawer.save}
               </button>
 
               <button
                 type="button"
                 onClick={handleCopyShareLink}
-                aria-label="分享线路直达链接"
-                className={`tactile-btn h-9 px-3 rounded-full backdrop-blur-md flex items-center gap-1.5 text-[13px] font-medium cursor-pointer ${
-                  isCopied ? 'bg-emerald-600 text-white shadow-sm' : 'bg-black/35 hover:bg-black/55 text-white'
+                aria-label={msg.drawer.shareRouteAria}
+                className={`tactile-btn h-9 px-3.5 rounded-full flex items-center gap-1.5 text-[13px] font-medium cursor-pointer ${
+                  isCopied ? 'bg-emerald-600 text-white shadow-sm' : 'glass-clear-dark text-white'
                 }`}
               >
                 {isCopied ? <Check size={14} /> : <Link2 size={14} />}
-                {isCopied ? '已复制' : '分享'}
+                {isCopied ? msg.drawer.copied : msg.drawer.share}
               </button>
             </div>
 
@@ -257,15 +251,15 @@ export default function RouteDrawer({ routeId, activeSeason = 'spring', onSelect
               <>
                 <button
                   onClick={() => scrollToImage((currentImage - 1 + routeDetails.images.length) % routeDetails.images.length)}
-                  className="tactile-btn absolute top-1/2 left-3 -translate-y-1/2 w-8 h-8 rounded-full bg-black/35 hover:bg-black/55 backdrop-blur-md text-white flex items-center justify-center opacity-0 group-hover:opacity-100 focus-visible:opacity-100 transition-opacity"
-                  aria-label="上一张图片"
+                  className="tactile-btn absolute top-1/2 left-3 -translate-y-1/2 w-9 h-9 rounded-full glass-clear-dark text-white flex items-center justify-center opacity-0 group-hover:opacity-100 focus-visible:opacity-100 transition-opacity cursor-pointer"
+                  aria-label={msg.drawer.prevImage}
                 >
                   <ChevronLeft size={18} />
                 </button>
                 <button
                   onClick={() => scrollToImage((currentImage + 1) % routeDetails.images.length)}
-                  className="tactile-btn absolute top-1/2 right-3 -translate-y-1/2 w-8 h-8 rounded-full bg-black/35 hover:bg-black/55 backdrop-blur-md text-white flex items-center justify-center opacity-0 group-hover:opacity-100 focus-visible:opacity-100 transition-opacity"
-                  aria-label="下一张图片"
+                  className="tactile-btn absolute top-1/2 right-3 -translate-y-1/2 w-9 h-9 rounded-full glass-clear-dark text-white flex items-center justify-center opacity-0 group-hover:opacity-100 focus-visible:opacity-100 transition-opacity cursor-pointer"
+                  aria-label={msg.drawer.nextImage}
                 >
                   <ChevronRight size={18} />
                 </button>
@@ -303,19 +297,21 @@ export default function RouteDrawer({ routeId, activeSeason = 'spring', onSelect
           <div className="px-6 py-6 flex flex-col gap-7">
             {/* Key facts */}
             <dl className="grid grid-cols-2 gap-x-6 gap-y-4">
-              <Fact label="全程耗时" value={routeDetails.duration} wide />
-              <Fact label="参考票价" value={routeDetails.fare} wide />
-              <Fact label="运营公司" value={routeDetails.operator} />
-              <Fact label="发车频次" value={routeDetails.frequency} />
-              <Fact label="座位与预订" value={routeDetails.reservation} wide />
+              <Fact label={msg.drawer.durationLabel} value={locRoute?.duration ?? routeDetails.duration} wide />
+              <Fact label={msg.drawer.fareLabel} value={locRoute?.fare ?? routeDetails.fare} wide />
+              <Fact label={msg.drawer.operatorLabel} value={locRoute?.operator ?? routeDetails.operator} />
+              <Fact label={msg.drawer.frequencyLabel} value={locRoute?.frequency ?? routeDetails.frequency} />
+              <Fact label={msg.drawer.reservationLabel} value={locRoute?.reservation ?? routeDetails.reservation} wide />
             </dl>
 
-            {routeDetails.passCoverage && (
+            {(locRoute?.passCoverage ?? routeDetails.passCoverage) && (
               <div className="border-l-2 border-clay pl-4 py-0.5">
-                <div className="text-[12px] font-medium text-clay">JR Pass 适用</div>
-                <p className="text-[14px] text-ink-2 mt-1 leading-relaxed">{routeDetails.passCoverage}</p>
+                <div className="text-[12px] font-medium text-clay">{msg.drawer.passCoverageLabel}</div>
+                <p className="text-[14px] text-ink-2 mt-1 leading-relaxed">
+                  {locRoute?.passCoverage ?? routeDetails.passCoverage}
+                </p>
                 {routeDetails.verifiedAt && (
-                  <p className="text-[11px] text-faint mt-1.5">信息核对于 {routeDetails.verifiedAt}</p>
+                  <p className="text-[11px] text-faint mt-1.5">{ex.drawerExtra.verifiedInfo(routeDetails.verifiedAt)}</p>
                 )}
               </div>
             )}
@@ -325,7 +321,7 @@ export default function RouteDrawer({ routeId, activeSeason = 'spring', onSelect
                 <div className="flex items-center justify-between gap-2 flex-wrap">
                   <div className="flex items-center gap-1.5 text-[13px] font-medium text-ink">
                     <Calendar size={14} className="text-clay shrink-0" />
-                    <span>运行规律与购票实操</span>
+                    <span>{ex.drawerExtra.opsTitle}</span>
                   </div>
                   <span
                     className={`px-2 py-0.5 rounded-full text-[11px] font-medium border ${
@@ -335,14 +331,14 @@ export default function RouteDrawer({ routeId, activeSeason = 'spring', onSelect
                     }`}
                   >
                     {isOperatingInActiveSeason
-                      ? `${SEASON_LABELS[activeSeason]}正常运行`
-                      : `${SEASON_LABELS[activeSeason]}例行停运 / 非开行季`}
+                      ? ex.drawerExtra.opsRunning(activeSeasonFull)
+                      : ex.drawerExtra.opsSuspended(activeSeasonFull)}
                   </span>
                 </div>
 
                 <div className="text-[12.5px] text-ink-2 leading-relaxed space-y-1">
                   <div>
-                    <span className="font-medium text-ink">运行频率：</span>
+                    <span className="font-medium text-ink">{ex.drawerExtra.opsFrequency}</span>
                     {ops.scheduleSummary}
                   </div>
                   <div className="text-muted">{ops.seasonalNote}</div>
@@ -352,7 +348,7 @@ export default function RouteDrawer({ routeId, activeSeason = 'spring', onSelect
                   <div className="rounded-xl bg-white/80 border border-line px-3 py-2 text-[12px] text-ink-2 flex items-start gap-2">
                     <Eye size={14} className="text-clay shrink-0 mt-0.5" />
                     <div>
-                      <span className="font-medium text-ink">风景佳侧选座：</span>
+                      <span className="font-medium text-ink">{ex.drawerExtra.opsScenicSeat}</span>
                       {ops.scenicSeatTip}
                     </div>
                   </div>
@@ -362,7 +358,7 @@ export default function RouteDrawer({ routeId, activeSeason = 'spring', onSelect
                   <div className="rounded-xl bg-amber-500/10 border border-amber-500/25 px-3 py-2 text-[12px] text-amber-950 flex items-start gap-2">
                     <Luggage size={14} className="text-amber-700 shrink-0 mt-0.5" />
                     <div>
-                      <span className="font-medium">特大行李规则：</span>
+                      <span className="font-medium">{ex.drawerExtra.opsOversizedBaggage}</span>
                       {ops.oversizedBaggageRule}
                     </div>
                   </div>
@@ -372,7 +368,7 @@ export default function RouteDrawer({ routeId, activeSeason = 'spring', onSelect
                   <div className="min-w-0 text-[12px] leading-relaxed">
                     <div className="flex items-center gap-1.5 font-medium text-ink">
                       <Ticket size={13} className="text-clay shrink-0" />
-                      <span className="truncate">订票渠道：{ops.booking.name}</span>
+                      <span className="truncate">{ex.drawerExtra.opsBookingChannel}{ops.booking.name}</span>
                     </div>
                     <p className="text-muted mt-0.5">{ops.booking.windowHint}</p>
                   </div>
@@ -382,7 +378,7 @@ export default function RouteDrawer({ routeId, activeSeason = 'spring', onSelect
                     rel="noopener noreferrer"
                     className="tactile-btn shrink-0 px-2.5 py-1 rounded-lg bg-clay/10 hover:bg-clay text-clay hover:text-white border border-clay/30 text-[11px] font-medium inline-flex items-center gap-1 transition-colors"
                   >
-                    <span>入口</span>
+                    <span>{ex.drawerExtra.opsBookingLink}</span>
                     <ExternalLink size={11} />
                   </a>
                 </div>
@@ -449,14 +445,15 @@ export default function RouteDrawer({ routeId, activeSeason = 'spring', onSelect
 
             <section className="flex flex-col gap-3">
               <div className="flex items-baseline justify-between gap-2">
-                <SectionTitle>主要停靠站</SectionTitle>
+                <SectionTitle>{ex.drawerExtra.stopsTitle}</SectionTitle>
                 {onSelectStation && (
-                  <span className="text-[11px] text-muted">点击站名可在地图定位</span>
+                  <span className="text-[11px] text-muted">{ex.drawerExtra.stopsHint}</span>
                 )}
               </div>
               <ol className="flex flex-wrap items-center gap-y-2 text-[14px] text-ink-2">
                 {routeDetails.stops.map((stop, idx) => {
                   const matchedStation = onSelectStation ? findStationByName(stop) : null;
+                  const stopLabel = displayStops[idx] ?? stop;
                   const dotClass =
                     idx === 0 || idx === routeDetails.stops.length - 1 ? 'bg-clay' : 'bg-line-strong';
                   return (
@@ -468,12 +465,12 @@ export default function RouteDrawer({ routeId, activeSeason = 'spring', onSelect
                           className="inline-flex items-center gap-1.5 px-2 py-0.5 -mx-1 rounded-md hover:bg-wash hover:text-clay transition-colors cursor-pointer"
                         >
                           <span className={`w-1.5 h-1.5 rounded-full ${dotClass}`} />
-                          <span>{stop}</span>
+                          <span>{stopLabel}</span>
                         </button>
                       ) : (
                         <span className="flex items-center gap-1.5">
                           <span className={`w-1.5 h-1.5 rounded-full ${dotClass}`} />
-                          {stop}
+                          {stopLabel}
                         </span>
                       )}
                       {idx < routeDetails.stops.length - 1 && <span className="w-4 h-px bg-line-strong mx-2" />}
@@ -484,13 +481,15 @@ export default function RouteDrawer({ routeId, activeSeason = 'spring', onSelect
             </section>
 
             <section className="flex flex-col gap-3">
-              <SectionTitle>线路简介</SectionTitle>
-              <p className="text-[15px] leading-[1.85] text-ink-2">{routeDetails.description}</p>
+              <SectionTitle>{msg.drawer.amenitiesLabel}</SectionTitle>
+              <p className="text-[15px] leading-[1.85] text-ink-2">
+                {locRoute?.description ?? routeDetails.description}
+              </p>
             </section>
 
             {routeDetails.trainTypes?.length > 0 && (
               <section className="flex flex-col gap-1">
-                <SectionTitle>车型</SectionTitle>
+                <SectionTitle>{ex.drawerExtra.trainTypesTitle}</SectionTitle>
                 <ul className="divide-y divide-line">
                   {routeDetails.trainTypes.map((train, idx) => (
                     <li key={idx} className="py-3">
@@ -502,11 +501,11 @@ export default function RouteDrawer({ routeId, activeSeason = 'spring', onSelect
               </section>
             )}
 
-            {routeDetails.amenities && routeDetails.amenities.length > 0 && (
+            {displayAmenities && displayAmenities.length > 0 && (
               <section className="flex flex-col gap-3">
-                <SectionTitle>车上设施</SectionTitle>
+                <SectionTitle>{ex.drawerExtra.amenitiesTitle}</SectionTitle>
                 <div className="flex flex-wrap gap-1.5">
-                  {routeDetails.amenities.map((item, idx) => (
+                  {displayAmenities.map((item, idx) => (
                     <span key={idx} className="px-2.5 py-1 text-[12px] text-ink-2 bg-wash rounded-full">
                       {item}
                     </span>
@@ -522,7 +521,7 @@ export default function RouteDrawer({ routeId, activeSeason = 'spring', onSelect
                 rel="noopener noreferrer"
                 className="tactile-btn h-11 inline-flex items-center justify-center gap-2 rounded-xl bg-ink hover:bg-ink-2 text-white text-[14px] font-medium"
               >
-                访问官网 <ExternalLink size={14} />
+                {ex.drawerExtra.officialWebsite} <ExternalLink size={14} />
               </a>
             )}
           </div>

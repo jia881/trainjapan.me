@@ -2,6 +2,9 @@
 
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { Calendar, Check, Copy, Download, FileText, Printer, X } from 'lucide-react';
+import { useMessages } from '@/hooks/useLocale';
+import { GlassTabs } from '@/components/ui/GlassTabs';
+import { GlassButton } from '@/components/ui/GlassButton';
 import { FARE_LEG_BY_ID, FARES_VERIFIED_AT } from '@/data/fare_legs';
 import { PASS_BY_ID } from '@/data/jr_passes';
 import { ROUTE_TRANSLATIONS } from '@/data/routeTranslations';
@@ -260,6 +263,7 @@ export default function ExportItineraryDialog({
   onClose,
 }: ExportItineraryDialogProps) {
   const dialogRef = useRef<HTMLDialogElement>(null);
+  const t = useMessages();
   const [format, setFormat] = useState<'markdown' | 'text'>('markdown');
   const [copiedMode, setCopiedMode] = useState<'markdown' | 'text' | null>(null);
 
@@ -371,100 +375,89 @@ export default function ExportItineraryDialog({
         ref={dialogRef}
         aria-labelledby="export-dialog-title"
         onClose={handleNativeClose}
-        className="m-auto p-0 bg-paper text-ink border border-hair rounded-2xl shadow-2xl w-[min(92vw,660px)] max-h-[86vh] overflow-hidden"
+        className="m-auto p-0 glass-panel text-ink rounded-3xl w-[min(92vw,660px)] max-h-[86vh] overflow-hidden"
       >
         <div className="flex flex-col max-h-[86vh]">
           {/* Header */}
           <div className="px-5 py-4 border-b border-line flex items-center justify-between gap-3 shrink-0">
             <div>
               <h2 id="export-dialog-title" className="font-serif text-[18px] font-bold text-ink">
-                导出行程单与备忘
+                {t.exportDialog.title}
               </h2>
               <p className="text-[12px] text-muted mt-0.5">
-                支持 Markdown 文本、纯文本备忘，或直接排版打印 / 存储为 PDF
+                {t.exportDialog.subtitle}
               </p>
             </div>
             <button
               type="button"
               onClick={() => dialogRef.current?.close()}
-              aria-label="关闭导出弹窗"
-              className="tactile-btn w-8 h-8 rounded-full hover:bg-wash text-ink-2 flex items-center justify-center shrink-0 cursor-pointer"
+              aria-label={t.exportDialog.closeAria}
+              className="tactile-btn w-9 h-9 rounded-full glass-frosted text-ink-2 hover:text-ink flex items-center justify-center shrink-0 cursor-pointer"
             >
               <X size={17} />
             </button>
           </div>
 
           {/* Format Toggle + Action Bar */}
-          <div className="px-5 py-3 border-b border-line/70 bg-wash/40 flex flex-wrap items-center justify-between gap-2 shrink-0">
-            <div className="inline-flex p-0.5 rounded-lg bg-wash border border-hair">
-              <button
-                type="button"
-                onClick={() => setFormat('markdown')}
-                aria-pressed={format === 'markdown'}
-                className={`px-3 py-1 rounded-md text-[12px] font-medium cursor-pointer transition-colors ${
-                  format === 'markdown' ? 'bg-paper text-ink shadow-xs' : 'text-muted hover:text-ink'
-                }`}
-              >
-                Markdown
-              </button>
-              <button
-                type="button"
-                onClick={() => setFormat('text')}
-                aria-pressed={format === 'text'}
-                className={`px-3 py-1 rounded-md text-[12px] font-medium cursor-pointer transition-colors ${
-                  format === 'text' ? 'bg-paper text-ink shadow-xs' : 'text-muted hover:text-ink'
-                }`}
-              >
-                纯文本
-              </button>
-            </div>
+          <div className="px-5 py-3 border-b border-line/70 bg-white/45 flex flex-wrap items-center justify-between gap-2 shrink-0">
+            <GlassTabs
+              value={format}
+              onValueChange={setFormat}
+              layoutId="export-format-pill"
+              size="sm"
+              ariaLabel={t.exportDialog.formatAria}
+              options={[
+                { value: 'markdown', label: t.exportDialog.markdown },
+                { value: 'text', label: t.exportDialog.plainText },
+              ]}
+            />
 
-            <div className="flex flex-wrap items-center gap-1.5">
-              <button
-                type="button"
+            <div className="flex flex-wrap items-center gap-2">
+              <GlassButton
+                material="frosted"
+                size="sm"
                 onClick={() => handleCopy(format)}
-                className="tactile-btn inline-flex items-center gap-1.5 h-8 px-3 rounded-lg bg-paper border border-hair hover:border-clay/40 text-[12px] font-medium text-ink cursor-pointer"
               >
                 {copiedMode === format ? (
                   <>
                     <Check size={13} className="text-emerald-600" />
-                    <span>已复制</span>
+                    <span>{t.exportDialog.copied}</span>
                   </>
                 ) : (
                   <>
                     <Copy size={13} className="text-clay" />
-                    <span>复制{format === 'markdown' ? ' Markdown' : '纯文本'}</span>
+                    <span>{t.exportDialog.copyPrefix}{format === 'markdown' ? t.exportDialog.markdown : t.exportDialog.plainText}</span>
                   </>
                 )}
-              </button>
+              </GlassButton>
 
-              <button
-                type="button"
+              <GlassButton
+                material="frosted"
+                size="sm"
                 onClick={handleDownloadMd}
-                className="tactile-btn inline-flex items-center gap-1.5 h-8 px-3 rounded-lg bg-paper border border-hair hover:border-clay/40 text-[12px] font-medium text-ink cursor-pointer"
               >
                 <Download size={13} className="text-clay" />
-                <span>下载 .md</span>
-              </button>
+                <span>{t.exportDialog.downloadMd}</span>
+              </GlassButton>
 
-              <button
-                type="button"
+              <GlassButton
+                material="frosted"
+                size="sm"
                 onClick={handleDownloadIcs}
-                className="tactile-btn inline-flex items-center gap-1.5 h-8 px-3 rounded-lg bg-paper border border-hair hover:border-clay/40 text-[12px] font-medium text-ink cursor-pointer"
                 title={trip.startDate ? '按当前出发日期导出至手机/系统日历' : '未设出发日期时将从明日起顺排导出日历'}
               >
                 <Calendar size={13} className="text-clay" />
-                <span>下载 .ics 日历</span>
-              </button>
+                <span>{t.exportDialog.downloadIcs}</span>
+              </GlassButton>
 
-              <button
-                type="button"
+              <GlassButton
+                material="tinted"
+                size="sm"
                 onClick={handlePrint}
-                className="tactile-btn inline-flex items-center gap-1.5 h-8 px-3 rounded-lg bg-clay hover:bg-clay-deep text-white text-[12px] font-medium cursor-pointer"
               >
                 <Printer size={13} />
-                <span>打印 / PDF</span>
-              </button>
+                <span>{t.exportDialog.printPdf}</span>
+              </GlassButton>
             </div>
           </div>
 
