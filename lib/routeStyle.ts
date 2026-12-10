@@ -32,12 +32,14 @@ export const IS_SHINKANSEN: ExpressionSpecification = ['in', ROUTE_KEY, ['litera
 export const byKind = (shinkansen: number, ordinary: number): ExpressionSpecification =>
   ['case', IS_SHINKANSEN, shinkansen, ordinary];
 
-/** Parallel routes are pre-assigned an overlapOffset; it scales in with zoom. */
+/** Parallel routes are pre-assigned an overlapOffset; it scales in at mid zoom and converges back to true track at station/street zoom. */
 export const LINE_OFFSET: ExpressionSpecification = [
   'interpolate', ['linear'], ['zoom'],
-  4,  ['*', ['coalesce', ['get', 'overlapOffset'], 0], 0.25],
-  8,  ['*', ['coalesce', ['get', 'overlapOffset'], 0], 0.65],
-  12, ['*', ['coalesce', ['get', 'overlapOffset'], 0], 1.0],
+  4,    ['*', ['coalesce', ['get', 'overlapOffset'], 0], 0.25],
+  8,    ['*', ['coalesce', ['get', 'overlapOffset'], 0], 0.65],
+  12,   ['*', ['coalesce', ['get', 'overlapOffset'], 0], 1.0],
+  13.5, ['*', ['coalesce', ['get', 'overlapOffset'], 0], 0.6],
+  15,   ['*', ['coalesce', ['get', 'overlapOffset'], 0], 0.0],
 ];
 
 /**
