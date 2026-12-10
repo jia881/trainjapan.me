@@ -23,7 +23,8 @@ interface SplashScreenProps {
 const MIN_DISPLAY_MS = 450;
 const MAX_WAIT_MS = 4000;
 const BUFFER_GRACE_MS = 650;
-const VIDEO_DEPART_MS = 1360;
+const VIDEO_DEPART_MS = 1200;
+const MAP_SETTLE_MS = 100;
 const EXIT_DURATION_MS = 450;
 
 const VALID_SEASONS: readonly Season[] = ["spring", "summer", "autumn", "winter"];
@@ -76,6 +77,13 @@ export default function SplashScreen({ isMapReady, kigo }: SplashScreenProps) {
   const [departureFinished, setDepartureFinished] = useState(false);
   const [unmounted, setUnmounted] = useState(false);
   const videoRef = useRef<HTMLVideoElement | null>(null);
+  const mapReadyAtRef = useRef<number | null>(null);
+
+  useEffect(() => {
+    if (isMapReady && mapReadyAtRef.current === null) {
+      mapReadyAtRef.current = performance.now();
+    }
+  }, [isMapReady]);
 
   useEffect(() => {
     const picked = resolveInitialTheme();
@@ -113,6 +121,7 @@ export default function SplashScreen({ isMapReady, kigo }: SplashScreenProps) {
     let cancelled = false;
     let finishTimer: number | null = null;
     let graceTimer: number | null = null;
+    let playTimer: number | null = null;
     let started = false;
 
     const cleanupListeners = () => {
@@ -120,6 +129,7 @@ export default function SplashScreen({ isMapReady, kigo }: SplashScreenProps) {
       vid.removeEventListener("playing", onPlaying);
       vid.removeEventListener("ended", onEnded);
       if (graceTimer !== null) window.clearTimeout(graceTimer);
+      if (playTimer !== null) window.clearTimeout(playTimer);
     };
 
     const onEnded = () => {
@@ -148,6 +158,18 @@ export default function SplashScreen({ isMapReady, kigo }: SplashScreenProps) {
       }
     };
 
+    const beginPlay = () => {
+      if (cancelled) return;
+      // Avoid vid.currentTime = 0 seek if already at start; seeking flushes the pre-decoded frame 0
+      if (vid.currentTime > 0.05) {
+        vid.currentTime = 0;
+      }
+      vid.playbackRate = 1.0;
+      vid.play().catch(() => {
+        if (!cancelled) setDepartureFinished(true);
+      });
+    };
+
     const tryStart = () => {
       if (cancelled || started) return;
       if (vid.readyState < 3) return;
@@ -157,14 +179,17 @@ export default function SplashScreen({ isMapReady, kigo }: SplashScreenProps) {
         graceTimer = null;
       }
       vid.removeEventListener("canplay", tryStart);
-      // Avoid vid.currentTime = 0 seek if already at start; seeking flushes the pre-decoded frame 0
-      if (vid.currentTime > 0.05) {
-        vid.currentTime = 0;
+
+      // Let Mapbox finish its initial WebGL layer-paint burst if isMapReady just fired
+      const elapsedSinceReady =
+        mapReadyAtRef.current !== null ? performance.now() - mapReadyAtRef.current : Infinity;
+      const settleDelay =
+        elapsedSinceReady < MAP_SETTLE_MS ? Math.ceil(MAP_SETTLE_MS - elapsedSinceReady) : 0;
+      if (settleDelay > 0) {
+        playTimer = window.setTimeout(beginPlay, settleDelay);
+      } else {
+        beginPlay();
       }
-      vid.playbackRate = 1.0;
-      vid.play().catch(() => {
-        if (!cancelled) setDepartureFinished(true);
-      });
     };
 
     vid.addEventListener("playing", onPlaying, { once: true });
