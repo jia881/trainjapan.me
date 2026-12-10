@@ -419,6 +419,55 @@ dialog::backdrop {
   animation: splash-node-pulse 2.2s ease-out infinite;
 }
 
+@keyframes splash-steam-puff {
+  0% {
+    transform: translate3d(0, 0, 0) scale(0.45);
+    opacity: 0;
+  }
+  20% {
+    opacity: 0.72;
+  }
+  100% {
+    transform: translate3d(-26px, -16px, 0) scale(1.65);
+    opacity: 0;
+  }
+}
+
+.splash-steam-puff {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: splash-steam-puff 1.6s ease-out infinite;
+}
+
+@keyframes splash-sl-chug {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-0.9px);
+  }
+}
+
+.splash-sl-chug {
+  animation: splash-sl-chug 0.42s ease-in-out infinite;
+}
+
+@keyframes splash-wheel-spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.splash-wheel-spin {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: splash-wheel-spin 0.85s linear infinite;
+}
+
 @media print {
   html,
   body,

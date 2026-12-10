@@ -14,6 +14,11 @@ export interface LocalizedTripTemplate {
   subtitle?: string;
 }
 
+export interface LocalizedRouteTrainType {
+  name: string;
+  desc: string;
+}
+
 export interface LocalizedRouteDetail {
   duration?: string;
   fare?: string;
@@ -22,6 +27,7 @@ export interface LocalizedRouteDetail {
   reservation?: string;
   passCoverage?: string;
   description?: string;
+  trainTypes?: LocalizedRouteTrainType[];
   amenities?: string[];
   stops?: string[];
 }
@@ -48,6 +54,32 @@ export interface LocalizedStationGuide {
   facilities?: string[];
 }
 
+export interface LocalizedFareLeg {
+  from?: string;
+  to?: string;
+  train?: string;
+  duration?: string;
+}
+
+export interface LocalizedLiveTrain {
+  trainName?: string;
+  directionLabel?: string;
+  scheduleNote?: string;
+}
+
+export interface LocalizedPeakPeriod {
+  label?: string;
+  lines?: string;
+  detail?: string;
+}
+
+export interface LocalizedPrivatePass {
+  name?: string;
+  duration?: string;
+  coverage?: string;
+  note?: string;
+}
+
 export interface LocalizedDataBundle {
   attractions?: Record<string, LocalizedAttraction>;
   jrPasses?: Record<string, LocalizedJrPass>;
@@ -56,4 +88,9 @@ export interface LocalizedDataBundle {
   railOps?: Record<string, LocalizedRailOp>;
   scenicCorridors?: Record<string, LocalizedScenicCorridor>;
   stationGuides?: Record<string, LocalizedStationGuide>;
+  fareLegs?: Record<string, LocalizedFareLeg>;
+  liveTrains?: Record<string, LocalizedLiveTrain>;
+  stationBoundaries?: Record<string, string>;
+  peakPeriods?: Record<string, LocalizedPeakPeriod>;
+  privatePasses?: Record<string, LocalizedPrivatePass>;
 }
