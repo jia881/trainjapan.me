@@ -54,6 +54,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   preload("/splash-hero.webp", { as: "image", fetchPriority: "high" });
+  preload("/splash-train.webp", { as: "image", fetchPriority: "high" });
   preload("/climate-zones.json", { as: "fetch", crossOrigin: "anonymous" });
 
   return (

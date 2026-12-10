@@ -2,12 +2,17 @@
 
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { Calendar, Check, Copy, Download, FileText, Printer, X } from 'lucide-react';
-import { useMessages } from '@/hooks/useLocale';
+import { useLocale, useMessages } from '@/hooks/useLocale';
+import { useLocalizedData } from '@/hooks/useLocalizedData';
+import { useExtraMessages, type ExtraMessages } from '@/lib/i18n/ui';
+import type { Locale } from '@/lib/i18n/types';
+import type { LocalizedDataBundle } from '@/lib/i18n/dataTypes';
+import { getLocalizedAttractionName, getLocalizedRouteName } from '@/lib/i18n/helpers';
+import { splitLandmarkName } from '@/lib/landmarks';
 import { GlassTabs } from '@/components/ui/GlassTabs';
 import { GlassButton } from '@/components/ui/GlassButton';
 import { FARE_LEG_BY_ID, FARES_VERIFIED_AT } from '@/data/fare_legs';
 import { PASS_BY_ID } from '@/data/jr_passes';
-import { ROUTE_TRANSLATIONS } from '@/data/routeTranslations';
 import {
   addDaysToPlainDate,
   formatPlainDateCn,
@@ -59,7 +64,9 @@ function formatIcsLocalDateTime(year: number, month: number, day: number, totalM
 
 function buildIcsContent(
   trip: TripState,
-  legResultMap: Record<string, LegResult>
+  legResultMap: Record<string, LegResult>,
+  ex: ExtraMessages,
+  locData: LocalizedDataBundle | null
 ): string {
 
   const parsedStart = trip.startDate ? parsePlainDate(trip.startDate) : null;
@@ -88,29 +95,32 @@ function buildIcsContent(
     'PRODID:-//Japan Rail Map//CN',
     'CALSCALE:GREGORIAN',
     'METHOD:PUBLISH',
-    `X-WR-CALNAME:${escapeIcsText(`日本铁道行程（${trip.days}天）`)}`,
+    `X-WR-CALNAME:${escapeIcsText(`${ex.exportExtra.docTitle} (${trip.days} ${ex.tripExtra.dayUnit})`)}`,
   ];
 
   for (let d = 1; d <= trip.days; d++) {
     const dayLegs = trip.legs.filter((l) => l.day === d);
     dayLegs.forEach((leg, idx) => {
       const known = leg.legId ? FARE_LEG_BY_ID[leg.legId] : undefined;
+      const locLeg = leg.legId ? locData?.fareLegs?.[leg.legId] : undefined;
       const lr = legResultMap[leg.uid];
       const startMin = 9 * 60 + idx * 150;
       const durMin = parseDurationMinutes(known?.duration);
       const dtStart = formatIcsLocalDateTime(baseYear, baseMonth, baseDay + (d - 1), startMin);
       const dtEnd = formatIcsLocalDateTime(baseYear, baseMonth, baseDay + (d - 1), startMin + durMin);
 
+      const title = locLeg ? `${locLeg.from} → ${locLeg.to}` : legTitle(leg);
       const descParts: string[] = [];
-      if (known) descParts.push(`列车：${known.train}（约 ${known.duration}）`);
-      descParts.push(`参考单程票价：${yen(legFare(leg))}`);
-      const passName = lr?.passId ? (PASS_BY_ID[lr.passId]?.name ?? lr.passId) : null;
+      if (known) descParts.push(`${locLeg?.train ?? known.train} (${locLeg?.duration ?? known.duration})`);
+      descParts.push(`${ex.tripExtra.totalRegularFare}: ${yen(legFare(leg))}`);
+      const passName = lr?.passId ? (locData?.jrPasses?.[lr.passId]?.name ?? PASS_BY_ID[lr.passId]?.name ?? lr.passId) : null;
       if (passName) {
-        descParts.push(`周游券：${passName}${lr.partial ? `（需补 ${yen(lr.cost)}）` : ' 全额覆盖'}`);
+        descParts.push(`Pass: ${passName}${lr.partial ? ` (+${yen(lr.cost)})` : ' ✓'}`);
       } else {
-        descParts.push('周游券：建议单独购票');
+        descParts.push(`Pass: ${ex.tripExtra.noPassNeeded}`);
       }
-      if (known?.note) descParts.push(`贴士：${known.note}`);
+      const note = locLeg?.note ?? known?.note;
+      if (note) descParts.push(note);
 
       lines.push(
         'BEGIN:VEVENT',
@@ -118,7 +128,7 @@ function buildIcsContent(
         `DTSTAMP:${dtStamp}`,
         `DTSTART:${dtStart}`,
         `DTEND:${dtEnd}`,
-        `SUMMARY:${escapeIcsText(`🚆 D${d} ${legTitle(leg)}`)}`,
+        `SUMMARY:${escapeIcsText(`🚆 D${d} ${title}`)}`,
         `DESCRIPTION:${escapeIcsText(descParts.join('\n'))}`,
         'END:VEVENT'
       );
@@ -129,7 +139,12 @@ function buildIcsContent(
   return lines.join('\r\n') + '\r\n';
 }
 
-function buildExportStrings(trip: TripState) {
+function buildExportStrings(
+  trip: TripState,
+  locale: Locale,
+  ex: ExtraMessages,
+  locData: LocalizedDataBundle | null
+) {
   const result = comparePasses(trip);
   const best = result.plans[0];
   const legResultMap = Object.fromEntries(best.legs.map((l) => [l.uid, l]));
@@ -139,112 +154,119 @@ function buildExportStrings(trip: TripState) {
   const md: string[] = [];
   const txt: string[] = [];
 
-  md.push(`# 四季の旅 · 日本铁道行程单（${trip.days} 天）`);
-  txt.push(`四季の旅 · 日本铁道行程单（${trip.days} 天）`);
+  md.push(`# ${ex.exportExtra.docTitle} (${trip.days} ${ex.tripExtra.dayUnit})`);
+  txt.push(`${ex.exportExtra.docTitle} (${trip.days} ${ex.tripExtra.dayUnit})`);
   txt.push('========================================');
 
   const metaParts: string[] = [
-    `出行人数：成人 ${trip.adults} 位${trip.children > 0 ? `、儿童 ${trip.children} 位` : ''}`,
+    ex.exportExtra.summaryLine(trip.days, trip.adults, trip.children),
   ];
   const startPd = trip.startDate ? parsePlainDate(trip.startDate) : null;
   if (startPd) {
-    metaParts.push(`出发日期：${startPd.year}年${startPd.month}月${startPd.day}日（${formatPlainDateCn(startPd)}）`);
+    const dStr = locale === 'zh-CN' ? `${startPd.year}年${startPd.month}月${startPd.day}日（${formatPlainDateCn(startPd)}）` : `${startPd.year}-${String(startPd.month).padStart(2, '0')}-${String(startPd.day).padStart(2, '0')}`;
+    metaParts.push(`${ex.exportExtra.departureDate}: ${dStr}`);
   }
   const metaLine = metaParts.join(' · ');
   md.push('', `> ${metaLine}`, '');
   txt.push(metaLine, '');
 
   if (peakAlerts.length > 0) {
-    const uniquePeriods = Array.from(new Set(peakAlerts.map((a) => `${a.period.label}（${a.period.start} 至 ${a.period.end}）`)));
-    md.push(`> ⚠️ **Nozomi 全车指定席提醒**：行程日期跨越 ${uniquePeriods.join('、')}，期间东海道·山阳新干线「Nozomi 希望号」取消自由席，需提前预订指定席。`, '');
-    txt.push(`[提醒] 行程跨越 Nozomi 全车指定席期间：${uniquePeriods.join('、')}，请提前划位。`, '');
+    const uniquePeriods = Array.from(new Set(peakAlerts.map((a) => `${locData?.peakPeriods?.[a.period.id]?.label ?? a.period.label} (${a.period.start} ~ ${a.period.end})`)));
+    md.push(`> ⚠️ ${uniquePeriods.join(' · ')}`, '');
+    txt.push(`[!] ${uniquePeriods.join(' · ')}`, '');
   }
 
-  md.push('## 1. 费用与周游券方案对比', '');
-  txt.push('【1. 费用与周游券方案对比】');
+  md.push(`## 1. ${ex.tripExtra.passCompareTitle}`, '');
+  txt.push(`[1. ${ex.tripExtra.passCompareTitle}]`);
 
   if (best.windows.length > 0) {
     const passSummary = best.windows
-      .map((w) => `${w.pass.name}（${w.days} 日券：D${w.start}–D${w.end}，${yen(w.price)}）`)
+      .map((w) => `${locData?.jrPasses?.[w.pass.id]?.name ?? w.pass.name} (${w.days} ${ex.tripExtra.dayUnit}: D${w.start}–D${w.end}, ${yen(w.price)})`)
       .join(' + ');
-    md.push(`- **推荐方案**：${passSummary}`);
-    md.push(`- **预估总交通费**：${yen(best.total)}（对比逐段单买 ${yen(result.baseline)}，可省 **${yen(best.savings)}**）`, '');
-    txt.push(`推荐方案：${passSummary}`);
-    txt.push(`预估总交通费：${yen(best.total)}（逐段单买 ${yen(result.baseline)}，省 ${yen(best.savings)}）`, '');
+    md.push(`- **${ex.exportExtra.recommendedPlan}**: ${passSummary}`);
+    md.push(`- **${ex.exportExtra.estimatedTotal}**: ${yen(best.total)} (${yen(result.baseline)} -> -${yen(best.savings)})`, '');
+    txt.push(`${ex.exportExtra.recommendedPlan}: ${passSummary}`);
+    txt.push(`${ex.exportExtra.estimatedTotal}: ${yen(best.total)} (${yen(result.baseline)} -> -${yen(best.savings)})`, '');
   } else {
-    md.push(`- **推荐方案**：逐段单独购票更划算`);
-    md.push(`- **预估总交通费**：${yen(result.baseline)}（暂无需购买 JR Pass）`, '');
-    txt.push(`推荐方案：逐段单独购票更划算（预估总计 ${yen(result.baseline)}）`, '');
+    md.push(`- **${ex.exportExtra.recommendedPlan}**: ${ex.tripExtra.noPassNeeded}`);
+    md.push(`- **${ex.exportExtra.estimatedTotal}**: ${yen(result.baseline)}`, '');
+    txt.push(`${ex.exportExtra.recommendedPlan}: ${ex.tripExtra.noPassNeeded} (${yen(result.baseline)})`, '');
   }
 
-  md.push('## 2. 逐日乘车明细', '');
-  txt.push('【2. 逐日乘车明细】');
+  md.push(`## 2. ${ex.tripExtra.addRideBtn}`, '');
+  txt.push(`[2. ${ex.tripExtra.addRideBtn}]`);
 
   for (let d = 1; d <= trip.days; d++) {
     const dayLegs = trip.legs.filter((l) => l.day === d);
     const dayDate = trip.startDate ? addDaysToPlainDate(trip.startDate, d - 1) : null;
     const dayIso = dayDate ? formatPlainDateISO(dayDate) : null;
     const peak = dayIso ? checkDatePeakAllReserved(dayIso) : null;
-    const dateSuffix = dayDate ? ` · ${dayDate.month}月${dayDate.day}日` : '';
-    const peakSuffix = peak ? ` [${peak.label}]` : '';
+    const dateSuffix = dayDate ? ` · ${dayDate.month}/${dayDate.day}` : '';
+    const peakSuffix = peak ? ` [${locData?.peakPeriods?.[peak.id]?.label ?? peak.label}]` : '';
 
-    md.push(`### 第 ${d} 天${dateSuffix}${peakSuffix}`);
-    txt.push(`第 ${d} 天${dateSuffix}${peakSuffix}`);
+    md.push(`### ${ex.exportExtra.dayHeading(d)}${dateSuffix}${peakSuffix}`);
+    txt.push(`${ex.exportExtra.dayHeading(d)}${dateSuffix}${peakSuffix}`);
 
     if (dayLegs.length === 0) {
-      md.push('- 自由移动 / 市内交通', '');
-      txt.push('  - 自由移动 / 市内交通');
+      md.push(`- ${ex.tripExtra.noRidesInDay}`, '');
+      txt.push(`  - ${ex.tripExtra.noRidesInDay}`);
       continue;
     }
 
     for (const leg of dayLegs) {
       const known = leg.legId ? FARE_LEG_BY_ID[leg.legId] : undefined;
+      const locLeg = leg.legId ? locData?.fareLegs?.[leg.legId] : undefined;
       const lr = legResultMap[leg.uid];
-      const title = legTitle(leg);
+      const title = locLeg ? `${locLeg.from} → ${locLeg.to}` : legTitle(leg);
       const primaryRouteId = known?.routeIds[0];
       const routeName = known
-        ? (primaryRouteId ? ROUTE_TRANSLATIONS[primaryRouteId]?.zh : undefined) ?? known.train
-        : '自定义行程';
-      const dur = known ? ` · ${known.duration}` : '';
+        ? (primaryRouteId ? splitLandmarkName(getLocalizedRouteName(primaryRouteId, locale, primaryRouteId)).title : undefined) ?? (locLeg?.train ?? known.train)
+        : ex.tripExtra.pickerCustomTitle;
+      const dur = known ? ` · ${locLeg?.duration ?? known.duration}` : '';
       const fareStr = yen(legFare(leg));
-      const coverNote = lr?.passId
+      const passName = lr?.passId ? (locData?.jrPasses?.[lr.passId]?.name ?? PASS_BY_ID[lr.passId]?.name ?? lr.passId) : null;
+      const coverNote = passName
         ? lr.partial
-          ? `JR Pass 部分覆盖，补差 ${yen(lr.cost)}`
-          : 'Pass 全额覆盖'
-        : known && known.covered.length === 0 && !known.partial
-          ? '私铁/非 JR，单独购票'
-          : '单独购票';
+          ? `${passName} (+${yen(lr.cost)})`
+          : `${passName} ✓`
+        : ex.tripExtra.noPassNeeded;
 
-      md.push(`- **${title}**（${routeName}${dur}）— 单程参考 ${fareStr}｜${coverNote}`);
-      txt.push(`  - ${title}（${routeName}${dur}）| 参考 ${fareStr} | ${coverNote}`);
-      if (known?.note) {
-        md.push(`  - 备注：${known.note}`);
-        txt.push(`    备注：${known.note}`);
+      md.push(`- **${title}** (${routeName}${dur}) — ${fareStr} | ${coverNote}`);
+      txt.push(`  - ${title} (${routeName}${dur}) | ${fareStr} | ${coverNote}`);
+      const note = locLeg?.note ?? known?.note;
+      if (note) {
+        md.push(`  - ${note}`);
+        txt.push(`    ${note}`);
       }
     }
     md.push('');
   }
 
   if (privatePasses.length > 0) {
-    md.push('## 3. 私铁区间优惠券参考', '');
-    txt.push('', '【3. 私铁区间优惠券参考】');
+    md.push(`## 3. Private Passes`, '');
+    txt.push('', `[3. Private Passes]`);
     for (const tip of privatePasses) {
-      md.push(`- **${tip.name}**（${tip.operator} · ${tip.daysLabel} · ¥${tip.adultYen.toLocaleString()} 起）：${tip.note}`);
-      txt.push(`- ${tip.name}（${tip.operator} / ${tip.daysLabel} / ¥${tip.adultYen.toLocaleString()} 起）：${tip.note}`);
+      const lt = locData?.privatePasses?.[tip.id];
+      md.push(`- **${lt?.name ?? tip.name}** (${tip.operator} · ¥${tip.adultYen.toLocaleString()}+): ${lt?.note ?? tip.note}`);
+      txt.push(`- ${lt?.name ?? tip.name} (${tip.operator} / ¥${tip.adultYen.toLocaleString()}+): ${lt?.note ?? tip.note}`);
     }
     md.push('');
   }
 
   const savedAttrNames = trip.savedAttractions
-    .map((id) => ATTRACTION_BY_ID[id]?.name)
+    .map((id) => {
+      const a = ATTRACTION_BY_ID[id];
+      if (!a) return null;
+      return locData?.attractions?.[id]?.name ?? getLocalizedAttractionName(a.name, locale).title;
+    })
     .filter((n): n is string => Boolean(n));
   if (savedAttrNames.length > 0) {
-    md.push('## 收藏关注风物景点', '', ...savedAttrNames.map((n) => `- ${n}`), '');
-    txt.push('', '【收藏关注风物景点】', ...savedAttrNames.map((n) => `- ${n}`));
+    md.push(`## ${ex.exportExtra.savedPlacesHeading}`, '', ...savedAttrNames.map((n) => `- ${n}`), '');
+    txt.push('', `[${ex.exportExtra.savedPlacesHeading}]`, ...savedAttrNames.map((n) => `- ${n}`));
   }
 
-  md.push(`---`, `*票价按通常期普通车指定席核对（${FARES_VERIFIED_AT}），实际购票与时刻请以 JR 官网及车站窗口为准。*`);
-  txt.push('', `注：票价按通常期指定席参考（${FARES_VERIFIED_AT}），实际购票请以 JR 官网及车站为准。`);
+  md.push(`---`, `*${ex.controlExtra.verifiedAt(FARES_VERIFIED_AT)}${ex.controlExtra.sourceSecondary}*`);
+  txt.push('', `${ex.controlExtra.verifiedAt(FARES_VERIFIED_AT)}${ex.controlExtra.sourceSecondary}`);
 
   return {
     markdown: md.join('\n'),
@@ -263,11 +285,14 @@ export default function ExportItineraryDialog({
   onClose,
 }: ExportItineraryDialogProps) {
   const dialogRef = useRef<HTMLDialogElement>(null);
+  const locale = useLocale();
   const t = useMessages();
+  const ex = useExtraMessages();
+  const locData = useLocalizedData();
   const [format, setFormat] = useState<'markdown' | 'text'>('markdown');
   const [copiedMode, setCopiedMode] = useState<'markdown' | 'text' | null>(null);
 
-  const exportData = useMemo(() => buildExportStrings(trip), [trip]);
+  const exportData = useMemo(() => buildExportStrings(trip, locale, ex, locData), [trip, locale, ex, locData]);
   const previewContent = format === 'markdown' ? exportData.markdown : exportData.plainText;
 
   // Manage native modal lifecycle + closedby="any" + Safari fallback (modern-web-guidance: dialog & light-dismiss-a-dialog)
@@ -353,7 +378,7 @@ export default function ExportItineraryDialog({
   };
 
   const handleDownloadIcs = () => {
-    const ics = buildIcsContent(trip, exportData.legResultMap);
+    const ics = buildIcsContent(trip, exportData.legResultMap, ex, locData);
     const blob = new Blob([ics], { type: 'text/calendar;charset=utf-8' });
     const url = URL.createObjectURL(blob);
     const a = document.createElement('a');
@@ -465,7 +490,7 @@ export default function ExportItineraryDialog({
           <div className="p-5 overflow-y-auto custom-scrollbar flex-1 min-h-0">
             <div className="flex items-center gap-1.5 text-[11.5px] text-muted mb-2">
               <FileText size={13} />
-              <span>内容预览（可直接划选或点击上方按钮一键导出）</span>
+              <span>{t.exportDialog.subtitle}</span>
             </div>
             <pre className="rounded-xl border border-line bg-wash/60 p-4 text-[12px] leading-relaxed font-mono whitespace-pre-wrap break-words text-ink select-text">
               {previewContent}
@@ -479,29 +504,29 @@ export default function ExportItineraryDialog({
         <section className="print-sheet" aria-hidden="true">
           <div className="border-b border-black/20 pb-3 mb-4 flex items-baseline justify-between">
             <div>
-              <h1 className="text-2xl font-serif font-bold">四季の旅 · 日本铁道行程单</h1>
+              <h1 className="text-2xl font-serif font-bold">{ex.exportExtra.docTitle}</h1>
               <p className="text-sm mt-1">
-                {trip.days} 天 · 成人 {trip.adults} 位{trip.children > 0 ? ` · 儿童 ${trip.children} 位` : ''}
+                {ex.exportExtra.summaryLine(trip.days, trip.adults, trip.children)}
                 {(() => {
                   const pd = trip.startDate ? parsePlainDate(trip.startDate) : null;
-                  return pd ? ` · 出发日期 ${pd.year}年${pd.month}月${pd.day}日` : '';
+                  return pd ? ` · ${ex.exportExtra.departureDate} ${pd.year}-${String(pd.month).padStart(2, '0')}-${String(pd.day).padStart(2, '0')}` : '';
                 })()}
               </p>
             </div>
             <div className="text-right text-sm">
-              <div className="font-bold">预估交通总计：{yen(exportData.best.total)}</div>
+              <div className="font-bold">{ex.exportExtra.estimatedTotal}: {yen(exportData.best.total)}</div>
               <div>
                 {exportData.best.windows.length > 0
-                  ? exportData.best.windows.map((w) => `${w.pass.name} (D${w.start}-D${w.end})`).join(' + ')
-                  : '逐段单独购票更省'}
+                  ? exportData.best.windows.map((w) => `${locData?.jrPasses?.[w.pass.id]?.name ?? w.pass.name} (D${w.start}-D${w.end})`).join(' + ')
+                  : ex.tripExtra.noPassNeeded}
               </div>
             </div>
           </div>
 
           {exportData.peakAlerts.length > 0 && (
             <div className="border border-black/30 rounded px-3 py-2 mb-4 text-xs">
-              <strong>Nozomi 全车指定席提醒：</strong>
-              行程日期含旺季（{Array.from(new Set(exportData.peakAlerts.map((a) => a.period.label))).join('、')}），请提前划位。
+              <strong>⚠️ </strong>
+              {Array.from(new Set(exportData.peakAlerts.map((a) => locData?.peakPeriods?.[a.period.id]?.label ?? a.period.label))).join(' · ')}
             </div>
           )}
 
@@ -512,19 +537,20 @@ export default function ExportItineraryDialog({
               return (
                 <div key={d} className="border-b border-black/10 pb-2">
                   <h2 className="font-bold text-sm">
-                    第 {d} 天{dayDate ? `（${dayDate.month}月${dayDate.day}日）` : ''}
+                    {ex.exportExtra.dayHeading(d)}{dayDate ? ` (${dayDate.month}/${dayDate.day})` : ''}
                   </h2>
                   {legs.length === 0 ? (
-                    <p className="text-xs text-neutral-600 mt-1">自由移动 / 市内交通</p>
+                    <p className="text-xs text-neutral-600 mt-1">{ex.tripExtra.noRidesInDay}</p>
                   ) : (
                     <ul className="mt-1 space-y-1 text-xs">
                       {legs.map((l) => {
                         const known = l.legId ? FARE_LEG_BY_ID[l.legId] : undefined;
+                        const locLeg = l.legId ? locData?.fareLegs?.[l.legId] : undefined;
                         return (
                           <li key={l.uid} className="flex justify-between gap-4">
                             <span>
-                              {legTitle(l)}
-                              {known ? `（${known.train} · ${known.duration}）` : ''}
+                              {locLeg ? `${locLeg.from} → ${locLeg.to}` : legTitle(l)}
+                              {known ? ` (${locLeg?.train ?? known.train} · ${locLeg?.duration ?? known.duration})` : ''}
                             </span>
                             <span className="tabular-nums shrink-0">{yen(legFare(l))}</span>
                           </li>
@@ -537,7 +563,7 @@ export default function ExportItineraryDialog({
             })}
           </div>
           <p className="text-[11px] text-neutral-600 mt-4">
-            票价按通常期普通车指定席参考（{FARES_VERIFIED_AT}），实际班次与售票请以 JR 官网为准。
+            {ex.controlExtra.verifiedAt(FARES_VERIFIED_AT)}{ex.controlExtra.sourceSecondary}
           </p>
         </section>
       )}

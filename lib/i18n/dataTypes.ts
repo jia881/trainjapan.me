@@ -59,6 +59,7 @@ export interface LocalizedFareLeg {
   to?: string;
   train?: string;
   duration?: string;
+  note?: string;
 }
 
 export interface LocalizedLiveTrain {

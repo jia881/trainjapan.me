@@ -306,6 +306,7 @@ function Itinerary({
   onHoverLeg?: (uid: string | null) => void;
   onSyncSeasonToDate?: (isoDate: string) => void;
 }) {
+  const locale = useLocale();
   const ex = useExtraMessages();
   const locData = useLocalizedData();
   const result = useMemo(() => comparePasses(trip), [trip]);
@@ -391,14 +392,17 @@ function Itinerary({
             <AlertTriangle size={14} className="text-amber-700 shrink-0 mt-0.5" />
             <div className="space-y-1">
               <div className="font-semibold">
-                行程命中旺季全车指定席（{peakPeriodSummary.map((p) => p.period.label).join(' · ')}）
+                {peakPeriodSummary.map((p) => locData?.peakPeriods?.[p.period.id]?.label ?? p.period.label).join(' · ')}
               </div>
-              {peakPeriodSummary.map((p) => (
+              {peakPeriodSummary.map((p) => {
+                const lp = locData?.peakPeriods?.[p.period.id];
+                return (
                 <p key={p.period.id}>
-                  <span className="font-medium">{p.period.lines}</span>（{p.period.start} ~ {p.period.end}）：
-                  {p.period.detail}
+                  <span className="font-medium">{lp?.lines ?? p.period.lines}</span> ({p.period.start} ~ {p.period.end}):{' '}
+                  {lp?.detail ?? p.period.detail}
                 </p>
-              ))}
+                );
+              })}
             </div>
           </div>
         )}
@@ -408,7 +412,7 @@ function Itinerary({
 
       <section className="flex flex-col gap-2">
         <div className="flex items-baseline justify-between gap-2">
-          <h3 className="font-serif text-[16px] font-bold">每日乘车</h3>
+          <h3 className="font-serif text-[16px] font-bold">{ex.tripExtra.addRideBtn}</h3>
           {trip.legs.length > 0 && (
             <div className="flex items-center gap-3">
               <button
@@ -416,13 +420,13 @@ function Itinerary({
                 onClick={() => setShowTemplateSwitcher((v) => !v)}
                 className="text-[12px] text-clay hover:text-clay-deep cursor-pointer"
               >
-                {showTemplateSwitcher ? '收起模板' : '套用模板'}
+                {showTemplateSwitcher ? ex.tripExtra.pickerDone : ex.tripExtra.applyTemplate}
               </button>
               <button
-                onClick={() => { if (window.confirm('清空所有乘车区间？')) tripActions.clearLegs(); }}
+                onClick={() => { if (window.confirm(`${ex.tripExtra.clearAllLegs}?`)) tripActions.clearLegs(); }}
                 className="text-[12px] text-muted hover:text-clay"
               >
-                清空
+                {ex.tripExtra.clearDate}
               </button>
             </div>
           )}
@@ -473,7 +477,7 @@ function Itinerary({
 
         {trip.legs.length === 0 ? (
           <p className="text-[13px] text-muted leading-relaxed">
-            选择上方模板快速上手，或在线路详情、车站卡片、双站寻路里「加入行程」，系统将自动比对哪张 JR Pass 最回本。
+            {ex.tripExtra.passCompareEmpty}
           </p>
         ) : (
           onChangeFocusedDay && (
@@ -491,7 +495,7 @@ function Itinerary({
                       : 'text-ink-2 hover:bg-paper'
                   }`}
                 >
-                  全程高亮
+                  {ex.tripExtra.fitMapBtn}
                 </button>
                 {activeDays.map((d) => (
                   <button
@@ -516,11 +520,11 @@ function Itinerary({
                   <button
                     type="button"
                     onClick={() => onFitTrip(focusedTripDay)}
-                    title="调整地图视野以完整显示当前高亮行程"
+                    title={ex.tripExtra.fitMapBtn}
                     className="tactile-btn inline-flex items-center gap-1 px-2 py-1 rounded-md bg-paper border border-line hover:border-clay/40 text-[11px] text-ink-2 hover:text-clay"
                   >
                     <LocateFixed size={12} />
-                    <span>定位</span>
+                    <span>{ex.tripExtra.fitMapBtn}</span>
                   </button>
                 )}
                 {onToggleKeepMapHighlight && (
@@ -528,7 +532,7 @@ function Itinerary({
                     type="button"
                     onClick={onToggleKeepMapHighlight}
                     aria-pressed={keepMapHighlight}
-                    title="关闭行程面板后仍在地图上保留当前行程路线高亮"
+                    title={ex.tripExtra.keepHighlight}
                     className={`tactile-btn inline-flex items-center gap-1 px-2 py-1 rounded-md border text-[11px] transition-colors ${
                       keepMapHighlight
                         ? 'bg-indigo-600/12 border-indigo-600/35 text-indigo-800 font-medium'
@@ -536,7 +540,7 @@ function Itinerary({
                     }`}
                   >
                     <Pin size={11} />
-                    <span>锁定高亮</span>
+                    <span>{ex.tripExtra.keepHighlight}</span>
                   </button>
                 )}
               </div>
@@ -560,21 +564,21 @@ function Itinerary({
               >
                 <div className="flex items-center justify-between gap-2">
                   <div className="flex items-center gap-2 min-w-0 flex-wrap">
-                    <span className="text-[13px] font-medium text-ink-2 tabular-nums shrink-0">第 {day} 天</span>
+                    <span className="text-[13px] font-medium text-ink-2 tabular-nums shrink-0">{ex.tripExtra.dayHeader(day)}</span>
                     {dayDate && (
                       <span className="text-[11px] text-muted tabular-nums shrink-0">
-                        {formatPlainDateCn(dayDate)}
+                        {locale === 'zh-CN' ? formatPlainDateCn(dayDate) : `${dayDate.month}/${dayDate.day}`}
                       </span>
                     )}
                     {dayPeak && (
                       <span className="px-1.5 py-0.5 rounded bg-amber-500/15 text-amber-900 border border-amber-500/30 text-[10px] font-medium shrink-0">
-                        全指定席高峰
+                        {locData?.peakPeriods?.[dayPeak.id]?.label ?? dayPeak.label}
                       </span>
                     )}
                     {windows.map((w) => (
                       <span key={w.pass.id} className="flex items-center gap-1 text-[11px] text-muted truncate">
                         <span className="w-1.5 h-1.5 rounded-full shrink-0" style={{ backgroundColor: w.pass.color }} />
-                        {w.pass.name}
+                        {locData?.jrPasses?.[w.pass.id]?.name ?? w.pass.name}
                       </span>
                     ))}
                   </div>
@@ -586,7 +590,7 @@ function Itinerary({
                           onChangeFocusedDay?.(day);
                           onFitTrip(day);
                         }}
-                        title={`在地图聚焦第 ${day} 天`}
+                        title={ex.tripExtra.dayHeader(day)}
                         className="tactile-btn h-7 px-1.5 rounded-md text-[11px] text-muted hover:text-clay hover:bg-wash flex items-center gap-0.5"
                       >
                         <LocateFixed size={12} />
@@ -596,15 +600,21 @@ function Itinerary({
                       onClick={() => onAdd(day)}
                       className="tactile-btn shrink-0 h-7 px-2 rounded-md text-[12px] text-clay hover:bg-clay-soft flex items-center gap-1"
                     >
-                      <Plus size={13} /> 添加
+                      <Plus size={13} /> {ex.tripExtra.pickerCustomAdd}
                     </button>
                   </div>
                 </div>
                 {legs.map((leg, legIdx) => {
                   const known = leg.legId ? FARE_LEG_BY_ID[leg.legId] : undefined;
+                  const locLeg = leg.legId ? locData?.fareLegs?.[leg.legId] : undefined;
                   const r = legResult[leg.uid];
                   const pass = r?.passId ? PASS_BY_ID[r.passId] : undefined;
+                  const passName = pass ? (locData?.jrPasses?.[pass.id]?.name ?? pass.name) : undefined;
                   const primaryRoute = known?.routeIds[0] ?? leg.routeIds?.[0];
+                  const displayTitle = locLeg ? `${locLeg.from} → ${locLeg.to}` : legTitle(leg);
+                  const displayTrain = locLeg?.train ?? known?.train;
+                  const displayDur = locLeg?.duration ?? known?.duration;
+                  const displayNote = locLeg?.note ?? known?.note;
                   return (
                     <div
                       key={leg.uid}
@@ -614,19 +624,18 @@ function Itinerary({
                     >
                       <div className="flex items-center gap-2">
                         <div className="flex-1 min-w-0">
-                          <div className="text-[14px] text-ink truncate">{legTitle(leg)}</div>
+                          <div className="text-[14px] text-ink truncate">{displayTitle}</div>
                           {known ? (
                             primaryRoute && onOpenRoute ? (
                               <button
                                 type="button"
                                 onClick={() => onOpenRoute(primaryRoute)}
                                 className="text-left text-[12px] text-muted hover:text-clay truncate block max-w-full transition-colors cursor-pointer"
-                                title="点击在地图查看该路线详情"
                               >
-                                {known.train} · {known.duration}
+                                {displayTrain} · {displayDur}
                               </button>
                             ) : (
-                              <div className="text-[12px] text-muted truncate">{known.train} · {known.duration}</div>
+                              <div className="text-[12px] text-muted truncate">{displayTrain} · {displayDur}</div>
                             )
                           ) : primaryRoute && onOpenRoute ? (
                             <button
@@ -634,14 +643,14 @@ function Itinerary({
                               onClick={() => onOpenRoute(primaryRoute)}
                               className="text-left text-[11.5px] text-clay hover:underline truncate block max-w-full cursor-pointer"
                             >
-                              🗺️ 查看线路：{ROUTE_TRANSLATIONS[primaryRoute]?.zh ?? primaryRoute}
+                              🗺️ {splitLandmarkName(getLocalizedRouteName(primaryRoute, locale, primaryRoute)).title}
                             </button>
                           ) : null}
                         </div>
                         <FareInput leg={leg.uid} value={legFare(leg)} reference={known?.fare} />
                         <button
                           onClick={() => tripActions.removeLeg(leg.uid)}
-                          aria-label="删除这段"
+                          aria-label={ex.tripExtra.removeBtn}
                           className="w-7 h-7 shrink-0 rounded-md text-faint hover:text-clay hover:bg-wash flex items-center justify-center"
                         >
                           <X size={14} />
@@ -652,11 +661,11 @@ function Itinerary({
                           {pass ? (
                             <>
                               <span className="w-1.5 h-1.5 rounded-full shrink-0" style={{ backgroundColor: pass.color }} />
-                              <span className="text-ink-2 truncate">{pass.name}{r.partial ? ` · 需补 ${yen(r.cost)}` : ' 覆盖'}</span>
+                              <span className="text-ink-2 truncate">{passName}{r.partial ? ` · +${yen(r.cost)}` : ' ✓'}</span>
                             </>
                           ) : (
                             <span className="text-muted truncate">
-                              单独购票{known && known.covered.length === 0 && !known.partial ? ' · 非 JR，Pass 不适用' : ''}
+                              {ex.tripExtra.noPassNeeded}
                             </span>
                           )}
                         </div>
@@ -667,8 +676,7 @@ function Itinerary({
                                 type="button"
                                 disabled={legIdx === 0}
                                 onClick={() => tripActions.moveLeg(leg.uid, -1)}
-                                aria-label="上移这段乘车顺序"
-                                title="当天内上移"
+                                aria-label="Move up"
                                 className="w-5 h-5 rounded border border-line bg-paper hover:border-clay/40 text-ink-2 disabled:opacity-30 flex items-center justify-center cursor-pointer disabled:cursor-default"
                               >
                                 <ChevronUp size={11} />
@@ -677,8 +685,7 @@ function Itinerary({
                                 type="button"
                                 disabled={legIdx === legs.length - 1}
                                 onClick={() => tripActions.moveLeg(leg.uid, 1)}
-                                aria-label="下移这段乘车顺序"
-                                title="当天内下移"
+                                aria-label="Move down"
                                 className="w-5 h-5 rounded border border-line bg-paper hover:border-clay/40 text-ink-2 disabled:opacity-30 flex items-center justify-center cursor-pointer disabled:cursor-default"
                               >
                                 <ChevronDown size={11} />
@@ -687,7 +694,7 @@ function Itinerary({
                           )}
                           {trip.days > 1 && (
                             <select
-                              aria-label="调整这段乘车所在天数"
+                              aria-label={ex.stationExtra.selectDayAria}
                               value={leg.day}
                               onChange={(e) => tripActions.setLegDay(leg.uid, Number(e.target.value))}
                               className="h-5 px-1 rounded border border-line bg-paper text-[10.5px] text-ink-2 focus:outline-none focus:border-clay cursor-pointer"
@@ -701,7 +708,7 @@ function Itinerary({
                           )}
                         </div>
                       </div>
-                      {known?.note && <p className="text-[11px] text-faint leading-relaxed">{known.note}</p>}
+                      {displayNote && <p className="text-[11px] text-faint leading-relaxed">{displayNote}</p>}
                     </div>
                   );
                 })}
@@ -716,38 +723,40 @@ function Itinerary({
       {privatePasses.length > 0 && (
         <section className="flex flex-col gap-2">
           <div className="flex items-baseline justify-between gap-2">
-            <h3 className="font-serif text-[15px] font-bold">私铁周游券参考</h3>
-            <span className="text-[11px] text-muted">JR Pass 不适用以下私铁线段</span>
+            <h3 className="font-serif text-[15px] font-bold">{ex.tripExtra.passCompareTitle}</h3>
           </div>
           <div className="space-y-2">
-            {privatePasses.map((tip) => (
+            {privatePasses.map((tip) => {
+              const locTip = locData?.privatePasses?.[tip.id];
+              return (
               <div key={tip.id} className="rounded-xl border border-line bg-white/70 px-3 py-2.5 flex flex-col gap-1">
                 <div className="flex items-baseline justify-between gap-2">
-                  <span className="text-[13px] font-medium text-ink">{tip.name}</span>
+                  <span className="text-[13px] font-medium text-ink">{locTip?.name ?? tip.name}</span>
                   <span className="text-[11.5px] font-medium text-clay tabular-nums shrink-0">
-                    {tip.daysLabel} · ¥{tip.adultYen.toLocaleString()} 起
+                    ¥{tip.adultYen.toLocaleString()}+
                   </span>
                 </div>
-                <p className="text-[11.5px] text-ink-2 leading-relaxed">{tip.note}</p>
+                <p className="text-[11.5px] text-ink-2 leading-relaxed">{locTip?.note ?? tip.note}</p>
                 <div className="flex items-center justify-between text-[10.5px] text-faint pt-0.5">
-                  <span>{tip.operator} · 核对于 {tip.verifiedAt}</span>
+                  <span>{tip.operator} · {ex.controlExtra.verifiedAt(tip.verifiedAt)}</span>
                   <a
                     href={tip.officialUrl}
                     target="_blank"
                     rel="noopener noreferrer"
                     className="inline-flex items-center gap-0.5 text-clay hover:underline font-medium"
                   >
-                    官网详情 <ExternalLink size={10} />
+                    {ex.drawerExtra.officialWebsite} <ExternalLink size={10} />
                   </a>
                 </div>
               </div>
-            ))}
+              );
+            })}
           </div>
         </section>
       )}
 
       <p className="text-[11px] text-faint leading-relaxed">
-        票价为普通车指定席单程票价（通常期，{FARES_VERIFIED_AT} 按 Yahoo!乗換案内核对），旺季/淡季指定席费会差几百日元，可点击金额改成你查到的实际票价。儿童按半价估算。Pass 价格为官网/车站售价，购买前请以官方为准。
+        {ex.controlExtra.verifiedAt(FARES_VERIFIED_AT)} · {ex.controlExtra.sourceSecondary.replace(/^ · /, '')}
       </p>
     </div>
   );
@@ -850,7 +859,7 @@ function Verdict({ result }: { result: ReturnType<typeof comparePasses> }) {
 /** For the no-pass verdict: how much more the nearest pass would cost */
 function closestGap(result: ReturnType<typeof comparePasses>) {
   const near = result.perPass.find((p) => p.best);
-  return near?.best ? `贵 ${yen(-near.best.savings)}` : '—';
+  return near?.best ? `+${yen(-near.best.savings)}` : '—';
 }
 
 function Figure({ label, value, accent }: { label: string; value: string; accent?: boolean }) {
@@ -904,6 +913,9 @@ function PassTable({ result }: { result: ReturnType<typeof comparePasses> }) {
 }
 
 function LegPicker({ day, onDone }: { day: number; onDone: () => void }) {
+  const locale = useLocale();
+  const ex = useExtraMessages();
+  const locData = useLocalizedData();
   const [query, setQuery] = useState('');
   const [region, setRegion] = useState<LegRegion | null>(null);
   const [customName, setCustomName] = useState('');
@@ -912,11 +924,28 @@ function LegPicker({ day, onDone }: { day: number; onDone: () => void }) {
 
   useEffect(() => { inputRef.current?.focus({ preventScroll: true }); }, []);
 
+  const regionLabel = (r: LegRegion | null): string => {
+    if (!r) return ex.tripExtra.legRegions.all ?? 'All';
+    const map: Record<LegRegion, Record<string, string>> = {
+      '关东': { 'zh-CN': '关东', 'zh-TW': '關東', ja: '関東', ko: '간토', en: 'Kanto' },
+      '东北': { 'zh-CN': '东北', 'zh-TW': '東北', ja: '東北', ko: '도호쿠', en: 'Tohoku' },
+      '北陆·中部': { 'zh-CN': '北陆·中部', 'zh-TW': '北陸·中部', ja: '北陸・中部', ko: '호쿠리쿠·주부', en: 'Hokuriku & Chubu' },
+      '关西': { 'zh-CN': '关西', 'zh-TW': '關西', ja: '関西', ko: '간사이', en: 'Kansai' },
+      '中国·四国': { 'zh-CN': '中国·四国', 'zh-TW': '中國·四國', ja: '中国・四国', ko: '주고쿠·시코쿠', en: 'Chugoku & Shikoku' },
+      '九州': { 'zh-CN': '九州', 'zh-TW': '九州', ja: '九州', ko: '규슈', en: 'Kyushu' },
+      '北海道': { 'zh-CN': '北海道', 'zh-TW': '北海道', ja: '北海道', ko: '홋카이도', en: 'Hokkaido' },
+    };
+    return map[r]?.[locale] ?? r;
+  };
+
   const q = query.trim().toLowerCase();
-  const legs = FARE_LEGS.filter((l) =>
-    (!region || l.region === region) &&
-    (!q || `${l.from}${l.to}${l.train}`.toLowerCase().includes(q))
-  );
+  const legs = FARE_LEGS.filter((l) => {
+    if (region && l.region !== region) return false;
+    if (!q) return true;
+    const loc = locData?.fareLegs?.[l.id];
+    const hay = `${l.from} ${l.to} ${l.train} ${loc?.from ?? ''} ${loc?.to ?? ''} ${loc?.train ?? ''}`.toLowerCase();
+    return hay.includes(q);
+  });
 
   const add = (legId: string) => {
     tripActions.addLeg({ day, legId });
@@ -932,17 +961,17 @@ function LegPicker({ day, onDone }: { day: number; onDone: () => void }) {
   return (
     <div className="px-5 pb-8 flex flex-col gap-3">
       <div className="flex items-center justify-between">
-        <h3 className="font-serif text-[16px] font-bold">添加到第 {day} 天</h3>
-        <button onClick={onDone} className="text-[13px] text-muted hover:text-ink">返回</button>
+        <h3 className="font-serif text-[16px] font-bold">{ex.tripExtra.pickerTitle(day)}</h3>
+        <button onClick={onDone} className="text-[13px] text-muted hover:text-ink">{ex.tripExtra.pickerDone}</button>
       </div>
       <label className="flex items-center gap-2 h-10 px-3 rounded-xl border border-line bg-white/70 focus-within:border-line-strong">
         <Search aria-hidden="true" size={15} className="text-faint" />
         <input
           ref={inputRef}
-          aria-label="搜索预设铁道区间"
+          aria-label={ex.tripExtra.pickerSearchPlaceholder}
           value={query}
           onChange={(e) => setQuery(e.target.value)}
-          placeholder="搜索车站或列车，如 京都、隼号"
+          placeholder={ex.tripExtra.pickerSearchPlaceholder}
           className="flex-1 bg-transparent text-[14px] outline-none placeholder:text-faint"
         />
       </label>
@@ -955,46 +984,49 @@ function LegPicker({ day, onDone }: { day: number; onDone: () => void }) {
             aria-pressed={region === r}
             className={`tactile-btn h-7 px-2.5 rounded-full text-[12px] ${region === r ? 'bg-ink text-white' : 'bg-wash text-ink-2 hover:text-ink'}`}
           >
-            {r ?? '全部'}
+            {regionLabel(r)}
           </button>
         ))}
       </div>
       <ul className="flex flex-col divide-y divide-line">
-        {legs.map((l) => (
+        {legs.map((l) => {
+          const loc = locData?.fareLegs?.[l.id];
+          return (
           <li key={l.id} className="cv-auto-row">
             <button type="button" onClick={() => add(l.id)} className="w-full py-2.5 flex items-center gap-3 text-left hover:bg-wash/60 rounded-md px-1">
               <div className="flex-1 min-w-0">
-                <div className="text-[14px] text-ink">{l.from} → {l.to}</div>
-                <div className="text-[12px] text-muted truncate">{l.train} · {l.duration}</div>
+                <div className="text-[14px] text-ink">{loc?.from ?? l.from} → {loc?.to ?? l.to}</div>
+                <div className="text-[12px] text-muted truncate">{loc?.train ?? l.train} · {loc?.duration ?? l.duration}</div>
               </div>
               <span className="text-[13px] text-ink-2 tabular-nums shrink-0">{yen(l.fare)}</span>
               <Plus aria-hidden="true" size={15} className="text-clay shrink-0" />
             </button>
           </li>
-        ))}
-        {legs.length === 0 && <li className="py-4 text-[13px] text-muted">没有找到，可以在下面自定义一段。</li>}
+          );
+        })}
+        {legs.length === 0 && <li className="py-4 text-[13px] text-muted">{ex.stationExtra.noLegsHint}</li>}
       </ul>
 
       <div className="mt-2 rounded-xl border border-dashed border-line-strong px-3.5 py-3 flex flex-col gap-2">
-        <span id="custom-leg-desc" className="text-[12px] text-muted">自定义区间（地铁、巴士、私铁等，不计入 Pass）</span>
+        <span id="custom-leg-desc" className="text-[12px] text-muted">{ex.tripExtra.pickerCustomTitle}</span>
         <div className="flex gap-2">
           <input
-            aria-label="自定义区间名称"
+            aria-label={ex.tripExtra.pickerCustomLabelPlaceholder}
             aria-describedby="custom-leg-desc"
             value={customName}
             onChange={(e) => setCustomName(e.target.value)}
             onKeyDown={(e) => { if (e.key === 'Enter') addCustom(); }}
-            placeholder="如 难波 → 奈良（近铁）"
+            placeholder={ex.tripExtra.pickerCustomLabelPlaceholder}
             maxLength={40}
             className="flex-1 min-w-0 h-9 px-2.5 rounded-lg border border-line bg-white/70 text-[13px] outline-none focus:border-line-strong"
           />
           <input
-            aria-label="自定义区间单程票价（日元）"
+            aria-label={ex.tripExtra.pickerCustomFarePlaceholder}
             value={customFare}
             onChange={(e) => setCustomFare(e.target.value)}
             onKeyDown={(e) => { if (e.key === 'Enter') addCustom(); }}
             inputMode="numeric"
-            placeholder="票价 ¥"
+            placeholder="¥"
             className="w-20 h-9 px-2.5 rounded-lg border border-line bg-white/70 text-[13px] tabular-nums outline-none focus:border-line-strong"
           />
           <button
@@ -1003,7 +1035,7 @@ function LegPicker({ day, onDone }: { day: number; onDone: () => void }) {
             disabled={!customName.trim() || !customFare.trim()}
             className="tactile-btn h-9 px-3 rounded-lg bg-ink text-white text-[13px] disabled:opacity-40"
           >
-            添加
+            {ex.tripExtra.pickerCustomAdd}
           </button>
         </div>
       </div>

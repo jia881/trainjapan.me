@@ -331,7 +331,7 @@
       "frequency": "每小時最多 12 班 (僅限希望號)",
       "reservation": "自由席/指定席",
       "passCoverage": "全國 JR Pass (乘坐希望號 Nozomi 需購買專用追加券)",
-      "description": "東海道新幹線是日本乃至世界上第一條高速鐵路，於1964年開通。它連接了日本的三大都市圈（首都圈、中京圈、近畿圈），是全日本最繁忙、最重要的交通大動脈。沿途不僅可以欣賞到富士山的壮美景色，還能感受到從現代都市到古都京都的歷史變遷。",
+      "description": "東海道新幹線是日本乃至世界上第一條高速鐵路，於1964年開通。它連接了日本的三大都市圈（首都圈、中京圈、近畿圈），是全日本最繁忙、最重要的交通大動脈。沿途不僅可以欣賞到富士山的壯美景色，還能感受到從現代都市到古都京都的歷史變遷。",
       "amenities": [
         "全車禁煙 (2024年3月起取消吸煙室)",
         "商務車廂 (Green)",
@@ -344,6 +344,20 @@
         "名古屋",
         "京都",
         "新大阪"
+      ],
+      "trainTypes": [
+        {
+          "name": "希望號 (Nozomi)",
+          "desc": "最快級別，僅停靠主要大站。"
+        },
+        {
+          "name": "光號 (Hikari)",
+          "desc": "次快級別，停靠部分大站，可使用JR Pass。"
+        },
+        {
+          "name": "回聲號 (Kodama)",
+          "desc": "各站停車，適合前往小站。"
+        }
       ]
     },
     "sanyo-shinkansen": {
@@ -365,6 +379,24 @@
         "廣島",
         "小倉",
         "博多"
+      ],
+      "trainTypes": [
+        {
+          "name": "希望號 (Nozomi)",
+          "desc": "最快級別，直通東海道新幹線。"
+        },
+        {
+          "name": "瑞穗號 (Mizuho)",
+          "desc": "山陽·九州新幹線最快級別。"
+        },
+        {
+          "name": "櫻號 (Sakura)",
+          "desc": "次快級別，直通九州新幹線。"
+        },
+        {
+          "name": "回聲號 (Kodama)",
+          "desc": "各站停車。"
+        }
       ]
     },
     "tohoku-shinkansen": {
@@ -385,6 +417,24 @@
         "仙台",
         "盛岡",
         "新青森"
+      ],
+      "trainTypes": [
+        {
+          "name": "隼號 (Hayabusa)",
+          "desc": "最高時速320公里，最快級別，全車對號入座。"
+        },
+        {
+          "name": "疾風號 (Hayate)",
+          "desc": "主要運行於盛岡至新青森區間。"
+        },
+        {
+          "name": "小町號 (Komachi)",
+          "desc": "秋田新幹線直通列車，與隼號並聯運行至盛岡。"
+        },
+        {
+          "name": "山彦號 (Yamabiko)",
+          "desc": "主要連接東京至仙台、盛岡。"
+        }
       ]
     },
     "hokkaido-shinkansen": {
@@ -404,6 +454,16 @@
         "奧津輕今別",
         "木古內",
         "新函館北斗"
+      ],
+      "trainTypes": [
+        {
+          "name": "隼號 (Hayabusa)",
+          "desc": "直通東北新幹線，直達東京。"
+        },
+        {
+          "name": "疾風號 (Hayate)",
+          "desc": "區間運行列車。"
+        }
       ]
     },
     "kyushu-shinkansen": {
@@ -424,6 +484,20 @@
         "熊本",
         "川內",
         "鹿兒島中央"
+      ],
+      "trainTypes": [
+        {
+          "name": "瑞穗號 (Mizuho)",
+          "desc": "最快級別，停站極少。"
+        },
+        {
+          "name": "櫻號 (Sakura)",
+          "desc": "標準快車。"
+        },
+        {
+          "name": "燕號 (Tsubame)",
+          "desc": "各站停車，以其極為考究的木質內飾聞名。"
+        }
       ]
     },
     "joetsu-shinkansen": {
@@ -444,6 +518,16 @@
         "高崎",
         "越後湯澤",
         "新潟"
+      ],
+      "trainTypes": [
+        {
+          "name": "朱鹭號 (Toki)",
+          "desc": "主要列車，部分班次停站較少。"
+        },
+        {
+          "name": "谷川號 (Tanigawa)",
+          "desc": "各站停車，主要服務於東京至越後湯澤區間。"
+        }
       ]
     },
     "hokuriku-shinkansen": {
@@ -465,6 +549,24 @@
         "金澤",
         "福井",
         "敦賀"
+      ],
+      "trainTypes": [
+        {
+          "name": "光輝號 (Kagayaki)",
+          "desc": "最快級別，全車對號入座。"
+        },
+        {
+          "name": "白鷹號 (Hakutaka)",
+          "desc": "次快級別，停靠北陸地區主要車站。"
+        },
+        {
+          "name": "劍號 (Tsurugi)",
+          "desc": "主要在富山、金澤、敦賀之間運行的接駁列車。"
+        },
+        {
+          "name": "淺間號 (Asama)",
+          "desc": "東京至長野區間的區間車。"
+        }
       ]
     },
     "haruka-express": {
@@ -484,6 +586,12 @@
         "新大阪",
         "天王寺",
         "關西機場"
+      ],
+      "trainTypes": [
+        {
+          "name": "281系 / 271系",
+          "desc": "專為關西機場線設計的特快列車，車頭帶有明顯的JR標志，部分列車採用Hello Kitty主題塗裝（計劃2027年夏前陸續結束），車內提供寬敞的行李放置區與舒適的乘坐體驗。"
+        }
       ]
     },
     "yufuin-no-mori": {
@@ -493,7 +601,7 @@
       "frequency": "每天 3-4 班往返",
       "reservation": "全車指定席",
       "passCoverage": "全國 JR Pass, 全九州 / 北九州 Pass (不含南九州 Pass)",
-      "description": "行驶在久大本線上的特色列車，連接博多與溫泉勝地由布院。全車為高層車廂設計，拥有極佳的觀景視野，車內充滿復古度假風情。",
+      "description": "行驶在久大本線上的特色列車，連接博多與溫泉勝地由布院。全車為高層車廂設計，擁有極佳的觀景視野，車內充滿復古度假風情。",
       "amenities": [
         "高架車廂全景視野",
         "木質內飾",
@@ -508,6 +616,16 @@
         "天瀨",
         "豐後森",
         "由布院"
+      ],
+      "trainTypes": [
+        {
+          "name": "キハ72系 (由布院之森 III)",
+          "desc": "1999年登場的4節編組高床式柴油動車，綠色車身配金色裝飾。"
+        },
+        {
+          "name": "キハ71系 (由布院之森 I)",
+          "desc": "1989年登場的初代車型，歐式復古內飾，至今仍在運行。"
+        }
       ]
     },
     "akita-shinkansen": {
@@ -529,6 +647,12 @@
         "角館",
         "大曲",
         "秋田"
+      ],
+      "trainTypes": [
+        {
+          "name": "E6系",
+          "desc": "7節編組迷你新幹線，\"茜色\"紅色車頭；東京-盛岡間與E5系聯掛，最高時速320km/h。"
+        }
       ]
     },
     "yamagata-shinkansen": {
@@ -549,6 +673,16 @@
         "米澤",
         "山形",
         "新莊"
+      ],
+      "trainTypes": [
+        {
+          "name": "E8系",
+          "desc": "2024年起投入的新一代迷你新幹線，東京-福島間與E5系聯掛。"
+        },
+        {
+          "name": "E3系",
+          "desc": "原主力車型，正逐步被E8系取代。"
+        }
       ]
     },
     "resort-shirakami": {
@@ -558,7 +692,7 @@
       "frequency": "每天 1-3 班往返",
       "reservation": "全車指定席",
       "passCoverage": "全國 JR Pass, JR東日本鐵路周遊券, JR東日本·南北海道周遊券",
-      "description": "行驶於風景如畫的五能線上，列車一面是世界自然遺產白神山地，一面是波澜壮闊的日本海。車內經常舉辦津輕三味線現場演奏。",
+      "description": "行驶於風景如畫的五能線上，列車一面是世界自然遺產白神山地，一面是波澜壯闊的日本海。車內經常舉辦津輕三味線現場演奏。",
       "amenities": [
         "展望休息區",
         "津輕三味線現場演奏",
@@ -572,6 +706,12 @@
         "千叠敷",
         "弘前",
         "青森"
+      ],
+      "trainTypes": [
+        {
+          "name": "HB-E300系",
+          "desc": "混合動力柴油動車，共三個編組：青池(藍)、橅(綠)、くまげら(紅褐)，設展望休息區。"
+        }
       ]
     },
     "sunrise-izumo": {
@@ -594,6 +734,12 @@
         "岡山",
         "松江",
         "出雲市"
+      ],
+      "trainTypes": [
+        {
+          "name": "285系",
+          "desc": "1998年登場的臥鋪電車，7節編組，東京-岡山間與Sunrise瀨戶聯掛；設單人/雙人卧室、Single Deluxe及Nobinobi座席。"
+        }
       ]
     },
     "nishi-kyushu-shinkansen": {
@@ -614,6 +760,12 @@
         "新大村",
         "谏早",
         "長崎"
+      ],
+      "trainTypes": [
+        {
+          "name": "N700S系 (海鷗號)",
+          "desc": "6節編組，白底紅字塗裝；武雄溫泉站與\"接力海鷗號\"特急同站台轉乘。"
+        }
       ]
     },
     "aso-boy": {
@@ -634,6 +786,12 @@
         "立野",
         "阿蘇",
         "宮地"
+      ],
+      "trainTypes": [
+        {
+          "name": "キハ183系1000番台",
+          "desc": "4節編組柴油動車，白色車身繪有吉祥物小黑(Kuro)，設親子座席與兒童遊樂區。"
+        }
       ]
     },
     "kuroshio": {
@@ -655,6 +813,16 @@
         "紀伊田邊",
         "白濱",
         "新宮"
+      ],
+      "trainTypes": [
+        {
+          "name": "287系",
+          "desc": "JR西日本主力特急電車，部分編組為熊貓塗裝\"Panda Kuroshio\"。"
+        },
+        {
+          "name": "289系",
+          "desc": "由原雷鳥號683系改造的特急電車。"
+        }
       ]
     },
     "saphir-odoriko": {
@@ -677,6 +845,12 @@
         "熱海",
         "伊東",
         "伊豆急下田"
+      ],
+      "trainTypes": [
+        {
+          "name": "E261系",
+          "desc": "2020年登場的8節編組，全車綠色車廂以上等級，設Premium Green座席與包廂。"
+        }
       ]
     },
     "thunderbird": {
@@ -698,6 +872,16 @@
         "京都",
         "近江今津",
         "敦賀"
+      ],
+      "trainTypes": [
+        {
+          "name": "683系",
+          "desc": "JR西日本主力特急電車，最高時速130km/h。"
+        },
+        {
+          "name": "681系",
+          "desc": "同系列早期車型。"
+        }
       ]
     },
     "azusa": {
@@ -707,7 +891,7 @@
       "frequency": "每小時 1-2 班",
       "reservation": "全車指定席 (部分設未指定席票)",
       "passCoverage": "全國 JR Pass, JR東日本鐵路周遊券；JR東京廣域 / JR東日本·南北海道周遊券止於小渊澤(不含松本)",
-      "description": "穿越中央本線，連接繁華的東京新宿與拥有國寶松本城的信州松本，沿途可眺望南阿爾卑斯山脈的壮麗景色。",
+      "description": "穿越中央本線，連接繁華的東京新宿與擁有國寶松本城的信州松本，沿途可眺望南阿爾卑斯山脈的壯麗景色。",
       "amenities": [
         "行李放置區",
         "座椅電源"
@@ -718,6 +902,12 @@
         "甲府",
         "茅野",
         "松本"
+      ],
+      "trainTypes": [
+        {
+          "name": "E353系",
+          "desc": "配備空氣彈簧車體傾斜裝置的特急電車，最高時速130km/h。"
+        }
       ]
     },
     "sonic": {
@@ -738,6 +928,16 @@
         "中津",
         "別府",
         "大分"
+      ],
+      "trainTypes": [
+        {
+          "name": "885系",
+          "desc": "白色擺式特急電車，皮革座椅，俗稱\"白色音速\"。"
+        },
+        {
+          "name": "883系",
+          "desc": "藍色擺式特急電車，以\"米老鼠耳朵\"頭枕聞名。"
+        }
       ]
     },
     "spacia-x": {
@@ -760,6 +960,12 @@
         "下今市",
         "東武日光",
         "鬼怒川溫泉"
+      ],
+      "trainTypes": [
+        {
+          "name": "東武 N100系",
+          "desc": "2023年登場的6節編組，設Cockpit Lounge、包廂、Premium座位與咖啡吧台。"
+        }
       ]
     },
     "romancecar": {
@@ -780,6 +986,20 @@
         "町田",
         "小田原",
         "箱根湯本"
+      ],
+      "trainTypes": [
+        {
+          "name": "70000形 GSE",
+          "desc": "玫瑰紅車身，兩端設前方展望席，主要運行新宿-箱根湯本。"
+        },
+        {
+          "name": "60000形 MSE",
+          "desc": "藍色車身，可直通東京Metro千代田線。"
+        },
+        {
+          "name": "30000形 EXEα",
+          "desc": "以通勤和商務需求為主的浪漫特快車型。"
+        }
       ]
     },
     "a-train": {
@@ -799,6 +1019,12 @@
         "熊本",
         "宇土",
         "三角"
+      ],
+      "trainTypes": [
+        {
+          "name": "キハ185系 (改造)",
+          "desc": "2節編組，黑金塗裝，車內設\"A-TRAIN BAR\"吧台與彩繪玻璃。"
+        }
       ]
     },
     "shukura": {
@@ -819,6 +1045,12 @@
         "長岡",
         "十日町",
         "新潟"
+      ],
+      "trainTypes": [
+        {
+          "name": "キハ40·48系 (改造)",
+          "desc": "3節編組，含展望座席、品酒吧台與活動空間車廂。"
+        }
       ]
     },
     "high-rail-1375": {
@@ -839,6 +1071,12 @@
         "清里",
         "野邊山",
         "小諸"
+      ],
+      "trainTypes": [
+        {
+          "name": "キハ100·110系 (改造)",
+          "desc": "2節編組，車內設星空穹頂與面向窗外的展望座席。"
+        }
       ]
     },
     "ibusuki-tamatebako": {
@@ -858,6 +1096,12 @@
         "鹿兒島中央",
         "喜入",
         "指宿"
+      ],
+      "trainTypes": [
+        {
+          "name": "キハ47·140系 (改造)",
+          "desc": "黑白雙色2-3節編組，海側設面向大海的座椅。"
+        }
       ]
     },
     "umisachi-yamasachi": {
@@ -877,6 +1121,12 @@
         "青島",
         "饫肥",
         "南鄉"
+      ],
+      "trainTypes": [
+        {
+          "name": "キハ125系400番台",
+          "desc": "由原高千穗鐵道車輛改造，車身與內飾大量使用饫肥杉。"
+        }
       ]
     },
     "seven-stars": {
@@ -898,6 +1148,12 @@
         "由布院",
         "大分",
         "阿蘇"
+      ],
+      "trainTypes": [
+        {
+          "name": "DF200形7000番台 + 77系客車",
+          "desc": "古代漆紅色塗裝的柴油機車牽引7節客車，含套房、餐車與休息車廂。"
+        }
       ]
     },
     "twilight-mizukaze": {
@@ -919,6 +1175,12 @@
         "出雲市",
         "宮島",
         "下關"
+      ],
+      "trainTypes": [
+        {
+          "name": "87系",
+          "desc": "10節編組柴電混合動力列車，墨綠色車身，兩端設展望車與露天觀景台。"
+        }
       ]
     },
     "shiki-shima": {
@@ -928,7 +1190,7 @@
       "frequency": "定期發車 (東北/北海道行程)",
       "reservation": "需提前申請抽選",
       "passCoverage": "不適用任何鐵路通票",
-      "description": "JR東日本推出的未來派豪華臥鋪列車，外觀採用香槟金色，拥有極具科幻感的幾何車窗設計和頂級法式料理體驗。",
+      "description": "JR東日本推出的未來派豪華臥鋪列車，外觀採用香槟金色，擁有極具科幻感的幾何車窗設計和頂級法式料理體驗。",
       "amenities": [
         "未來感幾何車窗設計",
         "木制浴缸(部分房型)",
@@ -940,6 +1202,12 @@
         "函館",
         "登別",
         "青森"
+      ],
+      "trainTypes": [
+        {
+          "name": "E001形",
+          "desc": "10節編組，可在電化與非電化區間運行的電力/柴油雙動力列車，香槟金色車身。"
+        }
       ]
     },
     "hinotori": {
@@ -949,7 +1217,7 @@
       "frequency": "每小時 1-2 班",
       "reservation": "全車指定席",
       "passCoverage": "不適用 JR Pass",
-      "description": "近畿日本鐵道的旗艦特急，拥有深邃的高級金屬紅塗裝。全車配備背壳式座椅，後排乘客無需擔心前排座椅後傾倒。",
+      "description": "近畿日本鐵道的旗艦特急，擁有深邃的高級金屬紅塗裝。全車配備背壳式座椅，後排乘客無需擔心前排座椅後傾倒。",
       "amenities": [
         "全車後壳式座椅",
         "Premium高檔車廂",
@@ -962,6 +1230,12 @@
         "大和八木",
         "津",
         "近鐵名古屋"
+      ],
+      "trainTypes": [
+        {
+          "name": "近鐵 80000系",
+          "desc": "2020年登場，6/8節編組，兩端為Premium車廂，全車背壳式座椅。"
+        }
       ]
     },
     "shimakaze": {
@@ -984,6 +1258,12 @@
         "宇治山田",
         "鳥羽",
         "賢島"
+      ],
+      "trainTypes": [
+        {
+          "name": "近鐵 50000系",
+          "desc": "6節編組，兩端展望車，設雙層咖啡車廂及和式/洋式包廂。"
+        }
       ]
     },
     "aoniyoshi": {
@@ -1003,6 +1283,12 @@
         "大阪難波",
         "近鐵奈良",
         "京都"
+      ],
+      "trainTypes": [
+        {
+          "name": "近鐵 19200系",
+          "desc": "由12200系改造的4節編組，紫色車身，設沙龍席與吧台。"
+        }
       ]
     },
     "hanayome-noren": {
@@ -1023,6 +1309,12 @@
         "羽咋",
         "七尾",
         "和倉溫泉"
+      ],
+      "trainTypes": [
+        {
+          "name": "キハ48系 (改造)",
+          "desc": "2節編組，車身以輪島漆與加賀友禪圖案裝飾。"
+        }
       ]
     },
     "setsugekka": {
@@ -1032,7 +1324,7 @@
       "frequency": "周末及節假日運行",
       "reservation": "需提前在官網預約套餐",
       "passCoverage": "不適用 JR Pass",
-      "description": "拥有日本最大級別車窗的紅色觀光列車。在這里可以一邊欣賞越後地區雄偉的妙高山與日本海絕景，一邊品嘗一流主廚監修的美食。",
+      "description": "擁有日本最大級別車窗的紅色觀光列車。在這里可以一邊欣賞越後地區雄偉的妙高山與日本海絕景，一邊品嘗一流主廚監修的美食。",
       "amenities": [
         "日本最大的全景車窗",
         "當地米其林級別餐飲",
@@ -1043,6 +1335,12 @@
         "二本木",
         "妙高高原",
         "糸魚川"
+      ],
+      "trainTypes": [
+        {
+          "name": "ET122形1000番台",
+          "desc": "2節編組，擁有日本最大級的全景車窗，銀朱色車身。"
+        }
       ]
     },
     "tohoku-emotion": {
@@ -1062,6 +1360,12 @@
         "八戶",
         "種差海岸",
         "久慈"
+      ],
+      "trainTypes": [
+        {
+          "name": "キハ110系 (改造)",
+          "desc": "3節編組：包廂車、開放式廚房車與開放式餐廳車。"
+        }
       ]
     },
     "iyonada-monogatari": {
@@ -1082,6 +1386,12 @@
         "下灘",
         "伊予大洲",
         "八幡濱"
+      ],
+      "trainTypes": [
+        {
+          "name": "キロ47形",
+          "desc": "2022年登場的第二代3節編組，全車綠色車廂，面向大海的座位。"
+        }
       ]
     },
     "sennen-monogatari": {
@@ -1102,6 +1412,12 @@
         "琴平",
         "阿波池田",
         "大步危"
+      ],
+      "trainTypes": [
+        {
+          "name": "キロ185系 (改造)",
+          "desc": "3節編組，以春與夏秋冬為主題，大量木質和風內飾。"
+        }
       ]
     },
     "sunrise-seto": {
@@ -1111,7 +1427,7 @@
       "frequency": "每天 1 班往返 (夜行列車)",
       "reservation": "全車指定席",
       "passCoverage": "全國 JR Pass (Nobinobi座席免費，單間需補臥鋪及特急費)",
-      "description": "與 Sunrise 出雲連挂運行的臥鋪特急，在岡山站分離後，跨越瀨戶大橋前往四國的高松，是欣賞晨光中瀨戶內海的最佳選擇。",
+      "description": "與 Sunrise 出雲連掛運行的臥鋪特急，在岡山站分離後，跨越瀨戶大橋前往四國的高松，是欣賞晨光中瀨戶內海的最佳選擇。",
       "amenities": [
         "可跨越瀨戶大橋",
         "淋浴間",
@@ -1124,6 +1440,12 @@
         "岡山",
         "坂出",
         "高松"
+      ],
+      "trainTypes": [
+        {
+          "name": "285系",
+          "desc": "與Sunrise出雲同型的7節編組臥鋪電車，岡山站分離後經瀨戶大橋前往高松。"
+        }
       ]
     },
     "hida": {
@@ -1146,6 +1468,12 @@
         "下呂",
         "高山",
         "富山"
+      ],
+      "trainTypes": [
+        {
+          "name": "HC85系",
+          "desc": "2022年起全面投入的混合動力柴油動車，最高時速120km/h。"
+        }
       ]
     },
     "nanki": {
@@ -1169,6 +1497,12 @@
         "熊野市",
         "新宮",
         "紀伊勝浦"
+      ],
+      "trainTypes": [
+        {
+          "name": "HC85系",
+          "desc": "2023年起替換キハ85系的混合動力柴油動車。"
+        }
       ]
     },
     "super-hakuto": {
@@ -1191,6 +1525,12 @@
         "姬路",
         "鳥取",
         "倉吉"
+      ],
+      "trainTypes": [
+        {
+          "name": "智頭急行 HOT7000系",
+          "desc": "擺式柴油特急動車，最高時速130km/h。"
+        }
       ]
     },
     "hokuto": {
@@ -1214,6 +1554,12 @@
         "苫小牧",
         "南千歲",
         "札幌"
+      ],
+      "trainTypes": [
+        {
+          "name": "キハ261系1000番台",
+          "desc": "車體傾斜柴油特急動車，現為北斗號統一車型。"
+        }
       ]
     },
     "sl-yamaguchi": {
@@ -1235,6 +1581,12 @@
         "山口",
         "長門峽",
         "津和野"
+      ],
+      "trainTypes": [
+        {
+          "name": "C57形1號機 / D51形200號機 + 35系客車",
+          "desc": "蒸汽機車牽引復刻舊式風格的新造客車，含展望車。"
+        }
       ]
     },
     "sl-fuyu-shitsugen": {
@@ -1257,6 +1609,12 @@
         "塘路",
         "茅沼",
         "標茶"
+      ],
+      "trainTypes": [
+        {
+          "name": "C11形171號機 + 14系客車",
+          "desc": "車廂內設達摩暖爐，可烤鱿魚等小食。"
+        }
       ]
     },
     "sagano-romantic": {
@@ -1277,6 +1635,12 @@
         "小火車嵐山",
         "小火車保津峽",
         "小火車龜岡"
+      ],
+      "trainTypes": [
+        {
+          "name": "DE10形柴油機車 + 小火車客車",
+          "desc": "5節客車編組，其中5號車\"The Rich\"為全開放式車廂。"
+        }
       ]
     },
     "seibu-laview": {
@@ -1298,6 +1662,12 @@
         "入間市",
         "飯能",
         "西武秩父"
+      ],
+      "trainTypes": [
+        {
+          "name": "西武 001系",
+          "desc": "2019年登場的8節編組，超大落地窗與黃色座椅。"
+        }
       ]
     },
     "nankai-rapit": {
@@ -1320,6 +1690,12 @@
         "泉佐野",
         "臨空城",
         "關西機場"
+      ],
+      "trainTypes": [
+        {
+          "name": "南海 50000系",
+          "desc": "6節編組，\"鐵人28號\"造型車頭，設Super Seat。"
+        }
       ]
     },
     "fuji-excursion": {
@@ -1341,6 +1717,12 @@
         "富士山",
         "富士急樂園",
         "河口湖"
+      ],
+      "trainTypes": [
+        {
+          "name": "E353系",
+          "desc": "與梓號同型車輛，大月以西直通富士急行線前往河口湖。"
+        }
       ]
     },
     "hakone-tozan": {
@@ -1364,6 +1746,16 @@
         "小湧谷",
         "雕刻之森",
         "強羅"
+      ],
+      "trainTypes": [
+        {
+          "name": "3000·3100形 (Allegra)",
+          "desc": "大窗戶的新型車輛。"
+        },
+        {
+          "name": "2000形 / 1000形",
+          "desc": "分別以瑞士冰河特快、伯爾尼納特快命名的經典車型。"
+        }
       ]
     },
     "hashidate": {
@@ -1388,6 +1780,16 @@
         "大江",
         "宮津",
         "天橋立"
+      ],
+      "trainTypes": [
+        {
+          "name": "KTR8000形 (丹後之海)",
+          "desc": "由水戶岡锐治設計的木質內飾特色車輛，連接京都與丹後地區。"
+        },
+        {
+          "name": "287系",
+          "desc": "JR西日本的標準特急車輛，京都至绫部間常與舞鶴號並結運行。"
+        }
       ]
     },
     "maizuru": {
@@ -1410,6 +1812,16 @@
         "绫部",
         "西舞鶴",
         "東舞鶴"
+      ],
+      "trainTypes": [
+        {
+          "name": "287系",
+          "desc": "JR西日本主力特急車輛，白底帶紅線塗裝，車內配備電源插座。"
+        },
+        {
+          "name": "KTR8000形 (丹後之海)",
+          "desc": "部分班次使用此款京都丹後鐵道的特色木質內飾列車運行。"
+        }
       ]
     },
     "tango-railway": {
@@ -1431,6 +1843,20 @@
         "宮津",
         "天橋立",
         "豐岡"
+      ],
+      "trainTypes": [
+        {
+          "name": "丹後黑松號 (Kuromatsu)",
+          "desc": "頂級美食餐車，必須提前預約。在車上邊欣賞沿途海景邊享用丹後特產美食。"
+        },
+        {
+          "name": "丹後赤松號 (Akamatsu)",
+          "desc": "休閒咖啡列車，需預約並支付乘車整理券（550日元），提供輕食與飲品。"
+        },
+        {
+          "name": "丹後青松號 (Aomatsu)",
+          "desc": "親民觀光列車，無需預約，只要購買普通車票（或持相關周遊券）即可上車。"
+        }
       ]
     },
     "yamanote": {
@@ -1461,6 +1887,12 @@
         "上野",
         "秋葉原",
         "神田"
+      ],
+      "trainTypes": [
+        {
+          "name": "各站停車 (Local)",
+          "desc": "全列車各站停車，分為順時針（外圈 外回り，經涩谷往新宿）與逆時針（內圈 內回り，經品川往東京）雙向循環。"
+        }
       ]
     },
     "narita-express": {
@@ -1488,6 +1920,12 @@
         "新宿",
         "橫濱",
         "大船"
+      ],
+      "trainTypes": [
+        {
+          "name": "E259系 特急形直流電車",
+          "desc": "JR東日本主力特急型電車，最高時速130km/h，經典紅黑白醒目塗裝，全車配備可旋轉躺椅、大件行李密碼鎖架及多語言信息屏幕。"
+        }
       ]
     },
     "enoden": {
@@ -1521,6 +1959,12 @@
         "柳小路",
         "石上",
         "藤澤"
+      ],
+      "trainTypes": [
+        {
+          "name": "300形 / 1000形 / 2000形 / 500形",
+          "desc": "經典的墨綠與米黃色復古塗裝列車，穿行於湘南海岸與鐮倉民宅古巷之間，懷舊的木質地板與復古車燈洋溢著百年電車的昭和浪漫風情。"
+        }
       ]
     },
     "ishizuchi": {
@@ -1552,6 +1996,12 @@
         "今治",
         "伊予北條",
         "松山"
+      ],
+      "trainTypes": [
+        {
+          "name": "JR四國 8600系 / 8000系 電車",
+          "desc": "配備空氣彈簧車體傾斜裝置的現代流線型特急電車，運行平穩舒適。"
+        }
       ]
     },
     "yui-rail": {
@@ -1588,6 +2038,12 @@
         "經塚",
         "浦添前田",
         "日子浦西"
+      ],
+      "trainTypes": [
+        {
+          "name": "沖繩都市單軌 1000系 電車",
+          "desc": "2節/3節編組高架跨座式單軌列車，視野開闊，極富海島風情。"
+        }
       ]
     },
     "minatomirai": {
@@ -1612,6 +2068,12 @@
         "馬車道",
         "日本大通",
         "元町·中華街"
+      ],
+      "trainTypes": [
+        {
+          "name": "Y500系 / 東急5050系 / 5000系",
+          "desc": "以橫濱港灣海藍色為基調的現代化塗裝通勤電車，與東急東橫線、東京地下鐵副都心線、東武東上線、西武池袋線進行五社直通運營。"
+        }
       ]
     },
     "yurikamome": {
@@ -1646,6 +2108,12 @@
         "市場前",
         "新豐洲",
         "豐洲"
+      ],
+      "trainTypes": [
+        {
+          "name": "7300系 / 7500系 (AGT 自動導引輕軌列車)",
+          "desc": "採用膠輪路軌、全自動無人駕驶的新交通系統列車。車廂採用大面積全景玻璃視窗，車頭不設駕驶席，第一排座位享有震撼的360度臨海全景觀景視野。"
+        }
       ]
     },
     "nichirin": {
@@ -1655,7 +2123,7 @@
       "frequency": "每日約 10 往復 (含直通博多/小倉的「日輪喜凱亞」)",
       "reservation": "普通車自由席 / 指定席 / 綠色車廂 (DX Green)",
       "passCoverage": "全國 JR Pass, 全九州鐵路周遊券 (All Kyushu), 南九州鐵路周遊券 (Southern Kyushu，大分-宮崎機場全線適用)",
-      "description": "縱貫東九州太平洋沿岸的日豐本線王牌特急列車。列車自大分南下，先掠過豐後水道的蔚藍海灣，隨後深入九州屈指可數的鐵道秘境——佐伯至延岡間的“宗太郎越え”山岳溪谷，再沿著波澜壮闊的日向灘海岸一路直抵陽光椰影搖曳的宮崎與宮崎機場。早晚班次「日輪喜凱亞（Nichirin Seagaia）」更直通小倉與博多，是串聯別府·大分溫泉鄉與南國宮崎的核心鐵道大動脈。",
+      "description": "縱貫東九州太平洋沿岸的日豐本線王牌特急列車。列車自大分南下，先掠過豐後水道的蔚藍海灣，隨後深入九州屈指可數的鐵道秘境——佐伯至延岡間的“宗太郎越え”山岳溪谷，再沿著波澜壯闊的日向灘海岸一路直抵陽光椰影搖曳的宮崎與宮崎機場。早晚班次「日輪喜凱亞（Nichirin Seagaia）」更直通小倉與博多，是串聯別府·大分溫泉鄉與南國宮崎的核心鐵道大動脈。",
       "amenities": [
         "日向灘太平洋絕美海景",
         "穿越“宗太郎越え”秘境山岳",
@@ -1672,6 +2140,12 @@
         "宮崎",
         "南宮崎",
         "宮崎機場"
+      ],
+      "trainTypes": [
+        {
+          "name": "JR九州 787系 (AROUND THE KYUSHU)",
+          "desc": "水戶岡锐治操刀設計的深灰金屬塗裝名車，曾以“燕子號”榮膺藍絲帶獎。自2021年3月起全面統一擔當大分以南日豐本線特急，6節編組「日輪喜凱亞」更配備DX綠色車廂與獨立包廂。"
+        }
       ]
     },
     "kirishima": {
@@ -1697,6 +2171,12 @@
         "隼人",
         "鹿兒島",
         "鹿兒島中央"
+      ],
+      "trainTypes": [
+        {
+          "name": "JR九州 787系 (4節編組)",
+          "desc": "採用沉穩厚重的深金屬灰車體與經典歐風客室設計，設半包廂與綠色車廂座席，穩健穿梭於霧島火山群與錦江灣之間。"
+        }
       ]
     },
     "ozora": {
@@ -1724,6 +2204,12 @@
         "帶廣",
         "池田",
         "钏路"
+      ],
+      "trainTypes": [
+        {
+          "name": "キハ261系1000番台",
+          "desc": "全車指定席編組（含綠色車廂），配備全席電源插座與耐寒抗雪設計，現已全面擔當大空號定期班次。"
+        }
       ]
     },
     "nanpu": {
@@ -1750,6 +2236,12 @@
         "大步危",
         "後免",
         "高知"
+      ],
+      "trainTypes": [
+        {
+          "name": "JR四國 2700系 (空氣彈簧擺式氣動車)",
+          "desc": "以熱情紅金塗裝高速切入四國山地急彎，部分班次採用高人氣「面包超人」主題彩繪車廂。"
+        }
       ]
     },
     "yakumo": {
@@ -1775,6 +2267,12 @@
         "松江",
         "玉造溫泉",
         "出雲市"
+      ],
+      "trainTypes": [
+        {
+          "name": "JR西日本 273系 (2024年投入新型古銅擺式電車)",
+          "desc": "採「八雲銅 (Yakumo Bronze)」暖色金屬塗裝與國內首創車載地圖控傾防暈系統，設半包廂座席。"
+        }
       ]
     },
     "midori": {
@@ -1800,7 +2298,1648 @@
         "有田",
         "早岐",
         "佐世保"
+      ],
+      "trainTypes": [
+        {
+          "name": "783系 (MIDORI / 豪斯登堡塗裝) · 885系",
+          "desc": "綠銀雙色 783 系常與橙色豪斯登堡號在早岐站靈巧解編並結；部分班次亦由白色 885 系或 787 系接力海鷗號擔當。"
+        }
       ]
+    }
+  },
+  "railOps": {
+    "tokaido-shinkansen": {
+      "scheduleSummary": "每日高頻開行（高峰數分鐘一班）",
+      "seasonalNote": "全年每日高頻開行；三大旺季希望號實行全車指定席",
+      "scenicSeatTip": "普通車廂選 E 席、綠色車廂選 D 席（因折返座椅自動轉向，往返東京↔新大阪雙向均面朝富士山）",
+      "oversizedBaggageRule": "三邊之和 160–250 cm 特大行李須免費提前預約「特大行李放置區座席」，未預約上車加收 ¥1,000（超 250 cm 禁帶）",
+      "bookingName": "SmartEX / e5489",
+      "bookingHint": "乘車前 1 個月 10:00 (JST) 發售（SmartEX 支持特大行李席選座及更早預登記）"
+    },
+    "sanyo-shinkansen": {
+      "scheduleSummary": "每日高頻開行（與東海道·九州新幹線直通）",
+      "seasonalNote": "全年每日開行；三大旺季希望號實行全車指定席",
+      "oversizedBaggageRule": "三邊之和 160–250 cm 特大行李須免費提前預約「特大行李放置區座席」，未預約上車加收 ¥1,000（超 250 cm 禁帶）",
+      "bookingName": "SmartEX / e5489",
+      "bookingHint": "乘車前 1 個月 10:00 (JST) 發售（SmartEX 支持特大行李席選座及更早預登記）"
+    },
+    "tohoku-shinkansen": {
+      "scheduleSummary": "每日開行（隼號全車指定席，山彦號設部分自由席）",
+      "seasonalNote": "全年每日開行；隼號 Hayabusa / 小町號全車指定席",
+      "bookingName": "JR-EAST Train Reservation / えきねっと",
+      "bookingHint": "乘車前 1 個月 10:00 (JST) 發售（支持提前 1 周受理預申請）"
+    },
+    "hokkaido-shinkansen": {
+      "scheduleSummary": "每日開行（全車指定席，含立席特定特急券機制）",
+      "seasonalNote": "全年每日開行（經青函隧道，全車指定席）",
+      "bookingName": "JR-EAST Train Reservation / えきねっと",
+      "bookingHint": "乘車前 1 個月 10:00 (JST) 發售（支持提前 1 周受理預申請）"
+    },
+    "kyushu-shinkansen": {
+      "scheduleSummary": "每日高頻開行",
+      "seasonalNote": "全年每日開行；瑞穗號·櫻號接駁關西/九州",
+      "oversizedBaggageRule": "三邊之和 160–250 cm 特大行李須免費提前預約「特大行李放置區座席」，未預約上車加收 ¥1,000（超 250 cm 禁帶）",
+      "bookingName": "JR 九州 ネット予約 / e5489",
+      "bookingHint": "乘車前 1 個月 10:00 (JST) 發售（官網座席表可直接勾選海/山側座席）"
+    },
+    "joetsu-shinkansen": {
+      "scheduleSummary": "每日開行（冬季滑雪季加密班次）",
+      "seasonalNote": "全年每日開行；冬季增加越後湯澤·Gala 湯澤滑雪班次",
+      "bookingName": "JR-EAST Train Reservation / えきねっと",
+      "bookingHint": "乘車前 1 個月 10:00 (JST) 發售（支持提前 1 周受理預申請）"
+    },
+    "hokuriku-shinkansen": {
+      "scheduleSummary": "每日高頻開行（光輝號全車指定席，白鷹號含自由席）",
+      "seasonalNote": "全年每日開行（已延伸至福井·敦賀）；光輝號全車指定席",
+      "bookingName": "えきねっと / e5489",
+      "bookingHint": "東京↔金澤·敦賀段同時可由 JR 東日本えきねっと與 JR 西日本 e5489 預約"
+    },
+    "haruka-express": {
+      "scheduleSummary": "每日約 30 分鐘一班",
+      "seasonalNote": "全年每日高頻開行（連接關西機場與京都/新大阪）",
+      "bookingName": "JR 西日本 e5489",
+      "bookingHint": "乘車前 1 個月 10:00 (JST) 全國統一發售"
+    },
+    "yufuin-no-mori": {
+      "scheduleSummary": "每日 3 往復（全車指定席）",
+      "seasonalNote": "全年每日開行（全車指定席，櫻花/紅葉季需開票即抢）",
+      "scenicSeatTip": "博多→由布院選右側 D 席可順覽慈恩瀑布與豐後森機關庫；返程看同側可對應選 A 席",
+      "bookingName": "JR 九州 ネット予約 / e5489",
+      "bookingHint": "乘車前 1 個月 10:00 (JST) 發售（官網座席表可直接勾選海/山側座席）"
+    },
+    "akita-shinkansen": {
+      "scheduleSummary": "每日開行（全車指定席）",
+      "seasonalNote": "全年每日開行（全車指定席，盛岡與隼號解聯）",
+      "bookingName": "JR-EAST Train Reservation / えきねっと",
+      "bookingHint": "乘車前 1 個月 10:00 (JST) 發售（支持提前 1 周受理預申請）"
+    },
+    "yamagata-shinkansen": {
+      "scheduleSummary": "每日開行（全車指定席）",
+      "seasonalNote": "全年每日開行（全車指定席；冬季注意積雪延误公告）",
+      "bookingName": "JR-EAST Train Reservation / えきねっと",
+      "bookingHint": "乘車前 1 個月 10:00 (JST) 發售（支持提前 1 周受理預申請）"
+    },
+    "resort-shirakami": {
+      "scheduleSummary": "全車指定席（4–11 月班次密集，冬季僅特定日/周末）",
+      "seasonalNote": "春–秋季多日開行，冬季縮減為周末及特定日開行",
+      "scenicSeatTip": "A 席為五能線日本海絕景側（含包廂靠窗亦面向海側）",
+      "bookingName": "JR-EAST Train Reservation / えきねっと",
+      "bookingHint": "乘車前 1 個月 10:00 (JST) 發售（支持提前 1 周受理預申請）"
+    },
+    "sunrise-izumo": {
+      "scheduleSummary": "每日夜間 1 往復（全車指定席/寢台，Nobi-nobi 亦需指定券）",
+      "seasonalNote": "全年每晚開行（日本現存唯一定期寢台特急）",
+      "bookingName": "e5489 / 窗口 10 時抢票",
+      "bookingHint": "乘車前 1 個月 10:00 (JST) 全國秒抢（單人包廂極抢手，e5489 可直接在線訂）"
+    },
+    "nishi-kyushu-shinkansen": {
+      "scheduleSummary": "每日開行（含指定席與自由席）",
+      "seasonalNote": "全年每日開行（武雄溫泉同台轉乘接力海鷗號）",
+      "oversizedBaggageRule": "三邊之和 160–250 cm 特大行李須免費提前預約「特大行李放置區座席」，未預約上車加收 ¥1,000（超 250 cm 禁帶）",
+      "bookingName": "JR 九州 ネット予約 / e5489",
+      "bookingHint": "乘車前 1 個月 10:00 (JST) 發售（官網座席表可直接勾選海/山側座席）"
+    },
+    "aso-boy": {
+      "scheduleSummary": "周六日及國定假日為主（全車指定席）",
+      "seasonalNote": "周末及節假日為主（旅遊旺季增開平日班次）",
+      "scenicSeatTip": "行進方向右側（CD 席）最利於觀賞立野折返峽谷與阿蘇五岳火山群",
+      "bookingName": "JR 九州 ネット予約 / e5489",
+      "bookingHint": "乘車前 1 個月 10:00 (JST) 發售（官網座席表可直接勾選海/山側座席）"
+    },
+    "kuroshio": {
+      "scheduleSummary": "每日多班（全車指定席，含 Panda Kuroshio 彩繪車）",
+      "seasonalNote": "全年每日開行（全車指定席）",
+      "scenicSeatTip": "新大阪→白濱/新宮下行選普通 D 席（綠色車廂選 C 席）為太平洋海側；返程上行選 A 席",
+      "bookingName": "JR 西日本 e5489",
+      "bookingHint": "乘車前 1 個月 10:00 (JST) 全國統一發售"
+    },
+    "saphir-odoriko": {
+      "scheduleSummary": "每天 1 號/2 號定期開行，其餘多周末增發",
+      "seasonalNote": "全年每日或以周末·特定日為中心開行（全車綠色/高級綠色席）",
+      "bookingName": "えきねっと（包廂需窗口）",
+      "bookingHint": "1 號車高級綠色及 5–8 號車可於えきねっと購買；2–3 號車綠色包廂須於指定席售票機或綠色窗口購買"
+    },
+    "thunderbird": {
+      "scheduleSummary": "每日約每小時 1–2 班（全車指定席）",
+      "seasonalNote": "全年每日高頻開行（全車指定席，敦賀同台轉乘北陸新幹線）",
+      "bookingName": "JR 西日本 e5489",
+      "bookingHint": "乘車前 1 個月 10:00 (JST) 全國統一發售"
+    },
+    "azusa": {
+      "scheduleSummary": "每日約 30–60 分鐘一班",
+      "seasonalNote": "全年每日高頻開行（全車指定席，未指定座位特急券僅限坐未亮綠燈空位）",
+      "bookingName": "JR-EAST Train Reservation / えきねっと",
+      "bookingHint": "乘車前 1 個月 10:00 (JST) 發售（支持提前 1 周受理預申請）"
+    },
+    "sonic": {
+      "scheduleSummary": "每日約 30 分鐘一班（含自由席與指定席）",
+      "seasonalNote": "全年每日高頻開行",
+      "bookingName": "JR 九州 ネット予約 / e5489",
+      "bookingHint": "乘車前 1 個月 10:00 (JST) 發售（官網座席表可直接勾選海/山側座席）"
+    },
+    "spacia-x": {
+      "scheduleSummary": "每日多班（全車指定席，6 種特色座席）",
+      "seasonalNote": "全年每日開行（日光紅葉季極其抢手，非 JR 私鐵）",
+      "bookingName": "東武鐵道特急預約官網",
+      "bookingHint": "乘車前 1 個月 09:00 / 10:00 起於東武官網發售（包廂等特色席位需早訂）"
+    },
+    "romancecar": {
+      "scheduleSummary": "每日多班（20–40 分鐘一班，GSE 展望席極其熱門）",
+      "seasonalNote": "全年每日開行（全車指定席；周遊券持有人亦須另購特急券）",
+      "bookingName": "小田急 EMot / 官網購票",
+      "bookingHint": "浪漫特快特急券於乘車前 1 個月 10:00 (JST) 發售（展望席極其抢手）"
+    },
+    "a-train": {
+      "scheduleSummary": "周六日及節假日每日 2–3 往復（全車指定席）",
+      "seasonalNote": "周末及節假日為主運行",
+      "scenicSeatTip": "熊本→三角選左側 C·D 席（返程選右側），飽覽有明海與御舆來海岸日落海景",
+      "bookingName": "JR 九州 ネット予約 / e5489",
+      "bookingHint": "乘車前 1 個月 10:00 (JST) 發售（官網座席表可直接勾選海/山側座席）"
+    },
+    "shukura": {
+      "scheduleSummary": "周五·周六·周日及節假日臨時運行（冬季停運期多在 12–2 月）",
+      "seasonalNote": "春–秋季（多為金曜·周末·節假日）運行，12–2 月冬季例行停運休整",
+      "bookingName": "JR-EAST Train Reservation / えきねっと",
+      "bookingHint": "乘車前 1 個月 10:00 (JST) 發售（支持提前 1 周受理預申請）"
+    },
+    "high-rail-1375": {
+      "scheduleSummary": "周末及旺季每日開行（全車指定席）",
+      "seasonalNote": "以周末及節假日為主（暑期與觀光季增開平日，「星空號」主打夜間觀星）",
+      "bookingName": "JR-EAST Train Reservation / えきねっと",
+      "bookingHint": "乘車前 1 個月 10:00 (JST) 發售（支持提前 1 周受理預申請）"
+    },
+    "ibusuki-tamatebako": {
+      "scheduleSummary": "每日 3 往復（全車指定席）",
+      "seasonalNote": "全年每日 3 往復開行（全車指定席）",
+      "scenicSeatTip": "鹿兒島中央→指宿選左側、返程選右側，可直接面朝錦江灣與櫻島景致",
+      "bookingName": "JR 九州 ネット予約 / e5489",
+      "bookingHint": "乘車前 1 個月 10:00 (JST) 發售（官網座席表可直接勾選海/山側座席）"
+    },
+    "umisachi-yamasachi": {
+      "scheduleSummary": "周六日及節假日 1 往復（全車指定席為主）",
+      "seasonalNote": "以周末·節假日為中心每日 1 往復（旺季增開平日）",
+      "scenicSeatTip": "宮崎→南鄉選行進左側、返程選右側，賞日南海岸太平洋與鬼之洗衣板地貌",
+      "bookingName": "JR 九州 ネット予約 / e5489",
+      "bookingHint": "乘車前 1 個月 10:00 (JST) 發售（官網座席表可直接勾選海/山側座席）"
+    },
+    "seven-stars": {
+      "scheduleSummary": "按官方旅行行程發班（高倍率事前抽簽制）",
+      "seasonalNote": "頂級郵輪列車（1 泊 2 日 / 3 泊 4 日周遊，全年分季募集）",
+      "bookingName": "官方旅行商品·抽簽制",
+      "bookingHint": "不作為普通車票於窗口發售，需提前數月–半年參與官方當期募集抽簽"
+    },
+    "twilight-mizukaze": {
+      "scheduleSummary": "按官方旅行行程發班（高倍率事前抽簽制）",
+      "seasonalNote": "頂級郵輪列車（山陰·山陽周遊路線，全年分季募集）",
+      "bookingName": "官方旅行商品·抽簽制",
+      "bookingHint": "不作為普通車票於窗口發售，需提前數月–半年參與官方當期募集抽簽"
+    },
+    "shiki-shima": {
+      "scheduleSummary": "按官方旅行行程發班（高倍率事前抽簽制）",
+      "seasonalNote": "頂級郵輪列車（含春夏秋 1–3 泊行程與冬季限定東日本路線）",
+      "bookingName": "官方旅行商品·抽簽制",
+      "bookingHint": "不作為普通車票於窗口發售，需提前數月–半年參與官方當期募集抽簽"
+    },
+    "hinotori": {
+      "scheduleSummary": "每日約整點 1 班往返名阪",
+      "seasonalNote": "全年每日高頻開行（全車指定席，非 JR 私鐵）",
+      "bookingName": "近鐵電車特急預約官網",
+      "bookingHint": "乘車前 1 個月 10:30 (JST) 起可在線選座購買特急券（需另購基础乘車券或周遊券）"
+    },
+    "shimakaze": {
+      "scheduleSummary": "每日 1 往復（每周停休約 1 天；全車觀光指定席）",
+      "seasonalNote": "原則每日（每周特定周三等輪休）往返大阪/京都/名古屋—賢島",
+      "bookingName": "近鐵電車特急預約官網",
+      "bookingHint": "乘車前 1 個月 10:30 (JST) 起可在線選座購買特急券（需另購基础乘車券或周遊券）"
+    },
+    "aoniyoshi": {
+      "scheduleSummary": "每周休 1 天外每日多班（全車指定席；含 3–4 人沙龍席）",
+      "seasonalNote": "除周四等每周一天例行休運外每日運行（非 JR 私鐵）",
+      "bookingName": "近鐵電車特急預約官網",
+      "bookingHint": "乘車前 1 個月 10:30 (JST) 起可在線選座購買特急券（需另購基础乘車券或周遊券）"
+    },
+    "hanayome-noren": {
+      "scheduleSummary": "周五·周六日及節假日為主（全車指定席）",
+      "seasonalNote": "2026年10月–2027年2月起周末為中心恢復1日2往復常規運行；車輛預計於2028年夏退役",
+      "bookingName": "JR 西日本 e5489",
+      "bookingHint": "乘車前 1 個月 10:00 (JST) 全國統一發售"
+    },
+    "setsugekka": {
+      "scheduleSummary": "周六日及節假日 1 往復（含上午/下午餐食行程）",
+      "seasonalNote": "周末及節假日為主（含冬季雪景主題班次，非 JR 地方私鐵）",
+      "bookingName": "越後心動鐵道官網預約",
+      "bookingHint": "通常於乘車前 3 個月 1 日起僅限官網在線預約（含餐食套票）"
+    },
+    "tohoku-emotion": {
+      "scheduleSummary": "周末節假日 1 往復（全程美食餐車）",
+      "seasonalNote": "以周五·周六·周日·節假日為中心全年各季運行",
+      "bookingName": "のってたのしい列車官網（網絡限定）",
+      "bookingHint": "全席旅行商品套票（含車資與餐飲），須於乘車前 4 日前官網預約，車站窗口通常不售"
+    },
+    "iyonada-monogatari": {
+      "scheduleSummary": "周六日及節假日每日 2 往復（全車指定席/綠色包廂）",
+      "seasonalNote": "周末及節假日為主（部分季中周五加開），串聯下灘海濱日落名景",
+      "bookingName": "e5489 / JR 四國",
+      "bookingHint": "乘車券於 1 個月前 10:00 在 e5489 發售；餐食需另於 1 個月前–4 日前經 tabiwa / JR 四國 Tour 預約"
+    },
+    "sennen-monogatari": {
+      "scheduleSummary": "周五至周日及節假日每日 1 往復",
+      "seasonalNote": "周五·周六日及節假日為中心開行（全車綠色指定席）",
+      "bookingName": "e5489 / JR 四國",
+      "bookingHint": "乘車券於 1 個月前 10:00 在 e5489 發售；餐食需另於 1 個月前–4 日前經 tabiwa / JR 四國 Tour 預約"
+    },
+    "sunrise-seto": {
+      "scheduleSummary": "每日夜間 1 往復（全車指定席/寢台）",
+      "seasonalNote": "全年每晚開行（於岡山站與出雲號解聯，部分日期延驶琴平）",
+      "bookingName": "e5489 / 窗口 10 時抢票",
+      "bookingHint": "乘車前 1 個月 10:00 (JST) 發售（瀨戶大橋日出段建議訂南向海景包廂）"
+    },
+    "hida": {
+      "scheduleSummary": "每日約每小時 1 班",
+      "seasonalNote": "全年每日開行（HC85 系全車混合動力）",
+      "scenicSeatTip": "名古屋→高山/富山方向選 A 席（右側飛驒川與中山七里峽谷）；高山南下返程選 D 席",
+      "bookingName": "JR 西日本 e5489",
+      "bookingHint": "乘車前 1 個月 10:00 (JST) 全國統一發售"
+    },
+    "nanki": {
+      "scheduleSummary": "每日 4 往復（含自由席與指定席）",
+      "seasonalNote": "全年每日開行（經私鐵伊勢鐵道河原田—津段）",
+      "bookingName": "JR 西日本 e5489",
+      "bookingHint": "乘車前 1 個月 10:00 (JST) 全國統一發售"
+    },
+    "super-hakuto": {
+      "scheduleSummary": "每日約 2 小時 1 班（全車指定席）",
+      "seasonalNote": "全年每日開行（全車指定席；經私鐵智頭急行線）",
+      "bookingName": "JR 西日本 e5489",
+      "bookingHint": "乘車前 1 個月 10:00 (JST) 全國統一發售"
+    },
+    "hokuto": {
+      "scheduleSummary": "每日多班（全車指定席）",
+      "seasonalNote": "全年每日開行（全車指定席，洞爺/登別/新函館北斗幹線）",
+      "bookingName": "えきねっと / JR 北海道",
+      "bookingHint": "乘車前 1 個月 10:00 (JST) 於 JR-EAST Train Reservation / えきねっと發售"
+    },
+    "sl-yamaguchi": {
+      "scheduleSummary": "春至初冬周末及節假日 1 往復（全車指定席；偶有 DL 代牽公告）",
+      "seasonalNote": "主要於 5–8 月及 10–12 月周末節假日開行（2026 年 9 月無營业運轉，冬季深冬停運）",
+      "bookingName": "JR 西日本 e5489",
+      "bookingHint": "乘車前 1 個月 10:00 (JST) 全國統一發售"
+    },
+    "sl-fuyu-shitsugen": {
+      "scheduleSummary": "僅限每年 1 月中旬–3 月中旬（全車指定席）",
+      "seasonalNote": "冬季限定！2026 季於 1 月 17 日–3 月 15 日周末節假日及部分周四五開行",
+      "bookingName": "えきねっと / JR 北海道",
+      "bookingHint": "乘車前 1 個月 10:00 (JST) 於 JR-EAST Train Reservation / えきねっと發售"
+    },
+    "sagano-romantic": {
+      "scheduleSummary": "3–12 月每日 8 往復左右（周三多定休，櫻花紅葉季每日運行）",
+      "seasonalNote": "3 月 1 日–12 月 29 日開行（多休周三，12/30–2 月底冬季停運；現役列車 2026-12-29 退役、2027 春換新車）",
+      "scenicSeatTip": "5 號車廂「富貴號 Rich」無窗全通透，秋楓與保津峽視野最佳但防雨需留意天氣",
+      "bookingName": "嵯峨野觀光鐵道 / e5489",
+      "bookingHint": "全車指定席，乘車前 1 個月 10:00 官網 / e5489 同步發售"
+    },
+    "seibu-laview": {
+      "scheduleSummary": "每日約 30–60 分鐘一班",
+      "seasonalNote": "全年每日高頻開行（全車指定席，非 JR 私鐵）",
+      "bookingName": "西武鐵道 Smooz 官網",
+      "bookingHint": "乘車前 1 個月 07:00 (JST) 起可在線購買 Laview 特急券"
+    },
+    "nankai-rapit": {
+      "scheduleSummary": "每日約 30 分鐘一班",
+      "seasonalNote": "全年每日高頻開行（全車指定席，關西機場至難波）",
+      "bookingName": "南海電鐵官網 / 機場窗口",
+      "bookingHint": "可於南海官網購買 Rapi:t 特急指定席兌換券或現場購票"
+    },
+    "fuji-excursion": {
+      "scheduleSummary": "每日早晚多往復（全車指定席，旺季常提前滿席）",
+      "seasonalNote": "全年每日開行（全車指定席，大月以南直通私鐵富士急行線）",
+      "scenicSeatTip": "新宿→河口湖選行進右側 D 席、返程回新宿選 A 席可正對近距離富士山景觀",
+      "bookingName": "JR-EAST Train Reservation / えきねっと",
+      "bookingHint": "乘車前 1 個月 10:00 (JST) 發售（支持提前 1 周受理預申請）"
+    },
+    "hakone-tozan": {
+      "scheduleSummary": "每日約 15–20 分鐘一班（無需預約，周遊券可用）",
+      "seasonalNote": "全年每日高頻開行（初夏绣球花季與深秋紅葉季最熱門）",
+      "bookingName": "交通 IC 卡 / 現場購票",
+      "bookingHint": "無需提前預約指定席，刷 Suica / PASMO / ICOCA 或站內購票即可乘車"
+    },
+    "hashidate": {
+      "scheduleSummary": "每日多往復（全車指定席）",
+      "seasonalNote": "全年每日開行（福知山以北進入私鐵京都丹後鐵道線）",
+      "bookingName": "JR 西日本 e5489",
+      "bookingHint": "乘車前 1 個月 10:00 (JST) 全國統一發售"
+    },
+    "maizuru": {
+      "scheduleSummary": "每日多往復（全車指定席）",
+      "seasonalNote": "全年每日開行（常與城崎號/橋立號於绫部分割並發）",
+      "bookingName": "JR 西日本 e5489",
+      "bookingHint": "乘車前 1 個月 10:00 (JST) 全國統一發售"
+    },
+    "tango-railway": {
+      "scheduleSummary": "依黑松/赤松/青松車次排班（非 JR 私鐵）",
+      "seasonalNote": "丹後青松號每日普通車開行；赤松號多周二三/黑松號多周末假日需提前預約",
+      "bookingName": "WILLER TRAVEL / 京都丹後鐵道",
+      "bookingHint": "乘車前 3 個月同日 10:00 (JST) 起可於官網預約"
+    },
+    "yamanote": {
+      "scheduleSummary": "每日 2–5 分鐘一班",
+      "seasonalNote": "全年高頻都市環線",
+      "bookingName": "交通 IC 卡 / 現場購票",
+      "bookingHint": "無需提前預約指定席，刷 Suica / PASMO / ICOCA 或站內購票即可乘車"
+    },
+    "narita-express": {
+      "scheduleSummary": "每日約 30 分鐘一班（全車指定席）",
+      "seasonalNote": "全年每日高頻開行（全車指定席）",
+      "bookingName": "JR-EAST Train Reservation / えきねっと",
+      "bookingHint": "乘車前 1 個月 10:00 (JST) 發售（支持提前 1 周受理預申請）"
+    },
+    "enoden": {
+      "scheduleSummary": "每日約 12–14 分鐘一班",
+      "seasonalNote": "全年高頻運行（非 JR 私鐵，江之電 1 日券/小田急江之島鐮倉周遊券適用）",
+      "bookingName": "交通 IC 卡 / 現場購票",
+      "bookingHint": "無需提前預約指定席，刷 Suica / PASMO / ICOCA 或站內購票即可乘車"
+    },
+    "ishizuchi": {
+      "scheduleSummary": "每日約每小時 1 班（全四國 Pass 適用）",
+      "seasonalNote": "全年每日高頻開行（瀨戶內沿岸往返高松—松山）",
+      "bookingName": "JR 西日本 e5489",
+      "bookingHint": "乘車前 1 個月 10:00 (JST) 全國統一發售"
+    },
+    "yui-rail": {
+      "scheduleSummary": "每日約 6–12 分鐘一班",
+      "seasonalNote": "全年高頻都市單軌（沖繩地區唯一軌道交通，非 JR）",
+      "bookingName": "交通 IC 卡 / 現場購票",
+      "bookingHint": "無需提前預約指定席，刷 Suica / PASMO / ICOCA 或站內購票即可乘車"
+    },
+    "minatomirai": {
+      "scheduleSummary": "每日 3–10 分鐘一班",
+      "seasonalNote": "全年高頻都市地下鐵（非 JR 私鐵）",
+      "bookingName": "交通 IC 卡 / 現場購票",
+      "bookingHint": "無需提前預約指定席，刷 Suica / PASMO / ICOCA 或站內購票即可乘車"
+    },
+    "yurikamome": {
+      "scheduleSummary": "每日 4–8 分鐘一班（可購一日券暢遊台場·豐洲）",
+      "seasonalNote": "全年高頻無人駕驶海濱線（非 JR 第三部門）",
+      "bookingName": "交通 IC 卡 / 現場購票",
+      "bookingHint": "無需提前預約指定席，刷 Suica / PASMO / ICOCA 或站內購票即可乘車"
+    },
+    "nichirin": {
+      "scheduleSummary": "每日約 10 往復（含直通博多/小倉的「日輪喜凱亞 Nichirin Seagaia」）",
+      "seasonalNote": "全年每日開行（787 系擔當；佐伯—延岡「宗太郎越え」秘境段普通車極少，特急為過境剛需）",
+      "scenicSeatTip": "大分→宮崎南下選行進左側（東側海景）、北上返程選右側，臼杵灣及日向市—高鍋段緊貼日向灘太平洋海岸",
+      "bookingName": "JR 九州 ネット予約 / e5489",
+      "bookingHint": "乘車前 1 個月 10:00 (JST) 發售（官網座席表可直接勾選海/山側座席）"
+    },
+    "kirishima": {
+      "scheduleSummary": "每日 9 往復（另含國分—鹿兒島中央區間車共 10 往復）",
+      "seasonalNote": "全年每日開行（787 系 4 節編組，串聯宮崎、霧島神宮與鹿兒島中央）",
+      "scenicSeatTip": "宮崎→鹿兒島中央選行進左側（南側）、返程選右側，隼人—鹿兒島段緊貼錦江灣海岸正面飽覽櫻島活火山",
+      "bookingName": "JR 九州 ネット予約 / e5489",
+      "bookingHint": "乘車前 1 個月 10:00 (JST) 發售（官網座席表可直接勾選海/山側座席）"
+    },
+    "ozora": {
+      "scheduleSummary": "每日 6 往復（全車指定席，無自由席）",
+      "seasonalNote": "全年每日開行（キハ261 系 1000 番台全車指定席，直達帶廣·钏路並接駁 SL 冬之濕原號）",
+      "scenicSeatTip": "札幌→钏路方向新得—十勝清水（狩勝峠越山）選右側（D席）俯瞰十勝大平原；钏路返程選左側",
+      "bookingName": "えきねっと / JR 北海道",
+      "bookingHint": "乘車前 1 個月 10:00 (JST) 於 JR-EAST Train Reservation / えきねっと發售"
+    },
+    "nanpu": {
+      "scheduleSummary": "每日約 14 往復（串聯岡山新幹線、瀨戶大橋與大步危峽谷）",
+      "seasonalNote": "全年每日開行（2700 系擺式氣動車；部分班次為面包超人彩繪）",
+      "scenicSeatTip": "岡山→高知在大步危—小步危段選右側（A/D側中靠西側河谷窗，即向高知行進左側為絕壁、吉野川主峽在阿波池田以南緊貼右側A席方向，推荐查車次座位圖選西側）",
+      "bookingName": "e5489 / JR 四國",
+      "bookingHint": "乘車券於 1 個月前 10:00 在 e5489 發售；餐食需另於 1 個月前–4 日前經 tabiwa / JR 四國 Tour 預約"
+    },
+    "yakumo": {
+      "scheduleSummary": "每日 15 往復（約每小時 1 班）",
+      "seasonalNote": "全年每日開行（273 系新型控傾電車，全車指定席、設木質半包廂）",
+      "scenicSeatTip": "岡山→出雲市方向在松江—玉造溫泉—宍道段選右側（北窗）近距離賞宍道湖碧波與傍晚絕美夕陽",
+      "bookingName": "JR 西日本 e5489",
+      "bookingHint": "乘車前 1 個月 10:00 (JST) 全國統一發售"
+    },
+    "midori": {
+      "scheduleSummary": "每日約 16 往復（早岐站進行站內調向折返）",
+      "seasonalNote": "全年每日開行（常與豪斯登堡號並結運行，於武雄溫泉站同站台銜接西九州新幹線）",
+      "scenicSeatTip": "博多名產陶瓷之鄉有田至早岐段窗外田園起伏，換向後可留意早岐瀨戶海峽與佐世保軍港景色",
+      "bookingName": "JR 九州 ネット予約 / e5489",
+      "bookingHint": "乘車前 1 個月 10:00 (JST) 發售（官網座席表可直接勾選海/山側座席）"
+    }
+  },
+  "scenicCorridors": {
+    "tokaido-fuji": {
+      "badge": "🗻 富士山絕景段 · 選 E 席",
+      "title": "新幹線車窗富士山黃金視角",
+      "description": "列車掠過三島與新富士站田園一帶，晴日可毫無遮擋仰望富士山完整對稱雪頂。",
+      "seatSide": "東京/京都雙向均選右側 E 席（D/E 雙人靠窗，下行在右側、上行亦面向富士）"
+    },
+    "hokuriku-tateyama": {
+      "badge": "🏔️ 立山連峰 · 下行選左/A 席",
+      "title": "立山連峰雪壁眺望段",
+      "description": "越過黑部宇奈月溫泉至富山平原，南側 3,000 米級立山雪峰群屏障扑面而來。",
+      "seatSide": "金澤/敦賀往東京選右側 E 席；東京往下行選左側 A 席"
+    },
+    "resort-shirakami-coast": {
+      "badge": "🌊 日本海奇岩 · 選海側 A 席",
+      "title": "五能線日本海驚濤絕壁段",
+      "description": "鐵軌築於千叠敷海蝕平台與絕壁之間，遇夕陽與冬季雪浪尤顯壯闊，多处區間刻意降速行驶。",
+      "seatSide": "秋田→青森（北上）選左側 A 席；青森南下選 D 席緊貼礁石波浪"
+    },
+    "saphir-izu-coast": {
+      "badge": "🌊 伊豆海灣段 · 南下選左/A 席",
+      "title": "東伊豆相模灣斷崖海景段",
+      "description": "自熱海進入伊東線·伊豆急行線，片瀨白田至伊豆稲取鐵軌緊貼蔚藍太平洋崖壁前行。",
+      "seatSide": "東京→下田選左側 A 席（全車面向東海的寬景斜窗或包廂）"
+    },
+    "high-rail-roof": {
+      "badge": "✨ 最高地點 1,375m · 野邊山高原",
+      "title": "JR 海拔最高鐵道點（1,375m）",
+      "description": "小海線跨越山梨·長野高原鞍部，在清里與野邊山之間抵達全日本 JR 普通鐵路海拔極點 1,375 米。",
+      "seatSide": "清里—野邊山之間行驶於森林彎道右側窗可遙望八岳主峰，夜間仰望星空無光害"
+    },
+    "hakone-switchback": {
+      "badge": "🌺 80‰ 之字形登山 · 早雲山麓",
+      "title": "80‰ 之字形登山紫陽花急坂",
+      "description": "不依靠齒軌，僅憑鋼輪黏著攀上 80‰ 千分比極限陡坡，夏季绣球花、秋日箱根楓葉近觸車窗。",
+      "seatSide": "大平台與出山信號場三次前後換向調頭，車頭車尾輪流成為最前列風景窗"
+    },
+    "hida-hidagawa": {
+      "badge": "🏞️ 中山七里峽谷 · 北上選 A 席",
+      "title": "飛驒川·中山七里翡翠峽谷",
+      "description": "穿過飛驒川險峻的「中山七里」與飛水峽峽谷帶，HC85 系大面積觀景窗把四季溪涧悉數收入畫框。",
+      "seatSide": "名古屋→高山方向全程主要峽谷景色位於右側 A 席（奇岩急流與發電水壩相映）"
+    },
+    "sagano-hozu": {
+      "badge": "🍁 保津峽絕壁 · 選雙號/D 側兼優",
+      "title": "保津川峽谷露天風物段",
+      "description": "沿著舊山陰本線鐵橋蜿蜒深入保津川急流谷底，春櫻、夏綠與秋楓幾乎觸手可及。",
+      "seatSide": "往龜岡去程前半段右側貼山、越保津峽橋後左側轉為臨水懸崖，5號富貴車無玻璃最通透"
+    },
+    "enoden-shonan": {
+      "badge": "🌊 湘南江之島海岸 · 南側海景",
+      "title": "鐮倉高校前—七里之濱海岸",
+      "description": "百年復古墨綠電車緊挨國道 134 號海堤與沖浪海灘緩緩驶過，海天一色一覽無遺。",
+      "seatSide": "面向相模灣一側可望江之島與晴日富士山剪影，聞名亞洲動漫的平交道近在尺咫"
+    },
+    "kuroshio-pacific": {
+      "badge": "🌊 太平洋黑潮 · 南下選右/海側",
+      "title": "枯木灘黑潮太平洋絕壁段",
+      "description": "繞行紀伊半島南端的太平洋沿岸鐵道，海蝕岩壁與無垠黑潮洋面躍然窗畔。",
+      "seatSide": "大阪→白濱/新宮（下行）選右側海岸窗，列車切入南部海灣與白濱奇岩海岸"
+    },
+    "iyonada-shimonada": {
+      "badge": "🌅 下灘海濱段 · 全席面海",
+      "title": "下灘海岸伊予灘落日線",
+      "description": "穿過高架下灘站迎面望向零遮擋的海平線，“青春 18 車票”三度取景的日本最浪漫海邊鐵路。",
+      "seatSide": "海岸席位專程面朝瀬戸內海設計，經過下灘站停靠 8–10 分鐘供旅客月台拍照"
+    },
+    "nanpu-oboke": {
+      "badge": "⛰️ 大步危峽谷 · 南下選右/西側",
+      "title": "大步危·小步危吉野川斷崖",
+      "description": "四國最具代表性的 V 字形大理岩峽谷地帶，鐵橋橫空飛越翡翠色吉野川激流。",
+      "seatSide": "岡山→高知方向跨吉野川鐵橋後，西側翠綠激流峽谷與懸崖緊鄰車窗下方"
+    },
+    "sennen-oboke": {
+      "badge": "🏞️ 吉野川小步危 · 慢行賞峽谷",
+      "title": "祖谷大步危千年物語峽谷",
+      "description": "串聯四國山地古老莊園聚落與祖谷秘境風貌的慢旅觀光車窗走廊。",
+      "seatSide": "全車橫排面窗觀光座椅，途經小步危段慢速通過令遊客靜賞峽谷四季倒影"
+    },
+    "yakumo-shinji-lake": {
+      "badge": "🌅 宍道湖水岸 · 北側右窗",
+      "title": "宍道湖白沙夕陽水岸線",
+      "description": "古銅色 273 系列車沿著日本第七大湖「宍道湖」南岸弧線疾馳，湖光山色清冽動人。",
+      "seatSide": "岡山→出雲市方向在松江—玉造溫泉間選右側北窗，水鳥與湖心嫁島夕陽齊映眼簾"
+    },
+    "nichirin-hyuganada": {
+      "badge": "🌊 日向灘海岸 · 南下選左/東窗",
+      "title": "日向灘東九州太平洋海岸段",
+      "description": "穿越“宗太郎越え”幽深山谷之後豁然開朗，碧藍太平洋一路綿延相送直至南國宮崎。",
+      "seatSide": "大分→宮崎方向選行進左側（東窗），美美津—都農區間太平洋波濤湧至路堤下"
+    },
+    "umisachi-nichinan": {
+      "badge": "🌴 鬼之洗衣板 · 南下選左/東窗",
+      "title": "日南海岸鬼之洗衣板段",
+      "description": "充滿南洋棕榈海風氣息的木質列車穿過堀切峠隧道群，尽覽波狀海蝕地質奇觀。",
+      "seatSide": "宮崎→南鄉選行進左側（東側），青島海灣奇特海蝕波狀地貌緊貼木造車窗"
+    },
+    "kirishima-sakurajima": {
+      "badge": "🌋 櫻島火山海岸 · 南下選左窗",
+      "title": "錦江灣櫻島活火山正面畫廊",
+      "description": "日豐本線南段最高潮的一幕：鐵軌全程貼緊錦江灣砾石海岸線與冒煙的櫻島隔海對望。",
+      "seatSide": "宮崎→鹿兒島中央選左側；返程選右側，海灣對面整座櫻島火山仿佛觸手可及"
+    },
+    "ozora-karikachi": {
+      "badge": "🏔️ 狩勝峠牧野 · 下行選右窗",
+      "title": "石勝·狩勝峠十勝大平原俯瞰",
+      "description": "跨過苫鹉高山森林與深長隧道後海拔迅速下降，眼底鋪開日本面積第一的農业原野。",
+      "seatSide": "札幌→钏路在穿越新狩勝隧道出山後選右側 D 席俯瞰壯闊十勝棋盤農田"
+    },
+    "kushiro-wetland": {
+      "badge": "🦢 钏路濕原 · 達爾瑪爐暖風窗",
+      "title": "钏路濕原丹頂鶴雪原漫行段",
+      "description": "黑煙騰空的蒸汽機車牽引懷舊客車緩緩切開無垠雪原，車廂內炭火鱿魚香氣飄荡。",
+      "seatSide": "兩側均為廣闊冰雪濕地與钏路川河曲，野生丹頂鶴與蝦夷鹿頻現草甸林邊"
+    }
+  },
+  "stationGuides": {
+    "tokyo": {
+      "ekibenName": "新幹線深川飯 / 牛肉便當",
+      "ekibenNote": "八重洲中央口「駅弁屋 祭」匯集全日本 200 餘款熱門驿便，候車必逛。",
+      "facilities": [
+        "JR 東日本/東海綠色窗口 · JR Pass 兌換",
+        "站內「駅弁屋 祭」總店",
+        "丸之內/八重洲大型行李寄存柜"
+      ]
+    },
+    "yokohama": {
+      "ekibenName": "崎陽軒燒賣便當",
+      "ekibenNote": "昭和年代延續至今的橫濱國民級驿便，經典冷食依舊鮮香。",
+      "facilities": [
+        "橫濱港未來線/JR 轉乘大站",
+        "崎陽軒站內專柜",
+        "大件行李寄存"
+      ]
+    },
+    "odawara": {
+      "ekibenName": "東華軒鲷魚飯便當",
+      "ekibenNote": "百年老鋪東華軒名物，甘甜鲷魚松配上酱油炊飯，箱根登車前首選。",
+      "facilities": [
+        "箱根登山鐵道轉乘樞紐",
+        "小田急旅遊服務中心",
+        "站內大件儲物柜"
+      ]
+    },
+    "takasaki": {
+      "ekibenName": "高崎達摩便當 / 峠之釜飯",
+      "ekibenNote": "紅色達摩造型餐盒可作存錢罐紀念；同時可購得群馬橫川名物益子燒陶釜飯。",
+      "facilities": [
+        "北陸·上越新幹線分岔樞紐",
+        "高崎銘品館驿便柜台",
+        "大型投幣儲物柜"
+      ]
+    },
+    "echigo-yuzawa": {
+      "ekibenName": "雪國越光米飯團 · 清酒驿站",
+      "ekibenNote": "站內 CoCoLo 湯澤設有“清酒博物館”，可品鉴越後全境近百款地酒。",
+      "facilities": [
+        "站內清酒品鉴館",
+        "滑雪板專用寄存區",
+        "上越新幹線冬日接駁巴士站"
+      ]
+    },
+    "niigata": {
+      "ekibenName": "新潟越後雪蟹壽司",
+      "ekibenNote": "厚煎蛋下藏著蝦蟹滿載的「千兩散壽司」人氣極高，常午間即售罄。",
+      "facilities": [
+        "綠色窗口 · 新幹線雪國轉乘",
+        "CoCoLo 伴手禮長廊",
+        "佐渡汽船港口接駁巴士"
+      ]
+    },
+    "nagano": {
+      "ekibenName": "信州信濃黃金鲑與栗子飯",
+      "ekibenNote": "善光寺口站內有信州荞麥面立食老店與各式信州荞麥風味驿便。",
+      "facilities": [
+        "JR Pass 兌換处",
+        "長野電鐵（雪猴）地下轉乘口",
+        "白馬·戶隱巴士總站"
+      ]
+    },
+    "matsumoto": {
+      "ekibenName": "梓號山賊燒與信州和牛便當",
+      "ekibenNote": "大蒜酱油酥炸鸡排“山賊燒”是松本地區最具代表性的鄉土味道。",
+      "facilities": [
+        "上高地線轉乘通道",
+        "Alpico 巴士轉乘站",
+        "阿爾卑斯觀光案內所"
+      ]
+    },
+    "toyama": {
+      "ekibenName": "源氏鳟魚壓壽司 (ますのすし)",
+      "ekibenNote": "竹葉包裹粉紅鳟魚片壓制而成的百年經典圓盒驿便，酸香爽口。",
+      "facilities": [
+        "綠色窗口 · JR 西日本兌換點",
+        "富山地方鐵道（立山黑部）接駁",
+        "路面電車穿過新幹線高架"
+      ]
+    },
+    "kanazawa": {
+      "ekibenName": "能登牛飯與越前螃蟹壽司",
+      "ekibenNote": "鼓門前的「Anto 百番街」匯集加賀和菓子與精致海鮮驿便。",
+      "facilities": [
+        "外國人專席綠色窗口 · JR Pass 兌換",
+        "Anto 大件行李宅配柜台",
+        "兼六園環線巴士"
+      ]
+    },
+    "tsuruga": {
+      "ekibenName": "若狹小鲷魚雀壽司與敦賀烤鲭魚棒",
+      "ekibenNote": "2024 年北陸新幹線延伸後的超級立體轉乘站，敦賀烤鲭魚棒壽司油香四溢。",
+      "facilities": [
+        "新幹線↔雷鳥號極速同站轉乘大廳",
+        "站內昆布匠人專柜",
+        "大型寄物區"
+      ]
+    },
+    "nagoya": {
+      "ekibenName": "名古屋味噌豬排 & 鳗魚三吃便當",
+      "ekibenNote": "新幹線檢票口內及地下街備有天婦羅飯團、赤味噌豬排等濃厚尾張風味。",
+      "facilities": [
+        "JR 東海綠色窗口 · JR Pass 兌換",
+        "名鐵（中部機場）·近鐵直通轉乘",
+        "行李人工寄存室"
+      ]
+    },
+    "matsusaka": {
+      "ekibenName": "あら竹 元祖特撰牛肉便當",
+      "ekibenNote": "1895 年創业老鋪「新春竹（あら竹）」，打開牛頭便當盒時會響起童谣《故鄉》。",
+      "facilities": [
+        "JR·近鐵共構轉乘站",
+        "站口老鋪驿便本店（建議早訂）",
+        "行李寄物柜"
+      ]
+    },
+    "takayama": {
+      "ekibenName": "飛驒牛時雨煮牛飯便當",
+      "ekibenNote": "甜咸酱汁炖煮的霜降飛驒牛肉鋪滿越光米飯，配朴葉味噌風味極佳。",
+      "facilities": [
+        "濃飛巴士總站緊鄰站旁（白川鄉方向）",
+        "高山觀光案內所",
+        "投幣大件寄存柜"
+      ]
+    },
+    "kyoto": {
+      "ekibenName": "京懷石竹筍山椒牛肉便當",
+      "ekibenNote": "淡雅高湯渍煮京都時蔬配近江牛或鳗魚，講究四季旬味配色。",
+      "facilities": [
+        "綠色窗口 · 國際旅客專柜",
+        "中央口地下大件行李寄放柜",
+        "新幹線·Haruka·近鐵四通匯"
+      ]
+    },
+    "shin-osaka": {
+      "ekibenName": "淡路屋 章魚壶飯 & 大阪牛肉壽喜燒",
+      "ekibenNote": "章魚造型素燒陶壶盛裝整塊柔煮章魚與穴子鳗，食後陶壶可帶走留念。",
+      "facilities": [
+        "JR 東海/西日本大型 Pass 兌換处",
+        "新幹線站內「旅弁當」多店",
+        "大件行李特大柜"
+      ]
+    },
+    "shin-kobe": {
+      "ekibenName": "神戶牛壽喜燒加熱式牛排便當",
+      "ekibenNote": "拉動绳索數分鐘即可熱騰騰享用神戶牛排與關西風壽喜燒。",
+      "facilities": [
+        "布引香草園缆車站步行 5 分",
+        "山陽新幹線站廳",
+        "觀光案內所"
+      ]
+    },
+    "himeji": {
+      "ekibenName": "站台名物 驿荞麥面 (えきそば) & 穴子飯",
+      "ekibenNote": "在來線站台立食拉面湯底配日系高湯，二戰後傳承至今的姬路靈魂快餐。",
+      "facilities": [
+        "站前大路直望姬路城天守",
+        "姬路觀光案內所（免費租借自行車）",
+        "大型行李柜"
+      ]
+    },
+    "okayama": {
+      "ekibenName": "桃太郎祭壽司 (桃形飯盒)",
+      "ekibenNote": "以桃太郎家鄉粉色桃形盒子盛裝瀨戶內海魚蝦散壽司，開盒即迎好運。",
+      "facilities": [
+        "四國·山陰鐵道總樞紐（綠色窗口）",
+        "桃太郎雕像前站廣場",
+        "行李寄存中心"
+      ]
+    },
+    "hiroshima": {
+      "ekibenName": "夫婦星鳗飯 (うえの あなごめし)",
+      "ekibenNote": "嚴島木飯勺造型盒配烤至微焦、刷滿濃酱的瀨戶內海星鳗與牡蛎。",
+      "facilities": [
+        "新站體 minamoa 商业設施直通電鐵",
+        "綠色窗口 · Pass 兌換",
+        "宮島口轉乘提示"
+      ]
+    },
+    "shin-yamaguchi": {
+      "ekibenName": "河豚壽喜拌飯 & SL 山口紀念便當",
+      "ekibenNote": "山口縣名產河豚魚糕與炙烤河豚片入馔，周末搭乘 SL 山口號熱門驿便。",
+      "facilities": [
+        "在來線 SL 蒸汽機車專屬站台裝飾",
+        "山口市觀光案內所",
+        "大型儲物柜"
+      ]
+    },
+    "tottori": {
+      "ekibenName": "アベ鳥取堂 元祖螃蟹飯 (かにめし)",
+      "ekibenNote": "八角形紅蓋便當盒里鋪滿鮮甜松葉蟹絲與蟹膏炊飯，1952 年發售至今。",
+      "facilities": [
+        "砂丘麒麟巴士站（1000日元周遊出租車柜台）",
+        "站前驿便老鋪",
+        "觀光案內所"
+      ]
+    },
+    "yonago": {
+      "ekibenName": "米吾 吾左衛門鲭魚押壽司",
+      "ekibenNote": "用真昆布包裹厚切醋渍肥美鲭魚壓制，山陰沿線公認必買傳奇壽司。",
+      "facilities": [
+        "鬼太郎境線 0 號靈異列車月台",
+        "米子觀光案內所",
+        "行李寄存柜"
+      ]
+    },
+    "matsue": {
+      "ekibenName": "出雲宍道湖蚬貝飯 (しじみめし)",
+      "ekibenNote": "採用當地宍道湖飽滿大蚬貝炖煮出濃鮮湯汁炊飯，山陰旅途暖胃首選。",
+      "facilities": [
+        "宍道湖巡遊湖泊巴士站",
+        "松江物產伴手禮街",
+        "投幣行李柜"
+      ]
+    },
+    "izumoshi": {
+      "ekibenName": "出雲割子荞麥面與島根和牛飯",
+      "ekibenNote": "毗鄰一畑電車（前往出雲大社正門）站口，站內有手打荞麥風味冷面便當。",
+      "facilities": [
+        "一畑電車電鐵出雲市轉乘",
+        "日出出雲寢台車迷攝影聖地",
+        "觀光服務中心"
+      ]
+    },
+    "takamatsu": {
+      "ekibenName": "讚岐酱油豆稻荷 & 瀨戶內章魚飯",
+      "ekibenNote": "面朝瀨戶內海高松港的終端頭站，售有兒童大愛的面包超人造型盒裝便當。",
+      "facilities": [
+        "綠色窗口 · 四國 Pass 兌換兌換核心點",
+        "直通高松港渡輪（直島/小豆島）",
+        "面包超人紀念區域"
+      ]
+    },
+    "matsuyama": {
+      "ekibenName": "酱油宇和島鲷魚飯 (醤油めし)",
+      "ekibenNote": "2024 年全新高架化車站，特色在於將愛媛柑橘果皮與碎鲷魚拌入溫和甜飯。",
+      "facilities": [
+        "伊予鐵道少爺列車接駁點",
+        "全新高架化商业空間",
+        "投幣行李柜"
+      ]
+    },
+    "kochi": {
+      "ekibenName": "龍馬稻草炙烤鲣魚壽司便當",
+      "ekibenNote": "土佐靈魂美食微炙鲣魚配大蒜姜片壓成棒壽司，濃郁煙熏海味一口滿足。",
+      "facilities": [
+        "站前「幕末志士三傑」巨型銅像",
+        "路面電車「とさでん」終點站前接駁",
+        "觀光案內所"
+      ]
+    },
+    "kokura": {
+      "ekibenName": "小倉驿 站台鸡肉烏冬 (かしわうどん)",
+      "ekibenNote": "甜辣酱汁焖煮的手撕土鸡肉蓋在烏冬或三色鸡飯盒上，九州玄關第一口鄉愁。",
+      "facilities": [
+        "山陽新幹線↔音速/日輪號轉乘大樞紐",
+        "門司港懷舊線始發",
+        "大型行李柜"
+      ]
+    },
+    "hakata": {
+      "ekibenName": "博多名代鸡飯 & 明太子和牛便當",
+      "ekibenNote": "九州最大交通總匯，辣子明太子整條鋪在炭火牛舌或築前風味鸡飯之上。",
+      "facilities": [
+        "JR 九州綠色窗口 · 所有九州 Pass 兌換劃座",
+        "博多站阪急/Amu Plaza 特大型寄存中心",
+        "機場地鐵 5 分鐘直達"
+      ]
+    },
+    "takeo-onsen": {
+      "ekibenName": "佐賀牛壽喜燒溫泉懷石便當 (カイロ堂)",
+      "ekibenNote": "連續多次蝉聯“九州驿便冠軍賽”金獎的佐賀牛便當，就在站內樓下現點現炙。",
+      "facilities": [
+        "西九州新幹線↔接力海鷗號/綠號「跨站台 10 米同台極速轉乘」",
+        "武雄市圖書館步行 12 分"
+      ]
+    },
+    "sasebo": {
+      "ekibenName": "佐世保海軍風牛肉咖喱 & 海上漢堡卷",
+      "ekibenNote": "融合百年日本最西端JR普通鐵道車站紀念氛圍與美軍港灣洋食文化。",
+      "facilities": [
+        "日本本土最西端 JR 站紀念碑",
+        "九十九島觀光巴士發車站",
+        "投幣儲物柜"
+      ]
+    },
+    "nagasaki": {
+      "ekibenName": "長崎角煮卓袱便當",
+      "ekibenNote": "東坡肉做法慢炖的肥而不腻“長崎角煮”挟著蓬松白米或刈包，醇香入味。",
+      "facilities": [
+        "西九州新幹線高架終點玻璃大廳",
+        "長崎電車（路面電車）站前乘車处",
+        "大型寄存中心"
+      ]
+    },
+    "kumamoto": {
+      "ekibenName": "人吉栗子飯 & 馬肉紅酒炖飯便當",
+      "ekibenNote": "栗子造形可愛餐盒盛裝滿盒糖煮栗子配香菇土鸡炊飯，站廳還有熊本熊局長合影角。",
+      "facilities": [
+        "JR 九州阿蘇男孩/坐A列車轉乘點",
+        "肥後よかもん市場",
+        "阿蘇橫斷巴士站"
+      ]
+    },
+    "oita": {
+      "ekibenName": "豐後水產關鲭壽司 & 鸡天飯團",
+      "ekibenNote": "大分名物脆炸“鸡天（Tori-ten）”淋柑橘酢酱，搭配別府灣鮮亮鲭魚棒壽司。",
+      "facilities": [
+        "北/南九州 JR Pass 日豐本線分界樞紐",
+        "屋頂花園“JR 大分城”",
+        "特大行李儲物柜"
+      ]
+    },
+    "yufuin": {
+      "ekibenName": "由布院之森車內限定 豐後牛便當",
+      "ekibenNote": "杉木圓盒盛裝大分縣特產椎茸、柚子胡椒風味料理（乘車期間車內贩賣人氣第一）。",
+      "facilities": [
+        "站前開放式足湯（需購入場券）",
+        "極簡黑木建築站房（由坂茂設計）",
+        "行李當天送達旅館托運台"
+      ]
+    },
+    "miyazaki": {
+      "ekibenName": "宮崎名物 椎茸飯 (椎茸めし) & 鸡肉南蠻便當",
+      "ekibenNote": "自 1953 年傳唱的「宮崎站 元祖椎茸飯」在棕榈樹車站內仍可買到，酱香厚實多汁。",
+      "facilities": [
+        "日南線·宮崎機場線·日豐本線樞紐",
+        "站前日向椰影廣場與觀光案內所",
+        "行李寄物柜"
+      ]
+    },
+    "kagoshima-chuo": {
+      "ekibenName": "黑豚角煮飯 & 鹿兒島黒牛燒肉便當",
+      "ekibenNote": "九州最南新幹線終點大站，主打南國甘甜酱汁烤鹿兒島六白黑豬五花配薩摩紅薯。",
+      "facilities": [
+        "綠色窗口 · 指宿玉手箱/霧島號劃座點",
+        "AMU PLAZA 摩天輪地標直通",
+        "櫻島周遊渡輪接駁巴士"
+      ]
+    },
+    "ibusuki": {
+      "ekibenName": "薩摩黑豚高菜飯團 & 指宿溫玉咖喱卷",
+      "ekibenNote": "站前即為免費“指宿溫泉足湯”，等待「指宿玉手箱」黑白列車前可一邊泡腳一邊吃點心。",
+      "facilities": [
+        "站前免費天然溫泉足湯",
+        "砂蒸會館「砂樂」巴士乘車处",
+        "人工寄物窗口"
+      ]
+    },
+    "sendai": {
+      "ekibenName": "網烤炭香牛舌加熱便當 (網焼き牛たん弁當)",
+      "ekibenNote": "一拉熱绳瞬間冒起白煙，五分鐘吃上炭火香氣四溢的仙台厚切麥飯牛舌。",
+      "facilities": [
+        "JR 東日本旅遊服務中心（外國人綠色窗口）",
+        "S-PAL 牛舌/毛豆奶昔大道",
+        "特大型儲物柜"
+      ]
+    },
+    "morioka": {
+      "ekibenName": "三陸海寶海膽鲍魚飯 (うに弁當 / 海寶漬)",
+      "ekibenNote": "東北·秋田新幹線在此執行著名的“E5+E6 並結/解編作业”，月台總站滿觀禮遊客。",
+      "facilities": [
+        "新幹線解編/連結觀賞站台（11-14 號月台）",
+        "盛岡三大面食商业街",
+        "大型行李柜"
+      ]
+    },
+    "akita": {
+      "ekibenName": "比內地鸡鸡飯 (鶏めし) & 烤米棒",
+      "ekibenNote": "日本鐵路驿便大獎歷代冠軍常客“花善鸡飯”，以秋田比內地鸡高湯煮出顆粒瑩润米飯。",
+      "facilities": [
+        "秋田犬“秋田犬之里”展示橱窗",
+        "綠色窗口 · 五能線休閒白神起點",
+        "大型儲物柜"
+      ]
+    },
+    "shin-aomori": {
+      "ekibenName": "津軽海峽 帆立扇貝燒烤便當",
+      "ekibenNote": "本州最北新幹線門戶，陸奧灣碩大甘甜的扇貝柱整顆鋪滿酱香釜飯。",
+      "facilities": [
+        "JR 東日本與 JR 北海道分界站",
+        "青森苹果汁自助贩賣機",
+        "特大行李儲物柜"
+      ]
+    },
+    "hakodate": {
+      "ekibenName": "鰊魚磨坊便當 (にしんみがき弁當)",
+      "ekibenNote": "北海道最古老港市驿便：甘露煮肥厚鲱魚與昆布卵粒卷，步行 2 分鐘即到函館朝市。",
+      "facilities": [
+        "緊鄰函館朝市與海灣港口",
+        "函館山巴士首發站",
+        "JR 北海道綠色窗口（Pass 兌換）"
+      ]
+    },
+    "sapporo": {
+      "ekibenName": "石狩鲑魚籽蟹肉蓋飯 (三大蟹弁當)",
+      "ekibenNote": "自 1923 年延續至今的大正風味石狩鲑魚飯，配整盒帝王蟹、毛蟹與松葉蟹腿肉。",
+      "facilities": [
+        "外籍旅客旅遊服務中心（JR Hokkaido Pass 兌換/劃座）",
+        "地下鐵直通大通·薄野",
+        "超大寄存柜群"
+      ]
+    },
+    "obihiro": {
+      "ekibenName": "十勝炭燒豚丼便當",
+      "ekibenNote": "帶廣靈魂美食：秘制焦糖酱油炭火烤炙十勝厚切豬里脊，開蓋即現濃烈肉香。",
+      "facilities": [
+        "帶廣市觀光物產館（六花亭/柳月總店步行圈）",
+        "十勝川溫泉巴士站",
+        "投幣行李柜"
+      ]
+    },
+    "kushiro": {
+      "ekibenName": "钏路烤秋刀魚棒壽司 (いわしのほっかぶり)",
+      "ekibenNote": "用醋萝卜薄片像頭巾般裹住炭火微炙的道東秋刀魚與沙丁魚，當地獨一份創意。",
+      "facilities": [
+        "SL 冬之濕原號始發專設站台",
+        "和商市場“勝手丼”步行 3 分鐘",
+        "阿寒湖接駁巴士"
+      ]
+    }
+  },
+  "fareLegs": {
+    "narita-tokyo": {
+      "from": "成田機場",
+      "to": "東京",
+      "train": "成田特快 N'EX",
+      "duration": "約 1 小時"
+    },
+    "shinjuku-kawaguchiko": {
+      "from": "新宿",
+      "to": "河口湖",
+      "train": "富士回遊",
+      "duration": "約 1 小時 55 分",
+      "note": "大月-河口湖為富士急行線，全國 / 東日本 / 東日本・南北海道 Pass 需另付"
+    },
+    "tokyo-shimoda": {
+      "from": "東京",
+      "to": "伊豆急下田",
+      "train": "踊子號",
+      "duration": "約 2 小時 40 分",
+      "note": "伊東-伊豆急下田為伊豆急行線；藍寶石踴子號為全綠色車廂，Pass 普通版需補差價"
+    },
+    "shinjuku-hakone": {
+      "from": "新宿",
+      "to": "箱根湯本",
+      "train": "小田急浪漫特快",
+      "duration": "約 1 小時 30 分",
+      "note": "小田急私鐵，任何 JR Pass 均不適用（可考慮箱根周遊券）"
+    },
+    "tokyo-karuizawa": {
+      "from": "東京",
+      "to": "輕井澤",
+      "train": "北陸新幹線 淺間號",
+      "duration": "約 1 小時 05 分"
+    },
+    "tokyo-nikko": {
+      "from": "東京",
+      "to": "日光",
+      "train": "東北新幹線 + 日光線",
+      "duration": "約 1 小時 55 分"
+    },
+    "asakusa-nikko": {
+      "from": "淺草",
+      "to": "東武日光",
+      "train": "東武 Spacia X",
+      "duration": "約 1 小時 50 分",
+      "note": "東武私鐵，JR Pass 不適用"
+    },
+    "tokyo-yuzawa": {
+      "from": "東京",
+      "to": "越後湯澤",
+      "train": "上越新幹線 朱鹭號",
+      "duration": "約 1 小時 15 分"
+    },
+    "shinjuku-matsumoto": {
+      "from": "新宿",
+      "to": "松本",
+      "train": "梓號",
+      "duration": "約 2 小時 40 分",
+      "note": "JR東京廣域 / 東日本・南北海道 Pass 止於小淵澤，不含松本"
+    },
+    "tokyo-sendai": {
+      "from": "東京",
+      "to": "仙台",
+      "train": "東北新幹線 隼號",
+      "duration": "約 1 小時 35 分"
+    },
+    "tokyo-shin-aomori": {
+      "from": "東京",
+      "to": "新青森",
+      "train": "東北新幹線 隼號",
+      "duration": "約 3 小時 10 分"
+    },
+    "tokyo-hakodate": {
+      "from": "東京",
+      "to": "新函館北斗",
+      "train": "東北·北海道新幹線",
+      "duration": "約 4 小時 15 分",
+      "note": "新青森以北為 JR北海道，JR東日本 Pass 不含"
+    },
+    "tokyo-akita": {
+      "from": "東京",
+      "to": "秋田",
+      "train": "秋田新幹線 小町號",
+      "duration": "約 3 小時 45 分"
+    },
+    "tokyo-yamagata": {
+      "from": "東京",
+      "to": "山形",
+      "train": "山形新幹線 翼號",
+      "duration": "約 2 小時 45 分"
+    },
+    "tokyo-niigata": {
+      "from": "東京",
+      "to": "新潟",
+      "train": "上越新幹線 朱鹭號",
+      "duration": "約 1 小時 50 分"
+    },
+    "akita-aomori": {
+      "from": "秋田",
+      "to": "青森",
+      "train": "白神度假號",
+      "duration": "約 5 小時",
+      "note": "經五能線；全車指定席（指定席券 ¥840），4–11 月部分日期運行"
+    },
+    "tokyo-kanazawa": {
+      "from": "東京",
+      "to": "金澤",
+      "train": "北陸新幹線 光輝號",
+      "duration": "約 2 小時 30 分",
+      "note": "上越妙高以西為 JR西日本，JR東日本 Pass 不含"
+    },
+    "kanazawa-tsuruga": {
+      "from": "金澤",
+      "to": "敦賀",
+      "train": "北陸新幹線",
+      "duration": "約 40–55 分鐘",
+      "note": "高山・北陸 Pass 限自由席及最多6次指定席"
+    },
+    "tsuruga-osaka": {
+      "from": "敦賀",
+      "to": "大阪",
+      "train": "雷鳥號",
+      "duration": "約 1 小時 20 分"
+    },
+    "kanazawa-wakura": {
+      "from": "金澤",
+      "to": "和倉溫泉",
+      "train": "花嫁暖簾號",
+      "duration": "約 1 小時",
+      "note": "全車指定席，金澤-津幡 IR石川鐵道須直通乘車；僅週末及節假日運行"
+    },
+    "nagoya-takayama": {
+      "from": "名古屋",
+      "to": "高山",
+      "train": "飛驒號",
+      "duration": "約 2 小時 25 分"
+    },
+    "takayama-toyama": {
+      "from": "高山",
+      "to": "富山",
+      "train": "飛驒號",
+      "duration": "約 1 小時 30 分"
+    },
+    "nagoya-katsuura": {
+      "from": "名古屋",
+      "to": "紀伊勝浦",
+      "train": "南紀號",
+      "duration": "約 4 小時",
+      "note": "河原田-津為伊勢鐵道，全國 JR Pass 需另付"
+    },
+    "nagoya-iseshi": {
+      "from": "名古屋",
+      "to": "伊勢市",
+      "train": "快速三重",
+      "duration": "約 1 小時 35 分",
+      "note": "通常期含指定席券 ¥530（自由席 ¥2,040）；河原田-津為伊勢鐵道，全國 JR Pass 需另付"
+    },
+    "tokyo-nagoya": {
+      "from": "東京",
+      "to": "名古屋",
+      "train": "東海道新幹線",
+      "duration": "約 1 小時 40 分",
+      "note": "全國 JR Pass 不含希望號：改乘光號/回聲號，或另購希望號追加券"
+    },
+    "tokyo-kyoto": {
+      "from": "東京",
+      "to": "京都",
+      "train": "東海道新幹線",
+      "duration": "約 2 小時 15 分",
+      "note": "全國 JR Pass 不含希望號：改乘光號/回聲號，或另購希望號追加券"
+    },
+    "tokyo-shin-osaka": {
+      "from": "東京",
+      "to": "新大阪",
+      "train": "東海道新幹線",
+      "duration": "約 2 小時 30 分",
+      "note": "全國 JR Pass 不含希望號：改乘光號/回聲號，或另購希望號追加券"
+    },
+    "nagoya-kyoto": {
+      "from": "名古屋",
+      "to": "京都",
+      "train": "東海道新幹線",
+      "duration": "約 35 分鐘",
+      "note": "全國 JR Pass 不含希望號：改乘光號/回聲號，或另購希望號追加券"
+    },
+    "kix-kyoto": {
+      "from": "關西機場",
+      "to": "京都",
+      "train": "關空特快 Haruka",
+      "duration": "約 1 小時 25 分",
+      "note": "伊勢・熊野・和歌山 Pass 僅覆蓋至新大阪/大阪市區，不含京都段"
+    },
+    "kix-namba": {
+      "from": "關西機場",
+      "to": "難波",
+      "train": "南海 Rapi:t",
+      "duration": "約 40 分鐘",
+      "note": "南海私鐵，JR Pass 不適用；含 Regular 座席費"
+    },
+    "kyoto-osaka": {
+      "from": "京都",
+      "to": "大阪",
+      "train": "JR 京都線 新快速",
+      "duration": "約 30 分鐘"
+    },
+    "kyoto-nara": {
+      "from": "京都",
+      "to": "奈良",
+      "train": "JR 奈良線 快速",
+      "duration": "約 45 分鐘"
+    },
+    "kyoto-amanohashidate": {
+      "from": "京都",
+      "to": "天橋立",
+      "train": "橋立號",
+      "duration": "約 2 小時 10 分",
+      "note": "福知山以北為京都丹後鐵道，全國 JR Pass 需另付"
+    },
+    "kyoto-kinosaki": {
+      "from": "京都",
+      "to": "城崎溫泉",
+      "train": "城崎號",
+      "duration": "約 2 小時 25 分"
+    },
+    "osaka-shirahama": {
+      "from": "新大阪",
+      "to": "白濱",
+      "train": "黑潮號",
+      "duration": "約 2 小時 30 分",
+      "note": "關西&廣島 / 山陽&山陰 Pass 止於和歌山市區，不含白濱/新宮"
+    },
+    "shinosaka-kiikatsuura": {
+      "from": "新大阪",
+      "to": "紀伊勝浦",
+      "train": "黑潮號",
+      "duration": "約 4 小時",
+      "note": "全車指定席；關西&廣島 / 山陽&山陰 Pass 止於和歌山市區"
+    },
+    "kyoto-tottori": {
+      "from": "京都",
+      "to": "鳥取",
+      "train": "超級白兔號",
+      "duration": "約 3 小時 05 分",
+      "note": "上郡-智頭為智頭急行，全國 JR Pass 需另付；關西&廣島 / 關西&北陸 Pass 不含鳥取"
+    },
+    "osaka-okayama": {
+      "from": "新大阪",
+      "to": "岡山",
+      "train": "山陽新幹線",
+      "duration": "約 45 分鐘",
+      "note": "全國 JR Pass 不含希望號：改乘光號/回聲號，或另購希望號追加券"
+    },
+    "osaka-hiroshima": {
+      "from": "新大阪",
+      "to": "廣島",
+      "train": "山陽新幹線",
+      "duration": "約 1 小時 25 分",
+      "note": "全國 JR Pass 不含希望號：改乘光號/回聲號，或另購希望號追加券"
+    },
+    "hiroshima-hakata": {
+      "from": "廣島",
+      "to": "博多",
+      "train": "山陽新幹線",
+      "duration": "約 1 小時 05 分",
+      "note": "全國 JR Pass 不含希望號：改乘光號/回聲號，或另購希望號追加券"
+    },
+    "osaka-hakata": {
+      "from": "新大阪",
+      "to": "博多",
+      "train": "山陽新幹線",
+      "duration": "約 2 小時 30 分",
+      "note": "全國 JR Pass 不含希望號：改乘光號/回聲號，或另購希望號追加券"
+    },
+    "yamaguchi-tsuwano": {
+      "from": "新山口",
+      "to": "津和野",
+      "train": "SL 山口號",
+      "duration": "約 2 小時",
+      "note": "含指定席券 ¥1,680；僅部分週末運行（不含關西&廣島 / 瀨戶內 Pass）"
+    },
+    "okayama-takamatsu": {
+      "from": "岡山",
+      "to": "高松",
+      "train": "快速 Marine Liner",
+      "duration": "約 55 分鐘"
+    },
+    "okayama-kochi": {
+      "from": "岡山",
+      "to": "高知",
+      "train": "南風號 Nanpu",
+      "duration": "約 2 小時 35 分",
+      "note": "跨瀨戶大橋直達高知；JR四國 Pass 適用兒島以南（岡山—兒島 JR 西日本段需補 ¥510）；關西廣域/瀨戶內不含高知"
+    },
+    "okayama-izumo": {
+      "from": "岡山",
+      "to": "出雲市",
+      "train": "八雲號 Yakumo",
+      "duration": "約 3 小時 10 分",
+      "note": "全車指定席（273 系新型古銅列車），關西廣域/關西&廣島/瀨戶內 Pass 不含山陰伯備線"
+    },
+    "takamatsu-kochi": {
+      "from": "高松",
+      "to": "高知",
+      "train": "四萬十號",
+      "duration": "約 2 小時 10 分"
+    },
+    "takamatsu-matsuyama": {
+      "from": "高松",
+      "to": "松山",
+      "train": "石锤號",
+      "duration": "約 2 小時 30 分"
+    },
+    "tadotsu-oboke": {
+      "from": "多度津",
+      "to": "大步危",
+      "train": "四國正中千年物語",
+      "duration": "約 2 小時 30 分",
+      "note": "全車綠色車廂：普通版 Pass 需另付特急+綠色車廂費（按 ¥2,500 估算）；餐食另付"
+    },
+    "hakata-kumamoto": {
+      "from": "博多",
+      "to": "熊本",
+      "train": "九州新幹線 櫻花號",
+      "duration": "約 35 分鐘",
+      "note": "全國 JR Pass 不含瑞穗號：改乘櫻花號/燕號"
+    },
+    "kumamoto-kagoshima": {
+      "from": "熊本",
+      "to": "鹿兒島中央",
+      "train": "九州新幹線 櫻花號",
+      "duration": "約 50 分鐘",
+      "note": "全國 JR Pass 不含瑞穗號：改乘櫻花號/燕號"
+    },
+    "hakata-kagoshima": {
+      "from": "博多",
+      "to": "鹿兒島中央",
+      "train": "九州新幹線 櫻花號",
+      "duration": "約 1 小時 25 分",
+      "note": "全國 JR Pass 不含瑞穗號：改乘櫻花號/燕號"
+    },
+    "hakata-nagasaki": {
+      "from": "博多",
+      "to": "長崎",
+      "train": "接力海鷗號 + 西九州新幹線",
+      "duration": "約 1 小時 25 分"
+    },
+    "hakata-yufuin": {
+      "from": "博多",
+      "to": "由布院",
+      "train": "由布院之森",
+      "duration": "約 2 小時 15 分",
+      "note": "全車指定席，需提前預約座位"
+    },
+    "hakata-beppu": {
+      "from": "博多",
+      "to": "別府",
+      "train": "音速號",
+      "duration": "約 1 小時 55 分"
+    },
+    "kumamoto-aso": {
+      "from": "熊本",
+      "to": "阿蘇",
+      "train": "阿蘇男孩！",
+      "duration": "約 1 小時 25 分"
+    },
+    "kagoshima-ibusuki": {
+      "from": "鹿兒島中央",
+      "to": "指宿",
+      "train": "指宿玉手箱",
+      "duration": "約 52 分鐘"
+    },
+    "hakata-sasebo": {
+      "from": "博多",
+      "to": "佐世保",
+      "train": "綠號 Midori",
+      "duration": "約 1 小時 50 分"
+    },
+    "oita-miyazaki": {
+      "from": "大分",
+      "to": "宮崎",
+      "train": "日輪號 Nichirin",
+      "duration": "約 3 小時 15 分"
+    },
+    "miyazaki-kagoshima": {
+      "from": "宮崎",
+      "to": "鹿兒島中央",
+      "train": "霧島號 Kirishima",
+      "duration": "約 2 小時 10 分"
+    },
+    "hakata-miyazaki-airport": {
+      "from": "博多",
+      "to": "宮崎機場",
+      "train": "音速號 + 日輪號 / 日輪喜凱亞",
+      "duration": "約 5 小時 35 分"
+    },
+    "chitose-sapporo": {
+      "from": "新千歲機場",
+      "to": "札幌",
+      "train": "快速 Airport",
+      "duration": "約 40 分鐘"
+    },
+    "sapporo-otaru": {
+      "from": "札幌",
+      "to": "小樽",
+      "train": "JR 函館本線 快速",
+      "duration": "約 35 分鐘"
+    },
+    "sapporo-hakodate": {
+      "from": "札幌",
+      "to": "函館",
+      "train": "北斗號",
+      "duration": "約 3 小時 45 分"
+    },
+    "sapporo-obihiro": {
+      "from": "札幌",
+      "to": "帶廣",
+      "train": "大空號 / 十勝號",
+      "duration": "約 2 小時 35 分",
+      "note": "全車指定席，含石勝線山地隧道段"
+    },
+    "sapporo-kushiro": {
+      "from": "札幌",
+      "to": "钏路",
+      "train": "大空號 Ozora",
+      "duration": "約 4 小時",
+      "note": "全車指定席，接駁 SL 冬之濕原號直達道東濕地"
+    },
+    "sapporo-asahikawa": {
+      "from": "札幌",
+      "to": "旭川",
+      "train": "神威號 / 丁香號",
+      "duration": "約 1 小時 25 分"
+    },
+    "kushiro-shibecha": {
+      "from": "钏路",
+      "to": "標茶",
+      "train": "SL 冬之濕原號",
+      "duration": "約 1 小時 30 分",
+      "note": "含指定席券 ¥1,680；僅 1–3 月運行"
+    }
+  },
+  "liveTrains": {
+    "sunrise-seto-down": {
+      "trainName": "Sunrise 瀨戶 (下行)",
+      "directionLabel": "東京 → 高松",
+      "scheduleNote": "每日定期夜行 · 東京 21:50 發 → 岡山解掛 → 高松 07:27 著（模擬估算）"
+    },
+    "sunrise-seto-up": {
+      "trainName": "Sunrise 瀨戶 (上行)",
+      "directionLabel": "高松 → 東京",
+      "scheduleNote": "每日定期夜行 · 高松 21:26 發 → 岡山連結 → 東京 07:08 著（模擬估算）"
+    },
+    "sunrise-izumo-down": {
+      "trainName": "Sunrise 出雲 (下行)",
+      "directionLabel": "東京 → 出雲市",
+      "scheduleNote": "每日定期夜行 · 東京 21:50 發 → 岡山後北上伯備線 → 出雲市 10:00 著（模擬估算）"
+    },
+    "sunrise-izumo-up": {
+      "trainName": "Sunrise 出雲 (上行)",
+      "directionLabel": "出雲市 → 東京",
+      "scheduleNote": "每日定期夜行 · 出雲市 18:57 發 → 岡山連結 → 東京 07:08 著（模擬估算）"
+    },
+    "tokaido-nozomi-down": {
+      "trainName": "希望號 Nozomi (下行)",
+      "directionLabel": "東京 → 新大阪",
+      "scheduleNote": "依 06:00–21:24 代表發班頻次（每 20 分抽取代表班次模擬，約 2h27m）"
+    },
+    "tokaido-nozomi-up": {
+      "trainName": "希望號 Nozomi (上行)",
+      "directionLabel": "新大阪 → 東京",
+      "scheduleNote": "依 06:00–21:24 代表發班頻次（每 20 分抽取代表班次模擬，約 2h27m）"
+    },
+    "sanyo-down": {
+      "trainName": "山陽新幹線 (下行)",
+      "directionLabel": "新大阪 → 博多",
+      "scheduleNote": "依 06:00–21:15 代表發班頻次（每 30 分模擬班次，約 2h30m）"
+    },
+    "sanyo-up": {
+      "trainName": "山陽新幹線 (上行)",
+      "directionLabel": "博多 → 新大阪",
+      "scheduleNote": "依 06:00–21:15 代表發班頻次（每 30 分模擬班次，約 2h30m）"
+    },
+    "tohoku-hayabusa-down": {
+      "trainName": "隼號 Hayabusa (下行)",
+      "directionLabel": "東京 → 新青森",
+      "scheduleNote": "依東京 06:32–20:32 代表排點估算（全車指定席，約 3h05m）"
+    },
+    "tohoku-hayabusa-up": {
+      "trainName": "隼號 Hayabusa (上行)",
+      "directionLabel": "新青森 → 東京",
+      "scheduleNote": "依新青森 06:17–20:17 代表排點估算（約 3h05m）"
+    },
+    "hokkaido-hayabusa-down": {
+      "trainName": "北海道新幹線 隼號",
+      "directionLabel": "新青森 → 新函館北斗",
+      "scheduleNote": "依青函隧道約每小時 1 班排點估算（單程約 58 分）"
+    },
+    "hokkaido-hayabusa-up": {
+      "trainName": "北海道新幹線 隼號",
+      "directionLabel": "新函館北斗 → 新青森",
+      "scheduleNote": "依新函館北斗約每小時 1 班排點估算（單程約 58 分）"
+    },
+    "hokuriku-kagayaki-down": {
+      "trainName": "光輝號 Kagayaki (下行)",
+      "directionLabel": "東京 → 敦賀",
+      "scheduleNote": "依東京 06:16 首班起每小時排點估算（全程約 3h15m）"
+    },
+    "hokuriku-kagayaki-up": {
+      "trainName": "光輝號 Kagayaki (上行)",
+      "directionLabel": "敦賀 → 東京",
+      "scheduleNote": "依敦賀首班起每小時排點估算（全程約 3h15m）"
+    },
+    "kyushu-sakura-down": {
+      "trainName": "櫻花號 Sakura (下行)",
+      "directionLabel": "博多 → 鹿兒島中央",
+      "scheduleNote": "依博多–鹿兒島中央每 45 分代表排點估算（約 1h25m）"
+    },
+    "kyushu-sakura-up": {
+      "trainName": "櫻花號 Sakura (上行)",
+      "directionLabel": "鹿兒島中央 → 博多",
+      "scheduleNote": "依鹿兒島中央–博多每 45 分代表排點估算（約 1h25m）"
+    },
+    "joetsu-toki-down": {
+      "trainName": "朱鹭號 Toki",
+      "directionLabel": "東京 → 新潟",
+      "scheduleNote": "依東京 06:12 起約每小時排點估算（約 1h45m）"
+    },
+    "sl-fuyu-down": {
+      "trainName": "SL 冬之濕原號 (下行)",
+      "directionLabel": "钏路 → 標茶",
+      "scheduleNote": "冬季 1–3 月特定日 · 钏路 11:05 發 → 標茶 12:35 著"
+    },
+    "sl-fuyu-up": {
+      "trainName": "SL 冬之濕原號 (上行)",
+      "directionLabel": "標茶 → 钏路",
+      "scheduleNote": "冬季 1–3 月特定日 · 標茶 14:00 發 → 钏路 15:42 著"
+    },
+    "sennen-down": {
+      "trainName": "四國正中千年物語",
+      "directionLabel": "多度津 → 大步危",
+      "scheduleNote": "周末假日為主 · 多度津 10:18 發 → 琴平 10:48 → 大步危 12:48 著"
+    },
+    "sennen-up": {
+      "trainName": "四國正中千年物語",
+      "directionLabel": "大步危 → 多度津",
+      "scheduleNote": "周末假日為主 · 大步危 14:21 發返程多度津"
+    },
+    "yufuin-no-mori-yufuin": {
+      "trainName": "由布院之森 1/5號",
+      "directionLabel": "博多 → 由布院",
+      "scheduleNote": "每日 1/5 號（09:17 / 14:38 博多發 → 約 2h15m 抵由布院）實表估算"
+    },
+    "yufuin-no-mori-oita": {
+      "trainName": "由布院之森 3號",
+      "directionLabel": "博多 → 由布院 · 大分",
+      "scheduleNote": "每日 3 號延長班次（10:11 博多發 → 12:32 由布院 → 13:20 大分）實表估算"
+    },
+    "resort-shirakami-down": {
+      "trainName": "白神度假號 1號",
+      "directionLabel": "秋田 → 青森",
+      "scheduleNote": "依五能線周末/旺季代表時刻（08:20 / 10:50 秋田發）估算"
+    },
+    "sagano-down": {
+      "trainName": "嵯峨野小火車",
+      "directionLabel": "小火車嵯峨 → 小火車龜岡",
+      "scheduleNote": "3–12 月營业日 09:02–16:02 每小時 :02 發（單程 25 分）"
+    },
+    "nex-down": {
+      "trainName": "成田特快 N'EX",
+      "directionLabel": "成田機場 → 東京/新宿",
+      "scheduleNote": "依日間 07:45–21:45 代表班次模擬"
+    },
+    "haruka-down": {
+      "trainName": "關空特快 Haruka",
+      "directionLabel": "關西機場 → 京都",
+      "scheduleNote": "依日間 06:30–22:00 代表班次模擬（單程約 80 分）"
+    },
+    "hokuto-down": {
+      "trainName": "特急 北斗號",
+      "directionLabel": "函館 → 札幌",
+      "scheduleNote": "依函館–札幌日間特急頻次估算（單程約 3h45m）"
+    },
+    "nichirin-down": {
+      "trainName": "特急 日輪號 Nichirin",
+      "directionLabel": "大分 → 宮崎機場",
+      "scheduleNote": "依大分–宮崎機場日間 787 系排點估算（單程約 3h20m）"
+    },
+    "kirishima-down": {
+      "trainName": "特急 霧島號 Kirishima",
+      "directionLabel": "宮崎 → 鹿兒島中央",
+      "scheduleNote": "依宮崎–鹿兒島中央日間 9 往復排點估算（單程約 2h10m）"
+    },
+    "ozora-down": {
+      "trainName": "特急 大空號 Ozora",
+      "directionLabel": "札幌 → 钏路",
+      "scheduleNote": "依札幌–钏路 6 往復排點估算（全車指定席，單程約 4h00m）"
+    },
+    "nanpu-down": {
+      "trainName": "特急 南風號 Nanpu",
+      "directionLabel": "岡山 → 高知",
+      "scheduleNote": "依岡山–高知日間每小時 1 班代表排點估算（經瀨戶大橋，約 2h32m）"
+    },
+    "yakumo-down": {
+      "trainName": "特急 八雲號 Yakumo",
+      "directionLabel": "岡山 → 出雲市",
+      "scheduleNote": "依岡山–出雲市 273 系每小時 1 班估算（單程約 3h10m）"
+    },
+    "midori-down": {
+      "trainName": "特急 綠號 Midori",
+      "directionLabel": "博多 → 佐世保",
+      "scheduleNote": "依博多–佐世保每小時 1 班代表排點估算（約 1h50m）"
+    }
+  },
+  "stationBoundaries": {
+    "arai": "越後心動鐵道區間（直江津—新井）：越乃 Shu*Kura 終點，全國 JR Pass 與東日本·南北海道 Pass 需補私鐵段車資（JR EAST PASS 已含）",
+    "chizu": "智頭急行線北端分界（上郡—智頭）：超級白兔號經此段進入因美線前往鳥取",
+    "fukuchiyama": "JR 山陰本線 / 京都丹後鐵道分界：乘橋立號前往天橋立時，全國 JR Pass 需另付福知山以北丹後鐵道段（關西區域多款 Pass 已含）",
+    "hiroshima": "關西&廣島地區 Pass 山陽新幹線西端邊界（不含廣島以西至博多）",
+    "ito": "JR 伊東線 / 伊豆急行線分界：全國 / 東日本 / 東日本·南北海道 Pass 需另付伊東—伊豆急下田段（東京廣域券含此段）",
+    "joetsu-myoko": "JR 東日本 / JR 西日本分界站：北陸拱形、JR 西日本全區、關西&北陸 Pass 在此銜接，JR 東日本 Pass 止步於此",
+    "kamigori": "智頭急行線分界（上郡—智頭）：超級白兔號經此私鐵段，全國 JR Pass 需補車資（關西廣域 / 山陽&山陰 / JR 西日本全區 Pass 已含）",
+    "kawarada": "伊勢鐵道分界（河原田—津）：特急南紀號 / 快速三重經過此私鐵段，全國 JR Pass 需補車資（伊勢·熊野·和歌山 Pass 已含）",
+    "kobuchizawa": "JR 東京廣域周遊券 / 東日本·南北海道 Pass 中央本線西端邊界（不含松本）",
+    "kojima": "JR 西日本 / JR 四國公司分界站：持全四國鐵路周遊券乘南風號經瀨戶大橋往返岡山需補兒島—岡山段（¥510）；瀨戶內 Pass 適用經高松至宇多津/琴平區間",
+    "kumamoto": "北九州 Pass 與南九州 Pass 九州新幹線銜接分界（北九州 Pass 止於熊本，南九州 Pass 覆蓋熊本—鹿兒島中央）",
+    "kyoto": "京都—新大阪間新幹線屬 JR 東海（東海道新幹線），JR 西日本區域 Pass 均不可乘，須改乘 JR 京都線新快速或 Haruka",
+    "naoetsu": "越後心動鐵道分界（直江津—新井）：越乃 Shu*Kura 經過此段，全國 JR Pass 與東日本·南北海道 Pass 需補私鐵段車資（JR EAST PASS 已含）",
+    "oita": "北九州 Pass 南端邊界 & 南九州 Pass 北端邊界：音速號（博多—大分）與日輪號（大分—宮崎）在此銜接；全九州 Pass 可直通全段",
+    "otsuki": "JR 中央線 / 富士急行線分界：乘富士回遊前往河口湖時，全國 / 東日本 / 東日本·南北海道 Pass 需另付大月—河口湖段（東京廣域券含此段）",
+    "sakudaira": "JR 東京廣域周遊券 / 東日本·南北海道 Pass 北陸新幹線西端邊界（不含長野）",
+    "shin-aomori": "JR 東日本 / JR 北海道分界站：JR 東日本 Pass 不含以北北海道新幹線；JR 北海道 Pass 亦不可乘北海道新幹線",
+    "shin-osaka": "東海道新幹線（JR 東海）與山陽新幹線（JR 西日本）分界：各 JR 西日本區域 Pass 新幹線可由此向西搭乘希望號/瑞穗號",
+    "toyama": "高山·北陸地區 Pass 北陸新幹線東端邊界（僅限敦賀—富山，不含富山以東至上越妙高）",
+    "tsu": "伊勢鐵道南端分界（河原田—津）：南紀號及近鐵交匯站，全國 JR Pass 經伊勢鐵道段需補私鐵車資",
+    "tsuruga": "北陸新幹線與雷鳥號核心轉乘站：關西廣域 / 關西&北陸 / 山陽&山陰 / 北陸拱形 / 高山·北陸 Pass 關鍵銜接點",
+    "wakayama": "關西&廣島 / 山陽&山陰 Pass 紀伊半島邊界（止於和歌山市區，不含白濱 / 新宮）"
+  },
+  "peakPeriods": {
+    "gw-2026": {
+      "label": "2026 黃金周",
+      "lines": "東海道·山陽新幹線「希望號 Nozomi」",
+      "detail": "全車指定席（原自由席車廂取消自由席），未持指定席券僅可立席站乘普通車通道。光號 Hikari / 回聲號 Kodama 仍設自由席。"
+    },
+    "obon-2026": {
+      "label": "2026 盂蘭盆節",
+      "lines": "東海道·山陽新幹線「希望號 Nozomi」",
+      "detail": "全車指定席，建議提前 1 個月於 SmartEX / e5489 預約。持 JR Pass 乘希望號/瑞穗號需另購專用附加券（不能僅憑自由席通行）。"
+    },
+    "yearend-2026": {
+      "label": "2026–2027 年末年始",
+      "lines": "東海道·山陽新幹線「希望號 Nozomi」",
+      "detail": "全車指定席（含跨年高峰），無自由席。SmartEX 與 e5489 於乘車前 1 個月日本時間 10:00 放票。"
+    }
+  },
+  "privatePasses": {
+    "hakone-freepass": {
+      "name": "箱根周遊券 (Hakone Freepass)",
+      "note": "新宿發 2日 ¥7,100 / 3日 ¥7,500（小田原發 2日 ¥6,000 / 3日 ¥6,400），含登山電車·缆車·海賊船；乘浪漫特快須另購特急券。"
+    },
+    "enoshima-kamakura-freepass": {
+      "name": "江之島·鐮倉周遊券",
+      "note": "新宿出發成人 ¥1,640，含小田急往返及江之電全線當日無限次上下車。"
+    },
+    "tobu-nikko-pass": {
+      "name": "東武日光周遊券 (NIKKO PASS)",
+      "note": "世界遺產 2 日券 ¥3,000 / 全區域 4 日券 ¥8,000，含淺草往返基础車資；乘 Spacia X 須另加特急指定席費。"
+    },
+    "kintetsu-rail-pass": {
+      "name": "近鐵電車周遊券 (Kintetsu Rail Pass)",
+      "note": "1日 ¥1,900 / 2日 ¥3,700（京阪奈）/ 5日 ¥4,900（全線含伊勢志摩·名古屋）/ 5日 Plus ¥6,700；乘火之鳥·志摩之風·青丹吉須另購特急券。"
+    },
+    "seibu-chichibu-pass": {
+      "name": "西武秩父漫遊通票 (Chichibu Free Kippu)",
+      "note": "池袋/西武新宿發 ¥2,540，含西武往返及秩父區間自由上下；乘 Laview 特急須另付特急券。"
     }
   }
 }

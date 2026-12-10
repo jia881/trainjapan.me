@@ -1,7 +1,7 @@
 "use client";
 
 import React, { useEffect, useState } from "react";
-import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
+import { motion, useReducedMotion } from "framer-motion";
 import { useMessages } from "@/hooks/useLocale";
 
 interface SplashScreenProps {
@@ -13,6 +13,8 @@ interface SplashScreenProps {
 
 const MIN_DISPLAY_MS = 520;
 const MAX_WAIT_MS = 4000;
+const DEPARTURE_DURATION_MS = 640;
+const EXIT_DURATION_MS = 500;
 
 const PETALS = [
   { id: "p1", right: "14%", top: "62%", size: 11, delay: "0s", duration: "6.4s", opacity: 0.65 },
@@ -27,6 +29,8 @@ export default function SplashScreen({ isMapReady, kigo }: SplashScreenProps) {
   const [minElapsed, setMinElapsed] = useState(false);
   const [timedOut, setTimedOut] = useState(false);
   const [dismissed, setDismissed] = useState(false);
+  const [departureFinished, setDepartureFinished] = useState(false);
+  const [unmounted, setUnmounted] = useState(false);
 
   // Prevent jarring sub-frame flash when map tiles are already cached;
   // dismiss immediately if the user interacts with the page early.
@@ -42,29 +46,57 @@ export default function SplashScreen({ isMapReady, kigo }: SplashScreenProps) {
     };
   }, []);
 
-  const readyToExit = dismissed || timedOut || (isMapReady && minElapsed);
+  const isDeparting = !dismissed && (timedOut || (isMapReady && minElapsed));
+
+  // Once loading finishes, let the right-side Shinkansen accelerate down the viaduct before fading out
+  useEffect(() => {
+    if (!isDeparting) return;
+    if (reduceMotion) {
+      const immediate = window.setTimeout(() => setDepartureFinished(true), 0);
+      return () => window.clearTimeout(immediate);
+    }
+    const departTimer = window.setTimeout(
+      () => setDepartureFinished(true),
+      DEPARTURE_DURATION_MS
+    );
+    return () => window.clearTimeout(departTimer);
+  }, [isDeparting, reduceMotion]);
+
+  const readyToExit = dismissed || departureFinished;
+
+  // Deterministic DOM unmount right after fade-out completes (avoids AnimatePresence child-animation hangs)
+  useEffect(() => {
+    if (!readyToExit) return;
+    const unmountTimer = window.setTimeout(
+      () => setUnmounted(true),
+      reduceMotion ? 220 : EXIT_DURATION_MS
+    );
+    return () => window.clearTimeout(unmountTimer);
+  }, [readyToExit, reduceMotion]);
+
+  if (unmounted) return null;
 
   return (
-    <AnimatePresence>
-      {!readyToExit && (
-        <motion.div
-          key="japan-map-splash"
-          role="status"
-          aria-live="polite"
-          aria-label={t.map.loading}
-          initial={{ opacity: 1 }}
-          exit={
-            reduceMotion
-              ? { opacity: 0, transition: { duration: 0.2 } }
-              : {
-                  opacity: 0,
-                  scale: 1.015,
-                  transition: { duration: 0.5, ease: [0.22, 1, 0.36, 1] },
-                }
-          }
-          className="fixed inset-0 z-50 overflow-hidden bg-[#f9f8f3] select-none pointer-events-none no-print"
-        >
-          {/* Full-bleed watercolor illustration with gentle Ken Burns breath */}
+    <motion.div
+      key="japan-map-splash"
+      role="status"
+      aria-live="polite"
+      aria-label={t.map.loading}
+      initial={{ opacity: 1, scale: 1 }}
+      animate={
+        readyToExit
+          ? reduceMotion
+            ? { opacity: 0, transition: { duration: 0.2 } }
+            : {
+                opacity: 0,
+                scale: 1.015,
+                transition: { duration: 0.48, ease: [0.22, 1, 0.36, 1] },
+              }
+          : { opacity: 1, scale: 1 }
+      }
+      className="fixed inset-0 z-50 overflow-hidden bg-[#f9f8f3] select-none pointer-events-none no-print"
+    >
+          {/* Full-bleed empty-viaduct watercolor + independent Shinkansen layer */}
           <motion.div
             initial={reduceMotion ? { opacity: 1 } : { opacity: 0, scale: 1.035 }}
             animate={reduceMotion ? { opacity: 1 } : { opacity: 1, scale: 1 }}
@@ -79,6 +111,18 @@ export default function SplashScreen({ isMapReady, kigo }: SplashScreenProps) {
               decoding="async"
               fetchPriority="high"
               className="w-full h-full object-cover object-[76%_50%] sm:object-[68%_50%] lg:object-right"
+            />
+            {/* Separate Shinkansen sprite layer: pixel-aligned on viaduct, accelerates down-left on departure */}
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img
+              src="/splash-train.webp"
+              alt=""
+              aria-hidden="true"
+              decoding="async"
+              fetchPriority="high"
+              className={`absolute inset-0 w-full h-full object-cover object-[76%_50%] sm:object-[68%_50%] lg:object-right ${
+                isDeparting && !reduceMotion ? "splash-shinkansen-depart" : ""
+              }`}
             />
           </motion.div>
 
@@ -395,7 +439,5 @@ export default function SplashScreen({ isMapReady, kigo }: SplashScreenProps) {
             </motion.div>
           </div>
         </motion.div>
-      )}
-    </AnimatePresence>
   );
 }

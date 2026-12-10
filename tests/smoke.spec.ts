@@ -256,6 +256,24 @@ test.describe('Japan Rail & Season Map smoke checks', () => {
     await page.getByRole('menuitemradio', { name: 'English' }).click();
     await expect(page.getByRole('heading', { name: 'Layers & Seasons' })).toBeVisible();
 
+    // Open TRAIN SUITE Shiki-Shima in English and verify zero Chinese characters in route metadata
+    const enSearch = page.getByRole('combobox', {
+      name: 'Search Japan rail routes, stations, or attractions',
+    });
+    await enSearch.click();
+    await enSearch.fill('Shiki-Shima');
+    const enListbox = page.getByRole('listbox', { name: 'Search results' });
+    await expect(enListbox).toBeVisible();
+    await enListbox.getByRole('option').filter({ hasText: 'Shiki-Shima' }).first().click();
+
+    const enDrawer = page.locator('aside[aria-label*="Shiki-Shima"]');
+    await expect(enDrawer).toBeVisible();
+    await expect(enDrawer.locator('dl')).toContainText('JR East');
+    const bodyText = await enDrawer.locator('dl').innerText();
+    expect(bodyText).not.toMatch(/[\u4e00-\u9fff]/);
+    await enDrawer.getByRole('button', { name: 'Close details' }).click();
+    await expect(enDrawer).toBeHidden();
+
     // Switch back to Simplified Chinese
     await page.getByRole('button', { name: 'Switch language' }).click();
     await page.getByRole('menuitemradio', { name: '简体中文' }).click();

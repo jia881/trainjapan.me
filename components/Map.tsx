@@ -190,6 +190,7 @@ export default function Map({
   const [mapLoaded, setMapLoaded] = useState(false);
   const [hoveredRouteId, setHoveredRouteId] = useState<string | null>(null);
   const [hoveredTrain, setHoveredTrain] = useState<{
+    serviceId: string;
     trainName: string;
     directionLabel: string;
     depLabel: string;
@@ -1031,6 +1032,7 @@ export default function Map({
             e.target.getCanvas().style.cursor = 'pointer';
             if (hoveredRouteId) setHoveredRouteId(null);
             setHoveredTrain({
+              serviceId: String(props.serviceId ?? ''),
               trainName: String(props.trainName ?? ''),
               directionLabel: String(props.directionLabel ?? ''),
               depLabel: String(props.depLabel ?? ''),
@@ -1115,9 +1117,7 @@ export default function Map({
         />
       </MapGL>
       {hoveredTrain && (() => {
-        const locTrain = Object.values(locData?.liveTrains ?? {}).find(
-          (lt) => lt.trainName && hoveredTrain.trainName && hoveredTrain.serviceId && locData?.liveTrains?.[hoveredTrain.serviceId]
-        ) ? locData?.liveTrains?.[hoveredTrain.serviceId] : locData?.liveTrains?.[hoveredTrain.serviceId];
+        const locTrain = locData?.liveTrains?.[hoveredTrain.serviceId];
         return (
         <div
           className="pointer-events-none fixed z-50 max-w-[260px] rounded-2xl glass-clear px-3.5 py-2.5 text-[11.5px] text-ink"

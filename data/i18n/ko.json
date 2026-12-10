@@ -325,1091 +325,3621 @@
   },
   "routeDetails": {
     "tokaido-shinkansen": {
-      "duration": "약 2시간 30분 (东京 - 新大阪, 希望号)",
-      "fare": "약 14,000 엔 (东京-大阪)",
-      "operator": "JR 东海",
-      "frequency": "每시간 最多 12 班 (仅限希望号)",
+      "duration": "약 2시간 30분 (도쿄 - 신오사카, 노조미)",
+      "fare": "약 14,000엔 (도쿄 - 오사카)",
+      "operator": "JR 도카이",
+      "frequency": "시간당 최대 12회 (노조미 기준)",
       "reservation": "자유석 / 지정석",
-      "passCoverage": "JR 전국 패스 (乘坐希望号 Nozomi 需购买专用追加券)",
+      "passCoverage": "JR 전국 패스 (노조미 이용 시 전용 추가권 별도 구매 필요)",
       "stops": [
-        "Tokyo (東京)",
-        "Shinagawa (品川)",
-        "Shin Yokohama (新横浜)",
-        "Nagoya (名古屋)",
-        "Kyoto (京都)",
-        "Shin Osaka (新大阪)"
+        "Tokyo",
+        "Shinagawa",
+        "Shin Yokohama",
+        "Nagoya",
+        "Kyoto",
+        "Shin Osaka"
+      ],
+      "description": "도카이도 신칸센은 일본이자 세계 최초의 고속철도로 1964년에 개통했습니다. 일본 3대 도시권(수도권, 주쿄권, 긴키권)을 연결하는 일본에서 가장 바쁘고 중요한 교통 대동맥입니다. 차창 밖으로 웅장한 후지산의 절경을 감상할 수 있을 뿐만 아니라 현대 도시에서 고도 교토로 이어지는 역사적 정취도 함께 느낄 수 있습니다.",
+      "trainTypes": [
+        {
+          "name": "노조미 (Nozomi)",
+          "desc": "최속 등급으로 주요 거점역에만 정차합니다."
+        },
+        {
+          "name": "히카리 (Hikari)",
+          "desc": "준최속 등급으로 일부 주요역에 정차하며 JR 패스로 이용 가능합니다."
+        },
+        {
+          "name": "고다마 (Kodama)",
+          "desc": "각역 정차 등급으로 소도시역 이동에 적합합니다."
+        }
+      ],
+      "amenities": [
+        "전 객차 금연 (2024년 3월 흡연실 폐지)",
+        "그린샤 (비즈니스 클래스)",
+        "그린샤 모바일 주문 서비스"
       ]
     },
     "sanyo-shinkansen": {
-      "duration": "약 2시간 25분 (新大阪 - 博多, 希望号)",
-      "fare": "약 15,000 엔 (新大阪-博多)",
-      "operator": "JR 西日本",
-      "frequency": "每시간 약 6 班",
+      "duration": "약 2시간 25분 (신오사카 - 하카타, 노조미)",
+      "fare": "약 15,000엔 (신오사카 - 하카타)",
+      "operator": "JR 서일본",
+      "frequency": "시간당 약 6회",
       "reservation": "자유석 / 지정석",
-      "passCoverage": "JR 전국 패스 (乘坐希望号/瑞穗号需购买专用追加券), 关西广域(新大阪-冈山) / 关西&北陆(新大阪-冈山) / 关西&广岛(新大阪-广岛) / 山阳&山阴 / 濑户内 / JR 서일본全地区 Pass (以上区域 Pass 均含希望号/瑞穗号)",
+      "passCoverage": "JR 전국 패스 (노조미/미즈호 이용 시 전용 추가권 필요), 간사이 와이드(신오사카-오카야마) / 간사이&호쿠리쿠(신오사카-오카야마) / 간사이&히로시마(신오사카-히로시마) / 산요&산인 / 세토우치 / JR 서일본 올 에리어 패스 (해당 지역 패스는 노조미/미즈호 포함)",
       "stops": [
-        "Shin Osaka (新大阪)",
-        "Shin Kobe (新神戸)",
-        "Okayama (岡山)",
-        "Hiroshima (広島)",
-        "Kokura (小倉)",
-        "Hakata (博多)"
+        "Shin Osaka",
+        "Shin Kobe",
+        "Okayama",
+        "Hiroshima",
+        "Kokura",
+        "Hakata"
+      ],
+      "description": "산요 신칸센은 긴키 지역의 신오사카와 규슈 지역의 하카타를 연결합니다. 세토 내해 연안의 산지와 해안을 따라 달리며 터널 구간이 많은 것이 특징입니다. 간사이와 서일본, 규슈를 긴밀히 잇는 노선으로, 연선에서 히메지성과 히로시마 평화기념공원 등 주요 명소를 둘러볼 수 있습니다.",
+      "trainTypes": [
+        {
+          "name": "노조미 (Nozomi)",
+          "desc": "최속 등급으로 도카이도 신칸센과 직결 운행합니다."
+        },
+        {
+          "name": "미즈호 (Mizuho)",
+          "desc": "산요·규슈 신칸센 최속 등급입니다."
+        },
+        {
+          "name": "사쿠라 (Sakura)",
+          "desc": "준최속 등급으로 규슈 신칸센과 직결 운행합니다."
+        },
+        {
+          "name": "고다마 (Kodama)",
+          "desc": "각역에 정차합니다."
+        }
+      ],
+      "amenities": [
+        "넓은 좌석 간격",
+        "전 객차 금연"
       ]
     },
     "tohoku-shinkansen": {
-      "duration": "약 3시간  (东京 - 新青森, 隼号)",
-      "fare": "약 11,000 엔 (东京-仙台)",
-      "operator": "JR 东日本",
-      "frequency": "每시간  3-5 班",
-      "reservation": "전석 지정석 (隼号) / 자유석(其他)",
-      "passCoverage": "JR 전국 패스, JR 동일본铁路周游券, JR 동일본·南北海道周游券",
+      "duration": "약 3시간 (도쿄 - 신아오모리, 하야부사)",
+      "fare": "약 11,000엔 (도쿄 - 센다이)",
+      "operator": "JR 동일본",
+      "frequency": "시간당 3–5회",
+      "reservation": "전석 지정석 (하야부사) / 자유석 (기타 등급)",
+      "passCoverage": "JR 전국 패스, JR 동일본 패스, JR 동일본·남부 홋카이도 패스",
       "stops": [
-        "Tokyo (東京)",
-        "Ueno (上野)",
-        "Omiya (大宮)",
-        "Sendai (仙台)",
-        "Morioka (盛岡)",
-        "Shin Aomori (新青森)"
+        "Tokyo",
+        "Ueno",
+        "Omiya",
+        "Sendai",
+        "Morioka",
+        "Shin Aomori"
+      ],
+      "description": "도호쿠 신칸센은 일본 최장 신칸센 노선으로 도쿄에서 북쪽 아오모리까지 이어집니다. 도호쿠 지역의 온천과 스키 리조트, 히로사키성 등 벚꽃 명소를 여행하기에 가장 좋은 노선입니다. 상징적인 녹색 E5계 '하야부사' 열차는 우아한 유선형 선두부와 뛰어난 고속 주행 성능으로 잘 알려져 있습니다.",
+      "trainTypes": [
+        {
+          "name": "하야부사 (Hayabusa)",
+          "desc": "최고 시속 320 km의 최속 등급으로 전석 지정석입니다."
+        },
+        {
+          "name": "하야테 (Hayate)",
+          "desc": "주로 모리오카 - 신아오모리 구간을 운행합니다."
+        },
+        {
+          "name": "고마치 (Komachi)",
+          "desc": "아키타 신칸센 직결 열차로 모리오카까지 하야부사와 병결 운행합니다."
+        },
+        {
+          "name": "야마비코 (Yamabiko)",
+          "desc": "주로 도쿄에서 센다이·모리오카 구간을 연결합니다."
+        }
+      ],
+      "amenities": [
+        "그란 클래스 (특등석)"
       ]
     },
     "hokkaido-shinkansen": {
-      "duration": "약 1시간  (新青森 - 新函馆北斗)",
-      "fare": "약 23,000 엔 (东京-新函馆北斗)",
-      "operator": "JR 北海道",
-      "frequency": "매일  13 班왕복",
+      "duration": "약 1시간 (신아오모리 - 신하코다테호쿠토)",
+      "fare": "약 23,000엔 (도쿄 - 신하코다테호쿠토)",
+      "operator": "JR 홋카이도",
+      "frequency": "일 왕복 13회",
       "reservation": "전석 지정석",
-      "passCoverage": "JR 전국 패스, JR 동일본·南北海道铁路周游券 (JR 홋카이도 Pass 不可使用)",
+      "passCoverage": "JR 전국 패스, JR 동일본·남부 홋카이도 패스 (JR 홋카이도 패스 사용 불가)",
       "stops": [
-        "Shin Aomori (新青森)",
-        "Oku Tsugaru Imabetsu (奥津軽いまべつ)",
-        "Kikonai (木古内)",
-        "Shin Hakodate Hokuto (新函館北斗)"
+        "Shin Aomori",
+        "Oku Tsugaru Imabetsu",
+        "Kikonai",
+        "Shin Hakodate Hokuto"
+      ],
+      "description": "홋카이도 신칸센은 세계 최장 해저 터널 중 하나인 세이칸 터널을 통과해 혼슈와 홋카이도를 연결합니다. 현재 종착역은 신하코다테호쿠토역이며, 향후 삿포로까지 연장될 예정입니다. 겨울철 터널을 빠져나와 눈 덮인 설국으로 들어서는 순간의 풍경이 특히 인상적입니다.",
+      "trainTypes": [
+        {
+          "name": "하야부사 (Hayabusa)",
+          "desc": "도호쿠 신칸센과 직결되어 도쿄까지 바로 이어집니다."
+        },
+        {
+          "name": "하야테 (Hayate)",
+          "desc": "구간 운행 열차입니다."
+        }
+      ],
+      "amenities": [
+        "그란 클래스 (특등석)",
+        "차내 와이파이"
       ]
     },
     "kyushu-shinkansen": {
-      "duration": "약 1시간 20분 (博多 - 鹿儿岛中央, 瑞穗号)",
-      "fare": "약 10,000 엔 (博多-鹿儿岛中央)",
-      "operator": "JR 九州",
-      "frequency": "每시간  2-3 班",
+      "duration": "약 1시간 20분 (하카타 - 가고시마추오, 미즈호)",
+      "fare": "약 10,000엔 (하카타 - 가고시마추오)",
+      "operator": "JR 규슈",
+      "frequency": "시간당 2–3회",
       "reservation": "자유석 / 지정석",
-      "passCoverage": "JR 전국 패스, 全九州 / 北九州(博多-熊本) / 南九州(熊本-鹿儿岛中央) Pass",
+      "passCoverage": "JR 전국 패스, 전 규슈 / 북규슈(하카타-구마모토) / 남규슈(구마모토-가고시마추오) 패스",
       "stops": [
-        "Hakata (博多)",
-        "Kurume (久留米)",
-        "Kumamoto (熊本)",
-        "Sendai Kyushu (川内)",
-        "Kagoshima Chuo (鹿児島中央)"
+        "Hakata",
+        "Kurume",
+        "Kumamoto",
+        "Sendai Kyushu",
+        "Kagoshima Chuo"
+      ],
+      "description": "규슈 섬을 남북으로 관통하는 대동맥입니다. 규슈 신칸센은 단순한 이동 수단을 넘어, 특히 800계 '쓰바메' 차량에 금박 벽면과 니시진오리 직물 시트, 벚나무 블라인드 등 일본 전통 공예 요소를 대거 적용해 이동 자체를 특별한 문화 체험으로 만들어 줍니다.",
+      "trainTypes": [
+        {
+          "name": "미즈호 (Mizuho)",
+          "desc": "최속 등급으로 정차역이 매우 적습니다."
+        },
+        {
+          "name": "사쿠라 (Sakura)",
+          "desc": "표준 급행 열차입니다."
+        },
+        {
+          "name": "쓰바메 (Tsubame)",
+          "desc": "각역 정차 등급으로 품격 있는 원목 인테리어가 특징입니다."
+        }
+      ],
+      "amenities": [
+        "특색 있는 원목 인테리어 (800계)",
+        "여유로운 2+2 배열 좌석 (지정석)"
       ]
     },
     "joetsu-shinkansen": {
-      "duration": "약 1시간 40분 (东京 - 新潟, 朱鹭号)",
-      "fare": "약 10,500 엔 (东京-新潟)",
-      "operator": "JR 东日本",
-      "frequency": "每시간  2-3 班",
+      "duration": "약 1시간 40분 (도쿄 - 니가타, 도키)",
+      "fare": "약 10,500엔 (도쿄 - 니가타)",
+      "operator": "JR 동일본",
+      "frequency": "시간당 2–3회",
       "reservation": "자유석 / 지정석",
-      "passCoverage": "JR 전국 패스, JR 동일본铁路周游券, JR 동일본·南北海道周游券, JR东京广域周游券(至越后汤泽/GALA汤泽)",
+      "passCoverage": "JR 전국 패스, JR 동일본 패스, JR 동일본·남부 홋카이도 패스, JR 도쿄 와이드 패스(에치고유자와/GALA 유자와까지)",
       "stops": [
-        "Tokyo (東京)",
-        "Omiya (大宮)",
-        "Takasaki (高崎)",
-        "Echigo Yuzawa (越後湯沢)",
-        "Niigata (新潟)"
+        "Tokyo",
+        "Omiya",
+        "Takasaki",
+        "Echigo Yuzawa",
+        "Niigata"
+      ],
+      "description": "가와바타 야스나리의 소설 《설국》 첫 문장 '국경의 긴 터널을 빠져나오자 설국이었다'의 무대가 되는 노선입니다. 조에쓰 신칸센은 미쿠니 산맥을 관통하며 겨울철 GALA 유자와 등 스키장으로 향하는 황금 노선입니다. 한때 명물이었던 2층 열차(Max 시리즈)는 현재 쾌적한 신형 열차로 전면 교체되었습니다.",
+      "trainTypes": [
+        {
+          "name": "도키 (Toki)",
+          "desc": "주력 열차로 일부 편성은 정차역이 적습니다."
+        },
+        {
+          "name": "다니가와 (Tanigawa)",
+          "desc": "각역 정차 등급으로 주로 도쿄 - 에치고유자와 구간을 운행합니다."
+        }
+      ],
+      "amenities": [
+        "E7계 신형 열차",
+        "겨울철 스키장 직결 운행"
       ]
     },
     "hokuriku-shinkansen": {
-      "duration": "약 2시간 30분 (东京 - 金泽, 光辉号)",
-      "fare": "약 14,000 엔 (东京-金泽)",
-      "operator": "JR 东日本 / JR 西日本",
-      "frequency": "每시간  2-3 班",
-      "reservation": "전석 지정석 (光辉号) / 자유석(其他)",
-      "passCoverage": "JR 전국 패스, 北陆拱形周游券, JR 동일본 Pass(东京-上越妙高), 东京广域 / 东日本·南北海道(东京-佐久平), 关西&北陆 / JR 서일본全地区(敦贺-上越妙高), 高山·北陆(敦贺-富山)",
+      "duration": "약 2시간 30분 (도쿄 - 가나자와, 가가야키)",
+      "fare": "약 14,000엔 (도쿄 - 가나자와)",
+      "operator": "JR 동일본 / JR 서일본",
+      "frequency": "시간당 2–3회",
+      "reservation": "전석 지정석 (가가야키) / 자유석 (기타 등급)",
+      "passCoverage": "JR 전국 패스, 호쿠리쿠 아치 패스, JR 동일본 패스(도쿄-조에쓰묘코), 도쿄 와이드 / 동일본·남부 홋카이도(도쿄-사쿠다이라), 간사이&호쿠리쿠 / JR 서일본 올 에리어(쓰루가-조에쓰묘코), 다카야마·호쿠리쿠(쓰루가-도야마)",
       "stops": [
-        "Tokyo (東京)",
-        "Nagano (長野)",
-        "Toyama (富山)",
-        "Kanazawa (金沢)",
-        "Fukui (福井)",
-        "Tsuruga (敦賀)"
+        "Tokyo",
+        "Nagano",
+        "Toyama",
+        "Kanazawa",
+        "Fukui",
+        "Tsuruga"
+      ],
+      "description": "호쿠리쿠 신칸센은 도쿄와 아름다운 동해 연안의 도야마·가나자와 등을 직접 연결합니다. '일본의 미(와노비)'를 콘셉트로 한 E7/W7계 열차는 상아빛과 구리색이 어우러진 세련된 외관을 자랑합니다. 웅장한 다테야마 연봉을 바라보며 가나자와 겐로쿠엔과 다테야마 구로베 알펜루트로 빠르게 이동할 수 있습니다.",
+      "trainTypes": [
+        {
+          "name": "가가야키 (Kagayaki)",
+          "desc": "최속 등급으로 전석 지정석입니다."
+        },
+        {
+          "name": "하쿠타카 (Hakutaka)",
+          "desc": "준최속 등급으로 호쿠리쿠 지역 주요역에 정차합니다."
+        },
+        {
+          "name": "쓰루기 (Tsurugi)",
+          "desc": "주로 도야마, 가나자와, 쓰루가 구간을 잇는 셔틀 열차입니다."
+        },
+        {
+          "name": "아사마 (Asama)",
+          "desc": "도쿄 - 나가노 구간을 운행하는 열차입니다."
+        }
+      ],
+      "amenities": [
+        "그란 클래스 (특등석)",
+        "구타니 도자기 전통 예술 장식"
       ]
     },
     "haruka-express": {
-      "duration": "약 1시간 20분 (京都 - 关西机场)",
-      "fare": "약 3,000 엔 (关西机场-京都)",
-      "operator": "JR 西日本",
-      "frequency": "每半시간  1 班",
+      "duration": "약 1시간 20분 (교토 - 간사이 공항)",
+      "fare": "약 3,000엔 (간사이 공항 - 교토)",
+      "operator": "JR 서일본",
+      "frequency": "30분마다 1회",
       "reservation": "자유석 / 지정석",
-      "passCoverage": "JR 전국 패스, 关西广域 / 关西&广岛 / 山阳&山阴 / 关西&北陆 / 濑户内 / JR 서일본全地区 / 高山·北陆 / 北陆拱形 Pass；伊势·熊野·和歌山 Pass 仅限关西机场-新大阪(不含京都)",
+      "passCoverage": "JR 전국 패스, 간사이 와이드 / 간사이&히로시마 / 산요&산인 / 간사이&호쿠리쿠 / 세토우치 / JR 서일본 올 에리어 / 다카야마·호쿠리쿠 / 호쿠리쿠 아치 패스; 이세·구마노·와카야마 패스는 간사이 공항-신오사카 한정(교토 제외)",
       "stops": [
-        "Kyoto (京都)",
-        "Shin Osaka (新大阪)",
-        "Tennoji (天王寺)",
-        "Kansai Airport (関西空港)"
+        "Kyoto",
+        "Shin Osaka",
+        "Tennoji",
+        "Kansai Airport"
+      ],
+      "description": "간사이 공항 특급 '하루카'는 교토·오사카와 간사이 국제공항을 직결하는 특급 열차입니다. 흰색과 푸른색이 조화된 깔끔한 외관을 지녔으며, 일부 편성은 '헬로키티' 래핑 디자인(2027년 여름 전 순차 종료 예정)을 적용해 간사이를 찾은 여행객에게 첫인상을 선사합니다.",
+      "trainTypes": [
+        {
+          "name": "281계 / 271계",
+          "desc": "간사이 공항선 전용 특급 열차로 선두부에 JR 마크가 있으며 일부 편성은 헬로키티 래핑(2027년 여름 전 순차 종료 예정)이 적용되어 있습니다. 넓은 수하물 공간과 쾌적한 승차감을 제공합니다."
+        }
+      ],
+      "amenities": [
+        "헬로키티 래핑 (일부 편성, 2027년 여름 전 순차 종료)",
+        "대형 수하물 보관 공간"
       ]
     },
     "yufuin-no-mori": {
-      "duration": "약 2시간 15분 (博多 - 由布院)",
-      "fare": "약 5,000 엔 (博多-由布院)",
-      "operator": "JR 九州",
-      "frequency": "매일  3-4 班왕복",
+      "duration": "약 2시간 15분 (하카타 - 유후인)",
+      "fare": "약 5,000엔 (하카타 - 유후인)",
+      "operator": "JR 규슈",
+      "frequency": "일 왕복 3–4회",
       "reservation": "전석 지정석",
-      "passCoverage": "JR 전국 패스, 全九州 / 北九州 Pass (不含南九州 Pass)",
+      "passCoverage": "JR 전국 패스, 전 규슈 / 북규슈 패스 (남규슈 패스 제외)",
       "stops": [
-        "Hakata (博多)",
-        "Tosu (鳥栖)",
-        "Kurume (久留米)",
-        "Hita (日田)",
-        "Amagase (天ヶ瀬)",
-        "Bungo Mori (豊後森)",
-        "Yufuin (由布院)"
+        "Hakata",
+        "Tosu",
+        "Kurume",
+        "Hita",
+        "Amagase",
+        "Bungo Mori",
+        "Yufuin"
+      ],
+      "description": "규다이 본선을 달리는 대표 관광열차로 하카타와 온천 휴양지 유후인을 연결합니다. 전 객차를 하이데커(고상) 구조로 설계해 탁 트인 전망을 제공하며, 실내는 클래식한 리조트 분위기로 꾸며져 있습니다.",
+      "trainTypes": [
+        {
+          "name": "키하 72계 (유후인노모리 III)",
+          "desc": "1999년 데뷔한 4량 편성 하이데커 디젤 동차로 녹색 차체에 금색 포인트를 더했습니다."
+        },
+        {
+          "name": "키하 71계 (유후인노모리 I)",
+          "desc": "1989년 등장한 초대 차량으로 유럽풍 클래식 인테리어를 갖추고 현재도 운행 중입니다."
+        }
+      ],
+      "amenities": [
+        "하이데커 파노라마 전망",
+        "원목 인테리어",
+        "뷔페(매점) 객차",
+        "승차 기념증"
       ]
     },
     "akita-shinkansen": {
-      "duration": "약 3시간 50분 (东京 - 秋田)",
-      "fare": "약 18,000 엔 (东京-秋田)",
-      "operator": "JR 东日本",
-      "frequency": "每시간  1 班",
-      "reservation": "전석 지정석 (小町号)",
-      "passCoverage": "JR 전국 패스, JR 동일본铁路周游券, JR 동일본·南北海道周游券",
+      "duration": "약 3시간 50분 (도쿄 - 아키타)",
+      "fare": "약 18,000엔 (도쿄 - 아키타)",
+      "operator": "JR 동일본",
+      "frequency": "시간당 1회",
+      "reservation": "전석 지정석 (고마치)",
+      "passCoverage": "JR 전국 패스, JR 동일본 패스, JR 동일본·남부 홋카이도 패스",
       "stops": [
-        "Tokyo (東京)",
-        "Sendai (仙台)",
-        "Morioka (盛岡)",
-        "Kakunodate (角館)",
-        "Omagari (大曲)",
-        "Akita (秋田)"
+        "Tokyo",
+        "Sendai",
+        "Morioka",
+        "Kakunodate",
+        "Omagari",
+        "Akita"
+      ],
+      "description": "도쿄와 아키타를 잇는 미니 신칸센입니다. 모리오카 이남에서는 도호쿠 신칸센과 병결 운행하고, 모리오카 이북에서는 재래선 선로로 진입해 전원 풍경과 산림 절경을 지나갑니다.",
+      "trainTypes": [
+        {
+          "name": "E6계",
+          "desc": "7량 편성 미니 신칸센으로 선명한 아카네 레드(진홍빛) 선두부가 특징입니다. 도쿄-모리오카 구간에서 E5계와 연결 운행하며 최고 시속은 320 km/h입니다."
+        }
+      ],
+      "amenities": [
+        "도호쿠 신칸센 병결 운행",
+        "붉은색 유선형 차체"
       ]
     },
     "yamagata-shinkansen": {
-      "duration": "약 2시간 45분 (东京 - 山形)",
-      "fare": "약 12,000 엔 (东京-山形)",
-      "operator": "JR 东日本",
-      "frequency": "每시간  1 班",
-      "reservation": "전석 지정석 (翼号)",
-      "passCoverage": "JR 전국 패스, JR 동일본铁路周游券, JR 동일본·南北海道周游券",
+      "duration": "약 2시간 45분 (도쿄 - 야마가타)",
+      "fare": "약 12,000엔 (도쿄 - 야마가타)",
+      "operator": "JR 동일본",
+      "frequency": "시간당 1회",
+      "reservation": "전석 지정석 (쓰바사)",
+      "passCoverage": "JR 전국 패스, JR 동일본 패스, JR 동일본·남부 홋카이도 패스",
       "stops": [
-        "Tokyo (東京)",
-        "Fukushima (福島)",
-        "Yonezawa (米沢)",
-        "Yamagata (山形)",
-        "Shinjo (新庄)"
+        "Tokyo",
+        "Fukushima",
+        "Yonezawa",
+        "Yamagata",
+        "Shinjo"
+      ],
+      "description": "일본 최초의 미니 신칸센으로 도쿄와 야마가타·신조를 연결합니다. 후쿠시마역에서 도호쿠 신칸센과 분리된 뒤 오우 본선을 따라 눈의 고장 깊숙이 달립니다.",
+      "trainTypes": [
+        {
+          "name": "E8계",
+          "desc": "2024년부터 투입된 차세대 미니 신칸센으로 도쿄-후쿠시마 구간에서 E5계와 병결 운행합니다."
+        },
+        {
+          "name": "E3계",
+          "desc": "기존 주력 차량으로 순차적으로 E8계로 대체되고 있습니다."
+        }
+      ],
+      "amenities": [
+        "도호쿠 신칸센 병결 운행",
+        "노선 연선 온천 명소"
       ]
     },
     "resort-shirakami": {
-      "duration": "약 5시간  (秋田 - 弘前/青森)",
-      "fare": "약 4,000 엔 (青森-秋田)",
-      "operator": "JR 东日本",
-      "frequency": "매일  1-3 班왕복",
+      "duration": "약 5시간 (아키타 - 히로사키/아오모리)",
+      "fare": "약 4,000엔 (아오모리 - 아키타)",
+      "operator": "JR 동일본",
+      "frequency": "일 왕복 1–3회",
       "reservation": "전석 지정석",
-      "passCoverage": "JR 전국 패스, JR 동일본铁路周游券, JR 동일본·南北海道周游券",
+      "passCoverage": "JR 전국 패스, JR 동일본 패스, JR 동일본·남부 홋카이도 패스",
       "stops": [
-        "Akita (秋田)",
-        "Higashi Noshiro (東能代)",
-        "Juniko (十二湖)",
-        "Fukaura (深浦)",
-        "Senjojiki (千畳敷)",
-        "Hirosaki (弘前)",
-        "Aomori (青森)"
+        "Akita",
+        "Higashi Noshiro",
+        "Juniko",
+        "Fukaura",
+        "Senjojiki",
+        "Hirosaki",
+        "Aomori"
+      ],
+      "description": "풍광이 수려한 고노선을 달리며 한쪽으로는 세계자연유산 시라카미 산지를, 반대편으로는 탁 트인 동해를 감상할 수 있습니다. 차내에서는 쓰가루 샤미센 라이브 연주도 자주 열립니다.",
+      "trainTypes": [
+        {
+          "name": "HB-E300계",
+          "desc": "하이브리드 디젤 동차로 아오이케(파랑), 부나(초록), 쿠마게라(적갈색) 3개 편성이 있으며 전망 라운지를 갖추고 있습니다."
+        }
+      ],
+      "amenities": [
+        "전망 라운지",
+        "쓰가루 샤미센 라이브 연주",
+        "해안 노을 정차 체험"
       ]
     },
     "sunrise-izumo": {
-      "duration": "약 12시간  (东京 - 出云市)",
-      "fare": "基本车资+特急+卧铺费",
-      "operator": "JR 东日本 / JR 东海 / JR 西日本",
-      "frequency": "매일  1 班왕복 (夜行列车)",
-      "reservation": "전석 지정석 (需提前预약 卧铺)",
-      "passCoverage": "JR 전국 패스 (Nobinobi座席免费，单间需补卧铺及特急费)",
+      "duration": "약 12시간 (도쿄 - 이즈모시)",
+      "fare": "기본 운임 + 특급요금 + 침대요금",
+      "operator": "JR 동일본 / JR 도카이 / JR 서일본",
+      "frequency": "일 왕복 1회 (야간 열차)",
+      "reservation": "전석 지정석 (침대 사전 예약 필수)",
+      "passCoverage": "JR 전국 패스 (노비노비 좌석 무료, 개인실 이용 시 침대·특급요금 별도)",
       "stops": [
-        "Tokyo (東京)",
-        "Yokohama (横浜)",
-        "Shizuoka (静岡)",
-        "Okayama (岡山)",
-        "Matsue (松江)",
-        "Izumoshi (出雲市)"
+        "Tokyo",
+        "Yokohama",
+        "Shizuoka",
+        "Okayama",
+        "Matsue",
+        "Izumoshi"
+      ],
+      "description": "일본에 몇 남지 않은 희귀한 정기 침대 특급열차로 도쿄와 신화의 고장 이즈모를 연결합니다. 따뜻한 원목 인테리어와 아늑한 개인 침대실, 인기 있는 노비노비 좌석을 갖추고 있습니다.",
+      "trainTypes": [
+        {
+          "name": "285계",
+          "desc": "1998년 데뷔한 7량 편성 침대 전동차로 도쿄-오카야마 구간에서 선라이즈 세토와 병결 운행합니다. 1·2인실, 싱글 디럭스, 노비노비 좌석을 갖추고 있습니다."
+        }
+      ],
+      "amenities": [
+        "프라이빗 침대 개인실",
+        "샤워실",
+        "라운지 공간"
       ]
     },
     "nishi-kyushu-shinkansen": {
-      "duration": "약 23분 (武雄温泉 - 长崎)",
-      "fare": "약 3,000 엔 (武雄温泉-长崎)",
-      "operator": "JR 九州",
-      "frequency": "每시간  1-2 班",
+      "duration": "약 23분 (다케오온센 - 나가사키)",
+      "fare": "약 3,000엔 (다케오온센 - 나가사키)",
+      "operator": "JR 규슈",
+      "frequency": "시간당 1–2회",
       "reservation": "자유석 / 지정석",
-      "passCoverage": "JR 전국 패스, 北九州/全九州版铁路周游券",
+      "passCoverage": "JR 전국 패스, 북규슈 / 전 규슈 패스",
       "stops": [
-        "Takeo Onsen (武雄温泉)",
-        "Ureshino Onsen (嬉野温泉)",
-        "Shin Omura (新大村)",
-        "Isahaya (諫早)",
-        "Nagasaki (長崎)"
+        "Takeo Onsen",
+        "Ureshino Onsen",
+        "Shin Omura",
+        "Isahaya",
+        "Nagasaki"
+      ],
+      "description": "2022년 개통한 최신 신칸센으로 N700S계 '가모메' 열차가 운행됩니다. 현재 릴레이 환승 방식으로 운영되며 하카타에서 나가사키까지의 이동 시간을 크게 단축했습니다.",
+      "trainTypes": [
+        {
+          "name": "N700S계 (가모메)",
+          "desc": "6량 편성의 흰색·붉은색 도장 열차로, 다케오온센역에서 '릴레이 가모메' 특급과 동일 승강장 맞은편 환승을 진행합니다."
+        }
+      ],
+      "amenities": [
+        "신형 가모메(Kamome)",
+        "규슈 특화 인테리어"
       ]
     },
     "aso-boy": {
-      "duration": "약 1시간 30분 (熊本 - 宫地)",
-      "fare": "약 3,500 엔 (别府/大分-阿苏)",
-      "operator": "JR 九州",
-      "frequency": "主要在周末和节假日运行",
+      "duration": "약 1시간 30분 (구마모토 - 미야지)",
+      "fare": "약 3,500엔 (벳푸/오이타 - 아소)",
+      "operator": "JR 규슈",
+      "frequency": "주로 주말 및 공휴일 운행",
       "reservation": "전석 지정석",
-      "passCoverage": "JR 전국 패스, 全九州 / 北九州 / 南九州 Pass",
+      "passCoverage": "JR 전국 패스, 전 규슈 / 북규슈 / 남규슈 패스",
       "stops": [
-        "Kumamoto (熊本)",
-        "Tateno (立野)",
-        "Aso (阿蘇)",
-        "Miyaji (宮地)"
+        "Kumamoto",
+        "Tateno",
+        "Aso",
+        "Miyaji"
+      ],
+      "description": "가족 단위 여행객에게 큰 사랑을 받는 관광열차입니다. 열차 내외부에 마스코트 강아지 '쿠로(Kuro)' 캐릭터가 가득하며, 탁 트인 파노라마 전망석과 어린이 놀이 공간을 갖추고 있습니다.",
+      "trainTypes": [
+        {
+          "name": "키하 183계 1000번대",
+          "desc": "4량 편성 디젤 동차로 흰 차체에 마스코트 쿠로가 그려져 있으며 가족석과 키즈 존이 마련되어 있습니다."
+        }
+      ],
+      "amenities": [
+        "어린이 놀이 공간 (화이트 볼 풀)",
+        "파노라마 전망석",
+        "마스코트 강아지 쿠로(Kuro) 테마"
       ]
     },
     "kuroshio": {
-      "duration": "약 4시간 15분 (新大阪 - 新宫) / 약 2시간 30분 (至白滨)",
-      "fare": "약 7,790 엔 (新大阪 - 新宫) / 약 6,000 엔 (至白滨)",
-      "operator": "JR 西日本",
-      "frequency": "每시간  1-2 班",
+      "duration": "약 4시간 15분 (신오사카 - 신구) / 약 2시간 30분 (시라하마 방면)",
+      "fare": "약 7,790엔 (신오사카 - 신구) / 약 6,000엔 (시라하마 방면)",
+      "operator": "JR 서일본",
+      "frequency": "시간당 1–2회",
       "reservation": "전석 지정석",
-      "passCoverage": "JR 전국 패스, 关西广域 / 关西&北陆 / JR 서일본全地区 / 伊势·熊野·和歌山 Pass (全线)；关西&广岛 / 山阳&山阴 Pass 仅限新大阪-和歌山(不含白滨/新宫)",
+      "passCoverage": "JR 전국 패스, 간사이 와이드 / 간사이&호쿠리쿠 / JR 서일본 올 에리어 / 이세·구마노·와카야마 패스 (전 구간); 간사이&히로시마 / 산요&산인 패스는 신오사카-와카야마 한정(시라하마/신구 제외)",
       "stops": [
-        "Shin Osaka (新大阪)",
-        "Tennoji (天王寺)",
-        "Wakayama (和歌山)",
-        "Kii Tanabe (紀伊田辺)",
-        "Shirahama (白浜)",
-        "Shingu (新宮)"
+        "Shin Osaka",
+        "Tennoji",
+        "Wakayama",
+        "Kii Tanabe",
+        "Shirahama",
+        "Shingu"
+      ],
+      "description": "간사이 지역과 기이 반도를 연결하는 특급 열차로 태평양 해안선을 따라 아름다운 바다 풍경을 감상할 수 있습니다. 일부 편성에는 귀여운 판다 래핑(Panda Kuroshio)이 적용되어 있습니다.",
+      "trainTypes": [
+        {
+          "name": "287계",
+          "desc": "JR 서일본 주력 특급 전동차로 일부 편성은 판다 래핑 'Panda Kuroshio'로 운행됩니다."
+        },
+        {
+          "name": "289계",
+          "desc": "기존 선더버드 683계 차량을 개조한 특급 전동차입니다."
+        }
+      ],
+      "amenities": [
+        "판다 특별 래핑 (일부 편성)",
+        "태평양 해안선 경유"
       ]
     },
     "saphir-odoriko": {
-      "duration": "약 2시간 30분 (东京 - 伊豆急下田)",
-      "fare": "약 9,000 엔起",
-      "operator": "JR 东日本",
-      "frequency": "매일  1-2 班왕복",
-      "reservation": "全车绿色车厢 (头等舱) 及特等单间",
-      "passCoverage": "JR东京广域周游券(含伊豆急区间，需另补绿色车厢券)；JR 전국 패스 / JR 동일본 / 东日本·南北海道(止于伊东，伊东以远及绿色车厢费另付)",
+      "duration": "약 2시간 30분 (도쿄 - 이즈큐시모다)",
+      "fare": "약 9,000엔부터",
+      "operator": "JR 동일본",
+      "frequency": "일 왕복 1–2회",
+      "reservation": "전 객차 그린샤 (일등석) 및 프리미엄 그린·개인실",
+      "passCoverage": "JR 도쿄 와이드 패스(이즈큐 구간 포함, 그린샤 요금 별도); JR 전국 패스 / JR 동일본 / 동일본·남부 홋카이도 패스(이토역까지 적용, 이토 이남 및 그린샤 요금 별도)",
       "stops": [
-        "Tokyo (東京)",
-        "Shinagawa (品川)",
-        "Yokohama (横浜)",
-        "Atami (熱海)",
-        "Ito (伊東)",
-        "Izukyu Shimoda (伊豆急下田)"
+        "Tokyo",
+        "Shinagawa",
+        "Yokohama",
+        "Atami",
+        "Ito",
+        "Izukyu Shimoda"
+      ],
+      "description": "전 객차를 그린샤 이상 등급으로 구성한 최고급 특급 열차입니다. 천창 설계로 들어오는 풍부한 자연 채광과 함께 이즈 반도 휴양을 품격 있게 즐길 수 있습니다.",
+      "trainTypes": [
+        {
+          "name": "E261계",
+          "desc": "2020년 데뷔한 8량 편성으로 전 객차 그린샤 이상 등급이며 프리미엄 그린 좌석과 개인실을 갖추고 있습니다."
+        }
+      ],
+      "amenities": [
+        "누들 바(식당차)",
+        "천창 오션뷰",
+        "럭셔리 개인실"
       ]
     },
     "thunderbird": {
-      "duration": "약 1시간 20분 (大阪 - 敦贺)",
-      "fare": "약 4,800 엔 (大阪-敦贺)",
-      "operator": "JR 西日本",
-      "frequency": "每시간  1-2 班",
-      "reservation": "전석 지정석 (部分班次含자유석)",
-      "passCoverage": "JR 전국 패스, 关西广域 / 关西&北陆 / 山阳&山阴 / JR 서일본全地区 / 北陆拱形 / 高山·北陆 Pass (不含关西&广岛 Pass)",
+      "duration": "약 1시간 20분 (오사카 - 쓰루가)",
+      "fare": "약 4,800엔 (오사카 - 쓰루가)",
+      "operator": "JR 서일본",
+      "frequency": "시간당 1–2회",
+      "reservation": "전석 지정석 (일부 편성 자유석 포함)",
+      "passCoverage": "JR 전국 패스, 간사이 와이드 / 간사이&호쿠리쿠 / 산요&산인 / JR 서일본 올 에리어 / 호쿠리쿠 아치 / 다카야마·호쿠리쿠 패스 (간사이&히로시마 패스 제외)",
       "stops": [
-        "Osaka (大阪)",
-        "Shin Osaka (新大阪)",
-        "Kyoto (京都)",
-        "Omi Imazu (近江今津)",
-        "Tsuruga (敦賀)"
+        "Osaka",
+        "Shin Osaka",
+        "Kyoto",
+        "Omi Imazu",
+        "Tsuruga"
+      ],
+      "description": "간사이와 호쿠리쿠 지역을 잇는 주력 특급 열차입니다. 호쿠리쿠 신칸센 연장 개통 이후에는 오사카 - 쓰루가 구간을 오가며 신칸센과 연계하는 핵심 열차로 운행되고 있습니다.",
+      "trainTypes": [
+        {
+          "name": "683계",
+          "desc": "JR 서일본의 주력 특급 전동차로 최고 시속은 130 km/h입니다."
+        },
+        {
+          "name": "681계",
+          "desc": "동일 시리즈의 초기형 차량입니다."
+        }
+      ],
+      "amenities": [
+        "넓은 좌석",
+        "전원 콘센트",
+        "수하물 보관 공간"
       ]
     },
     "azusa": {
-      "duration": "약 2시간 30분 (新宿 - 松本)",
-      "fare": "약 7,000 엔 (新宿-松本)",
-      "operator": "JR 东日本",
-      "frequency": "每시간  1-2 班",
-      "reservation": "전석 지정석 (部分设未지정석票)",
-      "passCoverage": "JR 전국 패스, JR 동일본铁路周游券；JR东京广域 / JR 동일본·南北海道周游券止于小渊泽(不含松本)",
+      "duration": "약 2시간 30분 (신주쿠 - 마쓰모토)",
+      "fare": "약 7,000엔 (신주쿠 - 마쓰모토)",
+      "operator": "JR 동일본",
+      "frequency": "시간당 1–2회",
+      "reservation": "전석 지정석 (일부 좌석 미지정권 운영)",
+      "passCoverage": "JR 전국 패스, JR 동일본 패스; JR 도쿄 와이드 / JR 동일본·남부 홋카이도 패스는 고부치자와까지(마쓰모토 제외)",
       "stops": [
-        "Shinjuku (新宿)",
-        "Hachioji (八王子)",
-        "Kofu (甲府)",
-        "Chino (茅野)",
-        "Matsumoto (松本)"
+        "Shinjuku",
+        "Hachioji",
+        "Kofu",
+        "Chino",
+        "Matsumoto"
+      ],
+      "description": "주오 본선을 따라 번화한 도쿄 신주쿠와 국보 마쓰모토성이 있는 신슈 마쓰모토를 연결하며, 차창 밖으로 남알프스 산맥의 웅장한 풍경을 감상할 수 있습니다.",
+      "trainTypes": [
+        {
+          "name": "E353계",
+          "desc": "공기 스프링 차체 경사 장치를 탑재한 특급 전동차로 최고 시속 130 km/h입니다."
+        }
+      ],
+      "amenities": [
+        "수하물 보관 공간",
+        "좌석 전원 콘센트"
       ]
     },
     "sonic": {
-      "duration": "약 2시간  (博多 - 大分)",
-      "fare": "약 4,000 엔 (博多-别府/大分)",
-      "operator": "JR 九州",
-      "frequency": "每半시간  1 班",
+      "duration": "약 2시간 (하카타 - 오이타)",
+      "fare": "약 4,000엔 (하카타 - 벳푸/오이타)",
+      "operator": "JR 규슈",
+      "frequency": "30분마다 1회",
       "reservation": "자유석 / 지정석",
-      "passCoverage": "JR 전국 패스, 北九州/全九州版铁路周游券",
+      "passCoverage": "JR 전국 패스, 북규슈 / 전 규슈 패스",
       "stops": [
-        "Hakata (博多)",
-        "Kokura (小倉)",
-        "Nakatsu (中津)",
-        "Beppu (別府)",
-        "Oita (大分)"
+        "Hakata",
+        "Kokura",
+        "Nakatsu",
+        "Beppu",
+        "Oita"
+      ],
+      "description": "JR 규슈를 대표하는 특급 열차로 파란색 883계와 흰색 885계로 나뉘며, 미래적인 외관 디자인과 곡선 구간 고속 주행을 위한 틸팅 기술로 유명합니다.",
+      "trainTypes": [
+        {
+          "name": "885계",
+          "desc": "가죽 시트를 갖춘 흰색 틸팅 특급 전동차로 일명 '화이트 소닉'으로 불립니다."
+        },
+        {
+          "name": "883계",
+          "desc": "'미키마우스 귀' 모양의 독특한 머리받침으로 유명한 파란색 틸팅 특급 전동차입니다."
+        }
+      ],
+      "amenities": [
+        "독특한 미키마우스 귀 모양 시트",
+        "틸팅 열차 고속 코너링"
       ]
     },
     "spacia-x": {
-      "duration": "약 1시간 50분 (浅草 - 东武日光)",
-      "fare": "약 3,500 엔起 (浅草-日光)",
+      "duration": "약 1시간 50분 (아사쿠사 - 도부닛코)",
+      "fare": "약 3,500엔부터 (아사쿠사 - 닛코)",
       "operator": "도부 철도",
-      "frequency": "매일  2-4 班왕복",
+      "frequency": "일 왕복 2–4회",
       "reservation": "전석 지정석",
-      "passCoverage": "적용 불가 JR Pass",
+      "passCoverage": "JR 패스 사용 불가",
       "stops": [
-        "Asakusa (浅草)",
+        "Asakusa",
         "Tokyo Skytree (とうきょうスカイツリー)",
-        "Kasukabe (春日部)",
-        "Shimo Imaichi (下今市)",
-        "Tobu Nikko (東武日光)",
-        "Kinugawa Onsen (鬼怒川温泉)"
+        "Kasukabe",
+        "Shimo Imaichi",
+        "Tobu Nikko",
+        "Kinugawa Onsen"
+      ],
+      "description": "도부 철도의 차세대 플래그십 특급으로 에도 전통 공예와 현대적 럭셔리 디자인을 결합해 개인실부터 프리미엄 라운지까지 다양한 고급 좌석 옵션을 제공합니다.",
+      "trainTypes": [
+        {
+          "name": "도부 N100계",
+          "desc": "2023년 데뷔한 6량 편성으로 콕핏 라운지, 컴파트먼트, 프리미엄 시트 및 카페 카운터를 갖추고 있습니다."
+        }
+      ],
+      "amenities": [
+        "카페 바 카운터",
+        "반개방형 컴파트먼트",
+        "육각형 차창 디자인"
       ]
     },
     "romancecar": {
-      "duration": "약 1시간 15분 (新宿 - 箱根汤本)",
-      "fare": "약 2,500 엔 (新宿-箱根汤本)",
+      "duration": "약 1시간 15분 (신주쿠 - 하코네유모토)",
+      "fare": "약 2,500엔 (신주쿠 - 하코네유모토)",
       "operator": "오다큐 전철",
-      "frequency": "每시간  1-3 班",
+      "frequency": "시간당 1–3회",
       "reservation": "전석 지정석",
-      "passCoverage": "적용 불가 JR Pass",
+      "passCoverage": "JR 패스 사용 불가",
       "stops": [
-        "Shinjuku (新宿)",
-        "Machida (町田)",
-        "Odawara (小田原)",
-        "Hakone Yumoto (箱根湯本)"
+        "Shinjuku",
+        "Machida",
+        "Odawara",
+        "Hakone Yumoto"
+      ],
+      "description": "오다큐 전철의 상징적인 관광 특급입니다. 특히 선두부의 전면 파노라마 전망석(GSE 차량)에서는 기관사 시야로 하코네의 풍경을 만끽할 수 있습니다.",
+      "trainTypes": [
+        {
+          "name": "70000형 GSE",
+          "desc": "로즈 레드 차체로 양 끝에 전면 전망석을 갖추었으며 주로 신주쿠-하코네유모토 구간을 운행합니다."
+        },
+        {
+          "name": "60000형 MSE",
+          "desc": "블루 차체로 도쿄 메트로 지요다선과 직결 운행이 가능합니다."
+        },
+        {
+          "name": "30000형 EXEα",
+          "desc": "통근 및 비즈니스 수요에 초점을 맞춘 로망스카 차량입니다."
+        }
+      ],
+      "amenities": [
+        "전면 파노라마 전망석 (GSE 차량)",
+        "차창 밖 후지산 절경",
+        "오다큐 특제 에키벤"
       ]
     },
     "a-train": {
-      "duration": "약 40분 (熊本 - 三角)",
-      "fare": "약 2,500 엔 (熊本-三角)",
-      "operator": "JR 九州",
-      "frequency": "周末及节假日运行",
+      "duration": "약 40분 (구마모토 - 미스미)",
+      "fare": "약 2,500엔 (구마모토 - 미스미)",
+      "operator": "JR 규슈",
+      "frequency": "주말 및 공휴일 운행",
       "reservation": "전석 지정석",
-      "passCoverage": "JR 전국 패스, 全九州 / 北九州 / 南九州 Pass",
+      "passCoverage": "JR 전국 패스, 전 규슈 / 북규슈 / 남규슈 패스",
       "stops": [
-        "Kumamoto (熊本)",
-        "Uto (宇土)",
-        "Misumi (三角)"
+        "Kumamoto",
+        "Uto",
+        "Misumi"
+      ],
+      "description": "재즈 명곡에서 이름을 딴 열차로, 16세기 대항해시대 남만 문화의 정취를 살린 스테인드글라스와 우아한 차내 바를 갖추고 있습니다.",
+      "trainTypes": [
+        {
+          "name": "키하 185계 (개조)",
+          "desc": "2량 편성 블랙·골드 도장 차량으로 차내에 'A-TRAIN BAR'와 스테인드글라스가 설치되어 있습니다."
+        }
+      ],
+      "amenities": [
+        "재즈 바 카운터",
+        "빈티지 스테인드글라스",
+        "특제 하이볼 칵테일 판매"
       ]
     },
     "shukura": {
-      "duration": "약 2시간 30분 (上越妙高 - 十日町/新潟)",
-      "fare": "乘车券+지정석券",
-      "operator": "JR 东日本",
-      "frequency": "周末及特定日期运行",
+      "duration": "약 2시간 30분 (조에쓰묘코 - 도카마치/니가타)",
+      "fare": "승차권 + 지정석권",
+      "operator": "JR 동일본",
+      "frequency": "주말 및 특정일 운행",
       "reservation": "전석 지정석",
-      "passCoverage": "JR 동일본铁路周游券(全包)；JR 전국 패스 / 东日本·南北海道 Pass 需另付에치고 토키메키 철도(直江津-新井)车资",
+      "passCoverage": "JR 동일본 패스 (전 구간 포함); JR 전국 패스 / 동일본·남부 홋카이도 패스는 에치고 토키메키 철도(나오에쓰-아라이) 운임 별도",
       "stops": [
-        "Joetsu Myoko (上越妙高)",
-        "Nagaoka (長岡)",
-        "Tokamachi (十日町)",
-        "Niigata (新潟)"
+        "Joetsu Myoko",
+        "Nagaoka",
+        "Tokamachi",
+        "Niigata"
+      ],
+      "description": "니가타의 자랑 '일본주(사케)'를 테마로 한 관광열차입니다. 차내에 전용 시음 바가 마련되어 있어 동해의 절경을 감상하며 지역 명주를 맛볼 수 있습니다.",
+      "trainTypes": [
+        {
+          "name": "키하 40·48계 (개조)",
+          "desc": "3량 편성으로 전망 좌석, 사케 테이스팅 바, 이벤트 공간 객차로 구성되어 있습니다."
+        }
+      ],
+      "amenities": [
+        "사케 시음 바",
+        "재즈 라이브 연주",
+        "니가타 지역 명주 및 미식"
       ]
     },
     "high-rail-1375": {
-      "duration": "약 2시간  (小渊泽 - 小诸)",
-      "fare": "乘车券+지정석券",
-      "operator": "JR 东日本",
-      "frequency": "周末及特定日期运行",
+      "duration": "약 2시간 (고부치자와 - 고모로)",
+      "fare": "승차권 + 지정석권",
+      "operator": "JR 동일본",
+      "frequency": "주말 및 특정일 운행",
       "reservation": "전석 지정석",
-      "passCoverage": "JR 전국 패스, JR 동일본铁路周游券, JR 동일본·南北海道周游券, JR东京广域周游券",
+      "passCoverage": "JR 전국 패스, JR 동일본 패스, JR 동일본·남부 홋카이도 패스, JR 도쿄 와이드 패스",
       "stops": [
-        "Kobuchizawa (小淵沢)",
-        "Kiyosato (清里)",
-        "Nobeyama (野辺山)",
-        "Komoro (小諸)"
+        "Kobuchizawa",
+        "Kiyosato",
+        "Nobeyama",
+        "Komoro"
+      ],
+      "description": "고도가 매우 높은 고우미선을 달리는 열차입니다. 열차명의 1375는 JR 철도 최고 지점의 해발 고도를 뜻하며, 야간 편성에서는 별빛 관측 프로그램도 진행됩니다.",
+      "trainTypes": [
+        {
+          "name": "키하 100·110계 (개조)",
+          "desc": "2량 편성으로 천문 돔 공간과 창밖을 향한 전망 좌석을 갖추고 있습니다."
+        }
+      ],
+      "amenities": [
+        "천문 돔 상영실",
+        "천문학 서적 라이브러리",
+        "JR 최고 고도 노선"
       ]
     },
     "ibusuki-tamatebako": {
-      "duration": "약 55분 (鹿儿岛中央 - 指宿)",
-      "fare": "약 2,500 엔 (鹿儿岛中央-指宿)",
-      "operator": "JR 九州",
-      "frequency": "매일  3 班왕복",
+      "duration": "약 55분 (가고시마추오 - 이부스키)",
+      "fare": "약 2,500엔 (가고시마추오 - 이부스키)",
+      "operator": "JR 규슈",
+      "frequency": "일 왕복 3회",
       "reservation": "전석 지정석",
-      "passCoverage": "JR 전국 패스, 全九州 / 南九州 Pass",
+      "passCoverage": "JR 전국 패스, 전 규슈 / 남규슈 패스",
       "stops": [
-        "Kagoshima Chuo (鹿児島中央)",
-        "Kiire (喜入)",
-        "Ibusuki (指宿)"
+        "Kagoshima Chuo",
+        "Kiire",
+        "Ibusuki"
+      ],
+      "description": "우라시마 타로 전설을 모티브로 한 개성 넘치는 열차로, 차체 절반은 검은색, 절반은 흰색으로 도색되어 있습니다. 바다 쪽 측면에는 오션뷰 전용 좌석이 배치되어 있습니다.",
+      "trainTypes": [
+        {
+          "name": "키하 47·140계 (개조)",
+          "desc": "흑백 투톤 2–3량 편성으로 바다 측에 오션뷰 좌석이 설치되어 있습니다."
+        }
+      ],
+      "amenities": [
+        "흑백 투톤 차체",
+        "출입문 개방 시 흰 연기 분사 (옥갑 연출)",
+        "바다 전망 좌석"
       ]
     },
     "umisachi-yamasachi": {
-      "duration": "약 1시간 30분 (宫崎 - 南乡)",
-      "fare": "약 2,000 엔 (宫崎-南乡)",
-      "operator": "JR 九州",
-      "frequency": "周末及节假日运行",
-      "reservation": "지정석为主",
-      "passCoverage": "JR 전국 패스, 全九州 / 南九州 Pass",
+      "duration": "약 1시간 30분 (미야자키 - 난고)",
+      "fare": "약 2,000엔 (미야자키 - 난고)",
+      "operator": "JR 규슈",
+      "frequency": "주말 및 공휴일 운행",
+      "reservation": "지정석 위주",
+      "passCoverage": "JR 전국 패스, 전 규슈 / 남규슈 패스",
       "stops": [
-        "Miyazaki (宮崎)",
-        "Aoshima (青島)",
-        "Obi (飫肥)",
-        "Nango (南郷)"
+        "Miyazaki",
+        "Aoshima",
+        "Obi",
+        "Nango"
+      ],
+      "description": "햇살 가득한 니치난 해안을 달리는 열차로, 차체 내외부에 지역 특산품인 오비 삼나무를 아낌없이 사용해 마치 달리는 원목 오두막 같은 분위기를 자아냅니다.",
+      "trainTypes": [
+        {
+          "name": "키하 125계 400번대",
+          "desc": "구 다카치호 철도 차량을 개조했으며 외관과 내장재에 오비 삼나무를 대량 적용했습니다."
+        }
+      ],
+      "amenities": [
+        "지역 특산 오비 삼나무 객차",
+        "승무원의 신화 스토리 해설"
       ]
     },
     "seven-stars": {
-      "duration": "多日巡游路线 (1泊2日九州周游 / 3泊4日行程)",
-      "fare": "약 60万 - 150万 엔",
-      "operator": "JR 九州",
-      "frequency": "每周发车 (1晚或3晚行程)",
-      "reservation": "需提前半年申请抽选",
-      "passCoverage": "적용 불가任何铁路通票",
+      "duration": "다일 크루즈 코스 (1박 2일 규슈 일주 / 3박 4일 코스)",
+      "fare": "약 60만 - 150만엔",
+      "operator": "JR 규슈",
+      "frequency": "매주 출발 (1박 또는 3박 코스)",
+      "reservation": "6개월 전 사전 추첨 신청 필수",
+      "passCoverage": "모든 철도 패스 사용 불가",
       "stops": [
-        "Hakata (博多)",
-        "Nagasaki (長崎)",
-        "Yufuin (由布院)",
-        "Oita (大分)",
-        "Aso (阿蘇)"
+        "Hakata",
+        "Nagasaki",
+        "Yufuin",
+        "Oita",
+        "Aso"
+      ],
+      "description": "일본 최초로 선보인 호화 침대 크루즈 열차로 '달리는 미술관'이라 불립니다. 장인 정신이 깃든 공간과 최상의 환대로 규슈의 매력을 깊이 경험할 수 있습니다 (지도는 대표적인 북규슈 순환 크루즈 궤적을 표시하며, 동규슈·남규슈 간선은 '니치린' 및 '기리시마'로 여행할 수 있습니다).",
+      "trainTypes": [
+        {
+          "name": "DF200형 7000번대 + 77계 객차",
+          "desc": "고대 옻칠 붉은빛 디젤 기관차가 스위트룸·식당차·라운지 등 객차 7량을 견인합니다."
+        }
+      ],
+      "amenities": [
+        "최고급 일본풍 럭셔리 스위트룸",
+        "미슐랭급 파인 다이닝",
+        "24시간 전담 버틀러 서비스"
       ]
     },
     "twilight-mizukaze": {
-      "duration": "多日巡游路线",
-      "fare": "약 30万 - 120万 엔",
-      "operator": "JR 西日本",
-      "frequency": "定期发车 (山阳/山阴行程)",
-      "reservation": "需提前数月申请抽选",
-      "passCoverage": "적용 불가任何铁路通票",
+      "duration": "다일 크루즈 코스",
+      "fare": "약 30만 - 120만엔",
+      "operator": "JR 서일본",
+      "frequency": "정기 출발 (산요/산인 코스)",
+      "reservation": "수개월 전 사전 추첨 신청 필수",
+      "passCoverage": "모든 철도 패스 사용 불가",
       "stops": [
-        "Kyoto (京都)",
-        "Osaka (大阪)",
-        "Izumoshi (出雲市)",
-        "Miyajimaguchi (宮島口)",
-        "Shimonoseki (下関)"
+        "Kyoto",
+        "Osaka",
+        "Izumoshi",
+        "Miyajimaguchi",
+        "Shimonoseki"
+      ],
+      "description": "과거 '트와일라이트 익스프레스'의 낭만을 계승한 JR 서일본의 호화 침대 열차입니다. 품격 있는 클래식 다크 그린 외관에 열차 끝부분에는 개방형 전망 데크가 설치되어 있습니다.",
+      "trainTypes": [
+        {
+          "name": "87계",
+          "desc": "10량 편성 디젤-전기 하이브리드 열차로 짙은 녹색 차체 양 끝에 전망차와 노천 전망 데크를 갖추고 있습니다."
+        }
+      ],
+      "amenities": [
+        "개방형 노천 전망 데크",
+        "아르데코 스타일 디자인",
+        "최정상급 셰프 요리"
       ]
     },
     "shiki-shima": {
-      "duration": "多日巡游路线",
-      "fare": "약 40万 - 100万 엔",
-      "operator": "JR 东日本",
-      "frequency": "定期发车 (东北/北海道行程)",
-      "reservation": "需提前申请抽选",
-      "passCoverage": "적용 불가任何铁路通票",
+      "duration": "다일 크루즈 코스",
+      "fare": "약 40만 - 100만엔",
+      "operator": "JR 동일본",
+      "frequency": "정기 출발 (도호쿠/홋카이도 코스)",
+      "reservation": "사전 추첨 신청 필수",
+      "passCoverage": "모든 철도 패스 사용 불가",
       "stops": [
-        "Ueno (上野)",
-        "Nikko (日光)",
-        "Hakodate (函館)",
-        "Noboribetsu (登別)",
-        "Aomori (青森)"
+        "Ueno",
+        "Nikko",
+        "Hakodate",
+        "Noboribetsu",
+        "Aomori"
+      ],
+      "description": "JR 동일본이 선보인 미래지향적 호화 침대 열차로, 샴페인 골드 컬러 외관과 기하학적인 창문 디자인, 최고급 프렌치 다이닝을 자랑합니다.",
+      "trainTypes": [
+        {
+          "name": "E001형",
+          "desc": "10량 편성으로 전철화·비전철화 구간 모두 주행 가능한 전기/디젤 하이브리드 열차이며 샴페인 골드 외관을 지녔습니다."
+        }
+      ],
+      "amenities": [
+        "미래형 기하학 창문 디자인",
+        "히노키 편백나무 욕조 (일부 객실)",
+        "프리미엄 라운지"
       ]
     },
     "hinotori": {
-      "duration": "약 2시간  (大阪难波 - 긴테쓰名古屋)",
-      "fare": "약 5,000 엔 (大阪难波-긴테쓰名古屋)",
-      "operator": "긴키닛폰 철도",
-      "frequency": "每시간  1-2 班",
+      "duration": "약 2시간 (오사카난바 - 긴테쓰나고야)",
+      "fare": "약 5,000엔 (오사카난바 - 긴테쓰나고야)",
+      "operator": "긴키 닛폰 철도",
+      "frequency": "시간당 1–2회",
       "reservation": "전석 지정석",
-      "passCoverage": "적용 불가 JR Pass",
+      "passCoverage": "JR 패스 사용 불가",
       "stops": [
-        "Osaka Namba (大阪難波)",
-        "Osaka Uehommachi (大阪上本町)",
-        "Tsuruhashi (鶴橋)",
-        "Yamato Yagi (大和八木)",
-        "Tsu (津)",
-        "Kintetsu Nagoya (近鉄名古屋)"
+        "Osaka Namba",
+        "Osaka Uehommachi",
+        "Tsuruhashi",
+        "Yamato Yagi",
+        "Tsu",
+        "Kintetsu Nagoya"
+      ],
+      "description": "긴키 닛폰 철도의 플래그십 특급으로 깊이 있는 메탈릭 레드 외관이 돋보입니다. 전 좌석이 백셸 구조로 설계되어 뒷좌석 승객의 방해 걱정 없이 등받이를 젖힐 수 있습니다.",
+      "trainTypes": [
+        {
+          "name": "긴테쓰 80000계",
+          "desc": "2020년 데뷔한 6/8량 편성으로 양 끝은 프리미엄 객차이며 전 좌석 백셸 시트가 적용되었습니다."
+        }
+      ],
+      "amenities": [
+        "전 좌석 백셸 시트",
+        "프리미엄 고급 객차",
+        "셀프 커피 머신"
       ]
     },
     "shimakaze": {
-      "duration": "약 2시간 20분 (大阪/京都/名古屋 - 贤岛)",
-      "fare": "약 6,000 엔 (大阪/京都/名古屋-贤岛)",
-      "operator": "긴키닛폰 철도",
-      "frequency": "每周약 6 天运行",
+      "duration": "약 2시간 20분 (오사카/교토/나고야 - 가시코지마)",
+      "fare": "약 6,000엔 (오사카/교토/나고야 - 가시코지마)",
+      "operator": "긴키 닛폰 철도",
+      "frequency": "주 약 6일 운행",
       "reservation": "전석 지정석",
-      "passCoverage": "적용 불가 JR Pass",
+      "passCoverage": "JR 패스 사용 불가",
       "stops": [
-        "Osaka Namba (大阪難波)",
-        "Yamato Yagi (大和八木)",
-        "Iseshi (伊勢市)",
-        "Ujiyamada (宇治山田)",
-        "Toba (鳥羽)",
-        "Kashikojima (賢島)"
+        "Osaka Namba",
+        "Yamato Yagi",
+        "Iseshi",
+        "Ujiyamada",
+        "Toba",
+        "Kashikojima"
+      ],
+      "description": "이세시마 지역으로 향하는 프리미엄 관광 특급으로, 최고급 천연 가죽 마사지 시트와 대형 천창이 있는 카페 객차를 갖추고 있습니다.",
+      "trainTypes": [
+        {
+          "name": "긴테쓰 50000계",
+          "desc": "6량 편성으로 양 끝에 전망차를 배치하고 2층 카페 객차 및 일본식/서양식 개인실을 갖추고 있습니다."
+        }
+      ],
+      "amenities": [
+        "천연 가죽 마사지 시트",
+        "2층 카페 객차",
+        "대형 전망 창문"
       ]
     },
     "aoniyoshi": {
-      "duration": "약 35/80분 (大阪难波 - 奈良 - 京都)",
-      "fare": "약 2,000 엔 (大阪-奈良-京都)",
-      "operator": "긴키닛폰 철도",
-      "frequency": "매일 多班次运行",
+      "duration": "약 35/80분 (오사카난바 - 나라 - 교토)",
+      "fare": "약 2,000엔 (오사카 - 나라 - 교토)",
+      "operator": "긴키 닛폰 철도",
+      "frequency": "매일 다수 운행",
       "reservation": "전석 지정석",
-      "passCoverage": "적용 불가 JR Pass",
+      "passCoverage": "JR 패스 사용 불가",
       "stops": [
-        "Osaka Namba (大阪難波)",
-        "Kintetsu Nara (近鉄奈良)",
-        "Kyoto (京都)"
+        "Osaka Namba",
+        "Kintetsu Nara",
+        "Kyoto"
+      ],
+      "description": "고도 나라를 위해 탄생한 관광 특급으로, 보라색 차체에 덴표 문양 금빛 장식을 더했으며 품격 있는 살롱석과 다채로운 나라 특산 디저트를 제공합니다.",
+      "trainTypes": [
+        {
+          "name": "긴테쓰 19200계",
+          "desc": "12200계를 개조한 4량 편성으로 보라색 차체에 살롱석과 판매 카운터를 갖추고 있습니다."
+        }
+      ],
+      "amenities": [
+        "쇼소인 문양 장식",
+        "2인/4인용 살롱석",
+        "나라 특산 디저트 판매"
       ]
     },
     "hanayome-noren": {
-      "duration": "약 1시간 20분 (金泽 - 和仓温泉)",
-      "fare": "乘车券+特急지정석券",
-      "operator": "JR 西日本",
-      "frequency": "周六日及10-11月节假日运行 (2026年10月起매일 2왕복)",
+      "duration": "약 1시간 20분 (가나자와 - 와쿠라온센)",
+      "fare": "승차권 + 특급 지정석권",
+      "operator": "JR 서일본",
+      "frequency": "토·일 및 10–11월 공휴일 운행 (2026년 10월부터 매일 왕복 2회)",
       "reservation": "전석 지정석",
-      "passCoverage": "JR 전국 패스, 关西&北陆 / JR 서일본全地区 / 北陆拱形周游券 (金泽-津幡 IR石川铁道须直通乘车；七尾-和仓温泉为JR线)",
+      "passCoverage": "JR 전국 패스, 간사이&호쿠리쿠 / JR 서일본 올 에리어 / 호쿠리쿠 아치 패스 (가나자와-쓰바타 IR 이시카와 철도 구간은 직결 승차 시 유효; 나나오-와쿠라온센은 JR 노선)",
       "stops": [
-        "Kanazawa (金沢)",
-        "Hakui (羽咋)",
-        "Nanao (七尾)",
-        "Wakura Onsen (和倉温泉)"
+        "Kanazawa",
+        "Hakui",
+        "Nanao",
+        "Wakura Onsen"
+      ],
+      "description": "호쿠리쿠 지역의 혼례 풍습인 '하나요메 노렌(신부의 노렌)'을 콘셉트로, 차내를 금박과 가가 유젠 문양으로 화려하게 장식해 가가 100만 석의 호화로운 정취를 담아냈습니다.",
+      "trainTypes": [
+        {
+          "name": "키하 48계 (개조)",
+          "desc": "2량 편성으로 차체에 와지마 칠기와 가가 유젠 패턴을 적용했습니다."
+        }
+      ],
+      "amenities": [
+        "화려한 가가 유젠 래핑",
+        "금박 장식 객실",
+        "고급 일본식 디저트 세트 (사전 예약)"
       ]
     },
     "setsugekka": {
-      "duration": "약 3시간  (上越妙高 - 糸鱼川)",
-      "fare": "약 20,000 엔 (包含法式/和式全餐)",
+      "duration": "약 3시간 (조에쓰묘코 - 이토이가와)",
+      "fare": "약 20,000엔 (프렌치/일식 풀코스 포함)",
       "operator": "에치고 토키메키 철도",
-      "frequency": "周末及节假日运行",
-      "reservation": "需提前在官网预약 套餐",
-      "passCoverage": "적용 불가 JR Pass",
+      "frequency": "주말 및 공휴일 운행",
+      "reservation": "공식 사이트 사전 패키지 예약 필수",
+      "passCoverage": "JR 패스 사용 불가",
       "stops": [
-        "Joetsu Myoko (上越妙高)",
-        "Nihongi (二本木)",
-        "Myoko Kogen (妙高高原)",
-        "Itoigawa (糸魚川)"
+        "Joetsu Myoko",
+        "Nihongi",
+        "Myoko Kogen",
+        "Itoigawa"
+      ],
+      "description": "일본 최대 규모의 전망 창문을 갖춘 붉은빛 관광열차입니다. 에치고 지역의 웅장한 묘코산과 동해의 절경을 바라보며 일류 셰프가 감수한 코스 요리를 만끽할 수 있습니다.",
+      "trainTypes": [
+        {
+          "name": "ET122형 1000번대",
+          "desc": "2량 편성으로 일본 최대급 파노라마 창문과 은주빛(선홍색) 차체가 특징입니다."
+        }
+      ],
+      "amenities": [
+        "일본 최대 규모 파노라마 창문",
+        "현지 미슐랭급 미식 코스",
+        "전담 웰컴 서비스"
       ]
     },
     "tohoku-emotion": {
-      "duration": "약 1시간 50분 (八户 - 久慈)",
-      "fare": "餐饮套餐制 (약 8,000+ 엔)",
-      "operator": "JR 东日本",
-      "frequency": "周末及节假日运行",
-      "reservation": "需提前作为旅游产品购买",
-      "passCoverage": "不可直接使用通票",
+      "duration": "약 1시간 50분 (하치노헤 - 구지)",
+      "fare": "식사 패키지제 (약 8,000엔 이상)",
+      "operator": "JR 동일본",
+      "frequency": "주말 및 공휴일 운행",
+      "reservation": "여행 상품으로 사전 구매 필수",
+      "passCoverage": "패스 단독 승차 불가",
       "stops": [
-        "Hachinohe (八戸)",
-        "Tanesashi Kaigan (種差海岸)",
-        "Kuji (久慈)"
+        "Hachinohe",
+        "Tanesashi Kaigan",
+        "Kuji"
+      ],
+      "description": "'달리는 레스토랑'으로 불리며 하치노헤선을 운행합니다. 열차 전체가 하나의 다이닝 공간으로, 엄선된 도호쿠 지역 식재료 코스 요리와 디저트 뷔페를 제공합니다.",
+      "trainTypes": [
+        {
+          "name": "키하 110계 (개조)",
+          "desc": "3량 편성으로 컴파트먼트 객차, 오픈 키친 객차, 오픈 다이닝 객차로 구성됩니다."
+        }
+      ],
+      "amenities": [
+        "오픈형 라이브 키친",
+        "수려한 산리쿠 해안 풍경",
+        "고급 양식 코스 및 디저트 뷔페"
       ]
     },
     "iyonada-monogatari": {
-      "duration": "약 2시간  (松山 - 伊予大洲/八幡滨)",
-      "fare": "약 3,000 - 4,000 엔",
-      "operator": "JR 四国",
-      "frequency": "周末及节假日运行",
-      "reservation": "全车绿色车厢지정석",
-      "passCoverage": "JR 전국 패스, JR 시코쿠铁路周游券, 濑户内地区 Pass (全车绿色车厢仅抵基本运价，均需另付特急+绿色车厢费)",
+      "duration": "약 2시간 (마쓰야마 - 이요오즈/야와타하마)",
+      "fare": "약 3,000 - 4,000엔",
+      "operator": "JR 시코쿠",
+      "frequency": "주말 및 공휴일 운행",
+      "reservation": "전석 그린샤 지정석",
+      "passCoverage": "JR 전국 패스, 시코쿠 레일 패스, 세토우치 패스 (전석 그린샤로 기본 운임만 공제되며 특급·그린샤 요금 별도)",
       "stops": [
-        "Matsuyama (松山)",
-        "Shimonada (下灘)",
-        "Iyo Ozu (伊予大洲)",
-        "Yawatahama (八幡浜)"
+        "Matsuyama",
+        "Shimonada",
+        "Iyo Ozu",
+        "Yawatahama"
+      ],
+      "description": "시코쿠에서 가장 유명한 관광열차 중 하나입니다. 바다 앞 절경 역인 '시모나다역'에서 넉넉히 정차해 여행객들이 노을과 바다를 배경으로 여유롭게 사진을 남길 수 있습니다.",
+      "trainTypes": [
+        {
+          "name": "키로 47형",
+          "desc": "2022년 데뷔한 2세대 3량 편성으로 전 객차 그린샤이며 바다를 향한 좌석을 갖추고 있습니다."
+        }
+      ],
+      "amenities": [
+        "세토 내해 이요나다 절경",
+        "시모나다역 노을 포토타임",
+        "시코쿠 현지 식재료 식사"
       ]
     },
     "sennen-monogatari": {
-      "duration": "약 2시간 30분 (多度津 - 大步危)",
-      "fare": "약 4,000 엔",
-      "operator": "JR 四国",
-      "frequency": "周末及节假日运行",
-      "reservation": "全车绿色车厢지정석",
-      "passCoverage": "JR 전국 패스, JR 시코쿠铁路周游券 (全车绿色车厢仅抵基本运价，需另付特急+绿色车厢费)",
+      "duration": "약 2시간 30분 (다도쓰 - 오보케)",
+      "fare": "약 4,000엔",
+      "operator": "JR 시코쿠",
+      "frequency": "주말 및 공휴일 운행",
+      "reservation": "전석 그린샤 지정석",
+      "passCoverage": "JR 전국 패스, 시코쿠 레일 패스 (전석 그린샤로 기본 운임만 공제되며 특급·그린샤 요금 별도)",
       "stops": [
-        "Tadotsu (多度津)",
-        "Kotohira (琴平)",
-        "Awa Ikeda (阿波池田)",
-        "Oboke (大歩危)"
+        "Tadotsu",
+        "Kotohira",
+        "Awa Ikeda",
+        "Oboke"
+      ],
+      "description": "시코쿠 산지와 요시노강 계곡을 가로지르는 열차로, 유서 깊은 비경을 지나며 천 년의 시간을 여행하는 듯한 일본풍 미학을 경험할 수 있습니다.",
+      "trainTypes": [
+        {
+          "name": "키로 185계 (개조)",
+          "desc": "3량 편성으로 봄·여름·가을·겨울을 테마로 한 풍성한 원목 일본풍 인테리어를 갖추고 있습니다."
+        }
+      ],
+      "amenities": [
+        "오보케 협곡 절경",
+        "일본 전통 가옥풍 인테리어",
+        "정갈한 향토 요리"
       ]
     },
     "sunrise-seto": {
-      "duration": "약 9시간 30분 (东京 - 高松)",
-      "fare": "基本车资+特急+卧铺费",
-      "operator": "JR 东日本 / JR 东海 / JR 西日本 / JR 四国",
-      "frequency": "매일  1 班왕복 (夜行列车)",
+      "duration": "약 9시간 30분 (도쿄 - 다카마쓰)",
+      "fare": "기본 운임 + 특급요금 + 침대요금",
+      "operator": "JR 동일본 / JR 도카이 / JR 서일본 / JR 시코쿠",
+      "frequency": "일 왕복 1회 (야간 열차)",
       "reservation": "전석 지정석",
-      "passCoverage": "JR 전국 패스 (Nobinobi座席免费，单间需补卧铺及特急费)",
+      "passCoverage": "JR 전국 패스 (노비노비 좌석 무료, 개인실 이용 시 침대·특급요금 별도)",
       "stops": [
-        "Tokyo (東京)",
-        "Yokohama (横浜)",
-        "Shizuoka (静岡)",
-        "Okayama (岡山)",
-        "Sakaide (坂出)",
-        "Takamatsu (高松)"
+        "Tokyo",
+        "Yokohama",
+        "Shizuoka",
+        "Okayama",
+        "Sakaide",
+        "Takamatsu"
+      ],
+      "description": "선라이즈 이즈모와 병결 운행하다 오카야마역에서 분리된 뒤 세토 대교를 건너 시코쿠 다카마쓰로 향하는 침대 특급으로, 아침 햇살 속 세토 내해를 감상하기에 최적입니다.",
+      "trainTypes": [
+        {
+          "name": "285계",
+          "desc": "선라이즈 이즈모와 동형인 7량 편성 침대 전동차로 오카야마역 분리 후 세토 대교를 건너 다카마쓰로 이동합니다."
+        }
+      ],
+      "amenities": [
+        "세토 대교 횡단",
+        "샤워실",
+        "프라이빗 침대실"
       ]
     },
     "hida": {
-      "duration": "약 2시간 30분 (名古屋 - 高山)",
-      "fare": "약 6,000 엔 (名古屋-高山)",
-      "operator": "JR 东海 / JR 西日本",
-      "frequency": "每 1-2 시간  1 班",
+      "duration": "약 2시간 30분 (나고야 - 다카야마)",
+      "fare": "약 6,000엔 (나고야 - 다카야마)",
+      "operator": "JR 도카이 / JR 서일본",
+      "frequency": "1–2시간마다 1회",
       "reservation": "자유석 / 지정석",
-      "passCoverage": "JR 전국 패스, 高山北陆区域周游券, 阿尔卑斯·高山·松本区域周游券",
+      "passCoverage": "JR 전국 패스, 다카야마·호쿠리쿠 지역 패스, 알펜·다카야마·마쓰모토 지역 패스",
       "stops": [
-        "Nagoya (名古屋)",
-        "Gifu (岐阜)",
-        "Mino Ota (美濃太田)",
-        "Gero (下呂)",
-        "Takayama (高山)",
-        "Toyama (富山)"
+        "Nagoya",
+        "Gifu",
+        "Mino Ota",
+        "Gero",
+        "Takayama",
+        "Toyama"
+      ],
+      "description": "나고야와 히다 다카야마·도야마를 연결하는 특급 열차입니다. 새롭게 도입된 HC85계 하이브리드 열차는 친환경적일 뿐만 아니라 차창 밖 히다강의 계곡미가 압권입니다.",
+      "trainTypes": [
+        {
+          "name": "HC85계",
+          "desc": "2022년부터 전면 투입된 하이브리드 디젤 동차로 최고 시속은 120 km/h입니다."
+        }
+      ],
+      "amenities": [
+        "히다강 계곡 경유",
+        "대형 파노라마 창문",
+        "HC85계 신형 하이브리드 열차"
       ]
     },
     "nanki": {
-      "duration": "약 3시간 30분 (名古屋 - 纪伊胜浦)",
-      "fare": "약 7,000 엔 (名古屋-纪伊胜浦)",
-      "operator": "JR 东海",
-      "frequency": "매일  4 班왕복",
+      "duration": "약 3시간 30분 (나고야 - 기이카쓰우라)",
+      "fare": "약 7,000엔 (나고야 - 기이카쓰우라)",
+      "operator": "JR 도카이",
+      "frequency": "일 왕복 4회",
       "reservation": "자유석 / 지정석",
-      "passCoverage": "JR 전국 패스 (河原田-津为伊势铁道，需另付车资), 伊势·熊野·和歌山周游券 (含伊势铁道)",
+      "passCoverage": "JR 전국 패스 (가와라다-쓰 구간은 이세 철도이므로 운임 별도), 이세·구마노·와카야마 패스 (이세 철도 포함)",
       "stops": [
-        "Nagoya (名古屋)",
-        "Yokkaichi (四日市)",
-        "Tsu (津)",
-        "Matsusaka (松阪)",
-        "Owase (尾鷲)",
-        "Kumanoshi (熊野市)",
-        "Shingu (新宮)",
-        "Kii Katsuura (紀伊勝浦)"
+        "Nagoya",
+        "Yokkaichi",
+        "Tsu",
+        "Matsusaka",
+        "Owase",
+        "Kumanoshi",
+        "Shingu",
+        "Kii Katsuura"
+      ],
+      "description": "기세이 본선을 달리는 특급 열차로 도심을 떠나 난키 지역의 구마노 고도와 나치 폭포로 향하며 대자연의 신비로운 기운을 느낄 수 있습니다.",
+      "trainTypes": [
+        {
+          "name": "HC85계",
+          "desc": "2023년부터 기존 키하 85계를 대체한 하이브리드 디젤 동차입니다."
+        }
+      ],
+      "amenities": [
+        "해안선 및 기이 산지 경유",
+        "HC85계 신형 열차"
       ]
     },
     "super-hakuto": {
-      "duration": "약 2시간 30분 (京都 - 鸟取/仓吉)",
-      "fare": "약 8,000 엔 (京都-鸟取)",
-      "operator": "치즈 급행 / JR 西日本",
-      "frequency": "每 2 시간  1 班",
+      "duration": "약 2시간 30분 (교토 - 돗토리/구라요시)",
+      "fare": "약 8,000엔 (교토 - 돗토리)",
+      "operator": "치즈 급행 / JR 서일본",
+      "frequency": "2시간마다 1회",
       "reservation": "자유석 / 지정석",
-      "passCoverage": "关西广域 / 山阳&山阴 / JR 서일본全地区 Pass(全包)；JR 전국 패스 需另付치즈 급행(上郡-智头)；关西&广岛 / 关西&北陆 Pass 仅限京都-上郡JR段(不含鸟取)",
+      "passCoverage": "간사이 와이드 / 산요&산인 / JR 서일본 올 에리어 패스 (전 구간 포함); JR 전국 패스는 치즈 급행(가미고리-지즈) 별도; 간사이&히로시마 / 간사이&호쿠리쿠 패스는 교토-가미고리 JR 구간 한정(돗토리 제외)",
       "stops": [
-        "Kyoto (京都)",
-        "Shin Osaka (新大阪)",
-        "Osaka (大阪)",
-        "Himeji (姫路)",
-        "Tottori (鳥取)",
-        "Kurayoshi (倉吉)"
+        "Kyoto",
+        "Shin Osaka",
+        "Osaka",
+        "Himeji",
+        "Tottori",
+        "Kurayoshi"
+      ],
+      "description": "치즈 급행과 JR 서일본이 공동 운행하는 틸팅 디젤 특급입니다. 치즈 급행선을 경유해 간사이에서 돗토리 사구까지의 이동 거리를 크게 단축했습니다.",
+      "trainTypes": [
+        {
+          "name": "치즈 급행 HOT7000계",
+          "desc": "최고 시속 130 km/h의 틸팅 디젤 특급 동차입니다."
+        }
+      ],
+      "amenities": [
+        "틸팅 열차 고속 주행",
+        "따뜻한 원목 인테리어",
+        "돗토리 사구 관광 핵심 노선"
       ]
     },
     "hokuto": {
-      "duration": "약 3시간 40분 (函馆 - 札幌)",
-      "fare": "약 9,000 엔 (札幌-函馆)",
-      "operator": "JR 北海道",
-      "frequency": "每 1-2 시간  1 班",
+      "duration": "약 3시간 40분 (하코다테 - 삿포로)",
+      "fare": "약 9,000엔 (삿포로 - 하코다테)",
+      "operator": "JR 홋카이도",
+      "frequency": "1–2시간마다 1회",
       "reservation": "전석 지정석",
-      "passCoverage": "JR 전국 패스, 北海道铁路周游券, JR 동일본·南北海道周游券",
+      "passCoverage": "JR 전국 패스, 홋카이도 레일 패스, JR 동일본·남부 홋카이도 패스",
       "stops": [
-        "Hakodate (函館)",
-        "Shin Hakodate Hokuto (新函館北斗)",
-        "Onuma Koen (大沼公園)",
-        "Toya (洞爺)",
-        "Noboribetsu (登別)",
-        "Tomakomai (苫小牧)",
-        "Minami Chitose (南千歳)",
-        "Sapporo (札幌)"
+        "Hakodate",
+        "Shin Hakodate Hokuto",
+        "Onuma Koen",
+        "Toya",
+        "Noboribetsu",
+        "Tomakomai",
+        "Minami Chitose",
+        "Sapporo"
+      ],
+      "description": "홋카이도의 주력 특급 열차로 도남의 하코다테와 도오의 삿포로를 연결합니다. 그림 같은 우치우라만과 활화산 경관을 따라 달립니다.",
+      "trainTypes": [
+        {
+          "name": "키하 261계 1000번대",
+          "desc": "차체 경사 기능을 갖춘 디젤 특급 동차로 현재 호쿠토 단일 주력 차량입니다."
+        }
+      ],
+      "amenities": [
+        "고마가타케 화산과 우치우라만 경유",
+        "삿포로 - 하코다테 쾌속 연결"
       ]
     },
     "sl-yamaguchi": {
-      "duration": "약 2시간  (新山口 - 津和野)",
-      "fare": "乘车券+지정석券",
-      "operator": "JR 西日本",
-      "frequency": "特定季节的周末及节假日运行",
+      "duration": "약 2시간 (신야마구치 - 쓰와노)",
+      "fare": "승차권 + 지정석권",
+      "operator": "JR 서일본",
+      "frequency": "특정 계절의 주말 및 공휴일 운행",
       "reservation": "전석 지정석",
-      "passCoverage": "JR 전국 패스, 山阳&山阴地区 Pass, JR 서일본全地区 Pass (不含关西&广岛 / 濑户内 Pass)",
+      "passCoverage": "JR 전국 패스, 산요&산인 지역 패스, JR 서일본 올 에리어 패스 (간사이&히로시마 / 세토우치 패스 제외)",
       "stops": [
-        "Shin Yamaguchi (新山口)",
-        "Yuda Onsen (湯田温泉)",
-        "Yamaguchi (山口)",
-        "Chomonkyo (長門峡)",
-        "Tsuwano (津和野)"
+        "Shin Yamaguchi",
+        "Yuda Onsen",
+        "Yamaguchi",
+        "Chomonkyo",
+        "Tsuwano"
+      ],
+      "description": "'귀부인'이라 불리는 증기기관차 C57 1호기가 견인하는 복고풍 열차입니다. 기적 소리와 석탄 연기를 느끼며 다이쇼 시대의 낭만적인 추억 여행을 떠날 수 있습니다.",
+      "trainTypes": [
+        {
+          "name": "C57형 1호기 / D51형 200호기 + 35계 객차",
+          "desc": "증기기관차가 옛 양식을 복각한 신조 객차를 견인하며 전망차도 갖추고 있습니다."
+        }
+      ],
+      "amenities": [
+        "클래식 증기기관차 (D51형 등)",
+        "레트로 객차",
+        "개방형 전망 데크"
       ]
     },
     "sl-fuyu-shitsugen": {
-      "duration": "약 1시간 30분 (钏路 - 标茶)",
-      "fare": "乘车券+지정석券",
-      "operator": "JR 北海道",
-      "frequency": "冬季限定 (1-3月)",
+      "duration": "약 1시간 30분 (구시로 - 시베차)",
+      "fare": "승차권 + 지정석권",
+      "operator": "JR 홋카이도",
+      "frequency": "겨울 한정 운행 (1~3월)",
       "reservation": "전석 지정석",
-      "passCoverage": "JR 전국 패스, 北海道铁路周游券",
+      "passCoverage": "JR 전국 패스, JR 홋카이도 레일 패스",
       "stops": [
-        "Kushiro (釧路)",
-        "Higashi Kushiro (東釧路)",
-        "Kushiro Shitsugen (釧路湿原)",
-        "Toro (塘路)",
-        "Kayanuma (茅沼)",
-        "Shibecha (標茶)"
+        "Kushiro",
+        "Higashi Kushiro",
+        "Kushiro Shitsugen",
+        "Toro",
+        "Kayanuma",
+        "Shibecha"
+      ],
+      "description": "겨울철에만 홋카이도 구시로 습원을 달리는 증기기관차입니다. 객실 내 옛날식 난로에서 오징어를 구워 먹을 수 있으며, 운이 좋으면 차창 밖으로 두루미와 에조사슴을 볼 수 있습니다.",
+      "trainTypes": [
+        {
+          "name": "C11형 171호기 + 14계 객차",
+          "desc": "객실 내에 다루마 난로가 설치되어 있어 오징어 등 간식을 구워 먹을 수 있습니다."
+        }
+      ],
+      "amenities": [
+        "구시로 습원 횡단 및 두루미 감상",
+        "차내 오징어 구이 화로",
+        "설원 증기기관차 체험"
       ]
     },
     "sagano-romantic": {
-      "duration": "약 25분 (小火车嵯峨 - 小火车龟冈)",
-      "fare": "편도 880 엔",
+      "duration": "약 25분 (도롯코 사가 - 도롯코 가메오카)",
+      "fare": "편도 880엔",
       "operator": "사가노 관광철도",
-      "frequency": "약 每시간  1 班 (冬季停运)",
-      "reservation": "전석 지정석 (强烈建议提前预약 )",
-      "passCoverage": "적용 불가任何 JR 通票 (需单独购票)",
+      "frequency": "약 1시간당 1편 (겨울철 운휴)",
+      "reservation": "전석 지정석 (사전 예약 강력 권장)",
+      "passCoverage": "JR 패스 전 종류 사용 불가 (별도 구매 필요)",
       "stops": [
-        "Torokko Saga (トロッコ嵯峨)",
-        "Torokko Arashiyama (トロッコ嵐山)",
-        "Torokko Hozukyo (トロッコ保津峡)",
-        "Torokko Kameoka (トロッコ亀岡)"
+        "Torokko Saga",
+        "Torokko Arashiyama",
+        "Torokko Hozukyo",
+        "Torokko Kameoka"
+      ],
+      "description": "호즈강 계곡을 따라 천천히 달리는 복고풍 관광 꼬마열차입니다. 봄 벚꽃, 여름 신록, 가을 단풍, 겨울 설경까지 교토 사계절의 아름다움에 흠뻑 빠져들 수 있습니다.",
+      "trainTypes": [
+        {
+          "name": "DE10형 디젤 기관차 + 도롯코 객차",
+          "desc": "5량 객차 편성으로, 5호차 '더 리치(The Rich)'는 유리창이 없는 완전 개방형 객차입니다."
+        }
+      ],
+      "amenities": [
+        "파노라마 유리 객차",
+        "복고풍 원목 좌석",
+        "오픈 에어 객차 (5호차)"
       ]
     },
     "seibu-laview": {
-      "duration": "약 1시간 20분 (池袋 - 西武秩父)",
-      "fare": "약 1,500 엔 (池袋-西武秩父, 含特急券)",
+      "duration": "약 1시간 20분 (이케부쿠로 - 세이부치치부)",
+      "fare": "약 1,500엔 (이케부쿠로-세이부치치부, 특급권 포함)",
       "operator": "세이부 철도",
-      "frequency": "每시간  1-2 班",
+      "frequency": "시간당 1~2편",
       "reservation": "전석 지정석",
-      "passCoverage": "적용 불가 JR Pass",
+      "passCoverage": "JR 패스 사용 불가",
       "stops": [
-        "Ikebukuro (池袋)",
-        "Tokorozawa (所沢)",
-        "Irumashi (入間市)",
-        "Hanno (飯能)",
-        "Seibu Chichibu (西武秩父)"
+        "Ikebukuro",
+        "Tokorozawa",
+        "Irumashi",
+        "Hanno",
+        "Seibu Chichibu"
+      ],
+      "description": "유명 건축가 세지마 가즈요가 디자인한 혁신적인 특급열차입니다. 거대한 차창과 은빛 유선형 선두부가 어우러져 색다른 승차 경험을 선사합니다.",
+      "trainTypes": [
+        {
+          "name": "세이부 001계",
+          "desc": "2019년 데뷔한 8량 편성 열차로, 초대형 통창과 노란색 좌석이 특징입니다."
+        }
+      ],
+      "amenities": [
+        "초대형 통창",
+        "밝은 노란색 라운드형 좌석",
+        "프리츠커상 수상 건축가 세지마 가즈요 디자인"
       ]
     },
     "nankai-rapit": {
-      "duration": "약 35분 (难波 - 关西机场)",
-      "fare": "약 1,500 엔 (关西机场-难波)",
+      "duration": "약 35분 (난바 - 간사이공항)",
+      "fare": "약 1,500엔 (간사이공항-난바)",
       "operator": "난카이 전철",
-      "frequency": "每半시간  1 班",
+      "frequency": "30분당 1편",
       "reservation": "전석 지정석",
-      "passCoverage": "적용 불가 JR Pass",
+      "passCoverage": "JR 패스 사용 불가",
       "stops": [
-        "Namba (難波)",
-        "Shin Imamiya (新今宮)",
-        "Tengachaya (天下茶屋)",
-        "Izumisano (泉佐野)",
+        "Namba",
+        "Shin Imamiya",
+        "Tengachaya",
+        "Izumisano",
         "Rinku Town (りんくうタウン)",
-        "Kansai Airport (関西空港)"
+        "Kansai Airport"
+      ],
+      "description": "레트로 퓨처리즘 감성이 돋보이는 간사이공항 특급열차로, 짙은 남색 차체와 '철인 28호'를 연상시키는 개성 있는 선두부 디자인이 강렬한 인상을 남깁니다.",
+      "trainTypes": [
+        {
+          "name": "난카이 50000계",
+          "desc": "6량 편성, '철인 28호' 스타일의 선두부를 갖추고 있으며 슈퍼 시트(Super Seat)를 운영합니다."
+        }
+      ],
+      "amenities": [
+        "짙은 남색 레트로 퓨처 선두부",
+        "레오파드 패턴 좌석 (Super Seat)",
+        "수하물 보관 공간"
       ]
     },
     "fuji-excursion": {
-      "duration": "약 1시간 50분 (新宿 - 河口湖)",
-      "fare": "약 4,000 엔 (新宿-河口湖)",
-      "operator": "JR 东日本 / 후지급행",
-      "frequency": "매일  3-4 班왕복",
+      "duration": "약 1시간 50분 (신주쿠 - 가와구치코)",
+      "fare": "약 4,000엔 (신주쿠-가와구치코)",
+      "operator": "JR 동일본 / 후지급행",
+      "frequency": "매일 왕복 3~4편",
       "reservation": "전석 지정석",
-      "passCoverage": "JR东京广域周游券(含富士急区间)；JR 전국 패스 / JR 동일본 / 东日本·南北海道(大月-河口湖为후지급행，需另付车资)",
+      "passCoverage": "JR 도쿄 와이드 패스 (후지급행 구간 포함); JR 전국 패스 / JR 동일본 / 동일본·남홋카이도 패스는 오쓰키-가와구치코 후지급행 구간 운임 별도 지불 필요",
       "stops": [
-        "Shinjuku (新宿)",
-        "Otsuki (大月)",
-        "Tsuru Bunkadaigakumae (都留文科大学前)",
-        "Mt Fuji (富士山)",
-        "Fujikyu Highland (富士急ハイランド)",
-        "Kawaguchiko (河口湖)"
+        "Shinjuku",
+        "Otsuki",
+        "Tsuru Bunkadaigakumae",
+        "Mt Fuji",
+        "Fujikyu Highland",
+        "Kawaguchiko"
+      ],
+      "description": "매일 신주쿠에서 후지산 가와구치코까지 환승 없이 직통으로 연결하는 특급열차입니다. 오쓰키역에서의 번거로운 환승을 생략할 수 있어 후지산 관광에 가장 편리한 교통수단입니다.",
+      "trainTypes": [
+        {
+          "name": "E353계",
+          "desc": "아즈사와 동일 계열 차량으로, 오쓰키 이서 구간에서 후지급행선으로 직통하여 가와구치코까지 운행합니다."
+        }
+      ],
+      "amenities": [
+        "환승 없이 가와구치코 직통",
+        "차창 너머 후지산 절경 감상"
       ]
     },
     "hakone-tozan": {
-      "duration": "약 40분 (小田原/箱根汤本 - 强罗)",
-      "fare": "약 400 - 800 엔 (按距离计费)",
+      "duration": "약 40분 (오다와라/하코네유모토 - 고라)",
+      "fare": "약 400~800엔 (구간별 요금)",
       "operator": "하코네 등산철도",
-      "frequency": "每 15-20 분 1 班",
-      "reservation": "无需预약 (普通电车)",
-      "passCoverage": "적용 불가 JR Pass (적용 가능箱根周游券)",
+      "frequency": "15~20분당 1편",
+      "reservation": "예약 불필요 (보통전차)",
+      "passCoverage": "JR 패스 사용 불가 (하코네 프리패스 적용)",
       "stops": [
-        "Hakone Yumoto (箱根湯本)",
-        "Tonosawa (塔ノ沢)",
-        "Ohiradai (大平台)",
-        "Miyanoshita (宮ノ下)",
-        "Kowakidani (小涌谷)",
-        "Chokoku No Mori (彫刻の森)",
-        "Gora (強羅)"
+        "Hakone Yumoto",
+        "Tonosawa",
+        "Ohiradai",
+        "Miyanoshita",
+        "Kowakidani",
+        "Chokoku No Mori",
+        "Gora"
+      ],
+      "description": "일본 유일의 본격 산악 철도입니다. 가파른 경사와 전형적인 스위치백(지그재그) 선로를 통해 하코네산을 오르며, 특히 6월에는 선로변 수국이 아름답습니다.",
+      "trainTypes": [
+        {
+          "name": "3000·3100형 (알레그라)",
+          "desc": "대형 조망 창문을 갖춘 신형 차량입니다."
+        },
+        {
+          "name": "2000형 / 1000형",
+          "desc": "각각 스위스 빙하특급과 베르니나 특급의 이름을 딴 클래식 모델입니다."
+        }
+      ],
+      "amenities": [
+        "Z자형 스위치백 등판",
+        "수국 전차 (초여름)",
+        "가파른 산림 절경"
       ]
     },
     "hashidate": {
-      "duration": "약 2시간 10분 (京都 - 天桥立)",
-      "fare": "약 4,790 엔 (京都-天桥立)",
-      "operator": "JR 西日本 / 교토 단고 철도",
-      "frequency": "매일  5 왕복",
+      "duration": "약 2시간 10분 (교토 - 아마노하시다테)",
+      "fare": "약 4,790엔 (교토-아마노하시다테)",
+      "operator": "JR 서일본 / 교토 단고 철도",
+      "frequency": "매일 5왕복",
       "reservation": "전석 지정석",
-      "passCoverage": "关西广域 / 关西&广岛 / 关西&北陆 / 山阳&山阴 / JR 서일본全地区 Pass(全包)；JR 전국 패스 需另付福知山以北교토 단고 철도车资",
+      "passCoverage": "간사이 와이드 / 간사이 & 히로시마 / 간사이 & 호쿠리쿠 / 산요 & 산인 / JR 서일본 올에어리어 패스(전 구간 포함); JR 전국 패스는 후쿠치야마 이북 교토 단고 철도 구간 요금 별도",
       "stops": [
-        "Kyoto (京都)",
-        "Nijo (二条)",
-        "Kameoka (亀岡)",
-        "Sonobe (園部)",
-        "Ayabe (綾部)",
-        "Fukuchiyama (福知山)",
-        "Oe (大江)",
-        "Miyazu (宮津)",
-        "Amanohashidate (天橋立)"
+        "Kyoto",
+        "Nijo",
+        "Kameoka",
+        "Sonobe",
+        "Ayabe",
+        "Fukuchiyama",
+        "Oe",
+        "Miyazu",
+        "Amanohashidate"
+      ],
+      "description": "일본 3경 중 하나인 아마노하시다테까지 직통으로 연결하는 특급열차입니다. 교토에서 출발해 산인 본선과 교토 단고 철도를 경유하며 단고 반도로 향하는 가장 편리한 수단입니다.",
+      "trainTypes": [
+        {
+          "name": "KTR8000형 (단고노우미)",
+          "desc": "미토오카 에이지가 디자인한 원목 인테리어 특화 차량으로 교토와 단고 지역을 연결합니다."
+        },
+        {
+          "name": "287계",
+          "desc": "JR 서일본의 표준 특급 차량으로 교토~아야베 구간에서 마이즈루호와 병결 운행하는 경우가 많습니다."
+        }
+      ],
+      "amenities": [
+        "수하물 보관 공간",
+        "휠체어 대응 좌석"
       ]
     },
     "maizuru": {
-      "duration": "약 1시간 35분 (京都 - 东舞鹤)",
-      "fare": "약 3,500 엔 (京都-东舞鹤)",
-      "operator": "JR 西日本",
-      "frequency": "매일 数班",
+      "duration": "약 1시간 35분 (교토 - 히가시마이즈루)",
+      "fare": "약 3,500엔 (교토-히가시마이즈루)",
+      "operator": "JR 서일본",
+      "frequency": "매일 수편",
       "reservation": "전석 지정석",
-      "passCoverage": "JR 전국 패스, 关西广域 / 关西&广岛 / 关西&北陆 / 山阳&山阴 / JR 서일본全地区 Pass",
+      "passCoverage": "JR 전국 패스, 간사이 와이드 / 간사이 & 히로시마 / 간사이 & 호쿠리쿠 / 산요 & 산인 / JR 서일본 올에어리어 패스",
       "stops": [
-        "Kyoto (京都)",
-        "Nijo (二条)",
-        "Kameoka (亀岡)",
-        "Sonobe (園部)",
-        "Ayabe (綾部)",
-        "Nishi Maizuru (西舞鶴)",
-        "Higashi Maizuru (東舞鶴)"
+        "Kyoto",
+        "Nijo",
+        "Kameoka",
+        "Sonobe",
+        "Ayabe",
+        "Nishi Maizuru",
+        "Higashi Maizuru"
+      ],
+      "description": "교토와 군항 도시 마이즈루를 연결하는 특급열차입니다. 교토~아야베 구간에서는 하시다테호 또는 기노사키호와 병결 운행하다가 아야베역에서 분리됩니다.",
+      "trainTypes": [
+        {
+          "name": "287계",
+          "desc": "JR 서일본 주력 특급 차량으로, 흰색 바탕에 붉은 띠 도장이 적용되었으며 전 좌석 부근에 전원 콘센트를 갖추고 있습니다."
+        },
+        {
+          "name": "KTR8000형 (단고노우미)",
+          "desc": "일부 편성은 교토 단고 철도의 원목 인테리어 특화 열차로 운행됩니다."
+        }
+      ],
+      "amenities": [
+        "수하물 보관 공간",
+        "휠체어 대응 좌석"
       ]
     },
     "tango-railway": {
-      "duration": "약 1시간  (西舞鹤 - 天桥立)",
-      "fare": "650 엔 (西舞鹤-天桥立普通票) + 特别列车整理券",
+      "duration": "약 1시간 (니시마이즈루 - 아마노하시다테)",
+      "fare": "650엔 (니시마이즈루-아마노하시다테 보통권) + 특별열차 정리권",
       "operator": "교토 단고 철도 (Willer Trains)",
-      "frequency": "관광열차매일 固定班次",
-      "reservation": "黑松号/赤松号需提前预약 ",
-      "passCoverage": "关西广域 / 关西&广岛 / 关西&北陆 / 山阳&山阴 / JR 서일본全地区 Pass (JR 전국 패스 적용 불가)",
+      "frequency": "관광열차 매일 지정 시간 운행",
+      "reservation": "구로마쓰호 / 아카마쓰호는 사전 예약 필요",
+      "passCoverage": "간사이 와이드 / 간사이 & 히로시마 / 간사이 & 호쿠리쿠 / 산요 & 산인 / JR 서일본 올에어리어 패스 (JR 전국 패스 사용 불가)",
       "stops": [
-        "Nishi Maizuru (西舞鶴)",
-        "Tango Yura (丹後由良)",
-        "Miyazu (宮津)",
-        "Amanohashidate (天橋立)",
-        "Toyooka (豊岡)"
+        "Nishi Maizuru",
+        "Tango Yura",
+        "Miyazu",
+        "Amanohashidate",
+        "Toyooka"
+      ],
+      "description": "'바다의 교토' 지역을 달리는 관광 철도입니다. 유명한 유라강 철교를 건널 때 마치 바다 위를 떠다니는 듯한 풍경이 펼쳐져 사진 촬영과 관광에 더없이 좋습니다.",
+      "trainTypes": [
+        {
+          "name": "단고 구로마쓰호 (Kuromatsu)",
+          "desc": "사전 예약이 필수인 최고급 레스토랑 열차로, 차창 밖 바다 풍경을 감상하며 단고 특산 요리를 즐길 수 있습니다."
+        },
+        {
+          "name": "단고 아카마쓰호 (Akamatsu)",
+          "desc": "예약 및 승차 정리권(550엔)이 필요한 캐주얼 카페 열차로, 가벼운 식사와 음료를 제공합니다."
+        },
+        {
+          "name": "단고 아오마쓰호 (Aomatsu)",
+          "desc": "예약 없이 보통 승차권(또는 해당 주유 패스)만으로 탑승할 수 있는 친근한 관광열차입니다."
+        }
+      ],
+      "amenities": [
+        "전망 차창",
+        "차내 카페 카운터",
+        "특색 기념품 판매"
       ]
     },
     "yamanote": {
-      "duration": "环线一周약 59 ~ 64 분 (全长 34.5 公里)",
-      "fare": "160 엔起 (2026年3月运价调整后，支持 IC 卡)",
-      "operator": "JR 东日本",
-      "frequency": "高峰期약 2~3 분一班，平峰期약 3~5 분一班",
-      "reservation": "全列자유석 (普通通勤列车无需预약 )",
-      "passCoverage": "JR 전국 패스、JR 동일본、东日本·南北海道、东京广域、北陆拱形等东日本/关东적용 가능 JR 通票均可乘坐",
+      "duration": "순환 1주 약 59~64분 (총연장 34.5km)",
+      "fare": "160엔부터 (2026년 3월 운임 개정 기준, IC 카드 지원)",
+      "operator": "JR 동일본",
+      "frequency": "출퇴근 시간 약 2~3분 간격, 평시 약 3~5분 간격",
+      "reservation": "전석 자유석 (일반 통근열차로 예약 불필요)",
+      "passCoverage": "JR 전국 패스, JR 동일본, 동일본·남홋카이도, 도쿄 와이드, 호쿠리쿠 아치 등 동일본/간토 적용 JR 패스 모두 이용 가능",
       "stops": [
-        "Tokyo (東京)",
-        "Yurakucho (有楽町)",
-        "Shimbashi (新橋)",
-        "Hamamatsucho (浜松町)",
-        "Shinagawa (品川)",
-        "Shibuya (渋谷)",
-        "Harajuku (原宿)",
-        "Shinjuku (新宿)",
-        "Ikebukuro (池袋)",
-        "Tabata (田端)",
-        "Ueno (上野)",
-        "Akihabara (秋葉原)",
-        "Kanda (神田)"
+        "Tokyo",
+        "Yurakucho",
+        "Shimbashi",
+        "Hamamatsucho",
+        "Shinagawa",
+        "Shibuya",
+        "Harajuku",
+        "Shinjuku",
+        "Ikebukuro",
+        "Tabata",
+        "Ueno",
+        "Akihabara",
+        "Kanda"
+      ],
+      "description": "도쿄 도심을 순환하는 가장 대표적인 통근 철도 대동맥으로 총연장 34.5km에 달합니다. 도쿄역, 아키하바라, 우에노, 이케부쿠로, 신주쿠, 시부야, 시나가와 등 주요 교통 허브와 번화가를 모두 잇습니다. 상징적인 연두색(우구이스색) E235계 전동차가 매우 높은 빈도로 운행되어 도쿄 여행에서 빠질 수 없는 철도 아이콘입니다.",
+      "trainTypes": [
+        {
+          "name": "각역정차 (Local)",
+          "desc": "모든 역에 정차하며, 시계 방향(외선 순환·소토마와리, 시부야 경유 신주쿠 방면)과 반시계 방향(내선 순환·우치마와리, 시나가와 경유 도쿄 방면) 양방향으로 순환합니다."
+        }
+      ],
+      "amenities": [
+        "전 객차 냉난방 완비",
+        "출입문 상단 듀얼 LCD 안내 모니터",
+        "배리어프리 객차 휠체어 공간",
+        "전 역사 스크린도어 설치"
       ]
     },
     "narita-express": {
-      "duration": "약 53분 (成田机场 - 东京) / 약 75분 (成田机场 - 新宿)",
-      "fare": "약 3,070 ~ 3,250 엔 (成田机场-东京/新宿，含特急지정석费；왕복套票약 5,000 엔)",
-      "operator": "JR 东日本",
-      "frequency": "약 30 분一班 (高峰期每시간 2~3班)",
-      "reservation": "전석 지정석 (乘车需提前预약 座位或持지정석特急券)",
-      "passCoverage": "JR 전국 패스、JR 동일본、东日本·南北海道、东京广域、北陆拱形 Pass 均可免费搭乘并划定지정석",
+      "duration": "약 53분 (나리타공항 - 도쿄) / 약 75분 (나리타공항 - 신주쿠)",
+      "fare": "약 3,070~3,250엔 (나리타공항-도쿄/신주쿠, 특급 지정석 요금 포함; 왕복 티켓 약 5,000엔)",
+      "operator": "JR 동일본",
+      "frequency": "약 30분 간격 (피크 시간 시간당 2~3편)",
+      "reservation": "전석 지정석 (승차 시 사전 좌석 지정 또는 지정석 특급권 소지 필수)",
+      "passCoverage": "JR 전국 패스, JR 동일본, 동일본·남홋카이도, 도쿄 와이드, 호쿠리쿠 아치 패스 모두 무료 탑승 및 지정석 발권 가능",
       "stops": [
-        "Narita Airport (成田空港)",
-        "Airport Terminal 2 (空港第2ビル)",
-        "Chiba (千葉)",
-        "Tokyo (東京)",
-        "Shinagawa (品川)",
-        "Shibuya (渋谷)",
-        "Shinjuku (新宿)",
-        "Yokohama (横浜)",
-        "Ofuna (大船)"
+        "Narita Airport",
+        "Airport Terminal 2",
+        "Chiba",
+        "Tokyo",
+        "Shinagawa",
+        "Shibuya",
+        "Shinjuku",
+        "Yokohama",
+        "Ofuna"
+      ],
+      "description": "나리타 익스프레스(N'EX)는 JR 동일본이 운영하는 공항 특급열차로 나리타 국제공항과 도쿄 도심(도쿄, 시나가와, 시부야, 신주쿠) 및 요코하마 지역을 직통으로 잇습니다. 도쿄역에 도착한 뒤 편성을 분리해 각각 신주쿠 방면과 요코하마/오후나 방면으로 운행합니다. 조용하고 쾌적한 객실과 다이얼 잠금장치 수하물 선반을 갖추어 방일 여행객에게 가장 선호되는 공항 이동 수단입니다.",
+      "trainTypes": [
+        {
+          "name": "E259계 특급형 직류전동차",
+          "desc": "최고 시속 130km/h의 JR 동일본 주력 특급 전동차로, 강렬한 레드·블랙·화이트 도장과 회전식 리클라이닝 시트, 잠금장치 수하물 선반, 다국어 안내 모니터를 갖추고 있습니다."
+        }
+      ],
+      "amenities": [
+        "전 열차 무료 Wi-Fi",
+        "대형 수하물 선반 (비밀번호 잠금장치 포함)",
+        "전 좌석 개별 전원 콘센트",
+        "다목적 배리어프리 화장실",
+        "다국어 차내 방송 및 LCD 안내 화면"
       ]
     },
     "enoden": {
-      "duration": "편도약 34 분 (全长 10.0 公里, 镰仓 - 藤泽)",
-      "fare": "200 ~ 310 엔 (根据乘车区间里程，支持全国 IC 卡)",
-      "operator": "에노시마 전철株式会社 (사철)",
-      "frequency": "약 12 ~ 14 분一班 (全天高密度发车)",
-      "reservation": "全车자유석 (路面电车通勤制，无需预약 )",
-      "passCoverage": "사철路线：JR Pass 적용 불가；推荐购买江之电一日券“Noriorikun (のりおりくん)”（成人 800 엔）或小田急江之岛·镰仓周游券",
+      "duration": "편도 약 34분 (총연장 10.0km, 가마쿠라 - 후지사와)",
+      "fare": "200~310엔 (승차 구간 거리에 따라 상이, 전국 IC 카드 지원)",
+      "operator": "에노시마 전철 주식회사 (사철)",
+      "frequency": "약 12~14분 간격 (종일 고빈도 배차)",
+      "reservation": "전석 자유석 (노면·통근형 운영으로 예약 불필요)",
+      "passCoverage": "사철 노선으로 JR 패스 사용 불가; 에노덴 1일 승차권 '노리오리쿤'(성인 800엔) 또는 오다큐 에노시마·가마쿠라 프리패스 구매 권장",
       "stops": [
-        "Kamakura (鎌倉)",
-        "Wadazuka (和田塚)",
-        "Yuigahama (由比ヶ浜)",
-        "Hase (長谷)",
-        "Gokurakuji (極楽寺)",
-        "Inamuragasaki (稲村ヶ崎)",
-        "Shichirigahama (七里ヶ浜)",
-        "Kamakurakokomae (鎌倉高校前)",
-        "Koshigoe (腰越)",
-        "Enoshima (江ノ島)",
-        "Shonan Kaigan Koen (湘南海岸公園)",
-        "Kugenuma (鵠沼)",
-        "Yanagikoji (柳小路)",
-        "Ishigami (石上)",
-        "Fujisawa (藤沢)"
+        "Kamakura",
+        "Wadazuka",
+        "Yuigahama",
+        "Hase",
+        "Gokurakuji",
+        "Inamuragasaki",
+        "Shichirigahama",
+        "Kamakurakokomae",
+        "Koshigoe",
+        "Enoshima",
+        "Shonan Kaigan Koen",
+        "Kugenuma",
+        "Yanagikoji",
+        "Ishigami",
+        "Fujisawa"
+      ],
+      "description": "1902년 개통한 에노시마 전철(약칭 에노덴)은 고도 가마쿠라와 쇼난 해안 후지사와를 잇는 전설적인 해변 철도입니다. 애니메이션 <슬램덩크> 오프닝 배경으로 유명한 '가마쿠라코코마에' 건널목은 물론 사가미만 푸른 바다와 멀리 후지산 조망, 고토쿠인 가마쿠라 대불과 고쿠라쿠지 고찰까지 만날 수 있습니다. 민가 처마를 스치고 해안 도로를 따라 달리는 도쿄 근교 당일치기 최고의 낭만 코스입니다.",
+      "trainTypes": [
+        {
+          "name": "300형 / 1000형 / 2000형 / 500형",
+          "desc": "클래식한 진녹색과 크림색 복고풍 도장 열차가 쇼난 해안과 가마쿠라 골목 사이를 누비며, 원목 바닥과 레트로 전조등이 백년 전철의 쇼와 낭만을 전합니다."
+        }
+      ],
+      "amenities": [
+        "쇼난 사가미만 오션뷰 차창",
+        "가마쿠라코코마에 명소 해안 구간",
+        "주택가 병용 궤도 구간 관광",
+        "레트로 전차 인테리어",
+        "교통 IC 카드 지원 (Suica/PASMO)"
       ]
     },
     "ishizuchi": {
-      "duration": "약 2시간 30분 (高松 - 松山)",
-      "fare": "약 4,800 엔 (자유석) / 6,000 엔 (지정석)",
-      "operator": "JR 四国",
-      "frequency": "매일 약 26 班 (약 每시간  1 班)",
-      "reservation": "普通车자유석 / 지정석 (部分列车设绿色车厢)",
-      "passCoverage": "JR 전국 패스, JR 시코쿠铁路周游券, 濑户内地区 Pass (可乘普通车지정석/자유석)",
+      "duration": "약 2시간 30분 (다카마쓰 - 마쓰야마)",
+      "fare": "약 4,800엔 (자유석) / 6,000엔 (지정석)",
+      "operator": "JR 시코쿠",
+      "frequency": "매일 약 26편 (약 1시간 간격)",
+      "reservation": "보통차 자유석 / 지정석 (일부 열차 그린샤 연결)",
+      "passCoverage": "JR 전국 패스, 올 시코쿠 레일 패스, 세토우치 에어리어 패스 (보통차 지정석/자유석 이용 가능)",
       "stops": [
-        "Takamatsu (高松)",
-        "Sakaide (坂出)",
-        "Marugame (丸亀)",
-        "Tadotsu (多度津)",
-        "Kanonji (観音寺)",
-        "Kawanoe (川之江)",
-        "Iyo Mishima (伊予三島)",
-        "Niihama (新居浜)",
-        "Iyo Saijo (伊予西条)",
-        "Nyugawa (壬生川)",
-        "Imabari (今治)",
-        "Iyo Hojo (伊予北条)",
-        "Matsuyama (松山)"
+        "Takamatsu",
+        "Sakaide",
+        "Marugame",
+        "Tadotsu",
+        "Kanonji",
+        "Kawanoe",
+        "Iyo Mishima",
+        "Niihama",
+        "Iyo Saijo",
+        "Nyugawa",
+        "Imabari",
+        "Iyo Hojo",
+        "Matsuyama"
+      ],
+      "description": "가가와현 다카마쓰시와 에히메현 마쓰야마시를 잇는 요산선 주력 특급열차입니다. 세토내해 연안을 따라 달리며 고요하고 푸른 다도해 풍경과 시코쿠 최고봉 이시즈치산의 웅장한 자태를 감상할 수 있으며, 일부 편성은 오카야마발 '시오카제호'와 우타즈역에서 병결·분리 운행합니다.",
+      "trainTypes": [
+        {
+          "name": "JR 시코쿠 8600계 / 8000계 전동차",
+          "desc": "공기스프링 차체 경사 장치를 탑재한 현대적 유선형 특급 전동차로 주행 안정감이 뛰어납니다."
+        }
+      ],
+      "amenities": [
+        "세토내해 해안 절경",
+        "차체 경사 기술 적용",
+        "차내 충전 콘센트",
+        "다목적 화장실",
+        "무료 Wi-Fi"
       ]
     },
     "yui-rail": {
-      "duration": "약 37 분 (那霸机场 - 日子浦西)",
-      "fare": "230 - 370 엔 (1日乘车券 800 엔)",
-      "operator": "오키나와 도시 모노레일株式会社",
-      "frequency": "약 4-8 분/班 (高频发车)",
-      "reservation": "全车자유석 (无지정석)",
-      "passCoverage": "不可使用 JR Pass (支持全国交通系 IC 卡及 OKICA)",
+      "duration": "약 37분 (나하공항 - 데다코우라니시)",
+      "fare": "230~370엔 (1일 승차권 800엔)",
+      "operator": "오키나와 도시 모노레일 주식회사",
+      "frequency": "약 4~8분 간격 (고빈도 배차)",
+      "reservation": "전석 자유석 (지정석 없음)",
+      "passCoverage": "JR 패스 사용 불가 (전국 교통계 IC 카드 및 OKICA 지원)",
       "stops": [
-        "Naha Airport (那覇空港)",
-        "Akamine (赤嶺)",
-        "Oroku (小禄)",
-        "Onoyama Koen (奥武山公園)",
-        "Tsubogawa (壺川)",
-        "Asahibashi (旭橋)",
-        "Kencho Mae (県庁前)",
-        "Miebashi (美栄橋)",
-        "Makishi (牧志)",
-        "Asato (安里)",
+        "Naha Airport",
+        "Akamine",
+        "Oroku",
+        "Onoyama Koen",
+        "Tsubogawa",
+        "Asahibashi",
+        "Kencho Mae",
+        "Miebashi",
+        "Makishi",
+        "Asato",
         "Omoromachi (おもろまち)",
-        "Furujima (古島)",
-        "Shiritsu Byoin Mae (市立病院前)",
-        "Gibo (儀保)",
-        "Shuri (首里)",
-        "Ishimine (石嶺)",
-        "Kyozuka (経塚)",
-        "Urasoe Maeda (浦添前田)",
-        "Tedako Uranishi (てだこ浦西)"
+        "Furujima",
+        "Shiritsu Byoin Mae",
+        "Gibo",
+        "Shuri",
+        "Ishimine",
+        "Kyozuka",
+        "Urasoe Maeda",
+        "Tedako Uranishi"
+      ],
+      "description": "오키나와현 내 유일한 현대식 궤도 교통 시스템입니다. 전 구간 고가 과좌식 모노레일로 나하 시내와 우라소에시를 오가며, 푸른 바다와 하늘, 슈리성 유적과 야자수 거리를 내려다보는 오키나와 최고의 대중교통 수단입니다.",
+      "trainTypes": [
+        {
+          "name": "오키나와 도시 모노레일 1000형 전동차",
+          "desc": "2량/3량 편성의 고가 과좌식 모노레일로 시야가 탁 트여 남국 섬의 정취를 만끽할 수 있습니다."
+        }
+      ],
+      "amenities": [
+        "나하공항 직통 연결",
+        "상공에서 내려다보는 남국 도심 풍경",
+        "배리어프리 편의시설",
+        "일본 최서단·최남단역 기념 스폿"
       ]
     },
     "minatomirai": {
-      "duration": "약 8 분 (全长 4.1 公里, 横滨 - 元町·中华街)",
-      "fare": "220 ~ 270 엔 (根据区间里程，支持全国交通 IC 卡)",
-      "operator": "요코하마 고속철도株式会社 (사철)",
-      "frequency": "약 3 ~ 6 분一班 (早晚高峰及白天高密度直通发车)",
-      "reservation": "全车자유석 (通勤电车，无需预약 )",
-      "passCoverage": "사철路线：JR 전국 패스 적용 불가；推荐购买“港未来线一日乘车券（みなとみらい線一日乗車券）”（成人 460 엔）或东急电铁“东急港未来通票”",
+      "duration": "약 8분 (총연장 4.1km, 요코하마 - 모토마치·주카가이)",
+      "fare": "220~270엔 (구간 거리에 따라 상이, 전국 교통 IC 카드 지원)",
+      "operator": "요코하마 고속철도 주식회사 (사철)",
+      "frequency": "약 3~6분 간격 (출퇴근·주간 고빈도 직통 배차)",
+      "reservation": "전석 자유석 (통근전차로 예약 불필요)",
+      "passCoverage": "사철 노선으로 JR 전국 패스 사용 불가; '미나토미라이선 1일 승차권'(성인 460엔) 또는 도큐 전철 '도큐 미나토미라이 티켓' 추천",
       "stops": [
-        "Yokohama (横浜)",
-        "Shin Takashima (新高島)",
+        "Yokohama",
+        "Shin Takashima",
         "Minatomirai (みなとみらい)",
-        "Bashamichi (馬車道)",
-        "Nihon Odori (日本大通り)",
-        "Motomachi Chukagai (元町・中華街)"
+        "Bashamichi",
+        "Nihon Odori",
+        "Motomachi Chukagai"
+      ],
+      "description": "2004년 개통한 요코하마 고속철도 미나토미라이 21선은 요코하마 도심 워터프런트 지구인 '요코하마 미나토미라이 21'을 관통하는 지하 핵심 동맥입니다. 요코하마역과 모토마치·주카가이역을 잇는 동안 랜드마크 타워, 아카렌가 창고, 마린 타워, 야마시타 공원, 일본 최대 규모의 요코하마 차이나타운을 연결합니다. 도큐 도요코선과 직통 운행해 시부야·신주쿠·이케부쿠로까지 한 번에 닿습니다.",
+      "trainTypes": [
+        {
+          "name": "Y500계 / 도큐 5050계 / 5000계",
+          "desc": "요코하마 항구의 바다 블루를 테마로 한 현대식 통근전동차로, 도큐 도요코선·도쿄 메트로 후쿠토신선·도부 도조선·세이부 이케부쿠로선과 5사 직통 운행을 실시합니다."
+        }
+      ],
+      "amenities": [
+        "요코하마 랜드마크 타워 및 항만 인접 환승",
+        "시부야·후쿠토신선 환승 없는 직통 연결",
+        "현대적 감각의 지하 예술 역사 공간",
+        "전 역 배리어프리 엘리베이터 및 휠체어 통로 구비",
+        "교통 IC 카드 지원 (Suica/PASMO)"
       ]
     },
     "yurikamome": {
-      "duration": "편도약 31 분 (全长 14.7 公里, 新桥 - 丰洲)",
-      "fare": "190 ~ 390 엔 (根据区间里程，支持全国交通 IC 卡)",
-      "operator": "株式会社유리카모메 (株式会社ゆりかもめ / 사철·第三部门)",
-      "frequency": "약 4 ~ 6 분一班 (全天高密度发车)",
-      "reservation": "全车자유석 (城市轻轨制，无需预약 ；最前排展望席先到先得)",
-      "passCoverage": "사철路线：JR Pass 적용 불가；推荐购买“유리카모메号一日乘车券（ゆりかもめ一日乗車券）”（成人 820 엔）或“东京大都会通票 (Tokyo Free Kippu)”",
+      "duration": "편도 약 31분 (총연장 14.7km, 신바시 - 도요스)",
+      "fare": "190~390엔 (구간 거리에 따라 상이, 전국 교통 IC 카드 지원)",
+      "operator": "주식회사 유리카모메 (사철·제3섹터)",
+      "frequency": "약 4~6분 간격 (종일 고빈도 배차)",
+      "reservation": "전석 자유석 (도시 경전철 운영으로 예약 불필요; 맨 앞 전망석 선착순)",
+      "passCoverage": "사철 노선으로 JR 패스 사용 불가; '유리카모메 1일 승차권'(성인 820엔) 또는 '도쿄 프리 킷푸(Tokyo Free Kippu)' 추천",
       "stops": [
-        "Shimbashi (新橋)",
-        "Shiodome (汐留)",
-        "Takeshiba (竹芝)",
-        "Hinode (日の出)",
-        "Shibaura Futo (芝浦ふ頭)",
-        "Odaiba Kaihinkoen (お台場海浜公園)",
-        "Daiba (台場)",
-        "Tokyo Intl Cruise Terminal (東京国際クルーズターミナル)",
+        "Shimbashi",
+        "Shiodome",
+        "Takeshiba",
+        "Hinode",
+        "Shibaura Futo",
+        "Odaiba Kaihinkoen",
+        "Daiba",
+        "Tokyo Intl Cruise Terminal",
         "Telecom Center (テレコムセンター)",
-        "Aomi (青海)",
-        "Tokyo Big Sight (東京ビッグサイト)",
-        "Ariake (有明)",
-        "Ariake Tennis No Mori (有明テニスの森)",
-        "Shijo Mae (市場前)",
-        "Shin Toyosu (新豊洲)",
-        "Toyosu (豊洲)"
+        "Aomi",
+        "Tokyo Big Sight",
+        "Ariake",
+        "Ariake Tennis No Mori",
+        "Shijo Mae",
+        "Shin Toyosu",
+        "Toyosu"
+      ],
+      "description": "도쿄 임해 신교통 임해선(애칭 유리카모메)은 도쿄 도심과 도쿄만 임해 부도심(오다이바·도요스)을 잇는 상징적인 고가 경전철입니다. 신바시에서 출발해 우아한 고가 곡선을 그리며 '레인보우 브리지'에 올라 반짝이는 도쿄만 수면을 가로지릅니다. 후지TV, 자유의 여신상, 오다이바 해변공원, 도쿄 빅 사이트, 도요스 센캬쿠반라이 시장을 지나며, 완전자동 무인운전 덕분에 맨 앞자리에서 롤러코스터 같은 도심·해상 스카이라인을 즐길 수 있습니다.",
+      "trainTypes": [
+        {
+          "name": "7300계 / 7500계 (AGT 자동 안내 궤도 경전철)",
+          "desc": "고무 타이어 궤도 방식의 완전자동 무인운전 신교통 열차입니다. 대형 파노라마 유리창을 적용하고 운전석이 없어 최전방 좌석에서 360도 임해 파노라마 전망을 누릴 수 있습니다."
+        }
+      ],
+      "amenities": [
+        "레인보우 브리지 횡단 해상 절경",
+        "선두부 최전방 파노라마 전망석",
+        "완전자동 무인운전 시스템",
+        "오다이바 및 도쿄 빅 사이트 직통",
+        "교통 IC 카드 지원 (Suica/PASMO)"
       ]
     },
     "nichirin": {
-      "duration": "약 3시간 15분 (大分 - 宫崎 / 宫崎机场)",
-      "fare": "6,910 엔 (자유석) / 7,640 엔 (지정석，大分-宫崎通常期)",
-      "operator": "JR 九州",
-      "frequency": "매일 약 10 往复 (含直通博多/小仓的「日轮喜凯亚」)",
-      "reservation": "普通车자유석 / 지정석 / 绿色车厢 (DX Green)",
-      "passCoverage": "JR 전국 패스, 全九州铁路周游券 (All Kyushu), 南九州铁路周游券 (Southern Kyushu，大分-宫崎机场全线적용 가능)",
+      "duration": "약 3시간 15분 (오이타 - 미야자키 / 미야자키공항)",
+      "fare": "6,910엔 (자유석) / 7,640엔 (지정석, 오이타-미야자키 평시기 기준)",
+      "operator": "JR 규슈",
+      "frequency": "매일 약 10왕복 (하카타/고쿠라 직통 '니치린 시가이아' 포함)",
+      "reservation": "보통차 자유석 / 지정석 / 그린샤 (DX 그린)",
+      "passCoverage": "JR 전국 패스, 전규슈 레일 패스 (All Kyushu), 남규슈 레일 패스 (Southern Kyushu, 오이타-미야자키공항 전 구간 적용)",
       "stops": [
-        "Oita (大分)",
-        "Usuki (臼杵)",
-        "Saiki (佐伯)",
-        "Nobeoka (延岡)",
-        "Hyugashi (日向市)",
-        "Takanabe (高鍋)",
-        "Miyazaki (宮崎)",
-        "Minami Miyazaki (南宮崎)",
-        "Miyazaki Airport (宮崎空港)"
+        "Oita",
+        "Usuki",
+        "Saiki",
+        "Nobeoka",
+        "Hyugashi",
+        "Takanabe",
+        "Miyazaki",
+        "Minami Miyazaki",
+        "Miyazaki Airport"
+      ],
+      "description": "동규슈 태평양 연안을 종단하는 닛포 본선의 간판 특급열차입니다. 오이타에서 남하해 분고 수도의 푸른 만을 스친 뒤 사에키~노베오카 구간의 험준한 산악 계곡 '소타로고에' 비경을 돌파하고, 웅장한 휴가나다 해안을 따라 야자수가 반기는 미야자키와 미야자키공항까지 달립니다. 조석 편성인 '니치린 시가이아'는 고쿠라·하카타까지 직통해 벳푸·오이타 온천향과 남국 미야자키를 잇는 핵심 동맥 역할을 합니다.",
+      "trainTypes": [
+        {
+          "name": "JR 규슈 787계 (AROUND THE KYUSHU)",
+          "desc": "미토오카 에이지가 디자인한 다크 메탈릭 그레이 도장의 명차로 '쓰바메' 시절 블루리본상을 수상했습니다. 2021년 3월부터 오이타 이남 닛포 본선 특급을 전담하며, 6량 편성 '니치린 시가이아'에는 DX 그린샤와 개별 컴파트먼트가 마련되어 있습니다."
+        }
+      ],
+      "amenities": [
+        "휴가나다 태평양 절경 오션뷰",
+        "'소타로고에' 산악 비경 통과",
+        "787계 DX 그린샤 및 컴파트먼트 (일부 편성)",
+        "미야자키공항 터미널 환승 없는 직통"
       ]
     },
     "kirishima": {
-      "duration": "약 2시간 10분 (宫崎 - 鹿儿岛中央)",
-      "fare": "4,660 엔 (자유석) / 5,190 엔 (지정석，宫崎-鹿儿岛中央通常期)",
-      "operator": "JR 九州",
-      "frequency": "매일  9 往复 (另含国分-鹿儿岛中央区间车共 10 往复)",
-      "reservation": "普通车자유석 / 지정석 / 绿色车厢",
-      "passCoverage": "JR 전국 패스, 全九州铁路周游券 (All Kyushu), 南九州铁路周游券 (Southern Kyushu)",
+      "duration": "약 2시간 10분 (미야자키 - 가고시마추오)",
+      "fare": "4,660엔 (자유석) / 5,190엔 (지정석, 미야자키-가고시마추오 평시기 기준)",
+      "operator": "JR 규슈",
+      "frequency": "매일 9왕복 (고쿠부-가고시마추오 구간 열차 포함 총 10왕복)",
+      "reservation": "보통차 자유석 / 지정석 / 그린샤",
+      "passCoverage": "JR 전국 패스, 전규슈 레일 패스 (All Kyushu), 남규슈 레일 패스 (Southern Kyushu)",
       "stops": [
-        "Miyazaki (宮崎)",
-        "Minami Miyazaki (南宮崎)",
-        "Miyakonojo (都城)",
-        "Kirishima Jingu (霧島神宮)",
-        "Kokubu (国分)",
-        "Hayato (隼人)",
-        "Kagoshima (鹿児島)",
-        "Kagoshima Chuo (鹿児島中央)"
+        "Miyazaki",
+        "Minami Miyazaki",
+        "Miyakonojo",
+        "Kirishima Jingu",
+        "Kokubu",
+        "Hayato",
+        "Kagoshima",
+        "Kagoshima Chuo"
+      ],
+      "description": "남규슈의 두 거점 도시 미야자키와 가고시마추오를 연결하는 간선 특급열차로, 일본 100명산이자 천손강림 신화의 성지 '기리시마 연산'에서 이름을 따왔습니다. 아오이다케 산림과 미야코노조 분지를 지나 삼나무 숲 속 기리시마진구 관문역에 정차한 뒤, 하야토역부터 닛포 본선 최고의 클라이맥스 구간에 진입합니다. 선로가 긴코만 해안선에 바짝 붙어 달리며 차창 너머 연기를 뿜는 사쿠라지마 활화산이 정면으로 다가옵니다.",
+      "trainTypes": [
+        {
+          "name": "JR 규슈 787계 (4량 편성)",
+          "desc": "중후한 다크 메탈릭 그레이 차체와 클래식한 유럽풍 객실을 갖추었으며 세미 컴파트먼트와 그린샤 좌석으로 기리시마 화산군과 긴코만 연안을 달립니다."
+        }
+      ],
+      "amenities": [
+        "하야토-가고시마 구간 긴코만·사쿠라지마 화산 정면 절경",
+        "기리시마진구 온천향 직통 관문",
+        "규슈 신칸센 및 이부스키노 다마테바코와 매끄러운 연계",
+        "JR 규슈 인터넷 티켓(넷 킷푸) 가성비 구간"
       ]
     },
     "ozora": {
-      "duration": "약 4시간  (札幌 - 钏路)",
-      "fare": "10,320 엔 (전석 지정석，札幌-钏路通常期)",
-      "operator": "JR 北海道",
-      "frequency": "매일  6 往复",
-      "reservation": "전석 지정석 (普通车지정석 / 绿色车厢)",
-      "passCoverage": "JR 전국 패스, JR 홋카이도铁路周游券 (Hokkaido Rail Pass)",
+      "duration": "약 4시간 (삿포로 - 구시로)",
+      "fare": "10,320엔 (전석 지정석, 삿포로-구시로 평시기 기준)",
+      "operator": "JR 홋카이도",
+      "frequency": "매일 6왕복",
+      "reservation": "전석 지정석 (보통차 지정석 / 그린샤)",
+      "passCoverage": "JR 전국 패스, JR 홋카이도 레일 패스",
       "stops": [
-        "Sapporo (札幌)",
-        "Shin Sapporo (新札幌)",
-        "Minami Chitose (南千歳)",
-        "Oiwake (追分)",
-        "Shin Yubari (新夕張)",
-        "Shimukappu (占冠)",
+        "Sapporo",
+        "Shin Sapporo",
+        "Minami Chitose",
+        "Oiwake",
+        "Shin Yubari",
+        "Shimukappu",
         "Tomamu (トマム)",
-        "Shintoku (新得)",
-        "Obihiro (帯広)",
-        "Ikeda Hokkaido (池田)",
-        "Kushiro (釧路)"
+        "Shintoku",
+        "Obihiro",
+        "Ikeda Hokkaido",
+        "Kushiro"
+      ],
+      "description": "홋카이도 중앙 산지와 도토 평야를 가로질러 삿포로 대도시권과 태평양 항구 도시 구시로를 잇는 플래그십 특급열차입니다. 미나미치토세에서 원시림 풍경이 펼쳐지는 세키쇼선으로 진입해 유바리 산지 장대 터널을 통과한 뒤 호시노 리조트 토마무, 도카치 가리카치 고개의 목장 풍광, 미식 도시 오비히로를 차례로 지나며 'SL 겨울 습원호'로 이어지는 핵심 철도망을 이룹니다.",
+      "trainTypes": [
+        {
+          "name": "키하 261계 1000번대",
+          "desc": "전석 지정석 편성(그린샤 포함)으로 전 좌석 전원 콘센트와 내한·방설 설계를 갖추고 오조라호 정기 편성을 전담 운행합니다."
+        }
+      ],
+      "amenities": [
+        "전 좌석 전원 콘센트 및 방한 파노라마 창",
+        "세키쇼선·가리카치 고개 홋카이도 비경 횡단",
+        "토마무 스키 리조트 및 구시로 습원 연계"
       ]
     },
     "nanpu": {
-      "duration": "약 2시간 30분 (冈山 - 高知)",
-      "fare": "5,940 엔 (자유석) / 6,470 엔 (지정석，冈山-高知通常期)",
-      "operator": "JR 四国 / JR 西日本",
-      "frequency": "매일 약 14 往复",
-      "reservation": "자유석 / 지정석 / 绿色车厢 (面包超人席位全车指定)",
-      "passCoverage": "JR 전국 패스, JR 시코쿠铁路周游券 (儿岛以南全线적용 가능；经儿岛왕복冈山需补 JR 西日本段약 ¥510)",
+      "duration": "약 2시간 30분 (오카야마 - 고치)",
+      "fare": "5,940엔 (자유석) / 6,470엔 (지정석, 오카야마-고치 평시기 기준)",
+      "operator": "JR 시코쿠 / JR 서일본",
+      "frequency": "매일 약 14왕복",
+      "reservation": "자유석 / 지정석 / 그린샤 (호빵맨 좌석은 전석 지정)",
+      "passCoverage": "JR 전국 패스, 올 시코쿠 레일 패스 (고지마 이남 전 구간 적용; 고지마 경유 오카야마 왕복 시 JR 서일본 구간 약 510엔 추가 지불 필요)",
       "stops": [
-        "Okayama (岡山)",
-        "Kojima (児島)",
-        "Utazu (宇多津)",
-        "Marugame (丸亀)",
-        "Tadotsu (多度津)",
-        "Kotohira (琴平)",
-        "Awa Ikeda (阿波池田)",
-        "Oboke (大歩危)",
-        "Gomen (後免)",
-        "Kochi (高知)"
+        "Okayama",
+        "Kojima",
+        "Utazu",
+        "Marugame",
+        "Tadotsu",
+        "Kotohira",
+        "Awa Ikeda",
+        "Oboke",
+        "Gomen",
+        "Kochi"
+      ],
+      "description": "혼슈 산요 신칸센과 남시코쿠 태평양 연안 고치를 잇는 대동맥 특급열차입니다. 오카야마를 출발하자마자 '세토대교'를 건너 세토내해 다도해 위를 내달리고, 고토히라궁 관문 고토히라를 거쳐 시코쿠 산맥으로 진입한 뒤 요시노강이 깎아낸 오보케·고보케 V자 절벽 협곡을 따라 사카모토 료마의 고향 고치까지 질주합니다.",
+      "trainTypes": [
+        {
+          "name": "JR 시코쿠 2700계 (공기스프링 틸팅 디젤동차)",
+          "desc": "강렬한 레드·골드 도장으로 시코쿠 산지 급커브를 고속 주행하며, 일부 편성은 인기 캐릭터 '호빵맨(안판만)' 래핑 객차로 운행됩니다."
+        }
+      ],
+      "amenities": [
+        "세토대교 상공 횡단 해상 파노라마",
+        "요시노강·오보케·고보케 절벽 협곡 종단",
+        "매일 다수 편성 '호빵맨' 테마 래핑 열차"
       ]
     },
     "yakumo": {
-      "duration": "약 3시간 10분 (冈山 - 出云市)",
-      "fare": "7,020 엔 (전석 지정석，冈山-出云市通常期)",
-      "operator": "JR 西日本",
-      "frequency": "每시간  1 班 (매일  15 往复)",
-      "reservation": "전석 지정석 (普通지정석 / 半包厢 / 绿色车厢)",
-      "passCoverage": "JR 전국 패스, 山阳&山阴地区 Pass, JR 서일본全地区 Pass",
+      "duration": "약 3시간 10분 (오카야마 - 이즈모시)",
+      "fare": "7,020엔 (전석 지정석, 오카야마-이즈모시 평시기 기준)",
+      "operator": "JR 서일본",
+      "frequency": "시간당 1편 (매일 15왕복)",
+      "reservation": "전석 지정석 (보통 지정석 / 세미 컴파트먼트 / 그린샤)",
+      "passCoverage": "JR 전국 패스, 산요 & 산인 패스, JR 서일본 올에어리어 패스",
       "stops": [
-        "Okayama (岡山)",
-        "Kurashiki (倉敷)",
-        "Bitchu Takahashi (備中高梁)",
-        "Niimi (新見)",
-        "Yonago (米子)",
-        "Yasugi (安来)",
-        "Matsue (松江)",
-        "Tamatsukuri Onsen (玉造温泉)",
-        "Izumoshi (出雲市)"
+        "Okayama",
+        "Kurashiki",
+        "Bitchu Takahashi",
+        "Niimi",
+        "Yonago",
+        "Yasugi",
+        "Matsue",
+        "Tamatsukuri Onsen",
+        "Izumoshi"
+      ],
+      "description": "오카야마에서 북상해 주고쿠 산지를 넘어 신화의 고장 산인 이즈모까지 연결하는 인요 연락 특급의 간판 열차입니다. 2024년 4월 새로 투입된 브론즈 골드 도장의 273계 열차가 다카하시강 협곡, 다이센 산록, 신지코 호반을 우아하게 누비며 산요 신칸센과 마쓰에성, 이즈모 타이샤를 한 번에 잇습니다.",
+      "trainTypes": [
+        {
+          "name": "JR 서일본 273계 (2024년 투입 신형 브론즈 틸팅 전동차)",
+          "desc": "'야쿠모 브론즈' 컬러의 따뜻한 메탈릭 도장과 일본 최초 차내 지도 기반 틸팅·멀미 억제 제어 시스템을 적용했으며 세미 컴파트먼트 좌석을 갖추었습니다."
+        }
+      ],
+      "amenities": [
+        "신형 차내 지도 제어 방식 멀미 저감 기술",
+        "원목 감성의 일본식 세미 컴파트먼트",
+        "마쓰에—이즈모시 구간 신지코 호수 노을 조망"
       ]
     },
     "midori": {
-      "duration": "약 1시간 50분 (博多 - 佐世保；至武雄温泉약 1시간 05分)",
-      "fare": "4,220 엔 (자유석) / 4,750 엔 (지정석，博多-佐世保通常期)",
-      "operator": "JR 九州",
-      "frequency": "每시간  1 班 (매일 약 16 往复)",
-      "reservation": "자유석 / 지정석 / 绿色车厢",
-      "passCoverage": "JR 전국 패스, 全九州铁路周游券, 北九州铁路周游券 (Northern Kyushu)",
+      "duration": "약 1시간 50분 (하카타 - 사세보; 다케오온센까지는 약 1시간 5분)",
+      "fare": "4,220엔 (자유석) / 4,750엔 (지정석, 하카타-사세보 평시기 기준)",
+      "operator": "JR 규슈",
+      "frequency": "시간당 1편 (매일 약 16왕복)",
+      "reservation": "자유석 / 지정석 / 그린샤",
+      "passCoverage": "JR 전국 패스, 전규슈 레일 패스, 북규슈 레일 패스 (Northern Kyushu)",
       "stops": [
-        "Hakata (博多)",
-        "Tosu (鳥栖)",
-        "Shin Tosu (新鳥栖)",
-        "Saga (佐賀)",
-        "Kohoku (江北)",
-        "Takeo Onsen (武雄温泉)",
-        "Arita (有田)",
-        "Haiki (早岐)",
-        "Sasebo (佐世保)"
+        "Hakata",
+        "Tosu",
+        "Shin Tosu",
+        "Saga",
+        "Kohoku",
+        "Takeo Onsen",
+        "Arita",
+        "Haiki",
+        "Sasebo"
+      ],
+      "description": "북규슈 서부 히젠 지역을 횡단하는 핵심 특급열차로, 후쿠오카 하카타, 사가 평야, 다케오온센(니시큐슈 신칸센 나가사키행 동일 승강장 환승), 도자기 명소 이마리·아리타, 군항 사세보를 잇습니다. 하이키역에서 진행 방향을 바꾸는 '스위치백(역내 회차)' 후 사세보만으로 들어서는 색다른 철도 체험이 돋보입니다.",
+      "trainTypes": [
+        {
+          "name": "783계 (미도리 / 하우스텐보스 도장) · 885계",
+          "desc": "그린·실버 투톤의 783계는 주황색 하우스텐보스호와 하이키역에서 정교하게 분리·병결되며, 일부 편성은 백색 885계 또는 787계 릴레이 가모메 편성으로 운행됩니다."
+        }
+      ],
+      "amenities": [
+        "다케오온센역 동일 승강장 니시큐슈 신칸센 환승",
+        "아리타 도자기 마을 및 하우스텐보스 테마파크 연계",
+        "하이키역 클래식 방향 전환 스위치백 체험"
       ]
+    }
+  },
+  "railOps": {
+    "tokaido-shinkansen": {
+      "scheduleSummary": "매일 고빈도 운행 (출퇴근·피크 시간대 수 분 간격)",
+      "seasonalNote": "연중 매일 고빈도 운행; 일본 3대 성수기에는 노조미 전석 지정석 운영",
+      "scenicSeatTip": "일반석 E석, 그린샤 D석 추천 (회차 시 좌석이 자동 회전하므로 도쿄↔신오사카 왕복 모두 후지산 방향)",
+      "oversizedBaggageRule": "세 변의 합 160–250 cm 특대 수하물은 무료 '특대 수하물 공간 포함 좌석' 사전 예약 필수, 미예약 승차 시 ¥1,000 부과 (250 cm 초과 반입 불가)",
+      "bookingName": "SmartEX / e5489",
+      "bookingHint": "승차일 1개월 전 10:00 (JST) 발매 (SmartEX에서 특대 수하물 좌석 지정 및 사전 등록 가능)"
+    },
+    "sanyo-shinkansen": {
+      "scheduleSummary": "매일 고빈도 운행 (도카이도·규슈 신칸센 직결)",
+      "seasonalNote": "연중 매일 운행; 3대 성수기에는 노조미 전석 지정석 운영",
+      "oversizedBaggageRule": "세 변의 합 160–250 cm 특대 수하물은 무료 '특대 수하물 공간 포함 좌석' 사전 예약 필수, 미예약 승차 시 ¥1,000 부과 (250 cm 초과 반입 불가)",
+      "bookingName": "SmartEX / e5489",
+      "bookingHint": "승차일 1개월 전 10:00 (JST) 발매 (SmartEX에서 특대 수하물 좌석 지정 및 사전 등록 가능)"
+    },
+    "tohoku-shinkansen": {
+      "scheduleSummary": "매일 운행 (하야부사 전석 지정석, 야마비코 일부 자유석 운영)",
+      "seasonalNote": "연중 매일 운행; 하야부사·고마치 전석 지정석",
+      "bookingName": "JR-EAST Train Reservation / 에키넷",
+      "bookingHint": "승차일 1개월 전 10:00 (JST) 발매 (1주 전 사전 신청 접수 지원)"
+    },
+    "hokkaido-shinkansen": {
+      "scheduleSummary": "매일 운행 (전석 지정석, 입석 특정특급권 제도 운영)",
+      "seasonalNote": "연중 매일 운행 (세이칸 터널 경유, 전석 지정석)",
+      "bookingName": "JR-EAST Train Reservation / 에키넷",
+      "bookingHint": "승차일 1개월 전 10:00 (JST) 발매 (1주 전 사전 신청 접수 지원)"
+    },
+    "kyushu-shinkansen": {
+      "scheduleSummary": "매일 고빈도 운행",
+      "seasonalNote": "연중 매일 운행; 미즈호·사쿠라 간사이/규슈 직결",
+      "oversizedBaggageRule": "세 변의 합 160–250 cm 특대 수하물은 무료 '특대 수하물 공간 포함 좌석' 사전 예약 필수, 미예약 승차 시 ¥1,000 부과 (250 cm 초과 반입 불가)",
+      "bookingName": "JR 규슈 인터넷 예약 / e5489",
+      "bookingHint": "승차일 1개월 전 10:00 (JST) 발매 (공식 사이트 좌석표에서 바다/산 방향 직접 선택 가능)"
+    },
+    "joetsu-shinkansen": {
+      "scheduleSummary": "매일 운행 (겨울 스키 시즌 증편)",
+      "seasonalNote": "연중 매일 운행; 겨울철 에치고유자와·GALA 유자와 스키 편성 증설",
+      "bookingName": "JR-EAST Train Reservation / 에키넷",
+      "bookingHint": "승차일 1개월 전 10:00 (JST) 발매 (1주 전 사전 신청 접수 지원)"
+    },
+    "hokuriku-shinkansen": {
+      "scheduleSummary": "매일 고빈도 운행 (가가야키 전석 지정석, 하쿠타카 자유석 포함)",
+      "seasonalNote": "연중 매일 운행 (후쿠이·쓰루가까지 연장); 가가야키 전석 지정석",
+      "bookingName": "에키넷 / e5489",
+      "bookingHint": "도쿄↔가나자와·쓰루가 구간은 JR 동일본 에키넷과 JR 서일본 e5489 양쪽 모두 예약 가능"
+    },
+    "haruka-express": {
+      "scheduleSummary": "매일 약 30분 간격 운행",
+      "seasonalNote": "연중 매일 고빈도 운행 (간사이 공항 - 교토/신오사카 연결)",
+      "bookingName": "JR 서일본 e5489",
+      "bookingHint": "승차일 1개월 전 10:00 (JST) 전국 일괄 발매"
+    },
+    "yufuin-no-mori": {
+      "scheduleSummary": "매일 왕복 3회 (전석 지정석)",
+      "seasonalNote": "연중 매일 운행 (전석 지정석, 벚꽃·단풍 시즌은 예매 오픈 즉시 매진)",
+      "scenicSeatTip": "하카타→유후인 방면은 오른쪽 D석이 지온 폭포·분고모리 기관고 감상에 유리 (복편은 같은 방향 A석)",
+      "bookingName": "JR 규슈 인터넷 예약 / e5489",
+      "bookingHint": "승차일 1개월 전 10:00 (JST) 발매 (공식 사이트 좌석표에서 바다/산 방향 직접 선택 가능)"
+    },
+    "akita-shinkansen": {
+      "scheduleSummary": "매일 운행 (전석 지정석)",
+      "seasonalNote": "연중 매일 운행 (전석 지정석, 모리오카역에서 하야부사와 분리)",
+      "bookingName": "JR-EAST Train Reservation / 에키넷",
+      "bookingHint": "승차일 1개월 전 10:00 (JST) 발매 (1주 전 사전 신청 접수 지원)"
+    },
+    "yamagata-shinkansen": {
+      "scheduleSummary": "매일 운행 (전석 지정석)",
+      "seasonalNote": "연중 매일 운행 (전석 지정석; 겨울철 폭설로 인한 지연 안내 유의)",
+      "bookingName": "JR-EAST Train Reservation / 에키넷",
+      "bookingHint": "승차일 1개월 전 10:00 (JST) 발매 (1주 전 사전 신청 접수 지원)"
+    },
+    "resort-shirakami": {
+      "scheduleSummary": "전석 지정석 (4–11월 집중 운행, 겨울철은 특정일/주말 한정)",
+      "seasonalNote": "봄–가을 다수 일자 운행, 겨울철에는 주말 및 특정일로 축소 운행",
+      "scenicSeatTip": "A석이 고노선 동해 절경 방향 (컴파트먼트 창가석 포함 바다 쪽)",
+      "bookingName": "JR-EAST Train Reservation / 에키넷",
+      "bookingHint": "승차일 1개월 전 10:00 (JST) 발매 (1주 전 사전 신청 접수 지원)"
+    },
+    "sunrise-izumo": {
+      "scheduleSummary": "매일 야간 왕복 1회 (전석 지정석/침대, 노비노비 좌석도 지정권 필수)",
+      "seasonalNote": "연중 매일 야간 운행 (일본 현존 유일의 정기 침대 특급)",
+      "bookingName": "e5489 / 창구 10시 오픈 예매",
+      "bookingHint": "승차일 1개월 전 10:00 (JST) 전국 동시 오픈 (개인실 경쟁이 치열하며 e5489 온라인 예약 가능)"
+    },
+    "nishi-kyushu-shinkansen": {
+      "scheduleSummary": "매일 운행 (지정석·자유석 운영)",
+      "seasonalNote": "연중 매일 운행 (다케오온센역에서 릴레이 가모메와 평면 환승)",
+      "oversizedBaggageRule": "세 변의 합 160–250 cm 특대 수하물은 무료 '특대 수하물 공간 포함 좌석' 사전 예약 필수, 미예약 승차 시 ¥1,000 부과 (250 cm 초과 반입 불가)",
+      "bookingName": "JR 규슈 인터넷 예약 / e5489",
+      "bookingHint": "승차일 1개월 전 10:00 (JST) 발매 (공식 사이트 좌석표에서 바다/산 방향 직접 선택 가능)"
+    },
+    "aso-boy": {
+      "scheduleSummary": "토·일 및 공휴일 중심 운행 (전석 지정석)",
+      "seasonalNote": "주말·공휴일 위주 운행 (성수기에는 평일 임시 편성 추가)",
+      "scenicSeatTip": "진행 방향 오른쪽(CD석)이 다테노 스위치백 협곡과 아소 오악 화산군 조망에 최적",
+      "bookingName": "JR 규슈 인터넷 예약 / e5489",
+      "bookingHint": "승차일 1개월 전 10:00 (JST) 발매 (공식 사이트 좌석표에서 바다/산 방향 직접 선택 가능)"
+    },
+    "kuroshio": {
+      "scheduleSummary": "매일 다수 운행 (전석 지정석, Panda Kuroshio 래핑 열차 포함)",
+      "seasonalNote": "연중 매일 운행 (전석 지정석)",
+      "scenicSeatTip": "신오사카→시라하마/신구 하행은 일반실 D석(그린샤 C석)이 태평양 바다 방향; 복편 상행은 A석 추천",
+      "bookingName": "JR 서일본 e5489",
+      "bookingHint": "승차일 1개월 전 10:00 (JST) 전국 일괄 발매"
+    },
+    "saphir-odoriko": {
+      "scheduleSummary": "매일 1·2호 정기 운행, 그 외 편성은 주로 주말 추가 운행",
+      "seasonalNote": "연중 매일 또는 주말·특정일 중심 운행 (전석 그린샤/프리미엄 그린)",
+      "bookingName": "에키넷 (개인실은 창구 예약)",
+      "bookingHint": "1호차 프리미엄 그린 및 5–8호차는 에키넷 구매 가능; 2–3호차 그린 개인실은 지정석 발매기 또는 미도리노마도구치에서 구매"
+    },
+    "thunderbird": {
+      "scheduleSummary": "매일 시간당 약 1–2회 (전석 지정석)",
+      "seasonalNote": "연중 매일 고빈도 운행 (전석 지정석, 쓰루가역에서 호쿠리쿠 신칸센과 평면 환승)",
+      "bookingName": "JR 서일본 e5489",
+      "bookingHint": "승차일 1개월 전 10:00 (JST) 전국 일괄 발매"
+    },
+    "azusa": {
+      "scheduleSummary": "매일 약 30–60분 간격 운행",
+      "seasonalNote": "연중 매일 고빈도 운행 (전석 지정석, 좌석 미지정 특급권은 녹색 등이 켜지지 않은 빈자리만 착석 가능)",
+      "bookingName": "JR-EAST Train Reservation / 에키넷",
+      "bookingHint": "승차일 1개월 전 10:00 (JST) 발매 (1주 전 사전 신청 접수 지원)"
+    },
+    "sonic": {
+      "scheduleSummary": "매일 약 30분 간격 운행 (자유석·지정석 운영)",
+      "seasonalNote": "연중 매일 고빈도 운행",
+      "bookingName": "JR 규슈 인터넷 예약 / e5489",
+      "bookingHint": "승차일 1개월 전 10:00 (JST) 발매 (공식 사이트 좌석표에서 바다/산 방향 직접 선택 가능)"
+    },
+    "spacia-x": {
+      "scheduleSummary": "매일 다수 운행 (전석 지정석, 6종 특색 좌석)",
+      "seasonalNote": "연중 매일 운행 (닛코 단풍 시즌 매진 매우 빠름, 비 JR 사철)",
+      "bookingName": "도부 철도 특급 예약 공식 사이트",
+      "bookingHint": "승차일 1개월 전 09:00 / 10:00부터 도부 공식 사이트에서 발매 (컴파트먼트 등 특별 좌석은 조기 예약 필수)"
+    },
+    "romancecar": {
+      "scheduleSummary": "매일 다수 운행 (20–40분 간격, GSE 전망석 인기 매우 높음)",
+      "seasonalNote": "연중 매일 운행 (전석 지정석; 프리패스 소지자도 특급권 별도 구매 필요)",
+      "bookingName": "오다큐 EMot / 공식 사이트 예매",
+      "bookingHint": "로망스카 특급권은 승차일 1개월 전 10:00 (JST) 발매 (전망석 경쟁 치열)"
+    },
+    "a-train": {
+      "scheduleSummary": "토·일 및 공휴일 일 왕복 2–3회 (전석 지정석)",
+      "seasonalNote": "주말 및 공휴일 위주 운행",
+      "scenicSeatTip": "구마모토→미스미 방향은 왼쪽 C·D석(복편은 오른쪽) 선택 시 아리아케해와 오코시키 해안 노을 감상에 최적",
+      "bookingName": "JR 규슈 인터넷 예약 / e5489",
+      "bookingHint": "승차일 1개월 전 10:00 (JST) 발매 (공식 사이트 좌석표에서 바다/산 방향 직접 선택 가능)"
+    },
+    "shukura": {
+      "scheduleSummary": "금·토·일 및 공휴일 임시 운행 (겨울철 12–2월은 주로 운휴)",
+      "seasonalNote": "봄–가을(주로 금요일·주말·공휴일) 운행, 12–2월 겨울철 정기 휴업 및 정비",
+      "bookingName": "JR-EAST Train Reservation / 에키넷",
+      "bookingHint": "승차일 1개월 전 10:00 (JST) 발매 (1주 전 사전 신청 접수 지원)"
+    },
+    "high-rail-1375": {
+      "scheduleSummary": "주말 및 성수기 매일 운행 (전석 지정석)",
+      "seasonalNote": "주말·공휴일 위주 운행 (여름방학 및 성수기 평일 증편, '별빛호'는 야간 관측 특화)",
+      "bookingName": "JR-EAST Train Reservation / 에키넷",
+      "bookingHint": "승차일 1개월 전 10:00 (JST) 발매 (1주 전 사전 신청 접수 지원)"
+    },
+    "ibusuki-tamatebako": {
+      "scheduleSummary": "매일 왕복 3회 (전석 지정석)",
+      "seasonalNote": "연중 매일 왕복 3회 운행 (전석 지정석)",
+      "scenicSeatTip": "가고시마추오→이부스키 방면은 왼쪽, 복편은 오른쪽 좌석 선택 시 긴코만과 사쿠라지마 조망 가능",
+      "bookingName": "JR 규슈 인터넷 예약 / e5489",
+      "bookingHint": "승차일 1개월 전 10:00 (JST) 발매 (공식 사이트 좌석표에서 바다/산 방향 직접 선택 가능)"
+    },
+    "umisachi-yamasachi": {
+      "scheduleSummary": "토·일 및 공휴일 왕복 1회 (전석 지정석 위주)",
+      "seasonalNote": "주말·공휴일 중심 매일 왕복 1회 (성수기 평일 추가 운행)",
+      "scenicSeatTip": "미야자키→난고 진행 방향 왼쪽, 복편은 오른쪽 선택 시 니치난 해안 태평양과 도깨비 빨래판 지형 감상 가능",
+      "bookingName": "JR 규슈 인터넷 예약 / e5489",
+      "bookingHint": "승차일 1개월 전 10:00 (JST) 발매 (공식 사이트 좌석표에서 바다/산 방향 직접 선택 가능)"
+    },
+    "seven-stars": {
+      "scheduleSummary": "공식 여행 일정에 따라 운행 (고경쟁률 사전 추첨제)",
+      "seasonalNote": "최고급 크루즈 트레인 (1박 2일 / 3박 4일 일주, 연중 시즌별 모집)",
+      "bookingName": "공식 여행 상품·추첨제",
+      "bookingHint": "역 창구 일반 승차권으로 판매하지 않으며 출발 수개월–반년 전 공식 시즌 추첨 응모 필요"
+    },
+    "twilight-mizukaze": {
+      "scheduleSummary": "공식 여행 일정에 따라 운행 (고경쟁률 사전 추첨제)",
+      "seasonalNote": "최고급 크루즈 트레인 (산인·산요 주유 코스, 연중 시즌별 모집)",
+      "bookingName": "공식 여행 상품·추첨제",
+      "bookingHint": "역 창구 일반 승차권으로 판매하지 않으며 출발 수개월–반년 전 공식 시즌 추첨 응모 필요"
+    },
+    "shiki-shima": {
+      "scheduleSummary": "공식 여행 일정에 따라 운행 (고경쟁률 사전 추첨제)",
+      "seasonalNote": "최고급 크루즈 트레인 (봄·여름·가을 1–3박 코스 및 겨울 한정 동일본 코스)",
+      "bookingName": "공식 여행 상품·추첨제",
+      "bookingHint": "역 창구 일반 승차권으로 판매하지 않으며 출발 수개월–반년 전 공식 시즌 추첨 응모 필요"
+    },
+    "hinotori": {
+      "scheduleSummary": "매일 매시 정각경 왕복 1회 (나고야-오사카)",
+      "seasonalNote": "연중 매일 고빈도 운행 (전석 지정석, 비 JR 사철)",
+      "bookingName": "긴테쓰 특급 예약 공식 사이트",
+      "bookingHint": "승차일 1개월 전 10:30 (JST)부터 온라인 좌석 지정 및 특급권 구매 가능 (기본 승차권 또는 패스 별도)"
+    },
+    "shimakaze": {
+      "scheduleSummary": "매일 왕복 1회 (주 약 1일 휴무; 전석 관광 지정석)",
+      "seasonalNote": "원칙적으로 매일(매주 특정 수요일 등 교대 휴무) 오사카/교토/나고야—가시코지마 왕복",
+      "bookingName": "긴테쓰 특급 예약 공식 사이트",
+      "bookingHint": "승차일 1개월 전 10:30 (JST)부터 온라인 좌석 지정 및 특급권 구매 가능 (기본 승차권 또는 패스 별도)"
+    },
+    "aoniyoshi": {
+      "scheduleSummary": "주 1일 휴무 제외 매일 다수 운행 (전석 지정석; 3–4인 살롱석 포함)",
+      "seasonalNote": "목요일 등 주 1회 정기 휴무일 외 매일 운행 (비 JR 사철)",
+      "bookingName": "긴테쓰 특급 예약 공식 사이트",
+      "bookingHint": "승차일 1개월 전 10:30 (JST)부터 온라인 좌석 지정 및 특급권 구매 가능 (기본 승차권 또는 패스 별도)"
+    },
+    "hanayome-noren": {
+      "scheduleSummary": "금·토·일 및 공휴일 위주 (전석 지정석)",
+      "seasonalNote": "2026년 10월–2027년 2월 주말 중심으로 일 왕복 2회 정규 운행 재개; 차량은 2028년 여름 은퇴 예정",
+      "bookingName": "JR 서일본 e5489",
+      "bookingHint": "승차일 1개월 전 10:00 (JST) 전국 일괄 발매"
+    },
+    "setsugekka": {
+      "scheduleSummary": "토·일 및 공휴일 왕복 1회 (오전/오후 식사 코스 운영)",
+      "seasonalNote": "주말·공휴일 위주 운행 (겨울 설경 테마 편성 포함, 비 JR 지방 사철)",
+      "bookingName": "에치고 토키메키 철도 공식 사이트 예약",
+      "bookingHint": "보통 승차일 3개월 전 1일부터 공식 사이트 온라인 전용 예약 (식사 포함 패키지)"
+    },
+    "tohoku-emotion": {
+      "scheduleSummary": "주말·공휴일 왕복 1회 (전 구간 레스토랑 열차)",
+      "seasonalNote": "금·토·일·공휴일 중심으로 연중 사계절 운행",
+      "bookingName": "JR 동일본 즐거운 열차 공식 사이트 (온라인 전용)",
+      "bookingHint": "전석 여행 상품 패키지(운임·식사 포함)로 승차 4일 전까지 공식 사이트 예약 필수, 역 창구 미판매"
+    },
+    "iyonada-monogatari": {
+      "scheduleSummary": "토·일 및 공휴일 매일 왕복 2회 (전석 지정석/그린 개인실)",
+      "seasonalNote": "주말·공휴일 위주 (일부 시즌 금요일 추가 운행), 시모나다 해변 일몰 명소 경유",
+      "bookingName": "e5489 / JR 시코쿠",
+      "bookingHint": "승차권은 1개월 전 10:00 e5489 발매; 식사는 1개월 전–4일 전 tabiwa / JR 시코쿠 투어에서 별도 예약"
+    },
+    "sennen-monogatari": {
+      "scheduleSummary": "금–일 및 공휴일 매일 왕복 1회",
+      "seasonalNote": "금·토·일 및 공휴일 중심 운행 (전석 그린샤 지정석)",
+      "bookingName": "e5489 / JR 시코쿠",
+      "bookingHint": "승차권은 1개월 전 10:00 e5489 발매; 식사는 1개월 전–4일 전 tabiwa / JR 시코쿠 투어에서 별도 예약"
+    },
+    "sunrise-seto": {
+      "scheduleSummary": "매일 야간 왕복 1회 (전석 지정석/침대)",
+      "seasonalNote": "연중 매일 야간 운행 (오카야마역에서 이즈모와 분리, 일부 일자는 고토히라까지 연장 운행)",
+      "bookingName": "e5489 / 창구 10시 오픈 예매",
+      "bookingHint": "승차일 1개월 전 10:00 (JST) 발매 (세토 대교 일출 감상 시 남쪽 바다 방향 개인실 추천)"
+    },
+    "hida": {
+      "scheduleSummary": "매일 약 시간당 1회 운행",
+      "seasonalNote": "연중 매일 운행 (HC85계 전 편성 하이브리드)",
+      "scenicSeatTip": "나고야→다카야마/도야마 방향은 A석 (오른쪽 히다강·나카야마 시치리 협곡); 다카야마 남행 복편은 D석 추천",
+      "bookingName": "JR 서일본 e5489",
+      "bookingHint": "승차일 1개월 전 10:00 (JST) 전국 일괄 발매"
+    },
+    "nanki": {
+      "scheduleSummary": "매일 왕복 4회 (자유석·지정석 운영)",
+      "seasonalNote": "연중 매일 운행 (사철 이세 철도 가와라다—쓰 구간 경유)",
+      "bookingName": "JR 서일본 e5489",
+      "bookingHint": "승차일 1개월 전 10:00 (JST) 전국 일괄 발매"
+    },
+    "super-hakuto": {
+      "scheduleSummary": "매일 약 2시간 간격 운행 (전석 지정석)",
+      "seasonalNote": "연중 매일 운행 (전석 지정석; 사철 치즈 급행선 경유)",
+      "bookingName": "JR 서일본 e5489",
+      "bookingHint": "승차일 1개월 전 10:00 (JST) 전국 일괄 발매"
+    },
+    "hokuto": {
+      "scheduleSummary": "매일 다수 운행 (전석 지정석)",
+      "seasonalNote": "연중 매일 운행 (전석 지정석, 도야/노보리베쓰/신하코다테호쿠토 간선)",
+      "bookingName": "에키넷 / JR 홋카이도",
+      "bookingHint": "승차일 1개월 전 10:00 (JST) JR-EAST Train Reservation / 에키넷에서 발매"
+    },
+    "sl-yamaguchi": {
+      "scheduleSummary": "봄–초겨울 주말 및 공휴일 왕복 1회 (전석 지정석; 간혹 DL 대차 견인 공지)",
+      "seasonalNote": "주로 5–8월 및 10–12월 주말·공휴일 운행 (2026년 9월 영업 운행 없음, 한겨울 운휴)",
+      "bookingName": "JR 서일본 e5489",
+      "bookingHint": "승차일 1개월 전 10:00 (JST) 전국 일괄 발매"
+    },
+    "sl-fuyu-shitsugen": {
+      "scheduleSummary": "매년 1월 중순~3월 중순 한정 운행 (전석 지정석)",
+      "seasonalNote": "겨울 한정! 2026 시즌은 1월 17일~3월 15일 주말·공휴일 및 일부 목·금요일 운행",
+      "bookingName": "에키네토 / JR 홋카이도",
+      "bookingHint": "승차일 1개월 전 10:00 (JST)부터 JR-EAST Train Reservation / 에키네토에서 판매"
+    },
+    "sagano-romantic": {
+      "scheduleSummary": "3~12월 매일 약 8왕복 (수요일 정기 휴무 다수, 벚꽃·단풍 시즌 매일 운행)",
+      "seasonalNote": "3월 1일~12월 29일 운행 (수요일 휴무 다수, 12/30~2월 말 동계 운휴; 현역 열차는 2026-12-29 은퇴 후 2027년 봄 신형 교체 예정)",
+      "scenicSeatTip": "5호차 '더 리치(Rich)'는 창문이 없어 단풍과 호즈협곡 조망이 가장 뛰어나지만, 우천 시 비를 맞을 수 있으니 날씨를 확인하세요",
+      "bookingName": "사가노 관광철도 / e5489",
+      "bookingHint": "전석 지정석으로 승차일 1개월 전 10:00 공식 홈페이지 / e5489 동시 판매"
+    },
+    "seibu-laview": {
+      "scheduleSummary": "매일 약 30~60분 간격 운행",
+      "seasonalNote": "연중 매일 고빈도 운행 (전석 지정석, 비 JR 사철)",
+      "bookingName": "세이부 철도 Smooz 공식 사이트",
+      "bookingHint": "승차일 1개월 전 07:00 (JST)부터 온라인으로 Laview 특급권 구매 가능"
+    },
+    "nankai-rapit": {
+      "scheduleSummary": "매일 약 30분 간격 운행",
+      "seasonalNote": "연중 매일 고빈도 운행 (전석 지정석, 간사이공항~난바)",
+      "bookingName": "난카이 전철 공식 사이트 / 공항 창구",
+      "bookingHint": "난카이 공식 사이트에서 라피트 특급 지정석 교환권을 구매하거나 현장 발권 가능"
+    },
+    "fuji-excursion": {
+      "scheduleSummary": "매일 아침·저녁 다수 왕복 (전석 지정석, 성수기 조기 매진 빈번)",
+      "seasonalNote": "연중 매일 운행 (전석 지정석, 오쓰키 이남은 사철 후지급행선 직통)",
+      "scenicSeatTip": "신주쿠→가와구치코 방면은 진행 방향 오른쪽 D석, 돌아오는 신주쿠 방면은 A석을 선택하면 후지산을 정면 가까이에서 감상할 수 있습니다",
+      "bookingName": "JR-EAST Train Reservation / 에키네토",
+      "bookingHint": "승차일 1개월 전 10:00 (JST) 판매 개시 (1주일 전 사전 접수 신청 지원)"
+    },
+    "hakone-tozan": {
+      "scheduleSummary": "매일 약 15~20분 간격 운행 (예약 불필요, 프리패스 이용 가능)",
+      "seasonalNote": "연중 매일 고빈도 운행 (초여름 수국 시즌과 늦가을 단풍 시즌 가장 인기)",
+      "bookingName": "교통 IC 카드 / 현장 발권",
+      "bookingHint": "지정석 사전 예약 없이 Suica / PASMO / ICOCA 태그 또는 역내 발권으로 승차 가능"
+    },
+    "hashidate": {
+      "scheduleSummary": "매일 다수 왕복 (전석 지정석)",
+      "seasonalNote": "연중 매일 운행 (후쿠치야마 이북은 사철 교토 단고 철도 노선으로 진입)",
+      "bookingName": "JR 서일본 e5489",
+      "bookingHint": "승차일 1개월 전 10:00 (JST) 전국 일제 판매"
+    },
+    "maizuru": {
+      "scheduleSummary": "매일 다수 왕복 (전석 지정석)",
+      "seasonalNote": "연중 매일 운행 (아야베역에서 기노사키호/하시다테호와 분리·병결 운행 빈번)",
+      "bookingName": "JR 서일본 e5489",
+      "bookingHint": "승차일 1개월 전 10:00 (JST) 전국 일제 판매"
+    },
+    "tango-railway": {
+      "scheduleSummary": "구로마쓰/아카마쓰/아오마쓰 편성별 시간표 운행 (비 JR 사철)",
+      "seasonalNote": "단고 아오마쓰호는 매일 보통열차로 운행; 아카마쓰호는 주로 화·수 휴무 외 운행/구로마쓰호는 주로 주말·공휴일 운행 및 사전 예약 필수",
+      "bookingName": "WILLER TRAVEL / 교토 단고 철도",
+      "bookingHint": "승차일 3개월 전 같은 날 10:00 (JST)부터 공식 사이트에서 예약 가능"
+    },
+    "yamanote": {
+      "scheduleSummary": "매일 2~5분 간격 운행",
+      "seasonalNote": "연중 고빈도 도심 순환 노선",
+      "bookingName": "교통 IC 카드 / 현장 발권",
+      "bookingHint": "지정석 사전 예약 없이 Suica / PASMO / ICOCA 태그 또는 역내 발권으로 승차 가능"
+    },
+    "narita-express": {
+      "scheduleSummary": "매일 약 30분 간격 운행 (전석 지정석)",
+      "seasonalNote": "연중 매일 고빈도 운행 (전석 지정석)",
+      "bookingName": "JR-EAST Train Reservation / 에키네토",
+      "bookingHint": "승차일 1개월 전 10:00 (JST) 판매 개시 (1주일 전 사전 접수 신청 지원)"
+    },
+    "enoden": {
+      "scheduleSummary": "매일 약 12~14분 간격 운행",
+      "seasonalNote": "연중 고빈도 운행 (비 JR 사철, 에노덴 1일권/오다큐 에노시마·가마쿠라 프리패스 적용)",
+      "bookingName": "교통 IC 카드 / 현장 발권",
+      "bookingHint": "지정석 사전 예약 없이 Suica / PASMO / ICOCA 태그 또는 역내 발권으로 승차 가능"
+    },
+    "ishizuchi": {
+      "scheduleSummary": "매일 약 1시간 간격 운행 (올 시코쿠 패스 적용)",
+      "seasonalNote": "연중 매일 고빈도 운행 (세토내해 연안 다카마쓰—마쓰야마 왕복)",
+      "bookingName": "JR 서일본 e5489",
+      "bookingHint": "승차일 1개월 전 10:00 (JST) 전국 일제 판매"
+    },
+    "yui-rail": {
+      "scheduleSummary": "매일 약 6~12분 간격 운행",
+      "seasonalNote": "연중 고빈도 도시 모노레일 (오키나와 유일의 궤도 교통, 비 JR)",
+      "bookingName": "교통 IC 카드 / 현장 발권",
+      "bookingHint": "지정석 사전 예약 없이 Suica / PASMO / ICOCA 태그 또는 역내 발권으로 승차 가능"
+    },
+    "minatomirai": {
+      "scheduleSummary": "매일 3~10분 간격 운행",
+      "seasonalNote": "연중 고빈도 도심 지하철 (비 JR 사철)",
+      "bookingName": "교통 IC 카드 / 현장 발권",
+      "bookingHint": "지정석 사전 예약 없이 Suica / PASMO / ICOCA 태그 또는 역내 발권으로 승차 가능"
+    },
+    "yurikamome": {
+      "scheduleSummary": "매일 4~8분 간격 운행 (1일권으로 오다이바·도요스 자유 여행 추천)",
+      "seasonalNote": "연중 고빈도 무인운전 해변 노선 (비 JR 제3섹터)",
+      "bookingName": "교통 IC 카드 / 현장 발권",
+      "bookingHint": "지정석 사전 예약 없이 Suica / PASMO / ICOCA 태그 또는 역내 발권으로 승차 가능"
+    },
+    "nichirin": {
+      "scheduleSummary": "매일 약 10왕복 (하카타/고쿠라 직통 '니치린 시가이아' 포함)",
+      "seasonalNote": "연중 매일 운행 (787계 투입; 사에키—노베오카 '소타로고에' 비경 구간은 보통열차가 매우 적어 특급 이용이 필수적)",
+      "scenicSeatTip": "오이타→미야자키 남행은 진행 방향 왼쪽(동쪽 바다), 북행 복편은 오른쪽을 선택하면 우스키만과 휴가시~다카나베 구간에서 휴가나다 태평양을 바로 옆에서 감상할 수 있습니다",
+      "bookingName": "JR 규슈 인터넷 예약 / e5489",
+      "bookingHint": "승차일 1개월 전 10:00 (JST) 판매 개시 (공식 사이트 좌석표에서 바다/산 측 좌석 직접 선택 가능)"
+    },
+    "kirishima": {
+      "scheduleSummary": "매일 9왕복 (고쿠부—가고시마추오 구간 열차 포함 총 10왕복)",
+      "seasonalNote": "연중 매일 운행 (787계 4량 편성으로 미야자키, 기리시마진구, 가고시마추오 연결)",
+      "scenicSeatTip": "미야자키→가고시마추오 방면은 진행 방향 왼쪽(남측), 복편은 오른쪽을 선택하면 하야토—가고시마 구간에서 긴코만과 사쿠라지마 활화산을 정면으로 감상할 수 있습니다",
+      "bookingName": "JR 규슈 인터넷 예약 / e5489",
+      "bookingHint": "승차일 1개월 전 10:00 (JST) 판매 개시 (공식 사이트 좌석표에서 바다/산 측 좌석 직접 선택 가능)"
+    },
+    "ozora": {
+      "scheduleSummary": "매일 6왕복 (전석 지정석, 자유석 없음)",
+      "seasonalNote": "연중 매일 운행 (키하 261계 1000번대 전석 지정석, 오비히로·구시로 직통 및 SL 겨울 습원호 연계)",
+      "scenicSeatTip": "삿포로→구시로 방면 신토쿠—도카치시미즈(가리카치 고개) 구간은 오른쪽(D석)에서 드넓은 도카치 대평원을 내려다볼 수 있으며, 구시로발 복편은 왼쪽이 좋습니다",
+      "bookingName": "에키네토 / JR 홋카이도",
+      "bookingHint": "승차일 1개월 전 10:00 (JST)부터 JR-EAST Train Reservation / 에키네토에서 판매"
+    },
+    "nanpu": {
+      "scheduleSummary": "매일 약 14왕복 (오카야마 신칸센·세토대교·오보케 협곡 연결)",
+      "seasonalNote": "연중 매일 운행 (2700계 틸팅 디젤동차; 일부 편성 호빵맨 래핑)",
+      "scenicSeatTip": "오카야마→고치 방면 오보케—고보케 구간은 진행 방향 오른쪽(A/D석 중 서쪽 강변 창가; 고치 방면 왼쪽은 절벽이며 아와이케다 이남 요시노강 주 협곡은 오른쪽 A석 방향에 인접하므로 편성 좌석표를 확인해 서쪽 창을 고르는 것이 좋습니다)",
+      "bookingName": "e5489 / JR 시코쿠",
+      "bookingHint": "승차권은 1개월 전 10:00 e5489 판매; 식사 예약은 1개월 전~4일 전 tabiwa / JR 시코쿠 투어를 통해 별도 신청"
+    },
+    "yakumo": {
+      "scheduleSummary": "매일 15왕복 (약 1시간 간격)",
+      "seasonalNote": "연중 매일 운행 (273계 신형 틸팅 전동차, 전석 지정석, 원목 세미 컴파트먼트 운영)",
+      "scenicSeatTip": "오카야마→이즈모시 방면 마쓰에—다마쓰쿠리온센—신지 구간에서 오른쪽(북쪽 창)을 선택하면 신지코 호수의 푸른 물결과 황혼 석양을 가까이서 감상할 수 있습니다",
+      "bookingName": "JR 서일본 e5489",
+      "bookingHint": "승차일 1개월 전 10:00 (JST) 전국 일제 판매"
+    },
+    "midori": {
+      "scheduleSummary": "매일 약 16왕복 (하이키역 내 방향 전환 스위치백 실시)",
+      "seasonalNote": "연중 매일 운행 (하우스텐보스호와 병결 운행 빈번, 다케오온센역에서 니시큐슈 신칸센과 동일 승강장 환승)",
+      "scenicSeatTip": "도자기 고장 아리타~하이키 구간에서는 구릉진 전원 풍경이 펼쳐지며, 방향 전환 후 하이키 세토 해협과 사세보항 풍경을 감상할 수 있습니다",
+      "bookingName": "JR 규슈 인터넷 예약 / e5489",
+      "bookingHint": "승차일 1개월 전 10:00 (JST) 판매 개시 (공식 사이트 좌석표에서 바다/산 측 좌석 직접 선택 가능)"
+    }
+  },
+  "scenicCorridors": {
+    "tokaido-fuji": {
+      "badge": "🗻 후지산 절경 구간 · E석 추천",
+      "title": "신칸센 차창 후지산 황금 뷰",
+      "description": "열차가 미시마와 신후지역 전원 지대를 지날 때, 맑은 날이면 가림 없이 대칭미가 돋보이는 후지산 설경을 올려다볼 수 있습니다.",
+      "seatSide": "도쿄/교토 양방향 모두 오른쪽 E석 추천 (D/E 2인석 창가, 하행 오른쪽·상행 역시 후지산 방향)"
+    },
+    "hokuriku-tateyama": {
+      "badge": "🏔️ 다테야마 연봉 · 하행 좌측/A석",
+      "title": "다테야마 연봉 설벽 조망 구간",
+      "description": "구로베우나즈키온센에서 도야마 평야로 넘어가면 남쪽의 3,000m급 다테야마 설산 병풍이 눈앞에 펼쳐집니다.",
+      "seatSide": "가나자와/쓰루가→도쿄 방면은 오른쪽 E석; 도쿄 출발 하행은 왼쪽 A석 추천"
+    },
+    "resort-shirakami-coast": {
+      "badge": "🌊 동해 기암 절경 · 바다 측 A석",
+      "title": "고노선 동해 거친 파도·절벽 구간",
+      "description": "선로가 센조지키 해식 대지와 절벽 사이에 놓여 있어 석양과 겨울철 파도가 장관을 이루며, 여러 구간에서 의도적으로 서행 운행합니다.",
+      "seatSide": "아키타→아오모리(북상)는 왼쪽 A석; 아오모리 출발 남행은 D석에서 암초와 파도를 가까이 감상 가능"
+    },
+    "saphir-izu-coast": {
+      "badge": "🌊 이즈 해안 구간 · 남행 좌측/A석",
+      "title": "히가시이즈 사가미만 단애 오션뷰 구간",
+      "description": "아타미에서 이토선·이즈급행선으로 진입하면 가타세시라타~이즈이나토리 구간 선로가 푸른 태평양 절벽에 바짝 붙어 달립니다.",
+      "seatSide": "도쿄→시모다 방면은 왼쪽 A석 추천 (전 객실이 동쪽 바다를 향한 와이드 경사창 또는 프라이빗 룸)"
+    },
+    "high-rail-roof": {
+      "badge": "✨ 최고 지점 1,375m · 노베야마 고원",
+      "title": "JR 최고 고도 철도 지점 (1,375m)",
+      "description": "고우미선이 야마나시·나가노 고원 안부를 넘으며 기요사토~노베야마 사이에서 일본 JR 보통 철도 최고 해발 지점 1,375m에 도달합니다.",
+      "seatSide": "기요사토—노베야마 구간 숲속 커브길 오른쪽 창으로 야쓰가타케 주봉을 조망할 수 있으며, 밤에는 광공해 없는 별빛이 펼쳐집니다"
+    },
+    "hakone-switchback": {
+      "badge": "🌺 80‰ 스위치백 등판 · 소운잔 기슭",
+      "title": "80‰ 스위치백 등반 수국 급경사",
+      "description": "톱니바퀴 레일 없이 철제 차륜의 마찰력만으로 80‰(퍼밀) 급경사를 오르며, 여름에는 수국과 가을에는 하코네 단풍이 차창에 닿을 듯 스칩니다.",
+      "seatSide": "오히라다이와 데야마 신호장에서 세 차례 앞뒤 방향을 바꾸므로 열차의 앞뒤 끝칸이 번갈아 최전방 전망창이 됩니다"
+    },
+    "hida-hidagawa": {
+      "badge": "🏞️ 나카야마시치리 협곡 · 북상 A석",
+      "title": "히다강·나카야마시치리 비취빛 협곡",
+      "description": "히다강의 험준한 '나카야마시치리'와 히스이쿄 협곡을 통과하며, HC85계 대형 조망창이 사계절 계곡 풍경을 한 폭의 그림처럼 담아냅니다.",
+      "seatSide": "나고야→다카야마 방면 전 구간 주요 협곡 풍경은 오른쪽 A석에 펼쳐집니다 (기암 급류와 발전 댐 조화)"
+    },
+    "sagano-hozu": {
+      "badge": "🍁 호즈협곡 절벽 · 짝수/D측 모두 우수",
+      "title": "호즈강 협곡 노천 풍물 구간",
+      "description": "구 산인 본선 철교를 따라 호즈강 급류 계곡 깊숙이 굽이쳐 들어가며 봄 벚꽃, 여름 신록, 가을 단풍이 손에 닿을 듯 가깝습니다.",
+      "seatSide": "가메오카행 전반부는 오른쪽이 산벽에 붙고 호즈협곡 교량을 건넌 뒤 왼쪽이 강변 절벽으로 바뀝니다. 5호차 리치(Rich) 호는 창유리가 없어 가장 개방감이 좋습니다"
+    },
+    "enoden-shonan": {
+      "badge": "🌊 쇼난 에노시마 해안 · 남측 오션뷰",
+      "title": "가마쿠라코코마에—시치리가하마 해안",
+      "description": "백 년 역사의 복고풍 진녹색 전차가 국도 134호선 방파제와 서핑 해변 바로 옆을 천천히 지나며 바다와 하늘이 맞닿은 풍경을 보여줍니다.",
+      "seatSide": "사가미만 쪽 좌석에서 에노시마와 맑은 날 후지산 실루엣이 보이며, 아시아 전역에서 유명한 애니메이션 배경 건널목이 바로 눈앞에 있습니다"
+    },
+    "kuroshio-pacific": {
+      "badge": "🌊 태평양 구로시오 · 남행 우측/바다 측",
+      "title": "가레키나다 구로시오 태평양 절벽 구간",
+      "description": "기이 반도 남단을 도는 태평양 연안 철도로, 해식 암벽과 끝없이 펼쳐진 구로시오 난류 바다가 차창 바로 옆으로 이어집니다.",
+      "seatSide": "오사카→시라하마/신구(하행)는 오른쪽 해안 측 창가 추천, 미나베만과 시라하마 기암 해안으로 이어집니다"
+    },
+    "iyonada-shimonada": {
+      "badge": "🌅 시모나다 해변 구간 · 전석 오션뷰",
+      "title": "시모나다 해안 이요나다 석양 노선",
+      "description": "고가 시모나다역을 지나면 가림 없는 수평선이 정면으로 펼쳐지며, '청춘 18 티켓' 포스터에 세 차례나 등장한 일본 최고의 낭만 해변 철도입니다.",
+      "seatSide": "해안 측 좌석이 세토내해를 정면으로 바라보도록 설계되었으며, 시모나다역에서 약 8~10분간 정차해 승강장 포토 타임을 제공합니다"
+    },
+    "nanpu-oboke": {
+      "badge": "⛰️ 오보케 협곡 · 남행 우측/서측",
+      "title": "오보케·고보케 요시노강 단애",
+      "description": "시코쿠를 대표하는 V자형 대리석 협곡 지대로, 철교가 비취빛 요시노강 급류 위를 가로지릅니다.",
+      "seatSide": "오카야마→고치 방면 요시노강 철교를 건넌 후 서쪽 창 아래로 에메랄드빛 급류 협곡과 절벽이 바짝 붙어 이어집니다"
+    },
+    "sennen-oboke": {
+      "badge": "🏞️ 요시노강 고보케 · 서행 협곡 감상",
+      "title": "이야 오보케 센넨 모노가타리 협곡",
+      "description": "시코쿠 산지의 오랜 장원 취락과 이야 비경의 정취를 잇는 슬로우 트래블 관광 차창 회랑입니다.",
+      "seatSide": "전 객실 창을 향한 횡렬 관광 좌석이며, 고보케 구간을 저속 통과해 사계절 협곡의 물빛 반영을 여유롭게 감상할 수 있습니다"
+    },
+    "yakumo-shinji-lake": {
+      "badge": "🌅 신지코 호반 · 북측 오른쪽 창",
+      "title": "신지코 백사·석양 호반선",
+      "description": "브론즈 컬러 273계 열차가 일본 7대 호수 '신지코' 남안의 호선을 따라 질주하며 맑은 호수와 산의 풍경을 담아냅니다.",
+      "seatSide": "오카야마→이즈모시 방면 마쓰에—다마쓰쿠리온센 구간은 오른쪽 북쪽 창을 선택하면 물새와 호수 위 요메가시마 섬의 석양이 한눈에 들어옵니다"
+    },
+    "nichirin-hyuganada": {
+      "badge": "🌊 휴가나다 해안 · 남행 좌측/동쪽 창",
+      "title": "휴가나다 동규슈 태평양 해안 구간",
+      "description": "깊은 '소타로고에' 산악 계곡을 빠져나오면 시야가 탁 트이며, 푸른 태평양이 남국 미야자키까지 내내 동행합니다.",
+      "seatSide": "오이타→미야자키 방면은 진행 방향 왼쪽(동쪽 창) 추천, 미미쓰—쓰노 구간에서는 태평양 파도가 노반 아래까지 밀려듭니다"
+    },
+    "umisachi-nichinan": {
+      "badge": "🌴 도깨비 빨래판 · 남행 좌측/동쪽 창",
+      "title": "니치난 해안 도깨비 빨래판 구간",
+      "description": "남국 야자수와 바닷바람 정취가 가득한 원목 열차가 호리키리 고개 터널군을 지나며 파상 해식 지질 기관을 조망합니다.",
+      "seatSide": "미야자키→난고 방면은 진행 방향 왼쪽(동측) 추천, 아오시마만 특유의 파도 모양 해식 지형이 원목 차창 바로 곁에 펼쳐집니다"
+    },
+    "kirishima-sakurajima": {
+      "badge": "🌋 사쿠라지마 화산 해안 · 남행 좌측 창",
+      "title": "긴코만 사쿠라지마 활화산 정면 회랑",
+      "description": "닛포 본선 남단의 가장 압도적인 장면으로, 선로가 긴코만 자갈 해안선을 따라 달리며 연기 피어오르는 사쿠라지마와 바다를 사이에 두고 마주합니다.",
+      "seatSide": "미야자키→가고시마추오는 왼쪽, 복편은 오른쪽을 선택하면 만 건너편 사쿠라지마 화산 전체가 손에 잡힐 듯 다가옵니다"
+    },
+    "ozora-karikachi": {
+      "badge": "🏔️ 가리카치 고개 목장 · 하행 오른쪽 창",
+      "title": "세키쇼·가리카치 고개 도카치 대평원 조망",
+      "description": "도마무 고산 삼림과 긴 터널을 지나 고도가 빠르게 낮아지면 눈아래 일본 최대 규모의 농업 평야가 펼쳐집니다.",
+      "seatSide": "삿포로→구시로 방면 신카리카치 터널을 빠져나온 뒤 오른쪽 D석에서 웅장한 도카치 바둑판 농경지를 내려다볼 수 있습니다"
+    },
+    "kushiro-wetland": {
+      "badge": "🦢 구시로 습원 · 다루마 난로 온기 차창",
+      "title": "구시로 습원 두루미 설원 서행 구간",
+      "description": "검은 연기를 뿜는 증기기관차가 복고풍 객차를 이끌고 끝없는 설원을 가르면 객차 안에는 숯불 오징어 굽는 향기가 퍼집니다.",
+      "seatSide": "양측 모두 광활한 설빙 습지와 구시로강 사행 물길이 펼쳐지며, 야생 두루미와 에조사슴이 초지와 숲 가장자리에 자주 모습을 드러냅니다"
+    }
+  },
+  "stationGuides": {
+    "tokyo": {
+      "ekibenName": "신칸센 후카가와메시 / 규니쿠 도시락",
+      "ekibenNote": "야에스 중앙구 '에키벤야 마쓰리' 본점에 일본 전역 200여 종 인기 에키벤이 모여 있어 승차 전 필수 코스입니다.",
+      "facilities": [
+        "JR 동일본/도카이 미도리노마도구치 · JR 패스 교환",
+        "역내 '에키벤야 마쓰리' 본점",
+        "마루노우치/야에스 대형 코인라커"
+      ]
+    },
+    "yokohama": {
+      "ekibenName": "기요켄 슈마이 도시락",
+      "ekibenNote": "쇼와 시대부터 이어져 온 요코하마의 국민 에키벤으로, 식어도 탱글하고 감칠맛이 살아 있습니다.",
+      "facilities": [
+        "요코하마 미나토미라이선/JR 환승 대역",
+        "기요켄 역내 전용 매장",
+        "대형 수하물 보관소"
+      ]
+    },
+    "odawara": {
+      "ekibenName": "도카켄 도미밥 도시락 (다이메시)",
+      "ekibenNote": "백년 노포 도카켄의 명물로, 달콤 짭짤한 도미 보푸라기와 간장 솥밥의 조화가 하코네 등산 전 최고의 선택입니다.",
+      "facilities": [
+        "하코네 등산철도 환승 허브",
+        "오다큐 여행 서비스 센터",
+        "역내 대형 물품보관함"
+      ]
+    },
+    "takasaki": {
+      "ekibenName": "다카사키 다루마 도시락 / 도게노 가마메시",
+      "ekibenNote": "붉은 다루마 모양 도시락 용기는 저금통 기념품으로 활용 가능하며, 군마 요코카와 명물 마시코야키 도자기 솥밥도 구매할 수 있습니다.",
+      "facilities": [
+        "호쿠리쿠·조에쓰 신칸센 분기 허브",
+        "다카사키 명품관 에키벤 카운터",
+        "대형 코인라커"
+      ]
+    },
+    "echigo-yuzawa": {
+      "ekibenName": "설국 고시히카리 주먹밥 · 사케 스테이션",
+      "ekibenNote": "역내 CoCoLo 유자와에 '사케 박물관(폰슈칸)'이 있어 에치고 전역 백여 종의 지역 사케를 시음할 수 있습니다.",
+      "facilities": [
+        "역내 사케 시음관",
+        "스키·보드 전용 보관 구역",
+        "조에쓰 신칸센 동계 셔틀버스 정류장"
+      ]
+    },
+    "niigata": {
+      "ekibenName": "니가타 에치고 대게 스시",
+      "ekibenNote": "두툼한 계란지단 아래 새우와 게살이 가득한 '센료 지라시 스시'가 인기가 매우 높아 정오 무렵 매진되는 경우가 많습니다.",
+      "facilities": [
+        "미도리노마도구치 · 신칸센 설국 환승",
+        "CoCoLo 기념품 아케이드",
+        "사도 기선 항구 연결 버스"
+      ]
+    },
+    "nagano": {
+      "ekibenName": "신슈 시나노 황금연어·밤밥 도시락",
+      "ekibenNote": "젠코지구치 역내에 신슈 소바 스탠딩 노포와 다양한 신슈 소바 풍미 에키벤이 마련되어 있습니다.",
+      "facilities": [
+        "JR 패스 교환처",
+        "나가노 전철 (스노우 몽키) 지하 환승구",
+        "하쿠바·도가쿠시 버스 터미널"
+      ]
+    },
+    "matsumoto": {
+      "ekibenName": "아즈사 산조쿠야키 & 신슈 와규 도시락",
+      "ekibenNote": "마늘 간장에 재워 바삭하게 튀긴 닭다리살 요리 '산조쿠야키'는 마쓰모토 지역을 대표하는 향토 미식입니다.",
+      "facilities": [
+        "가미코치선 환승 통로",
+        "알피코 버스 환승 터미널",
+        "알프스 관광 안내소"
+      ]
+    },
+    "toyama": {
+      "ekibenName": "겐지 송어 누름초밥 (마쓰노스시)",
+      "ekibenNote": "대나무 잎으로 분홍빛 송어 살을 감싸 눌러 만든 백년 전통의 둥근 나무통 에키벤으로, 새콤하고 산뜻합니다.",
+      "facilities": [
+        "미도리노마도구치 · JR 서일본 교환처",
+        "도야마 지방철도 (다테야마 구로베) 연계",
+        "신칸센 고가 하부를 관통하는 노면전차"
+      ]
+    },
+    "kanazawa": {
+      "ekibenName": "노토규 규동 & 에치젠 대게 스시",
+      "ekibenNote": "쓰즈미몬 앞 '안토(Anto) 햐쿠반가이'에 가가 전통 화과자와 정갈한 해산물 에키벤이 모여 있습니다.",
+      "facilities": [
+        "외국인 전용 창구 미도리노마도구치 · JR 패스 교환",
+        "안토 대형 수하물 택배 카운터",
+        "겐로쿠엔 순환 버스"
+      ]
+    },
+    "tsuruga": {
+      "ekibenName": "와카사 참돔 스즈메 스시 & 쓰루가 구운 고등어 봉초밥",
+      "ekibenNote": "2024년 호쿠리쿠 신칸센 연장 개통으로 탄생한 초대형 입체 환승역으로, 쓰루가 구운 고등어 봉초밥의 고소한 풍미가 일품입니다.",
+      "facilities": [
+        "신칸센↔선더버드 초고속 동일 역사 환승 홀",
+        "역내 다시마 장인 전문 매장",
+        "대형 수하물 보관 구역"
+      ]
+    },
+    "nagoya": {
+      "ekibenName": "나고야 미소카쓰 & 히쓰마부시 장어 도시락",
+      "ekibenNote": "신칸센 개찰구 내와 지하상가에 덴무스(새우튀김 주먹밥), 아카미소 돈가스 등 진한 오와리 풍미 에키벤이 다양합니다.",
+      "facilities": [
+        "JR 도카이 미도리노마도구치 · JR 패스 교환",
+        "메이테쓰(주부공항)·긴테쓰 직통 환승",
+        "유인 수하물 보관실"
+      ]
+    },
+    "matsusaka": {
+      "ekibenName": "아라타케 원조 특선 규니쿠 도시락",
+      "ekibenNote": "1895년 창업한 노포 '신주쿠 아라타케'의 소 머리 모양 도시락으로, 뚜껑을 열면 동요 '고향' 멜로디가 흘러나옵니다.",
+      "facilities": [
+        "JR·긴테쓰 공용 환승역",
+        "역 앞 노포 에키벤 본점 (사전 예약 권장)",
+        "수하물 보관함"
+      ]
+    },
+    "takayama": {
+      "ekibenName": "히다규 시구레니 소고기 덮밥 도시락",
+      "ekibenNote": "달콤 짭짤한 간장 양념으로 졸인 마블링 히다규를 고시히카리 밥 위에 듬뿍 얹었으며, 호바미소 풍미와 잘 어울립니다.",
+      "facilities": [
+        "노히 버스 터미널 바로 인접 (시라카와고 방면)",
+        "다카야마 관광 안내소",
+        "대형 코인라커"
+      ]
+    },
+    "kyoto": {
+      "ekibenName": "교토 가이세키 죽순·산초 규니쿠 도시락",
+      "ekibenNote": "은은한 다시 육수로 조린 교토 제철 채소에 오미규 또는 장어를 곁들여 사계절 색감을 살린 품격 있는 도시락입니다.",
+      "facilities": [
+        "미도리노마도구치 · 외국인 여행객 전용 창구",
+        "중앙구 지하 대형 수하물 보관함",
+        "신칸센·하루카·긴테쓰 사통팔달 환승"
+      ]
+    },
+    "shin-osaka": {
+      "ekibenName": "아와지야 문어 항아리 도시락 & 오사카 소고기 스키야키",
+      "ekibenNote": "문어 항아리 모양 도자기 용기에 통통하게 조린 문어와 아나고를 담아내며, 식사 후 항아리는 기념품으로 소장할 수 있습니다.",
+      "facilities": [
+        "JR 도카이/서일본 대형 패스 교환처",
+        "신칸센 역내 '다비벤토' 다수 매장",
+        "특대형 수하물 코인라커"
+      ]
+    },
+    "shin-kobe": {
+      "ekibenName": "고베규 스키야키 발열식 스테이크 도시락",
+      "ekibenNote": "끈을 당겨 몇 분만 기다리면 김이 모락모락 나는 고베규 스테이크와 간사이풍 스키야키를 따뜻하게 즐길 수 있습니다.",
+      "facilities": [
+        "누노비키 허브원 로프웨이 승강장 도보 5분",
+        "산요 신칸센 대합실",
+        "관광 안내소"
+      ]
+    },
+    "himeji": {
+      "ekibenName": "승강장 명물 에키소바 & 아나고메시",
+      "ekibenNote": "재래선 승강장에서 서서 먹는 중화면과 일본식 가쓰오 육수의 이색 조합으로, 전후부터 이어져 온 히메지의 소울 푸드입니다.",
+      "facilities": [
+        "역 앞 대로에서 히메지성 천수각 정면 조망",
+        "히메지 관광 안내소 (무료 자전거 대여)",
+        "대형 코인라커"
+      ]
+    },
+    "okayama": {
+      "ekibenName": "모모타로 마쓰리 스시 (복숭아 모양 도시락)",
+      "ekibenNote": "모모타로의 고장답게 분홍빛 복숭아 모양 용기에 세토내해 생선과 새우 지라시 스시를 담아, 뚜껑을 여는 순간 행운이 반깁니다.",
+      "facilities": [
+        "시코쿠·산인 철도 총괄 허브 (미도리노마도구치)",
+        "역 앞 광장 모모타로 동상",
+        "수하물 보관 센터"
+      ]
+    },
+    "hiroshima": {
+      "ekibenName": "부부 아나고메시 (우에노 아나고메시)",
+      "ekibenNote": "이쓰쿠시마 나무 주걱 모양 용기에 노릇하게 구워 진한 소스를 발라낸 세토내해 붕장어와 굴을 담았습니다.",
+      "facilities": [
+        "신역사 미나모아(minamoa) 상업시설 노면전차 직결",
+        "미도리노마도구치 · 패스 교환",
+        "미야지마구치 환승 안내"
+      ]
+    },
+    "shin-yamaguchi": {
+      "ekibenName": "복어 스키 비빔밥 & SL 야마구치 기념 도시락",
+      "ekibenNote": "야마구치현 명산 복어 어묵과 불향 입힌 복어 살을 얹어 주말 SL 야마구치호 탑승객에게 특히 인기가 높습니다.",
+      "facilities": [
+        "재래선 SL 증기기관차 전용 승강장 장식",
+        "야마구치시 관광 안내소",
+        "대형 물품보관함"
+      ]
+    },
+    "tottori": {
+      "ekibenName": "아베 돗토리도 원조 가니메시 (게살밥)",
+      "ekibenNote": "팔각형 붉은 뚜껑 도시락에 달콤한 마쓰바가니 대게 살과 게 내장 솥밥을 가득 채운 1952년 이래의 스테디셀러입니다.",
+      "facilities": [
+        "사구 기린 버스 정류장 (1,000엔 주유 택시 카운터)",
+        "역 앞 에키벤 노포",
+        "관광 안내소"
+      ]
+    },
+    "yonago": {
+      "ekibenName": "요네고 고자에몬 고등어 누름초밥",
+      "ekibenNote": "참다시마로 두툼한 초절임 기름진 고등어를 감싸 눌러 만든 초밥으로, 산인 노선 연선에서 반드시 사야 할 전설적 에키벤입니다.",
+      "facilities": [
+        "기타로 사카이선 0번 영혼 열차 승강장",
+        "요나고 관광 안내소",
+        "수하물 보관함"
+      ]
+    },
+    "matsue": {
+      "ekibenName": "이즈모 신지코 재첩밥 (시지미메시)",
+      "ekibenNote": "현지 신지코 호수의 굵고 알찬 재첩으로 우려낸 진한 육수로 지은 솥밥으로, 산인 여행 중 속을 따뜻하게 달래줍니다.",
+      "facilities": [
+        "신지코 유람·호반 순환 버스 정류장",
+        "마쓰에 특산품 기념품 거리",
+        "코인라커"
+      ]
+    },
+    "izumoshi": {
+      "ekibenName": "이즈모 와리고 소바 & 시마네 와규 도시락",
+      "ekibenNote": "이치바타 전차(이즈모 타이샤 정문 방면) 환승구 바로 옆에 위치하며 역내에서 수타 소바 풍미의 냉면 도시락을 판매합니다.",
+      "facilities": [
+        "이치바타 전차 전철이즈모시 환승",
+        "선라이즈 이즈모 침대열차 철도 팬 촬영 명소",
+        "관광 서비스 센터"
+      ]
+    },
+    "takamatsu": {
+      "ekibenName": "사누키 간장콩 유부초밥 & 세토우치 문어밥",
+      "ekibenNote": "세토내해 다카마쓰항을 마주한 두단식 종착역으로, 아이들이 좋아하는 호빵맨 캐릭터 모양 도시락도 판매합니다.",
+      "facilities": [
+        "미도리노마도구치 · 시코쿠 패스 교환 핵심 거점",
+        "다카마쓰항 페리 터미널 직결 (나오시마/쇼도시마)",
+        "호빵맨 기념 구역"
+      ]
+    },
+    "matsuyama": {
+      "ekibenName": "쇼유 우와지마 도미밥 (쇼유메시)",
+      "ekibenNote": "2024년 고가화 신역사로 탈바꿈했으며, 에히메 감귤 껍질과 다진 도미 살을 부드럽고 달콤한 간장밥에 버무린 특색 메뉴가 돋보입니다.",
+      "facilities": [
+        "이요철도 봇짱 열차 연계 지점",
+        "신축 고가 역사 상업 공간",
+        "코인라커"
+      ]
+    },
+    "kochi": {
+      "ekibenName": "료마 짚불구이 가쓰오 스시 도시락",
+      "ekibenNote": "도사의 소울 푸드 가쓰오 다타키에 마늘과 생강을 곁들여 봉초밥으로 눌러 만든 메뉴로, 진한 훈연과 바다 풍미가 일품입니다.",
+      "facilities": [
+        "역 앞 '막말 지사 3걸' 초대형 동상",
+        "노면전차 '도사덴' 종점 앞 환승",
+        "관광 안내소"
+      ]
+    },
+    "kokura": {
+      "ekibenName": "고쿠라역 승강장 닭고기 우동 (가시와 우동)",
+      "ekibenNote": "달콤 짭짤한 양념에 졸인 잘게 찢은 토종닭을 우동이나 삼색 닭고기 덮밥에 올린 규슈 관문의 첫 고향 맛입니다.",
+      "facilities": [
+        "산요 신칸센↔소닉/니치린호 환승 대허브",
+        "모지코 레트로 라인 시발점",
+        "대형 코인라커"
+      ]
+    },
+    "hakata": {
+      "ekibenName": "하카타 명물 가시와메시 & 명란 와규 도시락",
+      "ekibenNote": "규슈 최대의 교통 중심지로, 숯불 우설이나 지쿠젠풍 닭고기 밥 위에 매콤한 명란젓을 통째로 얹은 도시락이 인기입니다.",
+      "facilities": [
+        "JR 규슈 미도리노마도구치 · 모든 규슈 패스 교환 및 좌석 지정",
+        "하카타역 한큐/아뮤 플라자 특대형 수하물 보관 센터",
+        "공항선 지하철 5분 직통"
+      ]
+    },
+    "takeo-onsen": {
+      "ekibenName": "사가규 스키야키 온센 가이세키 도시락 (카이로도)",
+      "ekibenNote": "'규슈 에키벤 그랑프리' 금상을 여러 차례 석권한 사가규 도시락으로, 역 구내 1층 매장에서 주문 즉시 구워 제공합니다.",
+      "facilities": [
+        "니시큐슈 신칸센↔릴레이 가모메/미도리호 '동일 승강장 10m 초고속 환승'",
+        "다케오시 도서관 도보 12분"
+      ]
+    },
+    "sasebo": {
+      "ekibenName": "사세보 해군풍 비프 카레 & 해상 버거 롤",
+      "ekibenNote": "백년 역사의 일본 최서단 JR 보통 철도역 기념 분위기와 미 해군 기지 항만의 양식 문화가 어우러져 있습니다.",
+      "facilities": [
+        "일본 본토 최서단 JR 역 기념비",
+        "구주쿠시마 관광 버스 출발 정류장",
+        "코인라커"
+      ]
+    },
+    "nagasaki": {
+      "ekibenName": "나가사키 가쿠니 싯포쿠 도시락",
+      "ekibenNote": "동파육 방식으로 부드럽게 졸여 느끼하지 않은 '나가사키 가쿠니(돼지고기 조림)'를 흰쌀밥이나 찐빵과 함께 즐기는 깊은 맛의 도시락입니다.",
+      "facilities": [
+        "니시큐슈 신칸센 고가 종착 유리 홀",
+        "나가사키 전차(노면전차) 역 앞 승강장",
+        "대형 수하물 보관 센터"
+      ]
+    },
+    "kumamoto": {
+      "ekibenName": "히토요시 밤밥 & 말고기와인 스튜 도시락",
+      "ekibenNote": "귀여운 밤 모양 용기에 달콤하게 조린 밤과 표고버섯·토종닭 솥밥을 가득 담았으며, 역 대합실에 구마몬 역장 포토존도 있습니다.",
+      "facilities": [
+        "JR 규슈 아소 보이!/A열차로 가자 환승 거점",
+        "히고 요카몬 시장",
+        "아소 횡단 버스 정류장"
+      ]
+    },
+    "oita": {
+      "ekibenName": "분고 수산 세키사바 스시 & 도리텐 주먹밥",
+      "ekibenNote": "오이타 명물 바삭한 닭튀김 '도리텐'에 감귤 폰즈 소스를 곁들이고 벳푸만의 싱싱한 고등어 봉초밥을 조합했습니다.",
+      "facilities": [
+        "북/남규슈 JR 패스 닛포 본선 분계 허브",
+        "옥상 정원 'JR 오이타 시티'",
+        "특대형 수하물 보관함"
+      ]
+    },
+    "yufuin": {
+      "ekibenName": "유후인노모리 차내 한정 분고규 도시락",
+      "ekibenNote": "삼나무 둥근 용기에 오이타현 특산 표고버섯과 유자후추 풍미 요리를 담아내어 승차 중 차내 판매 1위를 차지합니다.",
+      "facilities": [
+        "역 앞 개방형 족욕탕 (입장권 구매 필요)",
+        "미니멀 블랙 우드 역사 (반 시게루 설계)",
+        "수하물 당일 료칸 배송 카운터"
+      ]
+    },
+    "miyazaki": {
+      "ekibenName": "미야자키 명물 표고버섯밥 (시이타케메시) & 치킨난반 도시락",
+      "ekibenNote": "1953년부터 사랑받아 온 '미야자키역 원조 시이타케메시'를 야자수가 늘어선 역사 안에서 지금도 만날 수 있으며, 진하고 촉촉한 감칠맛이 돋보입니다.",
+      "facilities": [
+        "니치난선·미야자키공항선·닛포 본선 허브",
+        "역 앞 휴가 야자수 광장 및 관광 안내소",
+        "수하물 보관함"
+      ]
+    },
+    "kagoshima-chuo": {
+      "ekibenName": "흑돼지 가쿠니 덮밥 & 가고시마 흑우 야키니쿠 도시락",
+      "ekibenNote": "규슈 최남단 신칸센 종착 대역으로, 남국의 달콤한 간장 소스로 구운 가고시마 록파쿠 흑돼지 삼겹살과 사쓰마 고구마를 곁들였습니다.",
+      "facilities": [
+        "미도리노마도구치 · 이부스키노 다마테바코/기리시마호 좌석 지정",
+        "AMU PLAZA 대관람차 랜드마크 직결",
+        "사쿠라지마 주유 페리 연계 버스"
+      ]
+    },
+    "ibusuki": {
+      "ekibenName": "사쓰마 흑돼지 갓김치 주먹밥 & 이부스키 온센타마고 카레롤",
+      "ekibenNote": "역 바로 앞이 무료 '이부스키 온천 족욕탕'이라 흑백 열차 '이부스키노 다마테바코'를 기다리며 족욕과 함께 간식을 즐길 수 있습니다.",
+      "facilities": [
+        "역 앞 무료 천연 온천 족욕탕",
+        "모래찜질 회관 '사라쿠'행 버스 정류장",
+        "유인 물품 보관 창구"
+      ]
+    },
+    "sendai": {
+      "ekibenName": "숯불 직화 우설 발열 도시락 (아미야키 규탄 벤토)",
+      "ekibenNote": "발열 끈을 당기면 순식간에 흰 김이 피어오르며, 5분 만에 숯불 향 가득한 센다이 두툼한 규탄과 보리밥을 즐길 수 있습니다.",
+      "facilities": [
+        "JR 동일본 여행 서비스 센터 (외국인 미도리노마도구치)",
+        "S-PAL 규탄/즌다 셰이크 거리",
+        "특대형 물품보관함"
+      ]
+    },
+    "morioka": {
+      "ekibenName": "산리쿠 가이호 성게 전복밥 (우니 벤토 / 가이호즈케)",
+      "ekibenNote": "도호쿠·아키타 신칸센이 유명한 'E5+E6 병결/분리 작업'을 수행하는 역으로 승강장마다 이를 구경하는 여행객이 모입니다.",
+      "facilities": [
+        "신칸센 분리/연결 관람 승강장 (11~14번 홈)",
+        "모리오카 3대 면 요리 상점가",
+        "대형 코인라커"
+      ]
+    },
+    "akita": {
+      "ekibenName": "히나이 토종닭 닭고기밥 (토리메시) & 기리탄포",
+      "ekibenNote": "일본 철도 에키벤 대상 역대 수상 단골인 '하나젠 토리메시'는 아키타 히나이 토종닭 육수로 지은 고슬고슬한 밥이 일품입니다.",
+      "facilities": [
+        "아키타견 '아키타견의 고향' 전시 쇼윈도",
+        "미도리노마도구치 · 고노선 리조트 시라카미 기점",
+        "대형 물품보관함"
+      ]
+    },
+    "shin-aomori": {
+      "ekibenName": "쓰가루 해협 가리비 구이 도시락",
+      "ekibenNote": "혼슈 최북단 신칸센 관문으로, 무쓰만의 큼직하고 달콤한 가리비 관자를 간장 양념 솥밥 위에 통째로 올렸습니다.",
+      "facilities": [
+        "JR 동일본과 JR 홋카이도 분계역",
+        "아오모리 사과주스 전용 자판기",
+        "특대형 수하물 보관함"
+      ]
+    },
+    "hakodate": {
+      "ekibenName": "니신 미가키 도시락 (청어 조림 도시락)",
+      "ekibenNote": "홋카이도에서 가장 오래된 항구 도시의 에키벤으로 달콤하게 조린 두툼한 청어와 다시마·청어알 말이를 담았으며, 도보 2분 거리에 하코다테 아침시장이 있습니다.",
+      "facilities": [
+        "하코다테 아침시장 및 베이 항구 바로 인접",
+        "하코다테산 로프웨이 연계 버스 시발점",
+        "JR 홋카이도 미도리노마도구치 (패스 교환)"
+      ]
+    },
+    "sapporo": {
+      "ekibenName": "이시카리 연어알·게살 덮밥 (3대 게 도시락)",
+      "ekibenNote": "1923년부터 이어진 다이쇼 감성의 이시카리 연어밥에 킹크랩, 털게, 대게 다리살을 한 상자에 가득 담았습니다.",
+      "facilities": [
+        "외국인 여행객 서비스 센터 (JR 홋카이도 패스 교환/좌석 지정)",
+        "지하철 오도리·스스키노 직결",
+        "초대형 코인라커 구역"
+      ]
+    },
+    "obihiro": {
+      "ekibenName": "도카치 숯불 부타동 도시락",
+      "ekibenNote": "오비히로의 소울 푸드로, 비법 캐러멜 간장 소스를 발라 숯불에 구운 도카치 두툼한 돼지 등심이 뚜껑을 여는 순간 진한 풍미를 전합니다.",
+      "facilities": [
+        "오비히로시 관광 물산관 (롯카테이/류게쓰 본점 도보권)",
+        "도카치가와 온천 버스 정류장",
+        "코인라커"
+      ]
+    },
+    "kushiro": {
+      "ekibenName": "구시로 구운 꽁치 봉초밥 (이와시노 홋카부리)",
+      "ekibenNote": "초절임 무 얇은 슬라이스로 두건처럼 숯불에 살짝 구운 도토 꽁치와 정어리를 감싼 현지만의 독창적인 에키벤입니다.",
+      "facilities": [
+        "SL 겨울 습원호 시발 전용 승강장",
+        "와쇼 시장 '갓테동' 도보 3분",
+        "아칸호 연계 버스"
+      ]
+    }
+  },
+  "fareLegs": {
+    "narita-tokyo": {
+      "from": "나리타공항",
+      "to": "도쿄",
+      "train": "나리타 익스프레스 N'EX",
+      "duration": "약 1시간"
+    },
+    "shinjuku-kawaguchiko": {
+      "from": "신주쿠",
+      "to": "가와구치코",
+      "train": "후지 회유",
+      "duration": "약 1시간 55분",
+      "note": "오쓰키~가와구치코 구간은 후지큐코선으로, 전국/JR 동일본/동일본·남홋카이도 패스 이용 시 추가 요금이 필요합니다."
+    },
+    "tokyo-shimoda": {
+      "from": "도쿄",
+      "to": "이즈큐시모다",
+      "train": "오도리코",
+      "duration": "약 2시간 40분",
+      "note": "이토~이즈큐시모다 구간은 이즈큐코선이며, 사피르 오도리코는 전 좌석 그린차로 일반 패스 이용 시 차액이 발생합니다."
+    },
+    "shinjuku-hakone": {
+      "from": "신주쿠",
+      "to": "하코네유모토",
+      "train": "오다큐 로망스카",
+      "duration": "약 1시간 30분",
+      "note": "오다큐 사철 노선으로 JR 패스 적용 불가(하코네 프리패스 권장)."
+    },
+    "tokyo-karuizawa": {
+      "from": "도쿄",
+      "to": "가루이자와",
+      "train": "호쿠리쿠 신칸센 아사마",
+      "duration": "약 1시간 05분"
+    },
+    "tokyo-nikko": {
+      "from": "도쿄",
+      "to": "닛코",
+      "train": "도호쿠 신칸센 + 닛코선",
+      "duration": "약 1시간 55분"
+    },
+    "asakusa-nikko": {
+      "from": "아사쿠사",
+      "to": "도부닛코",
+      "train": "도부 스페시아 X",
+      "duration": "약 1시간 50분",
+      "note": "도부 사철 노선으로 JR 패스 적용 불가."
+    },
+    "tokyo-yuzawa": {
+      "from": "도쿄",
+      "to": "에치고유자와",
+      "train": "조에쓰 신칸센 도키",
+      "duration": "약 1시간 15분"
+    },
+    "shinjuku-matsumoto": {
+      "from": "신주쿠",
+      "to": "마쓰모토",
+      "train": "아즈사",
+      "duration": "약 2시간 40분",
+      "note": "JR 도쿄 와이드 / 동일본·남홋카이도 패스는 고부치자와까지만 적용되며 마쓰모토는 제외됩니다."
+    },
+    "tokyo-sendai": {
+      "from": "도쿄",
+      "to": "센다이",
+      "train": "도호쿠 신칸센 하야부사",
+      "duration": "약 1시간 35분"
+    },
+    "tokyo-shin-aomori": {
+      "from": "도쿄",
+      "to": "신아오모리",
+      "train": "도호쿠 신칸센 하야부사",
+      "duration": "약 3시간 10분"
+    },
+    "tokyo-hakodate": {
+      "from": "도쿄",
+      "to": "신하코다테호쿠토",
+      "train": "도호쿠·홋카이도 신칸센",
+      "duration": "약 4시간 15분",
+      "note": "신아오모리 이북은 JR 홋카이도 구간으로 JR 동일본 패스에 포함되지 않습니다."
+    },
+    "tokyo-akita": {
+      "from": "도쿄",
+      "to": "아키타",
+      "train": "아키타 신칸센 고마치",
+      "duration": "약 3시간 45분"
+    },
+    "tokyo-yamagata": {
+      "from": "도쿄",
+      "to": "야마가타",
+      "train": "야마가타 신칸센 쓰바사",
+      "duration": "약 2시간 45분"
+    },
+    "tokyo-niigata": {
+      "from": "도쿄",
+      "to": "니가타",
+      "train": "조에쓰 신칸센 도키",
+      "duration": "약 1시간 50분"
+    },
+    "akita-aomori": {
+      "from": "아키타",
+      "to": "아오모리",
+      "train": "리조트 시라카미",
+      "duration": "약 5시간",
+      "note": "고노선 경유, 전 좌석 지정석(지정석권 ¥840), 4~11월 지정일 운행."
+    },
+    "tokyo-kanazawa": {
+      "from": "도쿄",
+      "to": "가나자와",
+      "train": "호쿠리쿠 신칸센 가가야키",
+      "duration": "약 2시간 30분",
+      "note": "조에쓰묘코 이서는 JR 서일본 구간으로 JR 동일본 패스에 포함되지 않습니다."
+    },
+    "kanazawa-tsuruga": {
+      "from": "가나자와",
+      "to": "쓰루가",
+      "train": "호쿠리쿠 신칸센",
+      "duration": "약 40~55분",
+      "note": "다카야마·호쿠리쿠 패스는 자유석 및 지정석 최대 6회까지 이용 가능."
+    },
+    "tsuruga-osaka": {
+      "from": "쓰루가",
+      "to": "오사카",
+      "train": "선더버드",
+      "duration": "약 1시간 20분"
+    },
+    "kanazawa-wakura": {
+      "from": "가나자와",
+      "to": "와쿠라 온천",
+      "train": "하나요메 노렌",
+      "duration": "약 1시간",
+      "note": "전 좌석 지정석, 가나자와~쓰바타 IR 이시카와 철도 직통 이용 필수, 주말·공휴일 운행."
+    },
+    "nagoya-takayama": {
+      "from": "나고야",
+      "to": "다카야마",
+      "train": "히다",
+      "duration": "약 2시간 25분"
+    },
+    "takayama-toyama": {
+      "from": "다카야마",
+      "to": "도야마",
+      "train": "히다",
+      "duration": "약 1시간 30분"
+    },
+    "nagoya-katsuura": {
+      "from": "나고야",
+      "to": "기이카쓰우라",
+      "train": "난키",
+      "duration": "약 4시간",
+      "note": "가와라다~쓰 구간은 이세 철도 노선으로 전국 JR 패스 이용 시 별도 요금이 필요합니다."
+    },
+    "nagoya-iseshi": {
+      "from": "나고야",
+      "to": "이세시",
+      "train": "쾌속 미에",
+      "duration": "약 1시간 35분",
+      "note": "통상기 지정석권 ¥530 포함(자유석 ¥2,040). 가와라다~쓰 이세 철도 구간은 전국 JR 패스 별도 결제 필요."
+    },
+    "tokyo-nagoya": {
+      "from": "도쿄",
+      "to": "나고야",
+      "train": "도카이도 신칸센",
+      "duration": "약 1시간 40분",
+      "note": "전국 JR 패스는 노조미 제외: 히카리/고다마 이용 또는 노조미 전용 추가 티켓 별도 구매 필요."
+    },
+    "tokyo-kyoto": {
+      "from": "도쿄",
+      "to": "교토",
+      "train": "도카이도 신칸센",
+      "duration": "약 2시간 15분",
+      "note": "전국 JR 패스는 노조미 제외: 히카리/고다마 이용 또는 노조미 전용 추가 티켓 별도 구매 필요."
+    },
+    "tokyo-shin-osaka": {
+      "from": "도쿄",
+      "to": "신오사카",
+      "train": "도카이도 신칸센",
+      "duration": "약 2시간 30분",
+      "note": "전국 JR 패스는 노조미 제외: 히카리/고다마 이용 또는 노조미 전용 추가 티켓 별도 구매 필요."
+    },
+    "nagoya-kyoto": {
+      "from": "나고야",
+      "to": "교토",
+      "train": "도카이도 신칸센",
+      "duration": "약 35분",
+      "note": "전국 JR 패스는 노조미 제외: 히카리/고다마 이용 또는 노조미 전용 추가 티켓 별도 구매 필요."
+    },
+    "kix-kyoto": {
+      "from": "간사이공항",
+      "to": "교토",
+      "train": "간사이공항 특급 하루카",
+      "duration": "약 1시간 25분",
+      "note": "이세·구마노·와카야마 패스는 신오사카/오사카 시내까지만 적용되며 교토 구간은 제외됩니다."
+    },
+    "kix-namba": {
+      "from": "간사이공항",
+      "to": "난바",
+      "train": "난카이 라피트",
+      "duration": "약 40분",
+      "note": "난카이 사철 노선으로 JR 패스 적용 불가(레귤러 좌석 요금 포함)."
+    },
+    "kyoto-osaka": {
+      "from": "교토",
+      "to": "오사카",
+      "train": "JR 교토선 신쾌속",
+      "duration": "약 30분"
+    },
+    "kyoto-nara": {
+      "from": "교토",
+      "to": "나라",
+      "train": "JR 나라선 쾌속",
+      "duration": "약 45분"
+    },
+    "kyoto-amanohashidate": {
+      "from": "교토",
+      "to": "아마노하시다테",
+      "train": "하시다테",
+      "duration": "약 2시간 10분",
+      "note": "후쿠치야마 이북은 교토 단고 철도 구간으로 전국 JR 패스 이용 시 추가 요금이 필요합니다."
+    },
+    "kyoto-kinosaki": {
+      "from": "교토",
+      "to": "기노사키 온천",
+      "train": "기노사키",
+      "duration": "약 2시간 25분"
+    },
+    "osaka-shirahama": {
+      "from": "신오사카",
+      "to": "시라하마",
+      "train": "구로시오",
+      "duration": "약 2시간 30분",
+      "note": "간사이&히로시마 / 산요&산인 패스는 와카야마 시내까지만 적용되며 시라하마·신구는 제외됩니다."
+    },
+    "shinosaka-kiikatsuura": {
+      "from": "신오사카",
+      "to": "기이카쓰우라",
+      "train": "구로시오",
+      "duration": "약 4시간",
+      "note": "전 좌석 지정석. 간사이&히로시마 / 산요&산인 패스는 와카야마 시내까지만 적용됩니다."
+    },
+    "kyoto-tottori": {
+      "from": "교토",
+      "to": "돗토리",
+      "train": "슈퍼 하쿠토",
+      "duration": "약 3시간 05분",
+      "note": "가미고리~지즈 구간은 지즈 급행(전국 JR 패스 별도 요금 필요), 간사이&히로시마/호쿠리쿠 패스는 돗토리 제외."
+    },
+    "osaka-okayama": {
+      "from": "신오사카",
+      "to": "오카야마",
+      "train": "산요 신칸센",
+      "duration": "약 45분",
+      "note": "전국 JR 패스는 노조미 제외: 히카리/고다마 이용 또는 노조미 전용 추가 티켓 별도 구매 필요."
+    },
+    "osaka-hiroshima": {
+      "from": "신오사카",
+      "to": "히로시마",
+      "train": "산요 신칸센",
+      "duration": "약 1시간 25분",
+      "note": "전국 JR 패스는 노조미 제외: 히카리/고다마 이용 또는 노조미 전용 추가 티켓 별도 구매 필요."
+    },
+    "hiroshima-hakata": {
+      "from": "히로시마",
+      "to": "하카타",
+      "train": "산요 신칸센",
+      "duration": "약 1시간 05분",
+      "note": "전국 JR 패스는 노조미 제외: 히카리/고다마 이용 또는 노조미 전용 추가 티켓 별도 구매 필요."
+    },
+    "osaka-hakata": {
+      "from": "신오사카",
+      "to": "하카타",
+      "train": "산요 신칸센",
+      "duration": "약 2시간 30분",
+      "note": "전국 JR 패스는 노조미 제외: 히카리/고다마 이용 또는 노조미 전용 추가 티켓 별도 구매 필요."
+    },
+    "yamaguchi-tsuwano": {
+      "from": "신야마구치",
+      "to": "쓰와노",
+      "train": "SL 야마구치호",
+      "duration": "약 2시간",
+      "note": "지정석권 ¥1,680 포함, 일부 주말만 운행(간사이&히로시마 / 세토우치 패스 제외)."
+    },
+    "okayama-takamatsu": {
+      "from": "오카야마",
+      "to": "다카마쓰",
+      "train": "쾌속 마린 라이너",
+      "duration": "약 55분"
+    },
+    "okayama-kochi": {
+      "from": "오카야마",
+      "to": "고치",
+      "train": "난푸",
+      "duration": "약 2시간 35분",
+      "note": "세토 대교를 건너 고치 직통. 시코쿠 패스는 고지마 이남 적용(오카야마~고지마 구간 ¥510 추가). 간사이 와이드/세토우치는 고치 제외."
+    },
+    "okayama-izumo": {
+      "from": "오카야마",
+      "to": "이즈모시",
+      "train": "야쿠모",
+      "duration": "약 3시간 10분",
+      "note": "전 좌석 지정석(신형 273계 브론즈 열차). 간사이 와이드/간사이&히로시마/세토우치 패스는 하쿠비선 제외."
+    },
+    "takamatsu-kochi": {
+      "from": "다카마쓰",
+      "to": "고치",
+      "train": "시만토",
+      "duration": "약 2시간 10분"
+    },
+    "takamatsu-matsuyama": {
+      "from": "다카마쓰",
+      "to": "마쓰야마",
+      "train": "이시즈치",
+      "duration": "약 2시간 30분"
+    },
+    "tadotsu-oboke": {
+      "from": "다도쓰",
+      "to": "오보케",
+      "train": "시코쿠 만나카 센넨 모노가타리",
+      "duration": "약 2시간 30분",
+      "note": "전 좌석 그린차: 일반 패스는 특급+그린차 요금(약 ¥2,500) 별도 부담, 식사 별매."
+    },
+    "hakata-kumamoto": {
+      "from": "하카타",
+      "to": "구마모토",
+      "train": "규슈 신칸센 사쿠라",
+      "duration": "약 35분",
+      "note": "전국 JR 패스는 미즈호 제외: 사쿠라 또는 쓰바메를 이용하세요."
+    },
+    "kumamoto-kagoshima": {
+      "from": "구마모토",
+      "to": "가고시마추오",
+      "train": "규슈 신칸센 사쿠라",
+      "duration": "약 50분",
+      "note": "전국 JR 패스는 미즈호 제외: 사쿠라 또는 쓰바메를 이용하세요."
+    },
+    "hakata-kagoshima": {
+      "from": "하카타",
+      "to": "가고시마추오",
+      "train": "규슈 신칸센 사쿠라",
+      "duration": "약 1시간 25분",
+      "note": "전국 JR 패스는 미즈호 제외: 사쿠라 또는 쓰바메를 이용하세요."
+    },
+    "hakata-nagasaki": {
+      "from": "하카타",
+      "to": "나가사키",
+      "train": "릴레이 가모메 + 니시큐슈 신칸센",
+      "duration": "약 1시간 25분"
+    },
+    "hakata-yufuin": {
+      "from": "하카타",
+      "to": "유후인",
+      "train": "유후인노모리",
+      "duration": "약 2시간 15분",
+      "note": "전 좌석 지정석으로 사전 좌석 예약이 필수입니다."
+    },
+    "hakata-beppu": {
+      "from": "하카타",
+      "to": "벳푸",
+      "train": "소닉",
+      "duration": "약 1시간 55분"
+    },
+    "kumamoto-aso": {
+      "from": "구마모토",
+      "to": "아소",
+      "train": "아소 보이!",
+      "duration": "약 1시간 25분"
+    },
+    "kagoshima-ibusuki": {
+      "from": "가고시마추오",
+      "to": "이부스키",
+      "train": "이부스키노 다마테바코",
+      "duration": "약 52분"
+    },
+    "hakata-sasebo": {
+      "from": "하카타",
+      "to": "사세보",
+      "train": "미도리",
+      "duration": "약 1시간 50분"
+    },
+    "oita-miyazaki": {
+      "from": "오이타",
+      "to": "미야자키",
+      "train": "니치린",
+      "duration": "약 3시간 15분"
+    },
+    "miyazaki-kagoshima": {
+      "from": "미야자키",
+      "to": "가고시마추오",
+      "train": "기리시마",
+      "duration": "약 2시간 10분"
+    },
+    "hakata-miyazaki-airport": {
+      "from": "하카타",
+      "to": "미야자키공항",
+      "train": "소닉 + 니치린 / 니치린 시가이아",
+      "duration": "약 5시간 35분"
+    },
+    "chitose-sapporo": {
+      "from": "신치토세공항",
+      "to": "삿포로",
+      "train": "쾌속 에어포트",
+      "duration": "약 40분"
+    },
+    "sapporo-otaru": {
+      "from": "삿포로",
+      "to": "오타루",
+      "train": "JR 하코다테 본선 쾌속",
+      "duration": "약 35분"
+    },
+    "sapporo-hakodate": {
+      "from": "삿포로",
+      "to": "하코다테",
+      "train": "호쿠토",
+      "duration": "약 3시간 45분"
+    },
+    "sapporo-obihiro": {
+      "from": "삿포로",
+      "to": "오비히로",
+      "train": "오조라 / 도카치",
+      "duration": "약 2시간 35분",
+      "note": "전 좌석 지정석, 세키쇼선 산악 터널 구간 경유."
+    },
+    "sapporo-kushiro": {
+      "from": "삿포로",
+      "to": "구시로",
+      "train": "오조라",
+      "duration": "약 4시간",
+      "note": "전 좌석 지정석, SL 겨울의 습원호와 연계되어 도토 습원으로 이동."
+    },
+    "sapporo-asahikawa": {
+      "from": "삿포로",
+      "to": "아사히카와",
+      "train": "가무이 / 라일락",
+      "duration": "약 1시간 25분"
+    },
+    "kushiro-shibecha": {
+      "from": "구시로",
+      "to": "시베차",
+      "train": "SL 겨울 습원호",
+      "duration": "약 1시간 30분",
+      "note": "지정석권 ¥1,680 포함, 1~3월 한정 운행."
+    }
+  },
+  "liveTrains": {
+    "sunrise-seto-down": {
+      "trainName": "선라이즈 세토 (하행)",
+      "directionLabel": "도쿄 → 다카마쓰",
+      "scheduleNote": "매일 정기 야간열차 · 도쿄 21:50 발 → 오카야마 분리 → 다카마쓰 07:27 착 (시뮬레이션 추정)"
+    },
+    "sunrise-seto-up": {
+      "trainName": "선라이즈 세토 (상행)",
+      "directionLabel": "다카마쓰 → 도쿄",
+      "scheduleNote": "매일 정기 야간열차 · 다카마쓰 21:26 발 → 오카야마 연결 → 도쿄 07:08 착 (시뮬레이션 추정)"
+    },
+    "sunrise-izumo-down": {
+      "trainName": "선라이즈 이즈모 (하행)",
+      "directionLabel": "도쿄 → 이즈모시",
+      "scheduleNote": "매일 정기 야간열차 · 도쿄 21:50 발 → 오카야마 이후 하쿠비선 북상 → 이즈모시 10:00 착 (시뮬레이션 추정)"
+    },
+    "sunrise-izumo-up": {
+      "trainName": "선라이즈 이즈모 (상행)",
+      "directionLabel": "이즈모시 → 도쿄",
+      "scheduleNote": "매일 정기 야간열차 · 이즈모시 18:57 발 → 오카야마 연결 → 도쿄 07:08 착 (시뮬레이션 추정)"
+    },
+    "tokaido-nozomi-down": {
+      "trainName": "노조미 Nozomi (하행)",
+      "directionLabel": "도쿄 → 신오사카",
+      "scheduleNote": "06:00~21:24 대표 배차 빈도 기반 (20분 간격 대표 편성 시뮬레이션, 약 2시간 27분)"
+    },
+    "tokaido-nozomi-up": {
+      "trainName": "노조미 Nozomi (상행)",
+      "directionLabel": "신오사카 → 도쿄",
+      "scheduleNote": "06:00~21:24 대표 배차 빈도 기반 (20분 간격 대표 편성 시뮬레이션, 약 2시간 27분)"
+    },
+    "sanyo-down": {
+      "trainName": "산요 신칸센 (하행)",
+      "directionLabel": "신오사카 → 하카타",
+      "scheduleNote": "06:00~21:15 대표 배차 빈도 기반 (30분 간격 시뮬레이션 편성, 약 2시간 30분)"
+    },
+    "sanyo-up": {
+      "trainName": "산요 신칸센 (상행)",
+      "directionLabel": "하카타 → 신오사카",
+      "scheduleNote": "06:00~21:15 대표 배차 빈도 기반 (30분 간격 시뮬레이션 편성, 약 2시간 30분)"
+    },
+    "tohoku-hayabusa-down": {
+      "trainName": "하야부사 Hayabusa (하행)",
+      "directionLabel": "도쿄 → 신아오모리",
+      "scheduleNote": "도쿄 06:32~20:32 대표 다이아 추정 (전석 지정석, 약 3시간 05분)"
+    },
+    "tohoku-hayabusa-up": {
+      "trainName": "하야부사 Hayabusa (상행)",
+      "directionLabel": "신아오모리 → 도쿄",
+      "scheduleNote": "신아오모리 06:17~20:17 대표 다이아 추정 (약 3시간 05분)"
+    },
+    "hokkaido-hayabusa-down": {
+      "trainName": "홋카이도 신칸센 하야부사",
+      "directionLabel": "신아오모리 → 신하코다테호쿠토",
+      "scheduleNote": "세이칸 터널 약 1시간당 1편 다이아 추정 (편도 약 58분)"
+    },
+    "hokkaido-hayabusa-up": {
+      "trainName": "홋카이도 신칸센 하야부사",
+      "directionLabel": "신하코다테호쿠토 → 신아오모리",
+      "scheduleNote": "신하코다테호쿠토 약 1시간당 1편 다이아 추정 (편도 약 58분)"
+    },
+    "hokuriku-kagayaki-down": {
+      "trainName": "가가야키 Kagayaki (하행)",
+      "directionLabel": "도쿄 → 쓰루가",
+      "scheduleNote": "도쿄 06:16 첫차부터 매시 다이아 추정 (전 구간 약 3시간 15분)"
+    },
+    "hokuriku-kagayaki-up": {
+      "trainName": "가가야키 Kagayaki (상행)",
+      "directionLabel": "쓰루가 → 도쿄",
+      "scheduleNote": "쓰루가 첫차부터 매시 다이아 추정 (전 구간 약 3시간 15분)"
+    },
+    "kyushu-sakura-down": {
+      "trainName": "사쿠라 Sakura (하행)",
+      "directionLabel": "하카타 → 가고시마추오",
+      "scheduleNote": "하카타–가고시마추오 45분 간격 대표 다이아 추정 (약 1시간 25분)"
+    },
+    "kyushu-sakura-up": {
+      "trainName": "사쿠라 Sakura (상행)",
+      "directionLabel": "가고시마추오 → 하카타",
+      "scheduleNote": "가고시마추오–하카타 45분 간격 대표 다이아 추정 (약 1시간 25분)"
+    },
+    "joetsu-toki-down": {
+      "trainName": "도키 Toki",
+      "directionLabel": "도쿄 → 니가타",
+      "scheduleNote": "도쿄 06:12부터 약 1시간 간격 다이아 추정 (약 1시간 45분)"
+    },
+    "sl-fuyu-down": {
+      "trainName": "SL 겨울 습원호 (하행)",
+      "directionLabel": "구시로 → 시베차",
+      "scheduleNote": "겨울 1~3월 특정일 · 구시로 11:05 발 → 시베차 12:35 착"
+    },
+    "sl-fuyu-up": {
+      "trainName": "SL 겨울 습원호 (상행)",
+      "directionLabel": "시베차 → 구시로",
+      "scheduleNote": "겨울 1~3월 특정일 · 시베차 14:00 발 → 구시로 15:42 착"
+    },
+    "sennen-down": {
+      "trainName": "시코쿠 만나카 센넨 모노가타리",
+      "directionLabel": "다도쓰 → 오보케",
+      "scheduleNote": "주말·공휴일 중심 · 다도쓰 10:18 발 → 고토히라 10:48 → 오보케 12:48 착"
+    },
+    "sennen-up": {
+      "trainName": "시코쿠 만나카 센넨 모노가타리",
+      "directionLabel": "오보케 → 다도쓰",
+      "scheduleNote": "주말·공휴일 중심 · 오보케 14:21 발 다도쓰행 복편"
+    },
+    "yufuin-no-mori-yufuin": {
+      "trainName": "유후인노모리 1/5호",
+      "directionLabel": "하카타 → 유후인",
+      "scheduleNote": "매일 1/5호 (09:17 / 14:38 하카타 발 → 약 2시간 15분 후 유후인 착) 실제 시각표 기반 추정"
+    },
+    "yufuin-no-mori-oita": {
+      "trainName": "유후인노모리 3호",
+      "directionLabel": "하카타 → 유후인 · 오이타",
+      "scheduleNote": "매일 3호 연장 편성 (10:11 하카타 발 → 12:32 유후인 → 13:20 오이타) 실제 시각표 기반 추정"
+    },
+    "resort-shirakami-down": {
+      "trainName": "리조트 시라카미 1호",
+      "directionLabel": "아키타 → 아오모리",
+      "scheduleNote": "고노선 주말/성수기 대표 시각표 (08:20 / 10:50 아키타 발) 기반 추정"
+    },
+    "sagano-down": {
+      "trainName": "사가노 로맨틱 열차",
+      "directionLabel": "도롯코 사가 → 도롯코 가메오카",
+      "scheduleNote": "3~12월 영업일 09:02~16:02 매시 02분 출발 (편도 25분)"
+    },
+    "nex-down": {
+      "trainName": "나리타 익스프레스 N'EX",
+      "directionLabel": "나리타공항 → 도쿄/신주쿠",
+      "scheduleNote": "주간 07:45~21:45 대표 편성 시뮬레이션"
+    },
+    "haruka-down": {
+      "trainName": "간사이공항 특급 하루카",
+      "directionLabel": "간사이공항 → 교토",
+      "scheduleNote": "주간 06:30~22:00 대표 편성 시뮬레이션 (편도 약 80분)"
+    },
+    "hokuto-down": {
+      "trainName": "특급 호쿠토",
+      "directionLabel": "하코다테 → 삿포로",
+      "scheduleNote": "하코다테–삿포로 주간 특급 배차 빈도 기반 추정 (편도 약 3시간 45분)"
+    },
+    "nichirin-down": {
+      "trainName": "특급 니치린 Nichirin",
+      "directionLabel": "오이타 → 미야자키공항",
+      "scheduleNote": "오이타–미야자키공항 주간 787계 다이아 추정 (편도 약 3시간 20분)"
+    },
+    "kirishima-down": {
+      "trainName": "특급 기리시마 Kirishima",
+      "directionLabel": "미야자키 → 가고시마추오",
+      "scheduleNote": "미야자키–가고시마추오 주간 9왕복 다이아 추정 (편도 약 2시간 10분)"
+    },
+    "ozora-down": {
+      "trainName": "특급 오조라 Ozora",
+      "directionLabel": "삿포로 → 구시로",
+      "scheduleNote": "삿포로–구시로 6왕복 다이아 추정 (전석 지정석, 편도 약 4시간 00분)"
+    },
+    "nanpu-down": {
+      "trainName": "특급 난푸 Nanpu",
+      "directionLabel": "오카야마 → 고치",
+      "scheduleNote": "오카야마–고치 주간 매시 1편 대표 다이아 추정 (세토대교 경유, 약 2시간 32분)"
+    },
+    "yakumo-down": {
+      "trainName": "특급 야쿠모 Yakumo",
+      "directionLabel": "오카야마 → 이즈모시",
+      "scheduleNote": "오카야마–이즈모시 273계 매시 1편 다이아 추정 (편도 약 3시간 10분)"
+    },
+    "midori-down": {
+      "trainName": "특급 미도리 Midori",
+      "directionLabel": "하카타 → 사세보",
+      "scheduleNote": "하카타–사세보 매시 1편 대표 다이아 추정 (약 1시간 50분)"
+    }
+  },
+  "stationBoundaries": {
+    "arai": "에치고 토키메키 철도 구간 (나오에쓰—아라이): 고시노 슈쿠라 종착역으로 JR 전국 패스 및 동일본·남홋카이도 패스는 사철 구간 운임 추가 지불 필요 (JR 동일본 패스에는 포함)",
+    "chizu": "지즈 급행선 북단 경계 (가미고리—지즈): 슈퍼 하쿠토호가 이 구간을 지나 인비선으로 진입해 돗토리로 향함",
+    "fukuchiyama": "JR 산인 본선 / 교토 단고 철도 경계: 하시다테호로 아마노하시다테 이동 시 JR 전국 패스는 후쿠치야마 이북 단고 철도 구간 별도 결제 필요 (다수 간사이 지역 패스에는 포함)",
+    "hiroshima": "간사이 & 히로시마 패스 산요 신칸센 서단 경계 (히로시마 이서 하카타 방면 제외)",
+    "ito": "JR 이토선 / 이즈급행선 경계: 전국 / 동일본 / 동일본·남홋카이도 패스는 이토—이즈큐시모다 구간 별도 결제 필요 (도쿄 와이드 패스에는 포함)",
+    "joetsu-myoko": "JR 동일본 / JR 서일본 경계역: 호쿠리쿠 아치, JR 서일본 올에어리어, 간사이 & 호쿠리쿠 패스가 이곳에서 연계되며 JR 동일본 패스는 이 역까지 적용",
+    "kamigori": "지즈 급행선 경계 (가미고리—지즈): 슈퍼 하쿠토호가 경유하는 사철 구간으로 JR 전국 패스는 추가 운임 필요 (간사이 와이드 / 산요 & 산인 / JR 서일본 올에어리어 패스에는 포함)",
+    "kawarada": "이세 철도 경계 (가와라다—쓰): 특급 난키호 / 쾌속 미에가 경유하는 사철 구간으로 JR 전국 패스는 추가 운임 필요 (이세·구마노·와카야마 패스에는 포함)",
+    "kobuchizawa": "JR 도쿄 와이드 패스 / 동일본·남홋카이도 패스 주오 본선 서단 경계 (마쓰모토 제외)",
+    "kojima": "JR 서일본 / JR 시코쿠 회사 경계역: 올 시코쿠 레일 패스로 난푸호를 타고 세토대교를 건너 오카야마를 왕복할 때는 고지마—오카야마 구간(¥510) 추가 지불 필요; 세토우치 패스는 다카마쓰 경유 우타즈/고토히라 구간 적용",
+    "kumamoto": "북규슈 패스와 남규슈 패스의 규슈 신칸센 연계 경계 (북규슈 패스는 구마모토까지, 남규슈 패스는 구마모토—가고시마추오 구간 커버)",
+    "kyoto": "교토—신오사카 간 신칸센은 JR 도카이(도카이도 신칸센) 관할이므로 JR 서일본 지역 패스로는 모두 탑승 불가, JR 교토선 신쾌속 또는 하루카 이용 필요",
+    "naoetsu": "에치고 토키메키 철도 경계 (나오에쓰—아라이): 고시노 슈쿠라가 경유하며 JR 전국 패스 및 동일본·남홋카이도 패스는 사철 구간 운임 추가 필요 (JR 동일본 패스에는 포함)",
+    "oita": "북규슈 패스 남단 경계 & 남규슈 패스 북단 경계: 소닉호(하카타—오이타)와 니치린호(오이타—미야자키)가 이곳에서 연결; 전규슈 패스로는 전 구간 직통 이용 가능",
+    "otsuki": "JR 주오선 / 후지급행선 경계: 후지 회유로 가와구치코 이동 시 전국 / 동일본 / 동일본·남홋카이도 패스는 오쓰키—가와구치코 구간 별도 지불 필요 (도쿄 와이드 패스에는 포함)",
+    "sakudaira": "JR 도쿄 와이드 패스 / 동일본·남홋카이도 패스 호쿠리쿠 신칸센 서단 경계 (나가노 제외)",
+    "shin-aomori": "JR 동일본 / JR 홋카이도 경계역: JR 동일본 패스에는 이북 홋카이도 신칸센 미포함; JR 홋카이도 패스 역시 홋카이도 신칸센 탑승 불가",
+    "shin-osaka": "도카이도 신칸센(JR 도카이)과 산요 신칸센(JR 서일본) 경계: 각 JR 서일본 지역 패스로 신칸센 이용 시 여기서부터 서쪽 방면 노조미/미즈호 탑승 가능",
+    "toyama": "다카야마·호쿠리쿠 패스 호쿠리쿠 신칸센 동단 경계 (쓰루가—도야마 구간 한정, 도야마 이동 조에쓰묘코 방면 제외)",
+    "tsu": "이세 철도 남단 경계 (가와라다—쓰): 난키호 및 긴테쓰 환승역으로, JR 전국 패스로 이세 철도 구간 통과 시 사철 운임 추가 필요",
+    "tsuruga": "호쿠리쿠 신칸센과 선더버드 핵심 환승역: 간사이 와이드 / 간사이 & 호쿠리쿠 / 산요 & 산인 / 호쿠리쿠 아치 / 다카야마·호쿠리쿠 패스의 주요 연결 거점",
+    "wakayama": "간사이 & 히로시마 / 산요 & 산인 패스 기이 반도 경계 (와카야마 시내까지만 적용, 시라하마 / 신구 제외)"
+  },
+  "peakPeriods": {
+    "gw-2026": {
+      "label": "2026 골든위크",
+      "lines": "도카이도·산요 신칸센 '노조미 Nozomi'",
+      "detail": "전석 지정석 운영 (기존 자유석 객차의 자유석 폐지), 지정석권 미소지 시 보통차 통로 입석만 가능. 히카리(Hikari)/고다마(Kodama)는 자유석 유지."
+    },
+    "obon-2026": {
+      "label": "2026 오봉 연휴",
+      "lines": "도카이도·산요 신칸센 '노조미 Nozomi'",
+      "detail": "전석 지정석 운영으로 승차 1개월 전 SmartEX / e5489 사전 예매 권장. JR 패스 소지자가 노조미/미즈호 탑승 시 전용 추가권 별도 구매 필수 (자유석 이용 불가)."
+    },
+    "yearend-2026": {
+      "label": "2026–2027 연말연시",
+      "lines": "도카이도·산요 신칸센 '노조미 Nozomi'",
+      "detail": "전석 지정석 운영 (연말연시 성수기 포함), 자유석 없음. SmartEX와 e5489에서 승차 1개월 전 일본 시간 10:00 예매 오픈."
+    }
+  },
+  "privatePasses": {
+    "hakone-freepass": {
+      "name": "하코네 프리패스 (Hakone Freepass)",
+      "note": "신주쿠 출발 2일권 ¥7,100 / 3일권 ¥7,500 (오다와라 출발 2일권 ¥6,000 / 3일권 ¥6,400), 등산전차·케이블카·해적선 포함; 로망스카 탑승 시 특급권 별도 구매."
+    },
+    "enoshima-kamakura-freepass": {
+      "name": "에노시마·가마쿠라 프리패스",
+      "note": "신주쿠 출발 성인 ¥1,640, 오다큐 왕복 및 에노덴 전 구간 당일 무제한 승하차 포함."
+    },
+    "tobu-nikko-pass": {
+      "name": "도부 닛코 패스 (NIKKO PASS)",
+      "note": "세계유산 2일권 ¥3,000 / 올에어리어 4일권 ¥8,000, 아사쿠사 왕복 기본 운임 포함; 스페시아 X 탑승 시 특급 지정석 요금 별도 추가."
+    },
+    "kintetsu-rail-pass": {
+      "name": "긴테쓰 레일 패스 (Kintetsu Rail Pass)",
+      "note": "1일권 ¥1,900 / 2일권 ¥3,700 (교토·오사카·나라) / 5일권 ¥4,900 (전 노선 이세시마·나고야 포함) / 5일권 Plus ¥6,700; 히노토리·시마카제·아오니요시 탑승 시 특급권 별도 구매."
+    },
+    "seibu-chichibu-pass": {
+      "name": "세이부 지치부 프리 킷푸 (Chichibu Free Kippu)",
+      "note": "이케부쿠로/세이부신주쿠 출발 ¥2,540, 세이부 왕복 및 지치부 구간 자유 승하차 포함; Laview 특급 탑승 시 특급권 별도 지불."
     }
   }
 }

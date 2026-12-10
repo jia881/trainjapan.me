@@ -325,12 +325,12 @@
   },
   "routeDetails": {
     "tokaido-shinkansen": {
-      "duration": "~2h 30m (东京 - 新大阪, 希望号)",
-      "fare": "~¥14,000 (东京-大阪)",
-      "operator": "JR 东海",
-      "frequency": "Up to 12/hr (仅限希望号)",
-      "reservation": "Non-Reserved & Reserved",
-      "passCoverage": "All-Japan JR Pass (乘坐希望号 Nozomi 需购买专用追加券)",
+      "duration": "Approx. 2 hr 30 min (Tokyo - Shin-Osaka, Nozomi)",
+      "fare": "Approx. ¥14,000 (Tokyo - Osaka)",
+      "operator": "JR Central",
+      "frequency": "Up to 12 departures/hr (Nozomi only)",
+      "reservation": "Non-Reserved / Reserved",
+      "passCoverage": "Nationwide JR Pass (Nozomi requires a special supplemental ticket)",
       "stops": [
         "Tokyo",
         "Shinagawa",
@@ -338,15 +338,35 @@
         "Nagoya",
         "Kyoto",
         "Shin Osaka"
+      ],
+      "description": "Opened in 1964 as the world's first high-speed railway, the Tokaido Shinkansen links Japan's three major metropolitan areas (Tokyo, Nagoya, and Kansai) as the country's busiest transport artery. Riders enjoy iconic views of Mt. Fuji along the journey from modern Tokyo to historic Kyoto.",
+      "trainTypes": [
+        {
+          "name": "Nozomi",
+          "desc": "Fastest service, stopping only at major stations."
+        },
+        {
+          "name": "Hikari",
+          "desc": "Semi-express service stopping at select major stations; covered by JR Pass."
+        },
+        {
+          "name": "Kodama",
+          "desc": "All-stop service ideal for reaching smaller stations."
+        }
+      ],
+      "amenities": [
+        "100% Non-Smoking (smoking rooms removed Mar 2024)",
+        "Green Car (First Class)",
+        "Green Car Mobile Ordering"
       ]
     },
     "sanyo-shinkansen": {
-      "duration": "~2h 25m (新大阪 - 博多, 希望号)",
-      "fare": "~¥15,000 (新大阪-博多)",
-      "operator": "JR 西日本",
-      "frequency": "每小时~6 班",
-      "reservation": "Non-Reserved & Reserved",
-      "passCoverage": "All-Japan JR Pass (乘坐希望号/瑞穗号需购买专用追加券), 关西广域(新大阪-冈山) / 关西&北陆(新大阪-冈山) / 关西&广岛(新大阪-广岛) / 山阳&山阴 / 濑户内 / JR West全地区 Pass (以上区域 Pass 均含希望号/瑞穗号)",
+      "duration": "Approx. 2 hr 25 min (Shin-Osaka - Hakata, Nozomi)",
+      "fare": "Approx. ¥15,000 (Shin-Osaka - Hakata)",
+      "operator": "JR West",
+      "frequency": "Approx. 6 departures/hr",
+      "reservation": "Non-Reserved / Reserved",
+      "passCoverage": "Nationwide JR Pass (Nozomi/Mizuho require a supplemental ticket); Kansai Wide / Kansai-Hokuriku (Shin-Osaka - Okayama), Kansai-Hiroshima (Shin-Osaka - Hiroshima), Sanyo-San'in, Setouchi, and JR-West All Area Passes (regional passes include Nozomi/Mizuho)",
       "stops": [
         "Shin Osaka",
         "Shin Kobe",
@@ -354,15 +374,38 @@
         "Hiroshima",
         "Kokura",
         "Hakata"
+      ],
+      "description": "The Sanyo Shinkansen connects Shin-Osaka in Kansai with Hakata in Kyushu, threading through tunnels and coastal mountains along the Seto Inland Sea. It links Western Japan with landmarks such as Himeji Castle and Hiroshima Peace Memorial Park.",
+      "trainTypes": [
+        {
+          "name": "Nozomi",
+          "desc": "Fastest service, with through-running to the Tokaido Shinkansen."
+        },
+        {
+          "name": "Mizuho",
+          "desc": "Fastest service on the Sanyo and Kyushu Shinkansen."
+        },
+        {
+          "name": "Sakura",
+          "desc": "Semi-express service with through-running to the Kyushu Shinkansen."
+        },
+        {
+          "name": "Kodama",
+          "desc": "All-stop local Shinkansen service."
+        }
+      ],
+      "amenities": [
+        "Spacious seating",
+        "100% Non-Smoking"
       ]
     },
     "tohoku-shinkansen": {
-      "duration": "~3h (东京 - 新青森, 隼号)",
-      "fare": "~¥11,000 (东京-仙台)",
-      "operator": "JR 东日本",
-      "frequency": "3-5/hr",
-      "reservation": "All-Reserved Seating (隼号) / Non-Reserved(其他)",
-      "passCoverage": "All-Japan JR Pass, JR East铁路周游券, JR East·南北海道周游券",
+      "duration": "Approx. 3 hr (Tokyo - Shin-Aomori, Hayabusa)",
+      "fare": "Approx. ¥11,000 (Tokyo - Sendai)",
+      "operator": "JR East",
+      "frequency": "3–5 departures/hr",
+      "reservation": "All-Reserved (Hayabusa) / Non-Reserved (others)",
+      "passCoverage": "Nationwide JR Pass, JR East Pass, JR East-South Hokkaido Rail Pass",
       "stops": [
         "Tokyo",
         "Ueno",
@@ -370,59 +413,130 @@
         "Sendai",
         "Morioka",
         "Shin Aomori"
+      ],
+      "description": "Japan's longest Shinkansen line runs north from Tokyo to Aomori, offering fast access to Tohoku's hot springs, ski resorts, and cherry blossom spots like Hirosaki Castle. Its iconic green E5 Series 'Hayabusa' trains are renowned for their long aerodynamic nose and 320 km/h top speed.",
+      "trainTypes": [
+        {
+          "name": "Hayabusa",
+          "desc": "Fastest service (up to 320 km/h); All-Reserved Seating."
+        },
+        {
+          "name": "Hayate",
+          "desc": "Primarily operates between Morioka and Shin-Aomori."
+        },
+        {
+          "name": "Komachi",
+          "desc": "Akita Shinkansen through-service, coupled with Hayabusa between Tokyo and Morioka."
+        },
+        {
+          "name": "Yamabiko",
+          "desc": "Mainly connects Tokyo with Sendai and Morioka."
+        }
+      ],
+      "amenities": [
+        "Gran Class (Luxury Cabin)"
       ]
     },
     "hokkaido-shinkansen": {
-      "duration": "~1h (新青森 - 新函馆北斗)",
-      "fare": "~¥23,000 (东京-新函馆北斗)",
-      "operator": "JR 北海道",
-      "frequency": "13/dayround-trip",
+      "duration": "Approx. 1 hr (Shin-Aomori - Shin-Hakodate-Hokuto)",
+      "fare": "Approx. ¥23,000 (Tokyo - Shin-Hakodate-Hokuto)",
+      "operator": "JR Hokkaido",
+      "frequency": "13 round trips/day",
       "reservation": "All-Reserved Seating",
-      "passCoverage": "All-Japan JR Pass, JR East·南北海道铁路周游券 (JR Hokkaido Pass 不可使用)",
+      "passCoverage": "Nationwide JR Pass, JR East-South Hokkaido Rail Pass (NOT covered by JR Hokkaido Rail Pass)",
       "stops": [
         "Shin Aomori",
         "Oku Tsugaru Imabetsu",
         "Kikonai",
         "Shin Hakodate Hokuto"
+      ],
+      "description": "The Hokkaido Shinkansen crosses between Honshu and Hokkaido via the Seikan Tunnel, one of the world's longest undersea railway tunnels. Currently terminating at Shin-Hakodate-Hokuto with a future extension to Sapporo planned, emerging from the tunnel into Hokkaido's snowy winter landscape is unforgettable.",
+      "trainTypes": [
+        {
+          "name": "Hayabusa",
+          "desc": "Through-service via the Tohoku Shinkansen directly to/from Tokyo."
+        },
+        {
+          "name": "Hayate",
+          "desc": "Regional shuttle service."
+        }
+      ],
+      "amenities": [
+        "Gran Class (Luxury Cabin)",
+        "Onboard Wi-Fi"
       ]
     },
     "kyushu-shinkansen": {
-      "duration": "~1h 20m (博多 - 鹿儿岛中央, 瑞穗号)",
-      "fare": "~¥10,000 (博多-鹿儿岛中央)",
-      "operator": "JR 九州",
-      "frequency": "2-3/hr",
-      "reservation": "Non-Reserved & Reserved",
-      "passCoverage": "All-Japan JR Pass, 全九州 / 北九州(博多-熊本) / 南九州(熊本-鹿儿岛中央) Pass",
+      "duration": "Approx. 1 hr 20 min (Hakata - Kagoshima-Chuo, Mizuho)",
+      "fare": "Approx. ¥10,000 (Hakata - Kagoshima-Chuo)",
+      "operator": "JR Kyushu",
+      "frequency": "2–3 departures/hr",
+      "reservation": "Non-Reserved / Reserved",
+      "passCoverage": "Nationwide JR Pass, All Kyushu / Northern Kyushu (Hakata - Kumamoto) / Southern Kyushu (Kumamoto - Kagoshima-Chuo) Passes",
       "stops": [
         "Hakata",
         "Kurume",
         "Kumamoto",
         "Sendai Kyushu",
         "Kagoshima Chuo"
+      ],
+      "description": "Serving as Kyushu's north-south spine, the Kyushu Shinkansen turns transit into a cultural experience. Its 800 Series 'Tsubame' trains showcase traditional Japanese craftsmanship, including gold-leaf walls, Nishijin-ori brocade seats, and cherrywood blinds.",
+      "trainTypes": [
+        {
+          "name": "Mizuho",
+          "desc": "Fastest service with minimal stops."
+        },
+        {
+          "name": "Sakura",
+          "desc": "Standard express service."
+        },
+        {
+          "name": "Tsubame",
+          "desc": "All-stop service famed for its refined wooden interior."
+        }
+      ],
+      "amenities": [
+        "Artisanal wooden interior (800 Series)",
+        "Spacious 2+2 Reserved Seating"
       ]
     },
     "joetsu-shinkansen": {
-      "duration": "~1h 40m (东京 - 新潟, 朱鹭号)",
-      "fare": "~¥10,500 (东京-新潟)",
-      "operator": "JR 东日本",
-      "frequency": "2-3/hr",
-      "reservation": "Non-Reserved & Reserved",
-      "passCoverage": "All-Japan JR Pass, JR East铁路周游券, JR East·南北海道周游券, JR东京广域周游券(至越后汤泽/GALA汤泽)",
+      "duration": "Approx. 1 hr 40 min (Tokyo - Niigata, Toki)",
+      "fare": "Approx. ¥10,500 (Tokyo - Niigata)",
+      "operator": "JR East",
+      "frequency": "2–3 departures/hr",
+      "reservation": "Non-Reserved / Reserved",
+      "passCoverage": "Nationwide JR Pass, JR East Pass, JR East-South Hokkaido Rail Pass, JR Tokyo Wide Pass (to Echigo-Yuzawa / GALA Yuzawa)",
       "stops": [
         "Tokyo",
         "Omiya",
         "Takasaki",
         "Echigo Yuzawa",
         "Niigata"
+      ],
+      "description": "Echoing the famous opening of Yasunari Kawabata's 'Snow Country', the Joetsu Shinkansen tunnels beneath the Mikuni Mountains into Niigata's heavy snow belt. It is the premier winter gateway to ski resorts such as GALA Yuzawa, now operated entirely with modern rolling stock replacing the retired Max double-deckers.",
+      "trainTypes": [
+        {
+          "name": "Toki",
+          "desc": "Primary service, with select express departures making fewer stops."
+        },
+        {
+          "name": "Tanigawa",
+          "desc": "All-stop service mainly between Tokyo and Echigo-Yuzawa."
+        }
+      ],
+      "amenities": [
+        "Modern E7 Series trains",
+        "Direct winter access to ski resorts"
       ]
     },
     "hokuriku-shinkansen": {
-      "duration": "~2h 30m (东京 - 金泽, 光辉号)",
-      "fare": "~¥14,000 (东京-金泽)",
-      "operator": "JR 东日本 / JR 西日本",
-      "frequency": "2-3/hr",
-      "reservation": "All-Reserved Seating (光辉号) / Non-Reserved(其他)",
-      "passCoverage": "All-Japan JR Pass, 北陆拱形周游券, JR East Pass(东京-上越妙高), 东京广域 / 东日本·南北海道(东京-佐久平), 关西&北陆 / JR West全地区(敦贺-上越妙高), 高山·北陆(敦贺-富山)",
+      "duration": "Approx. 2 hr 30 min (Tokyo - Kanazawa, Kagayaki)",
+      "fare": "Approx. ¥14,000 (Tokyo - Kanazawa)",
+      "operator": "JR East / JR West",
+      "frequency": "2–3 departures/hr",
+      "reservation": "All-Reserved (Kagayaki) / Non-Reserved (others)",
+      "passCoverage": "Nationwide JR Pass, Hokuriku Arch Pass; JR East Pass (Tokyo - Joetsumyoko); Tokyo Wide / East-South Hokkaido (Tokyo - Sakudaira); Kansai-Hokuriku / JR-West All Area (Tsuruga - Joetsumyoko); Takayama-Hokuriku (Tsuruga - Toyama)",
       "stops": [
         "Tokyo",
         "Nagano",
@@ -430,29 +544,63 @@
         "Kanazawa",
         "Fukui",
         "Tsuruga"
+      ],
+      "description": "The Hokuriku Shinkansen directly links Tokyo with the scenic Sea of Japan coast, including Toyama and Kanazawa. Styled with 'Japanese Beauty' ivory-and-copper E7/W7 Series trains, it offers sweeping views of the Tateyama Mountain Range and fast access to Kenrokuen Garden and the Tateyama Kurobe Alpine Route.",
+      "trainTypes": [
+        {
+          "name": "Kagayaki",
+          "desc": "Fastest service; All-Reserved Seating."
+        },
+        {
+          "name": "Hakutaka",
+          "desc": "Semi-express service stopping at major stations across Hokuriku."
+        },
+        {
+          "name": "Tsurugi",
+          "desc": "Shuttle service operating mainly between Toyama, Kanazawa, and Tsuruga."
+        },
+        {
+          "name": "Asama",
+          "desc": "Regional service operating between Tokyo and Nagano."
+        }
+      ],
+      "amenities": [
+        "Gran Class (Luxury Cabin)",
+        "Traditional Kutani-yaki ceramic accents"
       ]
     },
     "haruka-express": {
-      "duration": "~1h 20m (京都 - 关西机场)",
-      "fare": "~¥3,000 (关西机场-京都)",
-      "operator": "JR 西日本",
-      "frequency": "每半小时 1 班",
-      "reservation": "Non-Reserved & Reserved",
-      "passCoverage": "All-Japan JR Pass, 关西广域 / 关西&广岛 / 山阳&山阴 / 关西&北陆 / 濑户内 / JR West全地区 / 高山·北陆 / 北陆拱形 Pass；伊势·熊野·和歌山 Pass 仅限关西机场-新大阪(不含京都)",
+      "duration": "Approx. 1 hr 20 min (Kyoto - Kansai Airport)",
+      "fare": "Approx. ¥3,000 (Kansai Airport - Kyoto)",
+      "operator": "JR West",
+      "frequency": "Every 30 min",
+      "reservation": "Non-Reserved / Reserved",
+      "passCoverage": "Nationwide JR Pass; Kansai Wide / Kansai-Hiroshima / Sanyo-San'in / Kansai-Hokuriku / Setouchi / JR-West All Area / Takayama-Hokuriku / Hokuriku Arch Passes; Ise-Kumano-Wakayama Pass covers Kansai Airport - Shin-Osaka only (excludes Kyoto)",
       "stops": [
         "Kyoto",
         "Shin Osaka",
         "Tennoji",
         "Kansai Airport"
+      ],
+      "description": "The Kansai-Airport Express 'Haruka' offers a direct link between Kansai International Airport, Osaka, and Kyoto. Painted in crisp white and blue—with select sets sporting Hello Kitty wraps (scheduled to phase out before summer 2027)—it is often a traveler's first rail experience in Kansai.",
+      "trainTypes": [
+        {
+          "name": "281 / 271 Series",
+          "desc": "Dedicated airport Limited Express EMU with prominent JR markings, spacious luggage racks, and select Hello Kitty-wrapped trainsets (phasing out before summer 2027)."
+        }
+      ],
+      "amenities": [
+        "Hello Kitty wrap (select trains, phasing out before summer 2027)",
+        "Large luggage storage areas"
       ]
     },
     "yufuin-no-mori": {
-      "duration": "~2h 15m (博多 - 由布院)",
-      "fare": "~¥5,000 (博多-由布院)",
-      "operator": "JR 九州",
-      "frequency": "3-4/dayround-trip",
+      "duration": "Approx. 2 hr 15 min (Hakata - Yufuin)",
+      "fare": "Approx. ¥5,000 (Hakata - Yufuin)",
+      "operator": "JR Kyushu",
+      "frequency": "3–4 round trips/day",
       "reservation": "All-Reserved Seating",
-      "passCoverage": "All-Japan JR Pass, 全九州 / 北九州 Pass (不含南九州 Pass)",
+      "passCoverage": "Nationwide JR Pass, All Kyushu / Northern Kyushu Pass (excludes Southern Kyushu Pass)",
       "stops": [
         "Hakata",
         "Tosu",
@@ -461,15 +609,32 @@
         "Amagase",
         "Bungo Mori",
         "Yufuin"
+      ],
+      "description": "A signature sightseeing Limited Express along the Kyudai Main Line connecting Hakata with the hot spring resort town of Yufuin. Its high-deck carriages provide panoramic woodland views and a warm, retro resort atmosphere.",
+      "trainTypes": [
+        {
+          "name": "KiHa 72 Series (Yufuin no Mori III)",
+          "desc": "4-car high-deck DMU introduced in 1999 with deep green livery and gold trim."
+        },
+        {
+          "name": "KiHa 71 Series (Yufuin no Mori I)",
+          "desc": "Original 1989 trainset featuring classic European-inspired wooden interiors."
+        }
+      ],
+      "amenities": [
+        "Panoramic high-deck windows",
+        "Wooden interiors",
+        "Buffet & refreshment counter",
+        "Commemorative boarding pass"
       ]
     },
     "akita-shinkansen": {
-      "duration": "~3h 50m (东京 - 秋田)",
-      "fare": "~¥18,000 (东京-秋田)",
-      "operator": "JR 东日本",
-      "frequency": "1/hr",
-      "reservation": "All-Reserved Seating (小町号)",
-      "passCoverage": "All-Japan JR Pass, JR East铁路周游券, JR East·南北海道周游券",
+      "duration": "Approx. 3 hr 50 min (Tokyo - Akita)",
+      "fare": "Approx. ¥18,000 (Tokyo - Akita)",
+      "operator": "JR East",
+      "frequency": "1 departure/hr",
+      "reservation": "All-Reserved Seating (Komachi)",
+      "passCoverage": "Nationwide JR Pass, JR East Pass, JR East-South Hokkaido Rail Pass",
       "stops": [
         "Tokyo",
         "Sendai",
@@ -477,30 +642,56 @@
         "Kakunodate",
         "Omagari",
         "Akita"
+      ],
+      "description": "A Mini-Shinkansen line linking Tokyo and Akita. Trains run coupled with the Tohoku Shinkansen south of Morioka before branching onto conventional tracks through scenic countryside and mountain valleys.",
+      "trainTypes": [
+        {
+          "name": "E6 Series",
+          "desc": "7-car Mini-Shinkansen in crimson 'Akane' red; couples with E5 Series between Tokyo and Morioka at up to 320 km/h."
+        }
+      ],
+      "amenities": [
+        "Coupled operation with Tohoku Shinkansen",
+        "Sleek crimson-red aerodynamic exterior"
       ]
     },
     "yamagata-shinkansen": {
-      "duration": "~2h 45m (东京 - 山形)",
-      "fare": "~¥12,000 (东京-山形)",
-      "operator": "JR 东日本",
-      "frequency": "1/hr",
-      "reservation": "All-Reserved Seating (翼号)",
-      "passCoverage": "All-Japan JR Pass, JR East铁路周游券, JR East·南北海道周游券",
+      "duration": "Approx. 2 hr 45 min (Tokyo - Yamagata)",
+      "fare": "Approx. ¥12,000 (Tokyo - Yamagata)",
+      "operator": "JR East",
+      "frequency": "1 departure/hr",
+      "reservation": "All-Reserved Seating (Tsubasa)",
+      "passCoverage": "Nationwide JR Pass, JR East Pass, JR East-South Hokkaido Rail Pass",
       "stops": [
         "Tokyo",
         "Fukushima",
         "Yonezawa",
         "Yamagata",
         "Shinjo"
+      ],
+      "description": "Japan's first Mini-Shinkansen connects Tokyo with Yamagata and Shinjo. Uncoupling from the Tohoku Shinkansen at Fukushima, it climbs along the Ou Main Line deep into snow country and hot spring valleys.",
+      "trainTypes": [
+        {
+          "name": "E8 Series",
+          "desc": "Next-generation Mini-Shinkansen introduced in 2024; couples with E5 Series between Tokyo and Fukushima."
+        },
+        {
+          "name": "E3 Series",
+          "desc": "Long-serving fleet gradually being replaced by the E8 Series."
+        }
+      ],
+      "amenities": [
+        "Coupled operation with Tohoku Shinkansen",
+        "Access to onsen hot spring towns"
       ]
     },
     "resort-shirakami": {
-      "duration": "~5h (秋田 - 弘前/青森)",
-      "fare": "~¥4,000 (青森-秋田)",
-      "operator": "JR 东日本",
-      "frequency": "1-3/dayround-trip",
+      "duration": "Approx. 5 hr (Akita - Hirosaki / Aomori)",
+      "fare": "Approx. ¥4,000 (Aomori - Akita)",
+      "operator": "JR East",
+      "frequency": "1–3 round trips/day",
       "reservation": "All-Reserved Seating",
-      "passCoverage": "All-Japan JR Pass, JR East铁路周游券, JR East·南北海道周游券",
+      "passCoverage": "Nationwide JR Pass, JR East Pass, JR East-South Hokkaido Rail Pass",
       "stops": [
         "Akita",
         "Higashi Noshiro",
@@ -509,15 +700,27 @@
         "Senjojiki",
         "Hirosaki",
         "Aomori"
+      ],
+      "description": "Cruising along the dramatic Gono Line between the Sea of Japan and the UNESCO-listed Shirakami-Sanchi mountains, this Joyful Train frequently features live Tsugaru-jamisen performances onboard.",
+      "trainTypes": [
+        {
+          "name": "HB-E300 Series",
+          "desc": "Hybrid diesel trainsets in three themes—Aoike (blue), Buna (green), and Kumagera (reddish-brown)—equipped with observation lounges."
+        }
+      ],
+      "amenities": [
+        "Observation lounges",
+        "Live Tsugaru-jamisen performances",
+        "Scenic sunset photo stops"
       ]
     },
     "sunrise-izumo": {
-      "duration": "~12h (东京 - 出云市)",
-      "fare": "基本车资+特急+卧铺费",
-      "operator": "JR 东日本 / JR 东海 / JR 西日本",
-      "frequency": "1/dayround-trip (夜行列车)",
-      "reservation": "All-Reserved Seating (需提前预~卧铺)",
-      "passCoverage": "All-Japan JR Pass (Nobinobi座席免费，单间需补卧铺及特急费)",
+      "duration": "Approx. 12 hr (Tokyo - Izumoshi)",
+      "fare": "Base fare + Limited Express + Sleeper berth",
+      "operator": "JR East / JR Central / JR West",
+      "frequency": "1 overnight round trip/day",
+      "reservation": "All-Reserved (advance berth reservation required)",
+      "passCoverage": "Nationwide JR Pass (Nobinobi carpeted berth free; private rooms require sleeper & Limited Express surcharges)",
       "stops": [
         "Tokyo",
         "Yokohama",
@@ -525,44 +728,79 @@
         "Okayama",
         "Matsue",
         "Izumoshi"
+      ],
+      "description": "One of Japan's last remaining overnight sleeper Limited Express trains, connecting Tokyo with historic Izumo. Warm wood-toned interiors offer cozy private compartments alongside budget-friendly Nobinobi carpeted sleeping spaces.",
+      "trainTypes": [
+        {
+          "name": "285 Series",
+          "desc": "7-car sleeper EMU introduced in 1998, coupled with Sunrise Seto between Tokyo and Okayama; features Single/Twin compartments, Single Deluxe, and Nobinobi seats."
+        }
+      ],
+      "amenities": [
+        "Private sleeper compartments",
+        "Shower rooms",
+        "Mini lounge"
       ]
     },
     "nishi-kyushu-shinkansen": {
-      "duration": "~23 min (武雄温泉 - 长崎)",
-      "fare": "~¥3,000 (武雄温泉-长崎)",
-      "operator": "JR 九州",
-      "frequency": "1-2/hr",
-      "reservation": "Non-Reserved & Reserved",
-      "passCoverage": "All-Japan JR Pass, 北九州/全九州版铁路周游券",
+      "duration": "Approx. 23 min (Takeo-Onsen - Nagasaki)",
+      "fare": "Approx. ¥3,000 (Takeo-Onsen - Nagasaki)",
+      "operator": "JR Kyushu",
+      "frequency": "1–2 departures/hr",
+      "reservation": "Non-Reserved / Reserved",
+      "passCoverage": "Nationwide JR Pass, Northern Kyushu / All Kyushu Rail Passes",
       "stops": [
         "Takeo Onsen",
         "Ureshino Onsen",
         "Shin Omura",
         "Isahaya",
         "Nagasaki"
+      ],
+      "description": "Opened in 2022 as Japan's newest Shinkansen line, operated by sleek N700S 'Kamome' trains. Paired with a cross-platform relay Limited Express at Takeo-Onsen, it dramatically shortens travel time from Hakata to Nagasaki.",
+      "trainTypes": [
+        {
+          "name": "N700S Series (Kamome)",
+          "desc": "6-car white-and-red trainset offering seamless cross-platform transfers to the Relay Kamome Limited Express at Takeo-Onsen."
+        }
+      ],
+      "amenities": [
+        "Kamome N700S interiors",
+        "Kyushu-inspired cabin design"
       ]
     },
     "aso-boy": {
-      "duration": "~1h 30m (熊本 - 宫地)",
-      "fare": "~¥3,500 (别府/大分-阿苏)",
-      "operator": "JR 九州",
-      "frequency": "主要在周末和节假日运行",
+      "duration": "Approx. 1 hr 30 min (Kumamoto - Miyaji)",
+      "fare": "Approx. ¥3,500 (Beppu/Oita - Aso)",
+      "operator": "JR Kyushu",
+      "frequency": "Mainly weekends and holidays",
       "reservation": "All-Reserved Seating",
-      "passCoverage": "All-Japan JR Pass, 全九州 / 北九州 / 南九州 Pass",
+      "passCoverage": "Nationwide JR Pass, All Kyushu / Northern Kyushu / Southern Kyushu Passes",
       "stops": [
         "Kumamoto",
         "Tateno",
         "Aso",
         "Miyaji"
+      ],
+      "description": "A beloved family-friendly sightseeing train decorated inside and out with the dog mascot 'Kuro'. It features expansive panoramic lounge seats, family booths, and an onboard children's play area.",
+      "trainTypes": [
+        {
+          "name": "KiHa 183-1000 Series",
+          "desc": "4-car DMU painted white with Kuro mascot illustrations, family seats, and a kids' playroom."
+        }
+      ],
+      "amenities": [
+        "Kids' wooden ball pool",
+        "Panoramic observation seats",
+        "Kuro mascot-themed cabins"
       ]
     },
     "kuroshio": {
-      "duration": "~4h 15m (新大阪 - 新宫) / ~2h 30m (至白滨)",
-      "fare": "~¥7,790 (新大阪 - 新宫) / ~¥6,000 (至白滨)",
-      "operator": "JR 西日本",
-      "frequency": "1-2/hr",
+      "duration": "Approx. 4 hr 15 min (Shin-Osaka - Shingu) / Approx. 2 hr 30 min (to Shirahama)",
+      "fare": "Approx. ¥7,790 (Shin-Osaka - Shingu) / Approx. ¥6,000 (to Shirahama)",
+      "operator": "JR West",
+      "frequency": "1–2 departures/hr",
       "reservation": "All-Reserved Seating",
-      "passCoverage": "All-Japan JR Pass, 关西广域 / 关西&北陆 / JR West全地区 / 伊势·熊野·和歌山 Pass (全线)；关西&广岛 / 山阳&山阴 Pass 仅限新大阪-和歌山(不含白滨/新宫)",
+      "passCoverage": "Nationwide JR Pass, Kansai Wide / Kansai-Hokuriku / JR-West All Area / Ise-Kumano-Wakayama Passes (full line); Kansai-Hiroshima / Sanyo-San'in Passes cover Shin-Osaka - Wakayama only (exclude Shirahama/Shingu)",
       "stops": [
         "Shin Osaka",
         "Tennoji",
@@ -570,15 +808,30 @@
         "Kii Tanabe",
         "Shirahama",
         "Shingu"
+      ],
+      "description": "Linking Kansai with the Kii Peninsula, the Limited Express Kuroshio hugs sweeping Pacific coastlines and reaches hot spring and heritage destinations, with select sets wrapped in the charming 'Panda Kuroshio' livery.",
+      "trainTypes": [
+        {
+          "name": "287 Series",
+          "desc": "JR West's flagship Limited Express EMU on the route, including select 'Panda Kuroshio' wrapped sets."
+        },
+        {
+          "name": "289 Series",
+          "desc": "Converted Limited Express EMU originally from the Thunderbird 683 Series."
+        }
+      ],
+      "amenities": [
+        "Panda Kuroshio special wrap (select trains)",
+        "Scenic Pacific Ocean coastline views"
       ]
     },
     "saphir-odoriko": {
-      "duration": "~2h 30m (东京 - 伊豆急下田)",
-      "fare": "~¥9,000起",
-      "operator": "JR 东日本",
-      "frequency": "1-2/dayround-trip",
-      "reservation": "全车Green Car (头等舱) 及特等单间",
-      "passCoverage": "JR东京广域周游券(含伊豆急区间，需另补Green Car券)；All-Japan JR Pass / JR East / 东日本·南北海道(止于伊东，伊东以远及Green Car费另付)",
+      "duration": "Approx. 2 hr 30 min (Tokyo - Izukyu-Shimoda)",
+      "fare": "From approx. ¥9,000",
+      "operator": "JR East",
+      "frequency": "1–2 round trips/day",
+      "reservation": "All-Green Car (First Class) & Private Compartments",
+      "passCoverage": "JR Tokyo Wide Pass (includes Izukyu section; Green Car surcharge required); Nationwide JR Pass / JR East / East-South Hokkaido cover up to Ito only (Izukyu fare & Green Car fees separate)",
       "stops": [
         "Tokyo",
         "Shinagawa",
@@ -586,60 +839,114 @@
         "Atami",
         "Ito",
         "Izukyu Shimoda"
+      ],
+      "description": "An ultra-luxury Limited Express featuring only Green Car seating and above. Skylight windows flood the cabins with natural light for a premier resort journey down the Izu Peninsula.",
+      "trainTypes": [
+        {
+          "name": "E261 Series",
+          "desc": "8-car luxury EMU introduced in 2020 with all-Green seating, Premium Green seats, and private compartments."
+        }
+      ],
+      "amenities": [
+        "Cafeteria noodle bar",
+        "Skylight ocean views",
+        "Luxury private compartments"
       ]
     },
     "thunderbird": {
-      "duration": "~1h 20m (大阪 - 敦贺)",
-      "fare": "~¥4,800 (大阪-敦贺)",
-      "operator": "JR 西日本",
-      "frequency": "1-2/hr",
-      "reservation": "All-Reserved Seating (部分班次含Non-Reserved)",
-      "passCoverage": "All-Japan JR Pass, 关西广域 / 关西&北陆 / 山阳&山阴 / JR West全地区 / 北陆拱形 / 高山·北陆 Pass (不含关西&广岛 Pass)",
+      "duration": "Approx. 1 hr 20 min (Osaka - Tsuruga)",
+      "fare": "Approx. ¥4,800 (Osaka - Tsuruga)",
+      "operator": "JR West",
+      "frequency": "1–2 departures/hr",
+      "reservation": "All-Reserved Seating (select trains offer Non-Reserved)",
+      "passCoverage": "Nationwide JR Pass, Kansai Wide / Kansai-Hokuriku / Sanyo-San'in / JR-West All Area / Hokuriku Arch / Takayama-Hokuriku Passes (excludes Kansai-Hiroshima Pass)",
       "stops": [
         "Osaka",
         "Shin Osaka",
         "Kyoto",
         "Omi Imazu",
         "Tsuruga"
+      ],
+      "description": "The workhorse Limited Express linking Kansai with the Hokuriku region. Following the Hokuriku Shinkansen extension, it now serves as the primary fast connection between Osaka and Tsuruga.",
+      "trainTypes": [
+        {
+          "name": "683 Series",
+          "desc": "JR West's mainstay Limited Express EMU with a top speed of 130 km/h."
+        },
+        {
+          "name": "681 Series",
+          "desc": "Earlier sister rolling stock in the same family."
+        }
+      ],
+      "amenities": [
+        "Spacious seating",
+        "Power outlets",
+        "Luggage racks"
       ]
     },
     "azusa": {
-      "duration": "~2h 30m (新宿 - 松本)",
-      "fare": "~¥7,000 (新宿-松本)",
-      "operator": "JR 东日本",
-      "frequency": "1-2/hr",
-      "reservation": "All-Reserved Seating (部分设未Reserved票)",
-      "passCoverage": "All-Japan JR Pass, JR East铁路周游券；JR东京广域 / JR East·南北海道周游券止于小渊泽(不含松本)",
+      "duration": "Approx. 2 hr 30 min (Shinjuku - Matsumoto)",
+      "fare": "Approx. ¥7,000 (Shinjuku - Matsumoto)",
+      "operator": "JR East",
+      "frequency": "1–2 departures/hr",
+      "reservation": "All-Reserved Seating (Unreserved-seat ticket option available)",
+      "passCoverage": "Nationwide JR Pass, JR East Pass; JR Tokyo Wide / JR East-South Hokkaido Passes valid only up to Kobuchizawa (excludes Matsumoto)",
       "stops": [
         "Shinjuku",
         "Hachioji",
         "Kofu",
         "Chino",
         "Matsumoto"
+      ],
+      "description": "Traversing the Chuo Main Line from bustling Shinjuku to Matsumoto—home to historic Matsumoto Castle—this express treats riders to dramatic views of the Southern Japanese Alps.",
+      "trainTypes": [
+        {
+          "name": "E353 Series",
+          "desc": "Air-spring tilting Limited Express EMU with a top speed of 130 km/h."
+        }
+      ],
+      "amenities": [
+        "Luggage storage areas",
+        "At-seat power outlets"
       ]
     },
     "sonic": {
-      "duration": "~2h (博多 - 大分)",
-      "fare": "~¥4,000 (博多-别府/大分)",
-      "operator": "JR 九州",
-      "frequency": "每半小时 1 班",
-      "reservation": "Non-Reserved & Reserved",
-      "passCoverage": "All-Japan JR Pass, 北九州/全九州版铁路周游券",
+      "duration": "Approx. 2 hr (Hakata - Oita)",
+      "fare": "Approx. ¥4,000 (Hakata - Beppu/Oita)",
+      "operator": "JR Kyushu",
+      "frequency": "Every 30 min",
+      "reservation": "Non-Reserved / Reserved",
+      "passCoverage": "Nationwide JR Pass, Northern Kyushu / All Kyushu Rail Passes",
       "stops": [
         "Hakata",
         "Kokura",
         "Nakatsu",
         "Beppu",
         "Oita"
+      ],
+      "description": "One of JR Kyushu's flagship Limited Express trains, split between the blue 883 Series and white 885 Series. It is famed for its futuristic styling and active tilting technology on curves.",
+      "trainTypes": [
+        {
+          "name": "885 Series",
+          "desc": "White tilting Limited Express EMU with leather seats, nicknamed the 'White Sonic'."
+        },
+        {
+          "name": "883 Series",
+          "desc": "Blue tilting Limited Express EMU famous for its 'Mickey Mouse ear' headrests."
+        }
+      ],
+      "amenities": [
+        "Signature 'Mickey Mouse ear' headrests",
+        "High-speed active tilting suspension"
       ]
     },
     "spacia-x": {
-      "duration": "~1h 50m (浅草 - 东武日光)",
-      "fare": "~¥3,500起 (浅草-日光)",
+      "duration": "Approx. 1 hr 50 min (Asakusa - Tobu-Nikko)",
+      "fare": "From approx. ¥3,500 (Asakusa - Nikko)",
       "operator": "Tobu Railway",
-      "frequency": "2-4/dayround-trip",
+      "frequency": "2–4 round trips/day",
       "reservation": "All-Reserved Seating",
-      "passCoverage": "Not covered JR Pass",
+      "passCoverage": "Not covered by JR Pass",
       "stops": [
         "Asakusa",
         "Tokyo Skytree",
@@ -647,142 +954,269 @@
         "Shimo Imaichi",
         "Tobu Nikko",
         "Kinugawa Onsen"
+      ],
+      "description": "Tobu Railway's next-generation flagship Limited Express blends traditional Edo craftsmanship with modern luxury, offering six distinct seating grades from private compartments to a cockpit lounge.",
+      "trainTypes": [
+        {
+          "name": "Tobu N100 Series",
+          "desc": "6-car EMU debuted in 2023 featuring a Cockpit Lounge, compartments, Premium Seats, and a cafe counter."
+        }
+      ],
+      "amenities": [
+        "Onboard cafe bar",
+        "Semi-private compartments",
+        "Hexagonal window motif"
       ]
     },
     "romancecar": {
-      "duration": "~1h 15m (新宿 - 箱根汤本)",
-      "fare": "~¥2,500 (新宿-箱根汤本)",
+      "duration": "Approx. 1 hr 15 min (Shinjuku - Hakone-Yumoto)",
+      "fare": "Approx. ¥2,500 (Shinjuku - Hakone-Yumoto)",
       "operator": "Odakyu Electric Railway",
-      "frequency": "1-3/hr",
+      "frequency": "1–3 departures/hr",
       "reservation": "All-Reserved Seating",
-      "passCoverage": "Not covered JR Pass",
+      "passCoverage": "Not covered by JR Pass",
       "stops": [
         "Shinjuku",
         "Machida",
         "Odawara",
         "Hakone Yumoto"
+      ],
+      "description": "Odakyu's iconic sightseeing Limited Express to Hakone. Its signature GSE trainsets boast front-and-rear panoramic observation decks that give passengers the train driver's view.",
+      "trainTypes": [
+        {
+          "name": "Series 70000 GSE",
+          "desc": "Rose-vermilion trainset with panoramic observation decks at both ends, mainly serving Shinjuku–Hakone-Yumoto."
+        },
+        {
+          "name": "Series 60000 MSE",
+          "desc": "Blue trainset capable of through-running onto the Tokyo Metro Chiyoda Line."
+        },
+        {
+          "name": "Series 30000 EXEα",
+          "desc": "Versatile Romancecar tailored for commuter and business travel."
+        }
+      ],
+      "amenities": [
+        "Panoramic observation deck (GSE)",
+        "Views of Mt. Fuji en route",
+        "Odakyu signature ekiben"
       ]
     },
     "a-train": {
-      "duration": "~40 min (熊本 - 三角)",
-      "fare": "~¥2,500 (熊本-三角)",
-      "operator": "JR 九州",
-      "frequency": "周末及节假日运行",
+      "duration": "Approx. 40 min (Kumamoto - Misumi)",
+      "fare": "Approx. ¥2,500 (Kumamoto - Misumi)",
+      "operator": "JR Kyushu",
+      "frequency": "Weekends and holidays",
       "reservation": "All-Reserved Seating",
-      "passCoverage": "All-Japan JR Pass, 全九州 / 北九州 / 南九州 Pass",
+      "passCoverage": "Nationwide JR Pass, All Kyushu / Northern Kyushu / Southern Kyushu Passes",
       "stops": [
         "Kumamoto",
         "Uto",
         "Misumi"
+      ],
+      "description": "Named after the jazz standard, this train evokes 16th-century Nanban maritime culture in Amakusa with stained-glass accents, dark wood paneling, and a stylish onboard bar.",
+      "trainTypes": [
+        {
+          "name": "KiHa 185 Series (Refurbished)",
+          "desc": "2-car black-and-gold DMU featuring stained glass and the onboard 'A-TRAIN BAR'."
+        }
+      ],
+      "amenities": [
+        "Jazz lounge bar",
+        "Vintage stained glass",
+        "Signature highball cocktails"
       ]
     },
     "shukura": {
-      "duration": "~2h 30m (上越妙高 - 十日町/新潟)",
-      "fare": "乘车券+Reserved券",
-      "operator": "JR 东日本",
-      "frequency": "周末及特定日期运行",
+      "duration": "Approx. 2 hr 30 min (Joetsumyoko - Tokamachi / Niigata)",
+      "fare": "Base fare + Reserved Seat ticket",
+      "operator": "JR East",
+      "frequency": "Weekends and select dates",
       "reservation": "All-Reserved Seating",
-      "passCoverage": "JR East铁路周游券(全包)；All-Japan JR Pass / 东日本·南北海道 Pass 需另付Echigo Tokimeki Railway(直江津-新井)车资",
+      "passCoverage": "JR East Pass (fully covered); Nationwide JR Pass / East-South Hokkaido Pass require separate Echigo Tokimeki Railway fare (Naoetsu - Arai)",
       "stops": [
         "Joetsu Myoko",
         "Nagaoka",
         "Tokamachi",
         "Niigata"
+      ],
+      "description": "A sightseeing train dedicated to Niigata's celebrated sake culture, featuring a dedicated tasting bar where passengers sample local brews alongside sweeping Sea of Japan views.",
+      "trainTypes": [
+        {
+          "name": "KiHa 40/48 Series (Refurbished)",
+          "desc": "3-car DMU with panoramic seating, a sake tasting bar, and an event space car."
+        }
+      ],
+      "amenities": [
+        "Sake tasting bar",
+        "Live jazz performances",
+        "Niigata local sake & snacks"
       ]
     },
     "high-rail-1375": {
-      "duration": "~2h (小渊泽 - 小诸)",
-      "fare": "乘车券+Reserved券",
-      "operator": "JR 东日本",
-      "frequency": "周末及特定日期运行",
+      "duration": "Approx. 2 hr (Kobuchizawa - Komoro)",
+      "fare": "Base fare + Reserved Seat ticket",
+      "operator": "JR East",
+      "frequency": "Weekends and select dates",
       "reservation": "All-Reserved Seating",
-      "passCoverage": "All-Japan JR Pass, JR East铁路周游券, JR East·南北海道周游券, JR东京广域周游券",
+      "passCoverage": "Nationwide JR Pass, JR East Pass, JR East-South Hokkaido Rail Pass, JR Tokyo Wide Pass",
       "stops": [
         "Kobuchizawa",
         "Kiyosato",
         "Nobeyama",
         "Komoro"
+      ],
+      "description": "Running along the high-altitude Koumi Line—named '1375' after the highest elevation on the JR network—this train offers stargazing sessions on its evening departures.",
+      "trainTypes": [
+        {
+          "name": "KiHa 100/110 Series (Refurbished)",
+          "desc": "2-car DMU equipped with a planetarium dome and window-facing observation seats."
+        }
+      ],
+      "amenities": [
+        "Planetarium dome gallery",
+        "Astronomy book library",
+        "Highest-altitude JR railway line"
       ]
     },
     "ibusuki-tamatebako": {
-      "duration": "~55 min (鹿儿岛中央 - 指宿)",
-      "fare": "~¥2,500 (鹿儿岛中央-指宿)",
-      "operator": "JR 九州",
-      "frequency": "3/dayround-trip",
+      "duration": "Approx. 55 min (Kagoshima-Chuo - Ibusuki)",
+      "fare": "Approx. ¥2,500 (Kagoshima-Chuo - Ibusuki)",
+      "operator": "JR Kyushu",
+      "frequency": "3 round trips/day",
       "reservation": "All-Reserved Seating",
-      "passCoverage": "All-Japan JR Pass, 全九州 / 南九州 Pass",
+      "passCoverage": "Nationwide JR Pass, All Kyushu / Southern Kyushu Passes",
       "stops": [
         "Kagoshima Chuo",
         "Kiire",
         "Ibusuki"
+      ],
+      "description": "Inspired by the folklore of Urashima Taro, this quirky train sports a half-black, half-white exterior and sea-facing seats overlooking Kinko Bay and Sakurajima.",
+      "trainTypes": [
+        {
+          "name": "KiHa 47/140 Series (Refurbished)",
+          "desc": "2–3 car black-and-white DMU with swivel and sea-facing seats on the coastal side."
+        }
+      ],
+      "amenities": [
+        "Half-black, half-white exterior",
+        "White mist spray at boarding doors (Tamatebako effect)",
+        "Sea-facing panoramic seats"
       ]
     },
     "umisachi-yamasachi": {
-      "duration": "~1h 30m (宫崎 - 南乡)",
-      "fare": "~¥2,000 (宫崎-南乡)",
-      "operator": "JR 九州",
-      "frequency": "周末及节假日运行",
-      "reservation": "Reserved为主",
-      "passCoverage": "All-Japan JR Pass, 全九州 / 南九州 Pass",
+      "duration": "Approx. 1 hr 30 min (Miyazaki - Nango)",
+      "fare": "Approx. ¥2,000 (Miyazaki - Nango)",
+      "operator": "JR Kyushu",
+      "frequency": "Weekends and holidays",
+      "reservation": "Mainly Reserved Seating",
+      "passCoverage": "Nationwide JR Pass, All Kyushu / Southern Kyushu Passes",
       "stops": [
         "Miyazaki",
         "Aoshima",
         "Obi",
         "Nango"
+      ],
+      "description": "Gliding along the sun-drenched Nichinan Coast, this train is clad inside and out in locally harvested Obi cedar, feeling like a cozy wooden resort lodge on rails.",
+      "trainTypes": [
+        {
+          "name": "KiHa 125-400 Series",
+          "desc": "Converted former Takachiho Railway railcars extensively finished in Obi cedar."
+        }
+      ],
+      "amenities": [
+        "Local Obi cedar wood cabins",
+        "Onboard storytelling of local myths"
       ]
     },
     "seven-stars": {
-      "duration": "多日巡游路线 (1泊2日九州周游 / 3泊4日行程)",
-      "fare": "~60万 - 150万 日元",
-      "operator": "JR 九州",
-      "frequency": "每周发车 (1晚或3晚行程)",
-      "reservation": "需提前半年申请抽选",
-      "passCoverage": "Not covered任何铁路通票",
+      "duration": "Multi-day cruise (2D1N / 4D3N Kyushu itineraries)",
+      "fare": "Approx. ¥600,000–1,500,000",
+      "operator": "JR Kyushu",
+      "frequency": "Weekly departures (1-night or 3-night tours)",
+      "reservation": "Lottery application ~6 months in advance",
+      "passCoverage": "Not covered by any rail pass",
       "stops": [
         "Hakata",
         "Nagasaki",
         "Yufuin",
         "Oita",
         "Aso"
+      ],
+      "description": "Japan's pioneering ultra-luxury sleeper cruise train, hailed as a 'museum on rails'. Master craftsmanship and bespoke hospitality immerse guests in Kyushu's culture (the map depicts the classic Northern Kyushu loop; Eastern and Southern Kyushu trunks are served by the Nichirin and Kirishima).",
+      "trainTypes": [
+        {
+          "name": "Class DF200-7000 + Series 77 Coaches",
+          "desc": "Deep-lacquer-red diesel locomotive hauling 7 luxury coaches with suites, a dining car, and a lounge."
+        }
+      ],
+      "amenities": [
+        "Bespoke Japanese luxury suites",
+        "Fine-dining regional cuisine",
+        "24-hour dedicated butler service"
       ]
     },
     "twilight-mizukaze": {
-      "duration": "多日巡游路线",
-      "fare": "~30万 - 120万 日元",
-      "operator": "JR 西日本",
-      "frequency": "定期发车 (山阳/山阴行程)",
-      "reservation": "需提前数月申请抽选",
-      "passCoverage": "Not covered任何铁路通票",
+      "duration": "Multi-day cruise itineraries",
+      "fare": "Approx. ¥300,000–1,200,000",
+      "operator": "JR West",
+      "frequency": "Scheduled departures (Sanyo / San'in routes)",
+      "reservation": "Lottery application several months ahead",
+      "passCoverage": "Not covered by any rail pass",
       "stops": [
         "Kyoto",
         "Osaka",
         "Izumoshi",
         "Miyajimaguchi",
         "Shimonoseki"
+      ],
+      "description": "JR West's luxury cruise train carries on the romantic legacy of the classic Twilight Express, dressed in retro dark green with open-air observation decks at both ends.",
+      "trainTypes": [
+        {
+          "name": "87 Series",
+          "desc": "10-car diesel-electric hybrid in dark green livery, featuring observation cars and open-air decks at both ends."
+        }
+      ],
+      "amenities": [
+        "Open-air observation decks",
+        "Art Deco interior styling",
+        "Master-chef seasonal dining"
       ]
     },
     "shiki-shima": {
-      "duration": "多日巡游路线",
-      "fare": "~40万 - 100万 日元",
-      "operator": "JR 东日本",
-      "frequency": "定期发车 (东北/北海道行程)",
-      "reservation": "需提前申请抽选",
-      "passCoverage": "Not covered任何铁路通票",
+      "duration": "Multi-day cruise itineraries",
+      "fare": "Approx. ¥400,000–1,000,000",
+      "operator": "JR East",
+      "frequency": "Scheduled departures (Tohoku / Hokkaido routes)",
+      "reservation": "Advance lottery application required",
+      "passCoverage": "Not covered by any rail pass",
       "stops": [
         "Ueno",
         "Nikko",
         "Hakodate",
         "Noboribetsu",
         "Aomori"
+      ],
+      "description": "JR East's futuristic champagne-gold luxury cruise train showcases striking geometric windows, hinoki cypress baths in top suites, and refined French-inspired regional gastronomy.",
+      "trainTypes": [
+        {
+          "name": "Series E001",
+          "desc": "10-car dual-mode electric/diesel trainset in champagne gold, able to traverse both electrified and non-electrified lines."
+        }
+      ],
+      "amenities": [
+        "Futuristic geometric window design",
+        "Wooden bathtubs (select suites)",
+        "Upscale observation lounge"
       ]
     },
     "hinotori": {
-      "duration": "~2h (大阪难波 - Kintetsu名古屋)",
-      "fare": "~¥5,000 (大阪难波-Kintetsu名古屋)",
+      "duration": "Approx. 2 hr (Osaka-Namba - Kintetsu-Nagoya)",
+      "fare": "Approx. ¥5,000 (Osaka-Namba - Kintetsu-Nagoya)",
       "operator": "Kintetsu Railway",
-      "frequency": "1-2/hr",
+      "frequency": "1–2 departures/hr",
       "reservation": "All-Reserved Seating",
-      "passCoverage": "Not covered JR Pass",
+      "passCoverage": "Not covered by JR Pass",
       "stops": [
         "Osaka Namba",
         "Osaka Uehommachi",
@@ -790,15 +1224,27 @@
         "Yamato Yagi",
         "Tsu",
         "Kintetsu Nagoya"
+      ],
+      "description": "Kintetsu Railway's flagship Limited Express in deep metallic crimson. Every seat features a back-shell design so passengers can fully recline without intruding on the person behind.",
+      "trainTypes": [
+        {
+          "name": "Kintetsu 80000 Series",
+          "desc": "6/8-car EMU debuted in 2020 with end-car Premium cabins and back-shell seating throughout."
+        }
+      ],
+      "amenities": [
+        "All-car back-shell reclining seats",
+        "Premium luxury cabins",
+        "Self-serve freshly brewed coffee"
       ]
     },
     "shimakaze": {
-      "duration": "~2h 20m (大阪/京都/名古屋 - 贤岛)",
-      "fare": "~¥6,000 (大阪/京都/名古屋-贤岛)",
+      "duration": "Approx. 2 hr 20 min (Osaka/Kyoto/Nagoya - Kashikojima)",
+      "fare": "Approx. ¥6,000 (Osaka/Kyoto/Nagoya - Kashikojima)",
       "operator": "Kintetsu Railway",
-      "frequency": "每周~6 天运行",
+      "frequency": "Approx. 6 days/week",
       "reservation": "All-Reserved Seating",
-      "passCoverage": "Not covered JR Pass",
+      "passCoverage": "Not covered by JR Pass",
       "stops": [
         "Osaka Namba",
         "Yamato Yagi",
@@ -806,97 +1252,181 @@
         "Ujiyamada",
         "Toba",
         "Kashikojima"
+      ],
+      "description": "A premium sightseeing Limited Express to Ise-Shima equipped with plush leather massage seats and a double-deck cafe car with panoramic windows.",
+      "trainTypes": [
+        {
+          "name": "Kintetsu 50000 Series",
+          "desc": "6-car EMU with panoramic end cars, a double-deck cafe car, and Japanese/Western-style salons."
+        }
+      ],
+      "amenities": [
+        "Leather massage seats",
+        "Double-deck cafe car",
+        "Expansive panoramic windows"
       ]
     },
     "aoniyoshi": {
-      "duration": "~35/80 min (大阪难波 - 奈良 - 京都)",
-      "fare": "~¥2,000 (大阪-奈良-京都)",
+      "duration": "Approx. 35/80 min (Osaka-Namba - Nara - Kyoto)",
+      "fare": "Approx. ¥2,000 (Osaka - Nara - Kyoto)",
       "operator": "Kintetsu Railway",
-      "frequency": "每天多班次运行",
+      "frequency": "Multiple daily departures",
       "reservation": "All-Reserved Seating",
-      "passCoverage": "Not covered JR Pass",
+      "passCoverage": "Not covered by JR Pass",
       "stops": [
         "Osaka Namba",
         "Kintetsu Nara",
         "Kyoto"
+      ],
+      "description": "A sightseeing Limited Express crafted for historic Nara, finished in royal purple with Tenpyo-era gold motifs, offering intimate salon seating and local Nara sweets.",
+      "trainTypes": [
+        {
+          "name": "Kintetsu 19200 Series",
+          "desc": "4-car purple EMU rebuilt from the 12200 Series, featuring salon seats and a sales counter."
+        }
+      ],
+      "amenities": [
+        "Shosoin floral motif decor",
+        "Twin & 4-person salon seats",
+        "Nara specialty sweets onboard"
       ]
     },
     "hanayome-noren": {
-      "duration": "~1h 20m (金泽 - 和仓温泉)",
-      "fare": "乘车券+特急Reserved券",
-      "operator": "JR 西日本",
-      "frequency": "周六日及10-11月节假日运行 (2026年10月起每天2round-trip)",
+      "duration": "Approx. 1 hr 20 min (Kanazawa - Wakura-Onsen)",
+      "fare": "Base fare + Reserved Limited Express ticket",
+      "operator": "JR West",
+      "frequency": "Weekends & Oct–Nov holidays (2 daily round trips from Oct 2026)",
       "reservation": "All-Reserved Seating",
-      "passCoverage": "All-Japan JR Pass, 关西&北陆 / JR West全地区 / 北陆拱形周游券 (金泽-津幡 IR石川铁道须直通乘车；七尾-和仓温泉为JR线)",
+      "passCoverage": "Nationwide JR Pass, Kansai-Hokuriku / JR-West All Area / Hokuriku Arch Passes (Kanazawa - Tsubata requires direct through-ride on IR Ishikawa Railway; Nanao - Wakura-Onsen is JR)",
       "stops": [
         "Kanazawa",
         "Hakui",
         "Nanao",
         "Wakura Onsen"
+      ],
+      "description": "Inspired by the traditional Hokuriku bridal curtain ('Hanayome Noren'), this train dazzles with Kanazawa gold leaf and Kaga Yuzen silk motifs celebrating Kaga's heritage.",
+      "trainTypes": [
+        {
+          "name": "KiHa 48 Series (Refurbished)",
+          "desc": "2-car DMU adorned with Wajima lacquerware aesthetics and Kaga Yuzen patterns."
+        }
+      ],
+      "amenities": [
+        "Ornate Kaga Yuzen livery",
+        "Gold-leaf decorated interiors",
+        "Artisanal wagashi sweets set (reservation required)"
       ]
     },
     "setsugekka": {
-      "duration": "~3h (上越妙高 - 糸鱼川)",
-      "fare": "~¥20,000 (包含法式/和式全餐)",
+      "duration": "Approx. 3 hr (Joetsumyoko - Itoigawa)",
+      "fare": "Approx. ¥20,000 (includes full French or Japanese meal)",
       "operator": "Echigo Tokimeki Railway",
-      "frequency": "周末及节假日运行",
-      "reservation": "需提前在官网预~套餐",
-      "passCoverage": "Not covered JR Pass",
+      "frequency": "Weekends and holidays",
+      "reservation": "Advance package booking on official website",
+      "passCoverage": "Not covered by JR Pass",
       "stops": [
         "Joetsu Myoko",
         "Nihongi",
         "Myoko Kogen",
         "Itoigawa"
+      ],
+      "description": "A striking vermilion-red resort train boasting some of Japan's largest panoramic windows, pairing views of Mt. Myoko and the Sea of Japan with fine dining curated by top chefs.",
+      "trainTypes": [
+        {
+          "name": "ET122-1000 Series",
+          "desc": "2-car silver-vermilion DMU featuring some of Japan's largest panoramic windows."
+        }
+      ],
+      "amenities": [
+        "Largest panoramic windows in Japan",
+        "Michelin-caliber regional cuisine",
+        "Dedicated hospitality service"
       ]
     },
     "tohoku-emotion": {
-      "duration": "~1h 50m (八户 - 久慈)",
-      "fare": "餐饮套餐制 (~8,000+ 日元)",
-      "operator": "JR 东日本",
-      "frequency": "周末及节假日运行",
-      "reservation": "需提前作为旅游产品购买",
-      "passCoverage": "不可直接使用通票",
+      "duration": "Approx. 1 hr 50 min (Hachinohe - Kuji)",
+      "fare": "Meal package (from approx. ¥8,000+)",
+      "operator": "JR East",
+      "frequency": "Weekends and holidays",
+      "reservation": "Advance tour package purchase required",
+      "passCoverage": "Rail passes not directly accepted",
       "stops": [
         "Hachinohe",
         "Tanesashi Kaigan",
         "Kuji"
+      ],
+      "description": "Known as the 'Tohoku Restaurant Railway', this train runs along the Hachinohe Line serving gourmet multi-course meals and dessert buffets crafted from local Tohoku ingredients.",
+      "trainTypes": [
+        {
+          "name": "KiHa 110 Series (Refurbished)",
+          "desc": "3-car DMU consisting of a compartment car, an open-kitchen car, and an open dining car."
+        }
+      ],
+      "amenities": [
+        "Onboard open live kitchen",
+        "Scenic Sanriku coastline views",
+        "Gourmet dining & dessert buffet"
       ]
     },
     "iyonada-monogatari": {
-      "duration": "~2h (松山 - 伊予大洲/八幡滨)",
-      "fare": "~3,000 - ¥4,000",
-      "operator": "JR 四国",
-      "frequency": "周末及节假日运行",
-      "reservation": "全车Green CarReserved",
-      "passCoverage": "All-Japan JR Pass, JR Shikoku铁路周游券, 濑户内地区 Pass (全车Green Car仅抵基本运价，均需另付特急+Green Car费)",
+      "duration": "Approx. 2 hr (Matsuyama - Iyo-Ozu / Yawatahama)",
+      "fare": "Approx. ¥3,000–4,000",
+      "operator": "JR Shikoku",
+      "frequency": "Weekends and holidays",
+      "reservation": "All-Green Car Reserved Seating",
+      "passCoverage": "Nationwide JR Pass, JR Shikoku Pass, Setouchi Area Pass (covers base fare only; Limited Express + Green Car surcharges apply)",
       "stops": [
         "Matsuyama",
         "Shimonada",
         "Iyo Ozu",
         "Yawatahama"
+      ],
+      "description": "One of Shikoku's best-loved sightseeing trains, making an extended photo stop at the famous seaside Shimonada Station so passengers can capture sunsets over the Seto Inland Sea.",
+      "trainTypes": [
+        {
+          "name": "KiRo 47 Series",
+          "desc": "Second-generation 3-car DMU introduced in 2022 with all-Green seating facing the sea."
+        }
+      ],
+      "amenities": [
+        "Iyonada Seto Inland Sea views",
+        "Shimonada Station sunset stop",
+        "Shikoku local seasonal cuisine"
       ]
     },
     "sennen-monogatari": {
-      "duration": "~2h 30m (多度津 - 大步危)",
-      "fare": "~¥4,000",
-      "operator": "JR 四国",
-      "frequency": "周末及节假日运行",
-      "reservation": "全车Green CarReserved",
-      "passCoverage": "All-Japan JR Pass, JR Shikoku铁路周游券 (全车Green Car仅抵基本运价，需另付特急+Green Car费)",
+      "duration": "Approx. 2 hr 30 min (Tadotsu - Oboke)",
+      "fare": "Approx. ¥4,000",
+      "operator": "JR Shikoku",
+      "frequency": "Weekends and holidays",
+      "reservation": "All-Green Car Reserved Seating",
+      "passCoverage": "Nationwide JR Pass, JR Shikoku Pass (covers base fare only; Limited Express + Green Car surcharges apply)",
       "stops": [
         "Tadotsu",
         "Kotohira",
         "Awa Ikeda",
         "Oboke"
+      ],
+      "description": "Winding through Shikoku's mountains and the Yoshino River Gorge, this sightseeing train blends traditional Japanese architecture with refined local cuisine for a journey 'through a thousand years'.",
+      "trainTypes": [
+        {
+          "name": "KiRo 185 Series (Refurbished)",
+          "desc": "3-car DMU themed around the four seasons with extensive traditional Japanese woodwork."
+        }
+      ],
+      "amenities": [
+        "Oboke Gorge scenic views",
+        "Traditional Japanese interior design",
+        "Artisanal regional cuisine"
       ]
     },
     "sunrise-seto": {
-      "duration": "~9h 30m (东京 - 高松)",
-      "fare": "基本车资+特急+卧铺费",
-      "operator": "JR 东日本 / JR 东海 / JR 西日本 / JR 四国",
-      "frequency": "1/dayround-trip (夜行列车)",
+      "duration": "Approx. 9 hr 30 min (Tokyo - Takamatsu)",
+      "fare": "Base fare + Limited Express + Sleeper berth",
+      "operator": "JR East / JR Central / JR West / JR Shikoku",
+      "frequency": "1 overnight round trip/day",
       "reservation": "All-Reserved Seating",
-      "passCoverage": "All-Japan JR Pass (Nobinobi座席免费，单间需补卧铺及特急费)",
+      "passCoverage": "Nationwide JR Pass (Nobinobi carpeted berth free; private rooms require sleeper & Limited Express surcharges)",
       "stops": [
         "Tokyo",
         "Yokohama",
@@ -904,15 +1434,27 @@
         "Okayama",
         "Sakaide",
         "Takamatsu"
+      ],
+      "description": "Running coupled with the Sunrise Izumo to Okayama, the Sunrise Seto crosses the Seto Ohashi Bridge into Takamatsu—an unforgettable way to greet sunrise over the Seto Inland Sea.",
+      "trainTypes": [
+        {
+          "name": "285 Series",
+          "desc": "7-car sleeper EMU identical to Sunrise Izumo, splitting at Okayama to cross the Seto Ohashi Bridge to Takamatsu."
+        }
+      ],
+      "amenities": [
+        "Crosses the Seto Ohashi Bridge",
+        "Shower rooms",
+        "Private sleeper rooms"
       ]
     },
     "hida": {
-      "duration": "~2h 30m (名古屋 - 高山)",
-      "fare": "~¥6,000 (名古屋-高山)",
-      "operator": "JR 东海 / JR 西日本",
-      "frequency": "每 1-2h 1 班",
-      "reservation": "Non-Reserved & Reserved",
-      "passCoverage": "All-Japan JR Pass, 高山北陆区域周游券, 阿尔卑斯·高山·松本区域周游券",
+      "duration": "Approx. 2 hr 30 min (Nagoya - Takayama)",
+      "fare": "Approx. ¥6,000 (Nagoya - Takayama)",
+      "operator": "JR Central / JR West",
+      "frequency": "Every 1–2 hr",
+      "reservation": "Non-Reserved / Reserved",
+      "passCoverage": "Nationwide JR Pass, Takayama-Hokuriku Area Tourist Pass, Alpine-Takayama-Matsumoto Area Tourist Pass",
       "stops": [
         "Nagoya",
         "Gifu",
@@ -920,15 +1462,27 @@
         "Gero",
         "Takayama",
         "Toyama"
+      ],
+      "description": "Connecting Nagoya with Hida-Takayama and Toyama, the Limited Express Hida now runs modern hybrid HC85 Series trains with large windows framing the Hida River valley.",
+      "trainTypes": [
+        {
+          "name": "HC85 Series",
+          "desc": "Hybrid diesel-electric trainset fully deployed from 2022, with a top speed of 120 km/h."
+        }
+      ],
+      "amenities": [
+        "Scenic Hida River gorge route",
+        "Large panoramic windows",
+        "Modern HC85 hybrid trainsets"
       ]
     },
     "nanki": {
-      "duration": "~3h 30m (名古屋 - 纪伊胜浦)",
-      "fare": "~¥7,000 (名古屋-纪伊胜浦)",
-      "operator": "JR 东海",
-      "frequency": "4/dayround-trip",
-      "reservation": "Non-Reserved & Reserved",
-      "passCoverage": "All-Japan JR Pass (河原田-津为伊势铁道，需另付车资), 伊势·熊野·和歌山周游券 (含伊势铁道)",
+      "duration": "Approx. 3 hr 30 min (Nagoya - Kii-Katsuura)",
+      "fare": "Approx. ¥7,000 (Nagoya - Kii-Katsuura)",
+      "operator": "JR Central",
+      "frequency": "4 round trips/day",
+      "reservation": "Non-Reserved / Reserved",
+      "passCoverage": "Nationwide JR Pass (separate fare required for Ise Railway section Kawarada - Tsu); Ise-Kumano-Wakayama Pass (covers Ise Railway)",
       "stops": [
         "Nagoya",
         "Yokkaichi",
@@ -938,15 +1492,26 @@
         "Kumanoshi",
         "Shingu",
         "Kii Katsuura"
+      ],
+      "description": "Running along the Kisei Main Line, the Limited Express Nanki carries travelers from Nagoya to the sacred Kumano Kodo trails and Nachi Falls in southern Wakayama.",
+      "trainTypes": [
+        {
+          "name": "HC85 Series",
+          "desc": "Hybrid diesel-electric trainset that replaced the KiHa 85 Series starting in 2023."
+        }
+      ],
+      "amenities": [
+        "Coastal and Kii Mountain scenery",
+        "Modern HC85 trainsets"
       ]
     },
     "super-hakuto": {
-      "duration": "~2h 30m (京都 - 鸟取/仓吉)",
-      "fare": "~¥8,000 (京都-鸟取)",
-      "operator": "Chizu Express / JR 西日本",
-      "frequency": "每 2h 1 班",
-      "reservation": "Non-Reserved & Reserved",
-      "passCoverage": "关西广域 / 山阳&山阴 / JR West全地区 Pass(全包)；All-Japan JR Pass 需另付Chizu Express(上郡-智头)；关西&广岛 / 关西&北陆 Pass 仅限京都-上郡JR段(不含鸟取)",
+      "duration": "Approx. 2 hr 30 min (Kyoto - Tottori / Kurayoshi)",
+      "fare": "Approx. ¥8,000 (Kyoto - Tottori)",
+      "operator": "Chizu Express / JR West",
+      "frequency": "Every 2 hr",
+      "reservation": "Non-Reserved / Reserved",
+      "passCoverage": "Kansai Wide / Sanyo-San'in / JR-West All Area Passes (fully covered); Nationwide JR Pass requires separate Chizu Express fare (Kamigori - Chizu); Kansai-Hiroshima / Kansai-Hokuriku cover Kyoto - Kamigori JR section only (exclude Tottori)",
       "stops": [
         "Kyoto",
         "Shin Osaka",
@@ -954,15 +1519,27 @@
         "Himeji",
         "Tottori",
         "Kurayoshi"
+      ],
+      "description": "A joint tilting diesel Limited Express operated by Chizu Express and JR West that cuts straight across the Chugoku Mountains, linking Kansai with the Tottori Sand Dunes.",
+      "trainTypes": [
+        {
+          "name": "Chizu Express HOT7000 Series",
+          "desc": "High-speed tilting diesel Limited Express DMU with a top speed of 130 km/h."
+        }
+      ],
+      "amenities": [
+        "High-speed tilting technology",
+        "Warm wood-toned interiors",
+        "Main gateway to Tottori Sand Dunes"
       ]
     },
     "hokuto": {
-      "duration": "~3h 40m (函馆 - 札幌)",
-      "fare": "~¥9,000 (札幌-函馆)",
-      "operator": "JR 北海道",
-      "frequency": "每 1-2h 1 班",
+      "duration": "Approx. 3 hr 40 min (Hakodate - Sapporo)",
+      "fare": "Approx. ¥9,000 (Sapporo - Hakodate)",
+      "operator": "JR Hokkaido",
+      "frequency": "Every 1–2 hr",
       "reservation": "All-Reserved Seating",
-      "passCoverage": "All-Japan JR Pass, 北海道铁路周游券, JR East·南北海道周游券",
+      "passCoverage": "Nationwide JR Pass, JR Hokkaido Rail Pass, JR East-South Hokkaido Rail Pass",
       "stops": [
         "Hakodate",
         "Shin Hakodate Hokuto",
@@ -972,30 +1549,53 @@
         "Tomakomai",
         "Minami Chitose",
         "Sapporo"
+      ],
+      "description": "Hokkaido's mainstay Limited Express connecting southern Hakodate with Sapporo, skirting scenic Uchiura Bay and active volcanic landscapes along the way.",
+      "trainTypes": [
+        {
+          "name": "KiHa 261-1000 Series",
+          "desc": "Tilting diesel Limited Express trainset now standardized across all Hokuto services."
+        }
+      ],
+      "amenities": [
+        "Views of Mt. Komagatake & Uchiura Bay",
+        "Fast Sapporo–Hakodate connection"
       ]
     },
     "sl-yamaguchi": {
-      "duration": "~2h (新山口 - 津和野)",
-      "fare": "乘车券+Reserved券",
-      "operator": "JR 西日本",
-      "frequency": "特定季节的周末及节假日运行",
+      "duration": "Approx. 2 hr (Shin-Yamaguchi - Tsuwano)",
+      "fare": "Base fare + Reserved Seat ticket",
+      "operator": "JR West",
+      "frequency": "Seasonal weekends and holidays",
       "reservation": "All-Reserved Seating",
-      "passCoverage": "All-Japan JR Pass, 山阳&山阴地区 Pass, JR West全地区 Pass (不含关西&广岛 / 濑户内 Pass)",
+      "passCoverage": "Nationwide JR Pass, Sanyo-San'in Area Pass, JR-West All Area Pass (excludes Kansai-Hiroshima / Setouchi Passes)",
       "stops": [
         "Shin Yamaguchi",
         "Yuda Onsen",
         "Yamaguchi",
         "Chomonkyo",
         "Tsuwano"
+      ],
+      "description": "Hauled by the celebrated 'Lady' steam locomotive C57 1, this nostalgic steam train recreates the romance of the Taisho era with billowing smoke, whistles, and heritage-style coaches.",
+      "trainTypes": [
+        {
+          "name": "Steam Locomotive C57-1 / D51-200 + Series 35 Coaches",
+          "desc": "Steam locomotive hauling newly built heritage-style passenger coaches including an observation car."
+        }
+      ],
+      "amenities": [
+        "Vintage steam locomotives (C57 / D51)",
+        "Retro heritage-style coaches",
+        "Open-air observation deck"
       ]
     },
     "sl-fuyu-shitsugen": {
-      "duration": "~1h 30m (钏路 - 标茶)",
-      "fare": "乘车券+Reserved券",
-      "operator": "JR 北海道",
-      "frequency": "冬季限定 (1-3月)",
-      "reservation": "All-Reserved Seating",
-      "passCoverage": "All-Japan JR Pass, 北海道铁路周游券",
+      "duration": "Approx. 1h 30m (Kushiro – Shibecha)",
+      "fare": "Base fare + Reserved Seat ticket",
+      "operator": "JR Hokkaido",
+      "frequency": "Winter only (Jan–Mar)",
+      "reservation": "All-reserved seating",
+      "passCoverage": "Japan Rail Pass (nationwide), Hokkaido Rail Pass",
       "stops": [
         "Kushiro",
         "Higashi Kushiro",
@@ -1003,44 +1603,80 @@
         "Toro",
         "Kayanuma",
         "Shibecha"
+      ],
+      "description": "A winter-only steam locomotive running across Hokkaido's Kushiro Marshland. Vintage potbelly stoves inside the cars let passengers grill dried squid while spotting red-crowned cranes and Ezo deer in the snow outside.",
+      "trainTypes": [
+        {
+          "name": "Class C11-171 Steam Locomotive + Series 14 Coaches",
+          "desc": "Features classic Daruma coal stoves inside the coaches for grilling squid and snacks."
+        }
+      ],
+      "amenities": [
+        "Red-crowned crane viewing in Kushiro Marshland",
+        "Onboard squid-grilling stoves",
+        "Snowy steam train experience"
       ]
     },
     "sagano-romantic": {
-      "duration": "~25 min (小火车嵯峨 - 小火车龟冈)",
-      "fare": "one-way ¥880",
+      "duration": "Approx. 25 min (Torokko Saga – Torokko Kameoka)",
+      "fare": "¥880 one-way",
       "operator": "Sagano Scenic Railway",
-      "frequency": "~1/hr (冬季停运)",
-      "reservation": "All-Reserved Seating (强烈建议提前预~)",
-      "passCoverage": "Not covered任何 JR 通票 (需单独购票)",
+      "frequency": "Approx. hourly (suspended in winter)",
+      "reservation": "All-reserved seating (advance booking strongly recommended)",
+      "passCoverage": "Not covered by any JR Pass (separate ticket required)",
       "stops": [
         "Torokko Saga",
         "Torokko Arashiyama",
         "Torokko Hozukyo",
         "Torokko Kameoka"
+      ],
+      "description": "A retro sightseeing train winding gently along the Hozugawa River ravine. From spring cherry blossoms and lush summer greens to vibrant autumn foliage and winter snow, it immerses you in Kyoto's four seasons.",
+      "trainTypes": [
+        {
+          "name": "Class DE10 Diesel Locomotive + Torokko Coaches",
+          "desc": "5-car trainset; Car 5 \"The Rich\" is an open-air carriage without glass windows."
+        }
+      ],
+      "amenities": [
+        "Panoramic glass coaches",
+        "Vintage wooden seating",
+        "Open-air carriage (Car 5)"
       ]
     },
     "seibu-laview": {
-      "duration": "~1h 20m (池袋 - 西武秩父)",
-      "fare": "~¥1,500 (池袋-西武秩父, 含特急券)",
+      "duration": "Approx. 1h 20m (Ikebukuro – Seibu-Chichibu)",
+      "fare": "Approx. ¥1,500 (Ikebukuro – Seibu-Chichibu, incl. limited express fee)",
       "operator": "Seibu Railway",
-      "frequency": "1-2/hr",
-      "reservation": "All-Reserved Seating",
-      "passCoverage": "Not covered JR Pass",
+      "frequency": "1–2 trains per hour",
+      "reservation": "All-reserved seating",
+      "passCoverage": "Not covered by JR Pass",
       "stops": [
         "Ikebukuro",
         "Tokorozawa",
         "Irumashi",
         "Hanno",
         "Seibu Chichibu"
+      ],
+      "description": "A groundbreaking limited express designed by renowned architect Kazuyo Sejima. Its silver bullet-like nose and floor-to-ceiling panoramic windows deliver a uniquely airy ride.",
+      "trainTypes": [
+        {
+          "name": "Seibu 001 Series",
+          "desc": "8-car trainset debuted in 2019 featuring massive windows and signature yellow wrap-around seats."
+        }
+      ],
+      "amenities": [
+        "Floor-to-ceiling panoramic windows",
+        "Bright yellow wrap-around seating",
+        "Designed by Pritzker laureate Kazuyo Sejima"
       ]
     },
     "nankai-rapit": {
-      "duration": "~35 min (难波 - 关西机场)",
-      "fare": "~¥1,500 (关西机场-难波)",
+      "duration": "Approx. 35 min (Namba – Kansai Airport)",
+      "fare": "Approx. ¥1,500 (Kansai Airport – Namba)",
       "operator": "Nankai Electric Railway",
-      "frequency": "每半小时 1 班",
-      "reservation": "All-Reserved Seating",
-      "passCoverage": "Not covered JR Pass",
+      "frequency": "Every 30 min",
+      "reservation": "All-reserved seating",
+      "passCoverage": "Not covered by JR Pass",
       "stops": [
         "Namba",
         "Shin Imamiya",
@@ -1048,15 +1684,27 @@
         "Izumisano",
         "Rinku Town",
         "Kansai Airport"
+      ],
+      "description": "A retro-futuristic Kansai Airport limited express renowned for its deep metallic blue livery and unmistakable \"Tetsujin 28\" inspired front mask.",
+      "trainTypes": [
+        {
+          "name": "Nankai 50000 Series",
+          "desc": "6-car trainset with an iconic \"Tetsujin 28\" nose design and spacious Super Seats."
+        }
+      ],
+      "amenities": [
+        "Deep-blue retro-futuristic nose design",
+        "Leopard-print Super Seat cabin",
+        "Dedicated luggage racks"
       ]
     },
     "fuji-excursion": {
-      "duration": "~1h 50m (新宿 - 河口湖)",
-      "fare": "~¥4,000 (新宿-河口湖)",
-      "operator": "JR 东日本 / Fujikyuko",
-      "frequency": "3-4/dayround-trip",
-      "reservation": "All-Reserved Seating",
-      "passCoverage": "JR东京广域周游券(含富士急区间)；All-Japan JR Pass / JR East / 东日本·南北海道(大月-河口湖为Fujikyuko，需另付车资)",
+      "duration": "Approx. 1h 50m (Shinjuku – Kawaguchiko)",
+      "fare": "Approx. ¥4,000 (Shinjuku – Kawaguchiko)",
+      "operator": "JR East / Fujikyuko",
+      "frequency": "3–4 round-trips daily",
+      "reservation": "All-reserved seating",
+      "passCoverage": "JR Tokyo Wide Pass (fully covered); Nationwide JR Pass / JR East / East-South Hokkaido Passes require extra fare for the Otsuki–Kawaguchiko Fujikyuko section",
       "stops": [
         "Shinjuku",
         "Otsuki",
@@ -1064,15 +1712,26 @@
         "Mt Fuji",
         "Fujikyu Highland",
         "Kawaguchiko"
+      ],
+      "description": "Direct limited express from Shinjuku to Lake Kawaguchiko at the foot of Mt. Fuji, eliminating transfers at Otsuki—ideal for Mt. Fuji sightseeing.",
+      "trainTypes": [
+        {
+          "name": "E353 Series",
+          "desc": "Same modern rolling stock as the Azusa, running through onto the Fujikyuko Line west of Otsuki."
+        }
+      ],
+      "amenities": [
+        "Direct ride to Kawaguchiko with no transfers",
+        "Scenic Mt. Fuji views along the route"
       ]
     },
     "hakone-tozan": {
-      "duration": "~40 min (小田原/箱根汤本 - 强罗)",
-      "fare": "~400 - ¥800 (按距离计费)",
+      "duration": "Approx. 40 min (Odawara / Hakone-Yumoto – Gora)",
+      "fare": "Approx. ¥400 – ¥800 (distance-based)",
       "operator": "Hakone Tozan Railway",
-      "frequency": "每 15-20 min 1 班",
-      "reservation": "无需预~(普通电车)",
-      "passCoverage": "Not covered JR Pass (Covered箱根周游券)",
+      "frequency": "Every 15–20 min",
+      "reservation": "No reservation required (local train)",
+      "passCoverage": "Not covered by JR Pass (Hakone Freepass accepted)",
       "stops": [
         "Hakone Yumoto",
         "Tonosawa",
@@ -1081,15 +1740,31 @@
         "Kowakidani",
         "Chokoku No Mori",
         "Gora"
+      ],
+      "description": "Japan's only true mountain railway. Trains climb Hakone's steep grades via three classic switchbacks, famously lined with blooming hydrangeas in June.",
+      "trainTypes": [
+        {
+          "name": "3000 / 3100 Series (Allegra)",
+          "desc": "Modern mountain cars fitted with oversized panoramic windows."
+        },
+        {
+          "name": "2000 / 1000 Series",
+          "desc": "Classic liveries named after Switzerland's Glacier Express and Bernina Express."
+        }
+      ],
+      "amenities": [
+        "Zigzag switchback mountain climbs",
+        "Early-summer hydrangea corridor",
+        "Steep forested mountain scenery"
       ]
     },
     "hashidate": {
-      "duration": "~2h 10m (京都 - 天桥立)",
-      "fare": "~¥4,790 (京都-天桥立)",
-      "operator": "JR 西日本 / Kyoto Tango Railway",
-      "frequency": "每天 5 round-trip",
-      "reservation": "All-Reserved Seating",
-      "passCoverage": "关西广域 / 关西&广岛 / 关西&北陆 / 山阳&山阴 / JR West全地区 Pass(全包)；All-Japan JR Pass 需另付福知山以北Kyoto Tango Railway车资",
+      "duration": "Approx. 2h 10m (Kyoto – Amanohashidate)",
+      "fare": "Approx. ¥4,790 (Kyoto – Amanohashidate)",
+      "operator": "JR West / Kyoto Tango Railway",
+      "frequency": "5 round-trips daily",
+      "reservation": "All-reserved seating",
+      "passCoverage": "Kansai Wide / Kansai-Hiroshima / Kansai-Hokuriku / Sanyo-San'in / JR-West All Area Passes (fully covered); Nationwide JR Pass requires extra fare north of Fukuchiyama",
       "stops": [
         "Kyoto",
         "Nijo",
@@ -1100,15 +1775,30 @@
         "Oe",
         "Miyazu",
         "Amanohashidate"
+      ],
+      "description": "Direct limited express from Kyoto to Amanohashidate—one of Japan's Three Scenic Views—via the San'in Main Line and Kyoto Tango Railway.",
+      "trainTypes": [
+        {
+          "name": "KTR8000 Series (Tango no Umi)",
+          "desc": "Wood-accented specialty train designed by Eiji Mitooka linking Kyoto and the Tango region."
+        },
+        {
+          "name": "287 Series",
+          "desc": "Standard JR West limited express, often coupled with the Maizuru between Kyoto and Ayabe."
+        }
+      ],
+      "amenities": [
+        "Luggage storage area",
+        "Wheelchair-accessible seating"
       ]
     },
     "maizuru": {
-      "duration": "~1h 35m (京都 - 东舞鹤)",
-      "fare": "~¥3,500 (京都-东舞鹤)",
-      "operator": "JR 西日本",
-      "frequency": "每天数班",
-      "reservation": "All-Reserved Seating",
-      "passCoverage": "All-Japan JR Pass, 关西广域 / 关西&广岛 / 关西&北陆 / 山阳&山阴 / JR West全地区 Pass",
+      "duration": "Approx. 1h 35m (Kyoto – Higashi-Maizuru)",
+      "fare": "Approx. ¥3,500 (Kyoto – Higashi-Maizuru)",
+      "operator": "JR West",
+      "frequency": "Several trains daily",
+      "reservation": "All-reserved seating",
+      "passCoverage": "Nationwide JR Pass, Kansai Wide / Kansai-Hiroshima / Kansai-Hokuriku / Sanyo-San'in / JR-West All Area Passes",
       "stops": [
         "Kyoto",
         "Nijo",
@@ -1117,30 +1807,65 @@
         "Ayabe",
         "Nishi Maizuru",
         "Higashi Maizuru"
+      ],
+      "description": "Limited express linking Kyoto with the historic naval port city of Maizuru. Commonly runs coupled with the Hashidate or Kinosaki to Ayabe, where the cars split.",
+      "trainTypes": [
+        {
+          "name": "287 Series",
+          "desc": "Mainstay JR West limited express in white with crimson accents, equipped with power outlets."
+        },
+        {
+          "name": "KTR8000 Series (Tango no Umi)",
+          "desc": "Select departures feature Kyoto Tango Railway's signature wood-paneled interior."
+        }
+      ],
+      "amenities": [
+        "Luggage storage area",
+        "Wheelchair-accessible seating"
       ]
     },
     "tango-railway": {
-      "duration": "~1h (西舞鹤 - 天桥立)",
-      "fare": "¥650 (西舞鹤-天桥立普通票) + 特别列车整理券",
-      "operator": "Kyoto Tango Railway (Willer Trains)",
-      "frequency": "观光列车每天固定班次",
-      "reservation": "黑松号/赤松号需提前预~",
-      "passCoverage": "关西广域 / 关西&广岛 / 关西&北陆 / 山阳&山阴 / JR West全地区 Pass (All-Japan JR Pass Not covered)",
+      "duration": "Approx. 1h (Nishi-Maizuru – Amanohashidate)",
+      "fare": "¥650 (Nishi-Maizuru – Amanohashidate base fare) + special train supplement",
+      "operator": "Kyoto Tango Railway (WILLER TRAINS)",
+      "frequency": "Fixed daily sightseeing departures",
+      "reservation": "Advance booking required for Kuromatsu and Akamatsu",
+      "passCoverage": "Kansai Wide / Kansai-Hiroshima / Kansai-Hokuriku / Sanyo-San'in / JR-West All Area Passes (not covered by Nationwide JR Pass)",
       "stops": [
         "Nishi Maizuru",
         "Tango Yura",
         "Miyazu",
         "Amanohashidate",
         "Toyooka"
+      ],
+      "description": "Scenic coastal railway traversing \"Kyoto by the Sea.\" Crossing the iconic Yura River Bridge feels like gliding over the ocean—a favorite spot for railway photography.",
+      "trainTypes": [
+        {
+          "name": "Tango Kuromatsu",
+          "desc": "Luxury dining train requiring advance booking, serving regional Tango cuisine with sea views."
+        },
+        {
+          "name": "Tango Akamatsu",
+          "desc": "Casual cafe train requiring reservation and a ¥550 boarding pass, offering drinks and light bites."
+        },
+        {
+          "name": "Tango Aomatsu",
+          "desc": "Unreserved sightseeing train accessible with just a standard base ticket or eligible rail pass."
+        }
+      ],
+      "amenities": [
+        "Panoramic coastal windows",
+        "Onboard cafe counter",
+        "Exclusive railway souvenirs"
       ]
     },
     "yamanote": {
-      "duration": "环线一周~59 ~ 64 min (全长 34.5 公里)",
-      "fare": "¥160起 (2026年3月运价调整后，支持 IC 卡)",
-      "operator": "JR 东日本",
-      "frequency": "高峰期~2~3 min一班，平峰期~3~5 min一班",
-      "reservation": "全列Non-Reserved (普通通勤列车无需预~)",
-      "passCoverage": "All-Japan JR Pass、JR East、东日本·南北海道、东京广域、北陆拱形等东日本/关东Covered JR 通票均可乘坐",
+      "duration": "Approx. 59–64 min full loop (34.5 km total)",
+      "fare": "From ¥160 (post-Mar 2026 fare revision; IC cards accepted)",
+      "operator": "JR East",
+      "frequency": "Every 2–3 min peak, every 3–5 min off-peak",
+      "reservation": "All non-reserved (urban commuter line; no booking needed)",
+      "passCoverage": "Covered by Nationwide JR Pass, JR East, East-South Hokkaido, Tokyo Wide, and Hokuriku Arch Passes",
       "stops": [
         "Tokyo",
         "Yurakucho",
@@ -1155,15 +1880,28 @@
         "Ueno",
         "Akihabara",
         "Kanda"
+      ],
+      "description": "Tokyo's iconic 34.5 km urban loop connecting major hubs and districts—Tokyo, Akihabara, Ueno, Ikebukuro, Shinjuku, Shibuya, and Shinagawa. Served by lime-green E235 Series trains at ultra-high frequencies.",
+      "trainTypes": [
+        {
+          "name": "Local (All-Stops)",
+          "desc": "Stops at every station in both directions: clockwise Outer Loop (Sotomawari) and counterclockwise Inner Loop (Uchimawari)."
+        }
+      ],
+      "amenities": [
+        "Full air-conditioning and heating",
+        "Dual LCD info displays above doors",
+        "Priority wheelchair spaces",
+        "Platform screen doors across stations"
       ]
     },
     "narita-express": {
-      "duration": "~53 min (成田机场 - 东京) / ~75 min (成田机场 - 新宿)",
-      "fare": "~3,070 ~ ¥3,250 (成田机场-东京/新宿，含特急Reserved费；round-trip套票~¥5,000)",
-      "operator": "JR 东日本",
-      "frequency": "~30 min一班 (高峰期2~3/hr)",
-      "reservation": "All-Reserved Seating (乘车需提前预~座位或持Reserved特急券)",
-      "passCoverage": "All-Japan JR Pass、JR East、东日本·南北海道、东京广域、北陆拱形 Pass 均可免费搭乘并划定Reserved",
+      "duration": "Approx. 53 min (Narita Airport – Tokyo) / Approx. 75 min (to Shinjuku)",
+      "fare": "Approx. ¥3,070–¥3,250 (Narita Airport – Tokyo/Shinjuku, incl. reserved seat; round-trip discount approx. ¥5,000)",
+      "operator": "JR East",
+      "frequency": "Approx. every 30 min (2–3 trains/hr at peak)",
+      "reservation": "All-reserved seating (seat reservation or limited express ticket required)",
+      "passCoverage": "Free rides and seat reservations with Nationwide JR Pass, JR East, East-South Hokkaido, Tokyo Wide, and Hokuriku Arch Passes",
       "stops": [
         "Narita Airport",
         "Airport Terminal 2",
@@ -1174,15 +1912,29 @@
         "Shinjuku",
         "Yokohama",
         "Ofuna"
+      ],
+      "description": "Narita Express (N'EX) is JR East's premier airport limited express linking Narita Airport with central Tokyo, Shinagawa, Shibuya, Shinjuku, and Yokohama. Equipped with combination-lock luggage racks and quiet cabins, it is the top rail link into the capital.",
+      "trainTypes": [
+        {
+          "name": "E259 Series Limited Express EMU",
+          "desc": "130 km/h flagship airport express featuring bold red, black, and white styling, rotating reclining seats, lockable luggage racks, and multilingual displays."
+        }
+      ],
+      "amenities": [
+        "Complimentary onboard Wi-Fi",
+        "Large luggage racks with combination locks",
+        "Individual power outlets at every seat",
+        "Accessible multi-purpose restrooms",
+        "Multilingual announcements and LCD screens"
       ]
     },
     "enoden": {
-      "duration": "one-way~34 min (全长 10.0 公里, 镰仓 - 藤泽)",
-      "fare": "200 ~ ¥310 (根据乘车区间里程，支持全国 IC 卡)",
-      "operator": "Enoshima Electric Railway株式会社 (私铁)",
-      "frequency": "~12 ~ 14 min一班 (全天高密度发车)",
-      "reservation": "全车Non-Reserved (路面电车通勤制，无需预~)",
-      "passCoverage": "私铁路线：JR Pass Not covered；推荐购买江之电一日券“Noriorikun (のりおりくん)”（成人 ¥800）或小田急江之岛·镰仓周游券",
+      "duration": "Approx. 34 min one-way (10.0 km, Kamakura – Fujisawa)",
+      "fare": "¥200–¥310 (distance-based; nationwide IC cards accepted)",
+      "operator": "Enoshima Electric Railway (Private)",
+      "frequency": "Every 12–14 min (frequent all-day service)",
+      "reservation": "All non-reserved (tram-style commuter service; no booking)",
+      "passCoverage": "Private railway (JR Pass not valid); try the Enoden 1-Day Pass \"Noriorikun\" (¥800 adult) or Odakyu Enoshima-Kamakura Freepass",
       "stops": [
         "Kamakura",
         "Wadazuka",
@@ -1199,15 +1951,29 @@
         "Yanagikoji",
         "Ishigami",
         "Fujisawa"
+      ],
+      "description": "Opened in 1902, the legendary Enoden connects historic Kamakura with Fujisawa along the Shonan coast. Passing the famous Kamakurakokomae crossing, Sagami Bay, and Great Buddha of Kamakura, it skims right past residential alleys and oceanfront roads.",
+      "trainTypes": [
+        {
+          "name": "300 / 1000 / 2000 / 500 Series",
+          "desc": "Classic dark-green and cream vintage trams with wooden floors and retro fixtures weaving between coastal highways and narrow Kamakura lanes."
+        }
+      ],
+      "amenities": [
+        "Shonan & Sagami Bay oceanfront views",
+        "Iconic Kamakurakokomae coastal crossing",
+        "Street-running townscape segment",
+        "Vintage tram interiors",
+        "Transit IC cards accepted (Suica / PASMO)"
       ]
     },
     "ishizuchi": {
-      "duration": "~2h 30m (高松 - 松山)",
-      "fare": "~¥4,800 (Non-Reserved) / ¥6,000 (Reserved)",
-      "operator": "JR 四国",
-      "frequency": "每天~26 班 (~1/hr)",
-      "reservation": "普通车Non-Reserved / Reserved (部分列车设Green Car)",
-      "passCoverage": "All-Japan JR Pass, JR Shikoku铁路周游券, 濑户内地区 Pass (可乘普通车Reserved/Non-Reserved)",
+      "duration": "Approx. 2h 30m (Takamatsu – Matsuyama)",
+      "fare": "Approx. ¥4,800 (non-reserved) / ¥6,000 (reserved)",
+      "operator": "JR Shikoku",
+      "frequency": "Approx. 26 trains daily (roughly hourly)",
+      "reservation": "Non-reserved / Reserved Ordinary Car (select trains include Green Car)",
+      "passCoverage": "Nationwide JR Pass, All Shikoku Rail Pass, Setouchi Area Pass (Ordinary reserved & non-reserved)",
       "stops": [
         "Takamatsu",
         "Sakaide",
@@ -1222,15 +1988,29 @@
         "Imabari",
         "Iyo Hojo",
         "Matsuyama"
+      ],
+      "description": "The Yosan Line's flagship limited express linking Takamatsu and Matsuyama. Skirting the island-dotted Seto Inland Sea beneath Mt. Ishizuchi, select departures couple and split at Utazu with the Shiokaze from Okayama.",
+      "trainTypes": [
+        {
+          "name": "JR Shikoku 8600 / 8000 Series EMU",
+          "desc": "Streamlined tilting limited express trains with air-spring suspension for a smooth ride."
+        }
+      ],
+      "amenities": [
+        "Seto Inland Sea coastal views",
+        "Active tilting suspension",
+        "At-seat power outlets",
+        "Accessible restrooms",
+        "Free Wi-Fi"
       ]
     },
     "yui-rail": {
-      "duration": "~37 min (那霸机场 - 日子浦西)",
-      "fare": "230 - ¥370 (1日乘车券 ¥800)",
-      "operator": "Okinawa Urban Monorail株式会社",
-      "frequency": "~4-8 min/班 (高频发车)",
-      "reservation": "全车Non-Reserved (无Reserved)",
-      "passCoverage": "不可使用 JR Pass (支持全国交通系 IC 卡及 OKICA)",
+      "duration": "Approx. 37 min (Naha Airport – Tedako-Uranishi)",
+      "fare": "¥230–¥370 (1-Day Pass ¥800)",
+      "operator": "Okinawa Urban Monorail, Inc.",
+      "frequency": "Every 4–8 min (high-frequency)",
+      "reservation": "All non-reserved (no reserved seats)",
+      "passCoverage": "JR Pass not valid (accepts nationwide transit IC cards & OKICA)",
       "stops": [
         "Naha Airport",
         "Akamine",
@@ -1251,15 +2031,28 @@
         "Kyozuka",
         "Urasoe Maeda",
         "Tedako Uranishi"
+      ],
+      "description": "Okinawa's sole modern rail transit system. This elevated straddle-beam monorail glides above Naha and Urasoe, offering breezy views of tropical palm streets, Shuri Castle grounds, and the sea.",
+      "trainTypes": [
+        {
+          "name": "Okinawa Urban Monorail 1000 Series",
+          "desc": "2- and 3-car elevated monorail trains with wide panoramic windows and island-inspired views."
+        }
+      ],
+      "amenities": [
+        "Direct Naha Airport terminal link",
+        "Elevated tropical city views",
+        "Step-free accessible facilities",
+        "Japan's westernmost & southernmost rail station monuments"
       ]
     },
     "minatomirai": {
-      "duration": "~8 min (全长 4.1 公里, 横滨 - 元町·中华街)",
-      "fare": "220 ~ ¥270 (根据区间里程，支持全国交通 IC 卡)",
-      "operator": "Yokohama Minatomirai Railway株式会社 (私铁)",
-      "frequency": "~3 ~ 6 min一班 (早晚高峰及白天高密度直通发车)",
-      "reservation": "全车Non-Reserved (通勤电车，无需预~)",
-      "passCoverage": "私铁路线：All-Japan JR Pass Not covered；推荐购买“港未来线一日乘车券（みなとみらい線一日乗車券）”（成人 ¥460）或东急电铁“东急港未来通票”",
+      "duration": "Approx. 8 min (4.1 km, Yokohama – Motomachi-Chukagai)",
+      "fare": "¥220–¥270 (distance-based; nationwide IC cards accepted)",
+      "operator": "Yokohama Minatomirai Railway (Private)",
+      "frequency": "Every 3–6 min (high-frequency through-service)",
+      "reservation": "All non-reserved (commuter subway; no booking)",
+      "passCoverage": "Private railway (JR Pass not valid); Minatomirai Line 1-Day Pass (¥460 adult) or Tokyu Minatomirai Pass recommended",
       "stops": [
         "Yokohama",
         "Shin Takashima",
@@ -1267,15 +2060,29 @@
         "Bashamichi",
         "Nihon Odori",
         "Motomachi Chukagai"
+      ],
+      "description": "Opened in 2004, this underground artery links Yokohama Station to Motomachi-Chukagai via Landmark Tower, Red Brick Warehouse, Yamashita Park, and Yokohama Chinatown, with seamless through-service onto the Tokyu Toyoko Line to Shibuya, Shinjuku, and Ikebukuro.",
+      "trainTypes": [
+        {
+          "name": "Y500 Series / Tokyu 5050 & 5000 Series",
+          "desc": "Harbor-blue modern commuter trains operating 5-company through-service across Tokyu, Tokyo Metro Fukutoshin, Tobu Tojo, and Seibu Ikebukuro lines."
+        }
+      ],
+      "amenities": [
+        "Direct access to Landmark Tower & Yokohama waterfront",
+        "Seamless through-service to Shibuya & Fukutoshin Line",
+        "Architect-designed underground stations",
+        "Full elevator & wheelchair access at all stations",
+        "Transit IC cards accepted (Suica / PASMO)"
       ]
     },
     "yurikamome": {
-      "duration": "one-way~31 min (全长 14.7 公里, 新桥 - 丰洲)",
-      "fare": "190 ~ ¥390 (根据区间里程，支持全国交通 IC 卡)",
-      "operator": "株式会社Yurikamome (株式会社ゆりかもめ / 私铁·第三部门)",
-      "frequency": "~4 ~ 6 min一班 (全天高密度发车)",
-      "reservation": "全车Non-Reserved (城市轻轨制，无需预~；最前排展望席先到先得)",
-      "passCoverage": "私铁路线：JR Pass Not covered；推荐购买“Yurikamome号一日乘车券（ゆりかもめ一日乗車券）”（成人 ¥820）或“东京大都会通票 (Tokyo Free Kippu)”",
+      "duration": "Approx. 31 min one-way (14.7 km, Shimbashi – Toyosu)",
+      "fare": "¥190–¥390 (distance-based; nationwide IC cards accepted)",
+      "operator": "Yurikamome, Inc. (Third-sector private)",
+      "frequency": "Every 4–6 min (frequent all-day service)",
+      "reservation": "All non-reserved (automated transit; front-row seats first-come, first-served)",
+      "passCoverage": "Private railway (JR Pass not valid); Yurikamome 1-Day Pass (¥820 adult) or Tokyo Free Kippu recommended",
       "stops": [
         "Shimbashi",
         "Shiodome",
@@ -1293,15 +2100,29 @@
         "Shijo Mae",
         "Shin Toyosu",
         "Toyosu"
+      ],
+      "description": "An iconic elevated automated guideway transit line linking Shimbashi to Odaiba and Toyosu. Looping up across the Rainbow Bridge over Tokyo Bay, it passes Fuji TV, Odaiba Seaside Park, Tokyo Big Sight, and Toyosu Market with thrilling front-row driverless skyline views.",
+      "trainTypes": [
+        {
+          "name": "7300 / 7500 Series (Automated Guideway Transit)",
+          "desc": "Rubber-tired, fully automated driverless trains with wrap-around panoramic glass—no driver cab means sweeping 360-degree front-row bay views."
+        }
+      ],
+      "amenities": [
+        "Elevated crossing over Rainbow Bridge",
+        "Front-row panoramic observation seats",
+        "Fully automated driverless operation",
+        "Direct access to Odaiba & Tokyo Big Sight",
+        "Transit IC cards accepted (Suica / PASMO)"
       ]
     },
     "nichirin": {
-      "duration": "~3h 15m (大分 - 宫崎 / 宫崎机场)",
-      "fare": "¥6,910 (Non-Reserved) / ¥7,640 (Reserved，大分-宫崎通常期)",
-      "operator": "JR 九州",
-      "frequency": "每日~10 往复 (含直通博多/小仓的「日轮喜凯亚」)",
-      "reservation": "普通车Non-Reserved / Reserved / Green Car (DX Green)",
-      "passCoverage": "All-Japan JR Pass, 全九州铁路周游券 (All Kyushu), 南九州铁路周游券 (Southern Kyushu，大分-宫崎机场全线Covered)",
+      "duration": "Approx. 3h 15m (Oita – Miyazaki / Miyazaki Airport)",
+      "fare": "¥6,910 (non-reserved) / ¥7,640 (reserved; Oita – Miyazaki regular season)",
+      "operator": "JR Kyushu",
+      "frequency": "Approx. 10 round-trips daily (incl. through Nichirin Seagaia to Hakata/Kokura)",
+      "reservation": "Non-reserved / Reserved Ordinary Car / Green Car (DX Green)",
+      "passCoverage": "Nationwide JR Pass, All Kyushu Rail Pass, Southern Kyushu Rail Pass (fully covered Oita – Miyazaki Airport)",
       "stops": [
         "Oita",
         "Usuki",
@@ -1312,15 +2133,28 @@
         "Miyazaki",
         "Minami Miyazaki",
         "Miyazaki Airport"
+      ],
+      "description": "Flagship Nippo Main Line limited express tracing eastern Kyushu's Pacific coast. From Oita it skirts Bungo Channel, threads the remote Sotaro-goe mountain gorge between Saeki and Nobeoka, and hugs the Hyuga-nada oceanfront into palm-lined Miyazaki and Miyazaki Airport.",
+      "trainTypes": [
+        {
+          "name": "JR Kyushu 787 Series (AROUND THE KYUSHU)",
+          "desc": "Blue Ribbon Award-winning dark metallic express styled by Eiji Mitooka; 6-car Nichirin Seagaia sets feature DX Green seats and private compartments."
+        }
+      ],
+      "amenities": [
+        "Hyuga-nada Pacific Ocean views",
+        "Remote Sotaro-goe mountain pass crossing",
+        "787 Series DX Green & compartments (select trains)",
+        "Direct zero-transfer access to Miyazaki Airport"
       ]
     },
     "kirishima": {
-      "duration": "~2h 10m (宫崎 - 鹿儿岛中央)",
-      "fare": "¥4,660 (Non-Reserved) / ¥5,190 (Reserved，宫崎-鹿儿岛中央通常期)",
-      "operator": "JR 九州",
-      "frequency": "每日 9 往复 (另含国分-鹿儿岛中央区间车共 10 往复)",
-      "reservation": "普通车Non-Reserved / Reserved / Green Car",
-      "passCoverage": "All-Japan JR Pass, 全九州铁路周游券 (All Kyushu), 南九州铁路周游券 (Southern Kyushu)",
+      "duration": "Approx. 2h 10m (Miyazaki – Kagoshima-Chuo)",
+      "fare": "¥4,660 (non-reserved) / ¥5,190 (reserved; Miyazaki – Kagoshima-Chuo regular season)",
+      "operator": "JR Kyushu",
+      "frequency": "9 round-trips daily (10 round-trips incl. Kokubu–Kagoshima-Chuo shuttles)",
+      "reservation": "Non-reserved / Reserved Ordinary Car / Green Car",
+      "passCoverage": "Nationwide JR Pass, All Kyushu Rail Pass, Southern Kyushu Rail Pass",
       "stops": [
         "Miyazaki",
         "Minami Miyazaki",
@@ -1330,15 +2164,28 @@
         "Hayato",
         "Kagoshima",
         "Kagoshima Chuo"
+      ],
+      "description": "Trunk limited express linking southern Kyushu's hubs Miyazaki and Kagoshima-Chuo, named after the volcanic Kirishima mountains. After stopping near Kirishima-jingu Shrine, the route hits its climax south of Hayato, hugging Kinko Bay directly facing smoking Sakurajima volcano.",
+      "trainTypes": [
+        {
+          "name": "JR Kyushu 787 Series (4-car set)",
+          "desc": "Refined charcoal-metallic exterior with European-inspired cabins, semi-compartments, and Green Car seating."
+        }
+      ],
+      "amenities": [
+        "Front-row Kinko Bay & Sakurajima volcano views (Hayato–Kagoshima)",
+        "Gateway to Kirishima-jingu hot spring area",
+        "Smooth link to Kyushu Shinkansen & Ibusuki no Tamatebako",
+        "Great value with JR Kyushu Net Kippu fares"
       ]
     },
     "ozora": {
-      "duration": "~4h (札幌 - 钏路)",
-      "fare": "¥10,320 (All-Reserved Seating，札幌-钏路通常期)",
-      "operator": "JR 北海道",
-      "frequency": "每日 6 往复",
-      "reservation": "All-Reserved Seating (普通车Reserved / Green Car)",
-      "passCoverage": "All-Japan JR Pass, JR Hokkaido铁路周游券 (Hokkaido Rail Pass)",
+      "duration": "Approx. 4h (Sapporo – Kushiro)",
+      "fare": "¥10,320 (all-reserved; Sapporo – Kushiro regular season)",
+      "operator": "JR Hokkaido",
+      "frequency": "6 round-trips daily",
+      "reservation": "All-reserved seating (Ordinary Reserved / Green Car)",
+      "passCoverage": "Nationwide JR Pass, Hokkaido Rail Pass",
       "stops": [
         "Sapporo",
         "Shin Sapporo",
@@ -1351,15 +2198,27 @@
         "Obihiro",
         "Ikeda Hokkaido",
         "Kushiro"
+      ],
+      "description": "Flagship limited express crossing Hokkaido's central mountains to the Pacific port of Kushiro. Diving into the wild Sekisho Line from Minami-Chitose, it passes Hoshino Resorts TOMAMU, Karikachi Pass pastures, and Obihiro, connecting directly to the SL Fuyu-no-Shitsugen.",
+      "trainTypes": [
+        {
+          "name": "KiHa 261-1000 Series",
+          "desc": "All-reserved cold-weather DMU trainsets (with Green Car) featuring power outlets at every seat."
+        }
+      ],
+      "amenities": [
+        "Power outlets & insulated panoramic windows",
+        "Traverses Sekisho Line & Karikachi Pass wilderness",
+        "Connects Tomamu ski resort & Kushiro Marshland"
       ]
     },
     "nanpu": {
-      "duration": "~2h 30m (冈山 - 高知)",
-      "fare": "¥5,940 (Non-Reserved) / ¥6,470 (Reserved，冈山-高知通常期)",
-      "operator": "JR 四国 / JR 西日本",
-      "frequency": "每日~14 往复",
-      "reservation": "Non-Reserved / Reserved / Green Car (面包超人席位全车指定)",
-      "passCoverage": "All-Japan JR Pass, JR Shikoku铁路周游券 (儿岛以南全线Covered；经儿岛round-trip冈山需补 JR 西日本段~¥510)",
+      "duration": "Approx. 2h 30m (Okayama – Kochi)",
+      "fare": "¥5,940 (non-reserved) / ¥6,470 (reserved; Okayama – Kochi regular season)",
+      "operator": "JR Shikoku / JR West",
+      "frequency": "Approx. 14 round-trips daily",
+      "reservation": "Non-reserved / Reserved / Green Car (Anpanman seats all-reserved)",
+      "passCoverage": "Nationwide JR Pass, All Shikoku Rail Pass (covered south of Kojima; ~¥510 JR West supplement between Kojima and Okayama)",
       "stops": [
         "Okayama",
         "Kojima",
@@ -1371,15 +2230,27 @@
         "Oboke",
         "Gomen",
         "Kochi"
+      ],
+      "description": "Vital limited express connecting the Sanyo Shinkansen at Okayama with Kochi on Shikoku's Pacific coast. It crosses the Seto Ohashi Bridge high above the Seto Inland Sea before threading the dramatic V-shaped Oboke and Koboke gorges along the emerald Yoshino River.",
+      "trainTypes": [
+        {
+          "name": "JR Shikoku 2700 Series (Air-Spring Tilting DMU)",
+          "desc": "Red-and-gold tilting diesel express built for sharp mountain curves; select trains feature popular Anpanman-themed liveries."
+        }
+      ],
+      "amenities": [
+        "Panoramic Seto Ohashi Bridge crossing",
+        "Dramatic Yoshino River & Oboke/Koboke gorge views",
+        "Multiple daily Anpanman-themed trainsets"
       ]
     },
     "yakumo": {
-      "duration": "~3h 10m (冈山 - 出云市)",
-      "fare": "¥7,020 (All-Reserved Seating，冈山-出云市通常期)",
-      "operator": "JR 西日本",
-      "frequency": "1/hr (每日 15 往复)",
-      "reservation": "All-Reserved Seating (普通Reserved / 半包厢 / Green Car)",
-      "passCoverage": "All-Japan JR Pass, 山阳&山阴地区 Pass, JR West全地区 Pass",
+      "duration": "Approx. 3h 10m (Okayama – Izumoshi)",
+      "fare": "¥7,020 (all-reserved; Okayama – Izumoshi regular season)",
+      "operator": "JR West",
+      "frequency": "Hourly (15 round-trips daily)",
+      "reservation": "All-reserved seating (Ordinary Reserved / Semi-Compartment / Green Car)",
+      "passCoverage": "Nationwide JR Pass, Sanyo-San'in Area Pass, JR-West All Area Pass",
       "stops": [
         "Okayama",
         "Kurashiki",
@@ -1390,15 +2261,27 @@
         "Matsue",
         "Tamatsukuri Onsen",
         "Izumoshi"
+      ],
+      "description": "The premier cross-Chugoku limited express linking Okayama north across the mountains to storied Izumo. Launched in April 2024, the bronze-gold 273 Series glides through the Takahashi River valley, past Mt. Daisen, and along scenic Lake Shinji.",
+      "trainTypes": [
+        {
+          "name": "JR West 273 Series (2024 Yakumo Bronze Tilting EMU)",
+          "desc": "Finished in warm \"Yakumo Bronze\" metallic paint with Japan's first map-based active anti-sway tilting system and semi-compartments."
+        }
+      ],
+      "amenities": [
+        "Map-guided active anti-sway tilting ride",
+        "Wood-toned Japanese semi-compartments",
+        "Sunset views along Lake Shinji (Matsue – Izumoshi)"
       ]
     },
     "midori": {
-      "duration": "~1h 50m (博多 - 佐世保；至武雄温泉~1h 05m)",
-      "fare": "¥4,220 (Non-Reserved) / ¥4,750 (Reserved，博多-佐世保通常期)",
-      "operator": "JR 九州",
-      "frequency": "1/hr (每日~16 往复)",
-      "reservation": "Non-Reserved / Reserved / Green Car",
-      "passCoverage": "All-Japan JR Pass, 全九州铁路周游券, 北九州铁路周游券 (Northern Kyushu)",
+      "duration": "Approx. 1h 50m (Hakata – Sasebo; ~1h 05m to Takeo-Onsen)",
+      "fare": "¥4,220 (non-reserved) / ¥4,750 (reserved; Hakata – Sasebo regular season)",
+      "operator": "JR Kyushu",
+      "frequency": "Hourly (approx. 16 round-trips daily)",
+      "reservation": "Non-reserved / Reserved / Green Car",
+      "passCoverage": "Nationwide JR Pass, All Kyushu Rail Pass, Northern Kyushu Rail Pass",
       "stops": [
         "Hakata",
         "Tosu",
@@ -1409,7 +2292,1654 @@
         "Arita",
         "Haiki",
         "Sasebo"
+      ],
+      "description": "Core northern Kyushu express linking Hakata, Saga, Takeo-Onsen (same-platform transfer to the Nishi Kyushu Shinkansen), porcelain town Arita, and naval port Sasebo. A classic direction reversal (switchback) at Hayaki Station adds extra railfan charm.",
+      "trainTypes": [
+        {
+          "name": "783 Series (Midori / Huis Ten Bosch Livery) · 885 Series",
+          "desc": "Silver-and-green 783 Series units couple with orange Huis Ten Bosch sets and split at Hayaki; select runs use white 885 or 787 Series stock."
+        }
+      ],
+      "amenities": [
+        "Cross-platform Nishi Kyushu Shinkansen transfer at Takeo-Onsen",
+        "Access to Arita porcelain town & Huis Ten Bosch",
+        "Classic direction-reversal switchback at Hayaki"
       ]
+    }
+  },
+  "railOps": {
+    "tokaido-shinkansen": {
+      "scheduleSummary": "High-frequency daily service (every few minutes at peak)",
+      "seasonalNote": "Frequent daily service year-round; Nozomi becomes All-Reserved during the 3 peak holiday seasons",
+      "scenicSeatTip": "Seat E in Ordinary Cars or Seat D in Green Cars (seats rotate at terminals, so both Tokyo↔Shin-Osaka directions face Mt. Fuji)",
+      "oversizedBaggageRule": "Baggage with total dimensions 160–250 cm requires a free advance reservation for 'Seats with an Oversized Baggage Area'; ¥1,000 onboard fee if unreserved (over 250 cm prohibited)",
+      "bookingName": "SmartEX / e5489",
+      "bookingHint": "Sales open 1 month prior at 10:00 JST (SmartEX supports oversized baggage seat selection and earlier pre-registration)"
+    },
+    "sanyo-shinkansen": {
+      "scheduleSummary": "High-frequency daily service (through-running with Tokaido & Kyushu Shinkansen)",
+      "seasonalNote": "Daily service year-round; Nozomi becomes All-Reserved during the 3 peak holiday seasons",
+      "oversizedBaggageRule": "Baggage with total dimensions 160–250 cm requires a free advance reservation for 'Seats with an Oversized Baggage Area'; ¥1,000 onboard fee if unreserved (over 250 cm prohibited)",
+      "bookingName": "SmartEX / e5489",
+      "bookingHint": "Sales open 1 month prior at 10:00 JST (SmartEX supports oversized baggage seat selection and earlier pre-registration)"
+    },
+    "tohoku-shinkansen": {
+      "scheduleSummary": "Daily service (Hayabusa is All-Reserved; Yamabiko includes Non-Reserved cars)",
+      "seasonalNote": "Daily service year-round; Hayabusa and Komachi are All-Reserved Seating",
+      "bookingName": "JR-EAST Train Reservation / Ekinet",
+      "bookingHint": "Sales open 1 month prior at 10:00 JST (advance pre-reservations accepted 1 week earlier)"
+    },
+    "hokkaido-shinkansen": {
+      "scheduleSummary": "Daily service (All-Reserved Seating, with standing-room Limited Express ticket option)",
+      "seasonalNote": "Daily service year-round (via Seikan Tunnel, All-Reserved Seating)",
+      "bookingName": "JR-EAST Train Reservation / Ekinet",
+      "bookingHint": "Sales open 1 month prior at 10:00 JST (advance pre-reservations accepted 1 week earlier)"
+    },
+    "kyushu-shinkansen": {
+      "scheduleSummary": "High-frequency daily service",
+      "seasonalNote": "Daily service year-round; Mizuho & Sakura connect Kansai and Kyushu",
+      "oversizedBaggageRule": "Baggage with total dimensions 160–250 cm requires a free advance reservation for 'Seats with an Oversized Baggage Area'; ¥1,000 onboard fee if unreserved (over 250 cm prohibited)",
+      "bookingName": "JR Kyushu Online Booking / e5489",
+      "bookingHint": "Sales open 1 month prior at 10:00 JST (official seat map lets you pick sea/mountain side directly)"
+    },
+    "joetsu-shinkansen": {
+      "scheduleSummary": "Daily service (extra trains during winter ski season)",
+      "seasonalNote": "Daily service year-round; additional ski services to Echigo-Yuzawa & GALA Yuzawa in winter",
+      "bookingName": "JR-EAST Train Reservation / Ekinet",
+      "bookingHint": "Sales open 1 month prior at 10:00 JST (advance pre-reservations accepted 1 week earlier)"
+    },
+    "hokuriku-shinkansen": {
+      "scheduleSummary": "High-frequency daily service (Kagayaki is All-Reserved; Hakutaka offers Non-Reserved)",
+      "seasonalNote": "Daily service year-round (extended to Fukui & Tsuruga); Kagayaki is All-Reserved Seating",
+      "bookingName": "Ekinet / e5489",
+      "bookingHint": "Tokyo↔Kanazawa/Tsuruga seats can be reserved on both JR East Ekinet and JR West e5489"
+    },
+    "haruka-express": {
+      "scheduleSummary": "Daily departures approx. every 30 min",
+      "seasonalNote": "High-frequency daily service year-round linking Kansai Airport with Kyoto and Shin-Osaka",
+      "bookingName": "JR West e5489",
+      "bookingHint": "Nationwide sales open 1 month prior at 10:00 JST"
+    },
+    "yufuin-no-mori": {
+      "scheduleSummary": "3 daily round trips (All-Reserved Seating)",
+      "seasonalNote": "Daily service year-round (All-Reserved; sells out fast at release during cherry blossom and autumn foliage seasons)",
+      "scenicSeatTip": "Choose Seat D (right side) from Hakata to Yufuin for Jion Falls and the Bungo-Mori Roundhouse; pick Seat A on the return",
+      "bookingName": "JR Kyushu Online Booking / e5489",
+      "bookingHint": "Sales open 1 month prior at 10:00 JST (official seat map lets you pick sea/mountain side directly)"
+    },
+    "akita-shinkansen": {
+      "scheduleSummary": "Daily service (All-Reserved Seating)",
+      "seasonalNote": "Daily service year-round (All-Reserved; uncouples from Hayabusa at Morioka)",
+      "bookingName": "JR-EAST Train Reservation / Ekinet",
+      "bookingHint": "Sales open 1 month prior at 10:00 JST (advance pre-reservations accepted 1 week earlier)"
+    },
+    "yamagata-shinkansen": {
+      "scheduleSummary": "Daily service (All-Reserved Seating)",
+      "seasonalNote": "Daily service year-round (All-Reserved; watch for winter snow delay advisories)",
+      "bookingName": "JR-EAST Train Reservation / Ekinet",
+      "bookingHint": "Sales open 1 month prior at 10:00 JST (advance pre-reservations accepted 1 week earlier)"
+    },
+    "resort-shirakami": {
+      "scheduleSummary": "All-Reserved Seating (frequent Apr–Nov; weekends & select days only in winter)",
+      "seasonalNote": "Operates most days spring–autumn; reduced to weekends and select dates in winter",
+      "scenicSeatTip": "Seat A faces the Sea of Japan along the Gono Line (window-side box compartments also face the sea)",
+      "bookingName": "JR-EAST Train Reservation / Ekinet",
+      "bookingHint": "Sales open 1 month prior at 10:00 JST (advance pre-reservations accepted 1 week earlier)"
+    },
+    "sunrise-izumo": {
+      "scheduleSummary": "1 overnight round trip daily (All-Reserved / sleeper; Nobinobi also requires a seat reservation)",
+      "seasonalNote": "Nightly year-round operation (Japan's only remaining regular overnight sleeper Limited Express)",
+      "bookingName": "e5489 / 10:00 JST ticket counter rush",
+      "bookingHint": "Sells out almost instantly when released 1 month prior at 10:00 JST (private rooms can be booked online via e5489)"
+    },
+    "nishi-kyushu-shinkansen": {
+      "scheduleSummary": "Daily service (Reserved and Non-Reserved seating)",
+      "seasonalNote": "Daily service year-round (cross-platform transfer with Relay Kamome at Takeo-Onsen)",
+      "oversizedBaggageRule": "Baggage with total dimensions 160–250 cm requires a free advance reservation for 'Seats with an Oversized Baggage Area'; ¥1,000 onboard fee if unreserved (over 250 cm prohibited)",
+      "bookingName": "JR Kyushu Online Booking / e5489",
+      "bookingHint": "Sales open 1 month prior at 10:00 JST (official seat map lets you pick sea/mountain side directly)"
+    },
+    "aso-boy": {
+      "scheduleSummary": "Mainly Saturdays, Sundays, and national holidays (All-Reserved Seating)",
+      "seasonalNote": "Primarily weekends and holidays (extra weekday runs during peak travel seasons)",
+      "scenicSeatTip": "Right side (Seats C/D) in the direction of travel gives the best views of the Tateno switchback gorge and Mt. Aso's five peaks",
+      "bookingName": "JR Kyushu Online Booking / e5489",
+      "bookingHint": "Sales open 1 month prior at 10:00 JST (official seat map lets you pick sea/mountain side directly)"
+    },
+    "kuroshio": {
+      "scheduleSummary": "Multiple daily departures (All-Reserved Seating, including Panda Kuroshio wraps)",
+      "seasonalNote": "Daily service year-round (All-Reserved Seating)",
+      "scenicSeatTip": "Outbound (Shin-Osaka → Shirahama/Shingu): Seat D in Ordinary (Seat C in Green) faces the Pacific; Inbound: Seat A",
+      "bookingName": "JR West e5489",
+      "bookingHint": "Nationwide sales open 1 month prior at 10:00 JST"
+    },
+    "saphir-odoriko": {
+      "scheduleSummary": "Trains 1 & 2 run daily; additional trains mainly on weekends",
+      "seasonalNote": "Daily and weekend/select-day schedules year-round (All-Green / Premium Green)",
+      "bookingName": "Ekinet (ticket counter for compartments)",
+      "bookingHint": "Car 1 Premium Green and Cars 5–8 can be booked via Ekinet; Cars 2–3 private compartments require Reserved Seat Ticket Machines or Midori-no-Madoguchi"
+    },
+    "thunderbird": {
+      "scheduleSummary": "Daily service approx. 1–2 trains/hr (All-Reserved Seating)",
+      "seasonalNote": "High-frequency daily service year-round (All-Reserved; cross-platform Hokuriku Shinkansen transfer at Tsuruga)",
+      "bookingName": "JR West e5489",
+      "bookingHint": "Nationwide sales open 1 month prior at 10:00 JST"
+    },
+    "azusa": {
+      "scheduleSummary": "Daily departures approx. every 30–60 min",
+      "seasonalNote": "High-frequency daily service year-round (All-Reserved; unreserved-seat tickets allow sitting only under unlit/red overhead lamps)",
+      "bookingName": "JR-EAST Train Reservation / Ekinet",
+      "bookingHint": "Sales open 1 month prior at 10:00 JST (advance pre-reservations accepted 1 week earlier)"
+    },
+    "sonic": {
+      "scheduleSummary": "Daily departures approx. every 30 min (Non-Reserved and Reserved)",
+      "seasonalNote": "High-frequency daily service year-round",
+      "bookingName": "JR Kyushu Online Booking / e5489",
+      "bookingHint": "Sales open 1 month prior at 10:00 JST (official seat map lets you pick sea/mountain side directly)"
+    },
+    "spacia-x": {
+      "scheduleSummary": "Multiple daily departures (All-Reserved Seating, 6 seat classes)",
+      "seasonalNote": "Daily service year-round (high demand during Nikko autumn foliage; non-JR private railway)",
+      "bookingName": "Tobu Railway Limited Express Online",
+      "bookingHint": "Sales open 1 month prior at 09:00/10:00 JST on Tobu's site (special seats like compartments sell out early)"
+    },
+    "romancecar": {
+      "scheduleSummary": "Multiple daily departures (every 20–40 min; GSE observation seats in high demand)",
+      "seasonalNote": "Daily service year-round (All-Reserved; pass holders also need a Limited Express surcharge ticket)",
+      "bookingName": "Odakyu EMot / Official Site",
+      "bookingHint": "Limited Express tickets go on sale 1 month prior at 10:00 JST (observation seats sell out rapidly)"
+    },
+    "a-train": {
+      "scheduleSummary": "2–3 round trips on weekends and holidays (All-Reserved Seating)",
+      "seasonalNote": "Operates mainly on weekends and holidays",
+      "scenicSeatTip": "Pick left-side Seats C/D from Kumamoto to Misumi (right side on return) for Ariake Sea and Okoshiki Coast sunset views",
+      "bookingName": "JR Kyushu Online Booking / e5489",
+      "bookingHint": "Sales open 1 month prior at 10:00 JST (official seat map lets you pick sea/mountain side directly)"
+    },
+    "shukura": {
+      "scheduleSummary": "Seasonal Fri–Sun and holiday runs (typically suspended Dec–Feb in winter)",
+      "seasonalNote": "Operates spring–autumn (mostly Fri, weekends, and holidays); suspended during Dec–Feb winter maintenance",
+      "bookingName": "JR-EAST Train Reservation / Ekinet",
+      "bookingHint": "Sales open 1 month prior at 10:00 JST (advance pre-reservations accepted 1 week earlier)"
+    },
+    "high-rail-1375": {
+      "scheduleSummary": "Daily on weekends and peak seasons (All-Reserved Seating)",
+      "seasonalNote": "Mainly weekends and holidays (weekday runs added in summer/peak seasons; evening 'Hoshizora' train focuses on stargazing)",
+      "bookingName": "JR-EAST Train Reservation / Ekinet",
+      "bookingHint": "Sales open 1 month prior at 10:00 JST (advance pre-reservations accepted 1 week earlier)"
+    },
+    "ibusuki-tamatebako": {
+      "scheduleSummary": "3 daily round trips (All-Reserved Seating)",
+      "seasonalNote": "3 daily round trips year-round (All-Reserved Seating)",
+      "scenicSeatTip": "Choose the left side from Kagoshima-Chuo to Ibusuki (right side on return) for direct views of Kinko Bay and Sakurajima",
+      "bookingName": "JR Kyushu Online Booking / e5489",
+      "bookingHint": "Sales open 1 month prior at 10:00 JST (official seat map lets you pick sea/mountain side directly)"
+    },
+    "umisachi-yamasachi": {
+      "scheduleSummary": "1 round trip on weekends and holidays (mainly All-Reserved)",
+      "seasonalNote": "1 round trip mainly on weekends and holidays (extra weekday runs in peak seasons)",
+      "scenicSeatTip": "Choose the left side from Miyazaki to Nango (right side on return) for Nichinan Coast Pacific views and the Devil's Washboard",
+      "bookingName": "JR Kyushu Online Booking / e5489",
+      "bookingHint": "Sales open 1 month prior at 10:00 JST (official seat map lets you pick sea/mountain side directly)"
+    },
+    "seven-stars": {
+      "scheduleSummary": "Scheduled package tours (competitive advance lottery)",
+      "seasonalNote": "Flagship luxury cruise train (2D1N / 4D3N tours, seasonal lottery applications year-round)",
+      "bookingName": "Official Tour Package (Lottery)",
+      "bookingHint": "Not sold as regular tickets at station counters; requires applying to seasonal lotteries several months to 6 months ahead"
+    },
+    "twilight-mizukaze": {
+      "scheduleSummary": "Scheduled package tours (competitive advance lottery)",
+      "seasonalNote": "Flagship luxury cruise train (San'in & Sanyo loops, seasonal lottery applications year-round)",
+      "bookingName": "Official Tour Package (Lottery)",
+      "bookingHint": "Not sold as regular tickets at station counters; requires applying to seasonal lotteries several months to 6 months ahead"
+    },
+    "shiki-shima": {
+      "scheduleSummary": "Scheduled package tours (competitive advance lottery)",
+      "seasonalNote": "Flagship luxury cruise train (1–3 night spring–autumn tours plus winter East Japan routes)",
+      "bookingName": "Official Tour Package (Lottery)",
+      "bookingHint": "Not sold as regular tickets at station counters; requires applying to seasonal lotteries several months to 6 months ahead"
+    },
+    "hinotori": {
+      "scheduleSummary": "Approx. hourly departures between Nagoya and Osaka",
+      "seasonalNote": "High-frequency daily service year-round (All-Reserved; non-JR private railway)",
+      "bookingName": "Kintetsu Limited Express Online",
+      "bookingHint": "Limited Express seat reservations open 1 month prior at 10:30 JST (separate base fare or Kintetsu pass required)"
+    },
+    "shimakaze": {
+      "scheduleSummary": "1 round trip daily (~1 rest day/week; All-Reserved sightseeing train)",
+      "seasonalNote": "Generally daily (excluding rotating weekly rest days such as select Wednesdays) linking Osaka/Kyoto/Nagoya with Kashikojima",
+      "bookingName": "Kintetsu Limited Express Online",
+      "bookingHint": "Limited Express seat reservations open 1 month prior at 10:30 JST (separate base fare or Kintetsu pass required)"
+    },
+    "aoniyoshi": {
+      "scheduleSummary": "Multiple daily departures except 1 rest day/week (All-Reserved; includes 3–4 person salon seats)",
+      "seasonalNote": "Operates daily except one scheduled weekly rest day such as Thursday (non-JR private railway)",
+      "bookingName": "Kintetsu Limited Express Online",
+      "bookingHint": "Limited Express seat reservations open 1 month prior at 10:30 JST (separate base fare or Kintetsu pass required)"
+    },
+    "hanayome-noren": {
+      "scheduleSummary": "Mainly Fri–Sun and holidays (All-Reserved Seating)",
+      "seasonalNote": "Resuming regular 2 round trips/day mainly on weekends from Oct 2026–Feb 2027; trainset scheduled to retire summer 2028",
+      "bookingName": "JR West e5489",
+      "bookingHint": "Nationwide sales open 1 month prior at 10:00 JST"
+    },
+    "setsugekka": {
+      "scheduleSummary": "1 round trip on weekends and holidays (morning and afternoon dining courses)",
+      "seasonalNote": "Mainly weekends and holidays (including winter snow-view runs; non-JR regional railway)",
+      "bookingName": "Echigo Tokimeki Railway Online",
+      "bookingHint": "Meal-inclusive packages typically open online only from the 1st of the month 3 months prior"
+    },
+    "tohoku-emotion": {
+      "scheduleSummary": "1 round trip on weekends and holidays (full dining train)",
+      "seasonalNote": "Operates year-round mainly on Fridays, weekends, and holidays",
+      "bookingName": "Joyful Trains Official Site (Web Only)",
+      "bookingHint": "Sold exclusively as all-inclusive tour packages (fare + dining); must be booked online at least 4 days prior (not sold at stations)"
+    },
+    "iyonada-monogatari": {
+      "scheduleSummary": "2 round trips on weekends and holidays (All-Reserved / Green compartments)",
+      "seasonalNote": "Mainly weekends and holidays (select Fridays added seasonally), linking famed Shimonada sunset views",
+      "bookingName": "e5489 / JR Shikoku",
+      "bookingHint": "Train tickets open on e5489 1 month prior at 10:00 JST; meal boxes require separate booking 1 month to 4 days prior via tabiwa / JR Shikoku Tour"
+    },
+    "sennen-monogatari": {
+      "scheduleSummary": "1 round trip daily on Fri–Sun and holidays",
+      "seasonalNote": "Operates mainly Fri–Sun and holidays (All-Green Reserved Seating)",
+      "bookingName": "e5489 / JR Shikoku",
+      "bookingHint": "Train tickets open on e5489 1 month prior at 10:00 JST; meal boxes require separate booking 1 month to 4 days prior via tabiwa / JR Shikoku Tour"
+    },
+    "sunrise-seto": {
+      "scheduleSummary": "1 overnight round trip daily (All-Reserved / sleeper)",
+      "seasonalNote": "Nightly year-round operation (uncouples from Sunrise Izumo at Okayama; extends to Kotohira on select dates)",
+      "bookingName": "e5489 / 10:00 JST ticket counter rush",
+      "bookingHint": "Sales open 1 month prior at 10:00 JST (south-facing rooms recommended for Seto Ohashi Bridge sunrise)"
+    },
+    "hida": {
+      "scheduleSummary": "Approx. hourly daily service",
+      "seasonalNote": "Daily service year-round (operated with HC85 hybrid trainsets)",
+      "scenicSeatTip": "Pick Seat A heading Nagoya → Takayama/Toyama (right-side Hida River & Nakayama-Shichiri Gorge); pick Seat D southbound from Takayama",
+      "bookingName": "JR West e5489",
+      "bookingHint": "Nationwide sales open 1 month prior at 10:00 JST"
+    },
+    "nanki": {
+      "scheduleSummary": "4 daily round trips (Non-Reserved and Reserved seating)",
+      "seasonalNote": "Daily service year-round (runs via private Ise Railway between Kawarada and Tsu)",
+      "bookingName": "JR West e5489",
+      "bookingHint": "Nationwide sales open 1 month prior at 10:00 JST"
+    },
+    "super-hakuto": {
+      "scheduleSummary": "Approx. every 2 hr daily (All-Reserved Seating)",
+      "seasonalNote": "Daily service year-round (All-Reserved; runs via private Chizu Express Line)",
+      "bookingName": "JR West e5489",
+      "bookingHint": "Nationwide sales open 1 month prior at 10:00 JST"
+    },
+    "hokuto": {
+      "scheduleSummary": "Multiple daily departures (All-Reserved Seating)",
+      "seasonalNote": "Daily service year-round (All-Reserved; trunk line serving Toya, Noboribetsu, and Shin-Hakodate-Hokuto)",
+      "bookingName": "Ekinet / JR Hokkaido",
+      "bookingHint": "Sales open 1 month prior at 10:00 JST on JR-EAST Train Reservation / Ekinet"
+    },
+    "sl-yamaguchi": {
+      "scheduleSummary": "1 round trip on spring–early winter weekends and holidays (All-Reserved; occasional diesel substitution notices)",
+      "seasonalNote": "Operates mainly May–Aug and Oct–Dec on weekends and holidays (no runs in Sep 2026; winter suspension in mid-winter)",
+      "bookingName": "JR West e5489",
+      "bookingHint": "Nationwide sales open 1 month prior at 10:00 JST"
+    },
+    "sl-fuyu-shitsugen": {
+      "scheduleSummary": "Mid-Jan to mid-Mar only (all-reserved seating)",
+      "seasonalNote": "Winter only! For the 2026 season, operates weekends, holidays, and select Thu/Fri from Jan 17 to Mar 15",
+      "bookingName": "Ekinet / JR Hokkaido",
+      "bookingHint": "Sales open 1 month prior at 10:00 JST via JR-EAST Train Reservation / Ekinet"
+    },
+    "sagano-romantic": {
+      "scheduleSummary": "Approx. 8 round-trips daily Mar–Dec (typically closed Wed; daily during sakura/autumn peaks)",
+      "seasonalNote": "Operates Mar 1–Dec 29 (usually closed Wed; winter suspension Dec 30–late Feb; current trainset retires Dec 29, 2026 with new rolling stock debuting spring 2027)",
+      "scenicSeatTip": "Car 5 \"The Rich\" has open-air windowless sides for unobstructed Hozu Gorge views—dress for weather and occasional rain",
+      "bookingName": "Sagano Scenic Railway / e5489",
+      "bookingHint": "All-reserved; tickets go on sale 1 month prior at 10:00 JST on the official site and e5489"
+    },
+    "seibu-laview": {
+      "scheduleSummary": "Every 30–60 min daily",
+      "seasonalNote": "Frequent daily year-round service (all-reserved, non-JR private railway)",
+      "bookingName": "Seibu Railway Smooz",
+      "bookingHint": "Laview limited express tickets available online from 07:00 JST 1 month before travel"
+    },
+    "nankai-rapit": {
+      "scheduleSummary": "Approx. every 30 min daily",
+      "seasonalNote": "Frequent daily year-round service (all-reserved, Kansai Airport to Namba)",
+      "bookingName": "Nankai Electric Railway / Airport Counters",
+      "bookingHint": "Purchase Rapi:t limited express vouchers online via Nankai's website or buy at the station"
+    },
+    "fuji-excursion": {
+      "scheduleSummary": "Multiple morning & evening round-trips daily (all-reserved; often sells out in peak season)",
+      "seasonalNote": "Daily year-round service (all-reserved; runs onto the private Fujikyuko Line south of Otsuki)",
+      "scenicSeatTip": "Choose right-hand D seats outbound (Shinjuku → Kawaguchiko) and A seats on the return for close-up Mt. Fuji views",
+      "bookingName": "JR-EAST Train Reservation / Ekinet",
+      "bookingHint": "Sales open 1 month prior at 10:00 JST (pre-reservation requests accepted 1 week earlier)"
+    },
+    "hakone-tozan": {
+      "scheduleSummary": "Every 15–20 min daily (no reservation needed; passes accepted)",
+      "seasonalNote": "Frequent daily year-round service (busiest during June hydrangeas and late-autumn foliage)",
+      "bookingName": "Transit IC Card / Station Ticket",
+      "bookingHint": "No seat reservation needed—tap Suica, PASMO, or ICOCA, or buy a ticket at the station"
+    },
+    "hashidate": {
+      "scheduleSummary": "Multiple round-trips daily (all-reserved seating)",
+      "seasonalNote": "Daily year-round service (enters private Kyoto Tango Railway north of Fukuchiyama)",
+      "bookingName": "JR West e5489",
+      "bookingHint": "Sales open nationwide 1 month prior at 10:00 JST"
+    },
+    "maizuru": {
+      "scheduleSummary": "Multiple round-trips daily (all-reserved seating)",
+      "seasonalNote": "Daily year-round service (typically couples/splits with Kinosaki or Hashidate at Ayabe)",
+      "bookingName": "JR West e5489",
+      "bookingHint": "Sales open nationwide 1 month prior at 10:00 JST"
+    },
+    "tango-railway": {
+      "scheduleSummary": "Scheduled by Kuromatsu / Akamatsu / Aomatsu services (private railway)",
+      "seasonalNote": "Aomatsu runs daily as a local train; Akamatsu (mostly Tue/Wed off) and Kuromatsu (mostly weekends/holidays) require advance booking",
+      "bookingName": "WILLER TRAVEL / Kyoto Tango Railway",
+      "bookingHint": "Bookings open online 3 months prior at 10:00 JST"
+    },
+    "yamanote": {
+      "scheduleSummary": "Every 2–5 min daily",
+      "seasonalNote": "High-frequency year-round urban loop",
+      "bookingName": "Transit IC Card / Station Ticket",
+      "bookingHint": "No seat reservation needed—tap Suica, PASMO, or ICOCA, or buy a ticket at the station"
+    },
+    "narita-express": {
+      "scheduleSummary": "Approx. every 30 min daily (all-reserved seating)",
+      "seasonalNote": "Frequent daily year-round service (all-reserved seating)",
+      "bookingName": "JR-EAST Train Reservation / Ekinet",
+      "bookingHint": "Sales open 1 month prior at 10:00 JST (pre-reservation requests accepted 1 week earlier)"
+    },
+    "enoden": {
+      "scheduleSummary": "Every 12–14 min daily",
+      "seasonalNote": "Frequent year-round service (non-JR private line; Noriorikun 1-Day Pass & Odakyu Freepass valid)",
+      "bookingName": "Transit IC Card / Station Ticket",
+      "bookingHint": "No seat reservation needed—tap Suica, PASMO, or ICOCA, or buy a ticket at the station"
+    },
+    "ishizuchi": {
+      "scheduleSummary": "Approx. hourly daily (All Shikoku Rail Pass valid)",
+      "seasonalNote": "Frequent daily year-round service along the Seto Inland coast between Takamatsu and Matsuyama",
+      "bookingName": "JR West e5489",
+      "bookingHint": "Sales open nationwide 1 month prior at 10:00 JST"
+    },
+    "yui-rail": {
+      "scheduleSummary": "Every 6–12 min daily",
+      "seasonalNote": "Frequent year-round urban monorail (Okinawa's only rail line; non-JR)",
+      "bookingName": "Transit IC Card / Station Ticket",
+      "bookingHint": "No seat reservation needed—tap Suica, PASMO, or ICOCA, or buy a ticket at the station"
+    },
+    "minatomirai": {
+      "scheduleSummary": "Every 3–10 min daily",
+      "seasonalNote": "Frequent year-round urban subway (non-JR private railway)",
+      "bookingName": "Transit IC Card / Station Ticket",
+      "bookingHint": "No seat reservation needed—tap Suica, PASMO, or ICOCA, or buy a ticket at the station"
+    },
+    "yurikamome": {
+      "scheduleSummary": "Every 4–8 min daily (1-Day Pass ideal for Odaiba & Toyosu)",
+      "seasonalNote": "Frequent year-round driverless waterfront line (third-sector non-JR)",
+      "bookingName": "Transit IC Card / Station Ticket",
+      "bookingHint": "No seat reservation needed—tap Suica, PASMO, or ICOCA, or buy a ticket at the station"
+    },
+    "nichirin": {
+      "scheduleSummary": "Approx. 10 round-trips daily (incl. Hakata/Kokura through Nichirin Seagaia)",
+      "seasonalNote": "Daily year-round service (787 Series; local trains are scarce over the remote Saeki–Nobeoka Sotaro-goe section)",
+      "scenicSeatTip": "Pick left-side (east) seats southbound (Oita → Miyazaki) and right-side northbound for Pacific views along Usuki Bay and Hyugashi–Takanabe",
+      "bookingName": "JR Kyushu Online Booking / e5489",
+      "bookingHint": "Sales open 1 month prior at 10:00 JST (seat map lets you pick sea or mountain side)"
+    },
+    "kirishima": {
+      "scheduleSummary": "9 round-trips daily (10 incl. Kokubu–Kagoshima-Chuo local express)",
+      "seasonalNote": "Daily year-round service (4-car 787 Series linking Miyazaki, Kirishima-jingu, and Kagoshima-Chuo)",
+      "scenicSeatTip": "Choose left-side (south) seats Miyazaki → Kagoshima-Chuo and right-side returning for sweeping Kinko Bay views of Sakurajima",
+      "bookingName": "JR Kyushu Online Booking / e5489",
+      "bookingHint": "Sales open 1 month prior at 10:00 JST (seat map lets you pick sea or mountain side)"
+    },
+    "ozora": {
+      "scheduleSummary": "6 round-trips daily (all-reserved; no non-reserved cars)",
+      "seasonalNote": "Daily year-round service (all-reserved KiHa 261-1000 linking Obihiro, Kushiro, and SL Fuyu-no-Shitsugen)",
+      "scenicSeatTip": "Sit on the right (D seats) between Shintoku and Tokachi-Shimizu (Karikachi Pass) heading to Kushiro to overlook the Tokachi Plain; left side on return",
+      "bookingName": "Ekinet / JR Hokkaido",
+      "bookingHint": "Sales open 1 month prior at 10:00 JST via JR-EAST Train Reservation / Ekinet"
+    },
+    "nanpu": {
+      "scheduleSummary": "Approx. 14 round-trips daily (linking Okayama Shinkansen, Seto Ohashi Bridge & Oboke Gorge)",
+      "seasonalNote": "Daily year-round service (2700 Series tilting DMU; select runs in Anpanman livery)",
+      "scenicSeatTip": "Southbound Okayama → Kochi through Oboke–Koboke, pick the western river-side window (A-seat side south of Awa-Ikeda; check train seat map)",
+      "bookingName": "e5489 / JR Shikoku",
+      "bookingHint": "Train tickets open 1 month prior at 10:00 JST on e5489; meal plans must be booked 1 month to 4 days ahead via tabiwa / JR Shikoku Tour"
+    },
+    "yakumo": {
+      "scheduleSummary": "15 round-trips daily (approx. hourly)",
+      "seasonalNote": "Daily year-round service (new 273 Series tilting EMU, all-reserved with wooden semi-compartments)",
+      "scenicSeatTip": "Sit on the right (north window) heading Okayama → Izumoshi between Matsue, Tamatsukuri-Onsen, and Shinji for sunset views across Lake Shinji",
+      "bookingName": "JR West e5489",
+      "bookingHint": "Sales open nationwide 1 month prior at 10:00 JST"
+    },
+    "midori": {
+      "scheduleSummary": "Approx. 16 round-trips daily (reverses direction at Hayaki Station)",
+      "seasonalNote": "Daily year-round service (often coupled with Huis Ten Bosch; links with Nishi Kyushu Shinkansen at Takeo-Onsen)",
+      "scenicSeatTip": "Enjoy rolling countryside between porcelain-famous Arita and Hayaki, then spot Haiki Strait and Sasebo Harbor after the reversal",
+      "bookingName": "JR Kyushu Online Booking / e5489",
+      "bookingHint": "Sales open 1 month prior at 10:00 JST (seat map lets you pick sea or mountain side)"
+    }
+  },
+  "scenicCorridors": {
+    "tokaido-fuji": {
+      "badge": "🗻 Mt. Fuji View · Seat E",
+      "title": "Shinkansen Golden Mt. Fuji Window",
+      "description": "Between Mishima and Shin-Fuji, clear days reveal an unobstructed view of Mt. Fuji's symmetrical snow-capped cone.",
+      "seatSide": "Pick right-side E seats in either direction (D/E 2-seat window side faces Mt. Fuji)"
+    },
+    "hokuriku-tateyama": {
+      "badge": "🏔️ Tateyama Range · Left / Seat A Outbound",
+      "title": "Tateyama Mountain Range Snow Wall Vista",
+      "description": "Past Kurobe-Unazukionsen into the Toyama Plain, the 3,000 m snow-covered Tateyama peaks rise dramatically to the south.",
+      "seatSide": "Pick right-side E seats toward Tokyo (from Kanazawa/Tsuruga), or left-side A seats outbound from Tokyo"
+    },
+    "resort-shirakami-coast": {
+      "badge": "🌊 Sea of Japan Cliffs · Sea-Side Seat A",
+      "title": "Gono Line Sea of Japan Wave-Washed Cliffs",
+      "description": "Tracks hug the Senjojiki wave-cut shelf and sea cliffs, slowing down at key scenic spots for dramatic sunsets and winter surf.",
+      "seatSide": "Pick left-side A seats northbound (Akita → Aomori), or D seats southbound right next to the crashing waves"
+    },
+    "saphir-izu-coast": {
+      "badge": "🌊 Izu Coastline · Left / Seat A Southbound",
+      "title": "East Izu Sagami Bay Cliffside Panorama",
+      "description": "South of Atami on the Ito and Izukyu lines, tracks skirt sheer Pacific cliffs between Katase-Shirata and Izu-Inatori.",
+      "seatSide": "Pick left-side A seats southbound (Tokyo → Shimoda); all cars feature angled ocean-facing skylights or compartments"
+    },
+    "high-rail-roof": {
+      "badge": "✨ Highest Point 1,375 m · Nobeyama",
+      "title": "JR Highest Railway Point (1,375 m)",
+      "description": "Crossing the Yamanashi–Nagano highland saddle between Kiyosato and Nobeyama, the Koumi Line reaches JR's highest elevation at 1,375 m.",
+      "seatSide": "Between Kiyosato and Nobeyama, right-side forest windows frame the Yatsugatake peaks by day and dark-sky stars by night"
+    },
+    "hakone-switchback": {
+      "badge": "🌺 80‰ Switchback · Sounzan Foothills",
+      "title": "80‰ Switchback Hydrangea Mountain Climb",
+      "description": "Climbing an extreme 80‰ adhesion grade without rack rails, trains brush past summer hydrangeas and autumn maples.",
+      "seatSide": "Reverses three times at Ohiradai and Deyama Signal Station, turning both ends of the train into the front-row view"
+    },
+    "hida-hidagawa": {
+      "badge": "🏞️ Nakayama-Shichiri Gorge · Seat A Northbound",
+      "title": "Hida River & Nakayama-Shichiri Emerald Gorge",
+      "description": "Threading the rugged Nakayama-Shichiri and Hisuikyo gorges, the HC85 Series' huge windows frame rushing rapids year-round.",
+      "seatSide": "Heading Nagoya → Takayama, main gorge scenery (boulders, rapids, and dams) lies on the right-side A-seat window"
+    },
+    "sagano-hozu": {
+      "badge": "🍁 Hozu Gorge Cliffs · Even / Side D",
+      "title": "Hozugawa River Gorge Open-Air Corridor",
+      "description": "Winding along old San'in Main Line bridges deep inside the Hozu River canyon, spring blossoms and autumn leaves graze the train.",
+      "seatSide": "Outbound to Kameoka, the right faces cliffs before crossing the Hozu Bridge, then the left overlooks the gorge; Car 5 \"The Rich\" is open-air"
+    },
+    "enoden-shonan": {
+      "badge": "🌊 Shonan Coast · South Sea View",
+      "title": "Kamakurakokomae – Shichirigahama Coastline",
+      "description": "Century-old dark-green trams glide right alongside Route 134's seawall and surf beaches with sweeping ocean vistas.",
+      "seatSide": "Sagami Bay-facing seats reveal Enoshima, Mt. Fuji silhouettes on clear days, and the iconic anime-famous crossing"
+    },
+    "kuroshio-pacific": {
+      "badge": "🌊 Pacific Kuroshio · Right / Sea Side Outbound",
+      "title": "Karekinada Pacific Ocean Cliff Coast",
+      "description": "Skirting the Kii Peninsula's southern tip, wave-carved sea stacks and the endless Kuroshio Current fill the window.",
+      "seatSide": "Pick right-side ocean windows southbound (Osaka → Shirahama/Shingu) as the line hugs coastal bays and sea cliffs"
+    },
+    "iyonada-shimonada": {
+      "badge": "🌅 Shimonada Coast · Sea-Facing Seats",
+      "title": "Shimonada Sunset Coastline",
+      "description": "Rolling through elevated Shimonada Station toward an unbroken horizon—featured three times on Seishun 18 Kippu posters.",
+      "seatSide": "Seating is angled toward the Seto Inland Sea, with an 8–10 min platform photo stop at Shimonada Station"
+    },
+    "nanpu-oboke": {
+      "badge": "⛰️ Oboke Gorge · Right / West Side Southbound",
+      "title": "Oboke & Koboke Yoshino River Gorge",
+      "description": "Shikoku's signature V-shaped marble canyon, where iron bridges soar directly above the emerald Yoshino River rapids.",
+      "seatSide": "Heading Okayama → Kochi, after crossing the Yoshino River bridge the emerald rapids and sheer cliffs drop right beneath the west-side windows"
+    },
+    "sennen-oboke": {
+      "badge": "🏞️ Koboke Gorge · Slow Scenic Pass",
+      "title": "Iya & Oboke Sennen Monogatari Gorge",
+      "description": "A leisurely sightseeing corridor linking historic Shikoku mountain hamlets with the secluded Iya Valley.",
+      "seatSide": "Sideways window-facing banquet seats slow down through Koboke Gorge so guests can savor the river reflections"
+    },
+    "yakumo-shinji-lake": {
+      "badge": "🌅 Lake Shinji Shore · North / Right Window",
+      "title": "Lake Shinji White-Sand Sunset Shore",
+      "description": "The bronze 273 Series curves smoothly along the southern shore of Lake Shinji, Japan's seventh-largest lake.",
+      "seatSide": "Heading Okayama → Izumoshi, pick right-side (north) windows between Matsue and Tamatsukuri-Onsen for waterbirds and Yomegashima sunsets"
+    },
+    "nichirin-hyuganada": {
+      "badge": "🌊 Hyuga-nada Coast · Left / East Window Southbound",
+      "title": "Hyuga-nada East Kyushu Pacific Coast",
+      "description": "Emerging from the deep Sotaro-goe mountain pass, the line opens onto uninterrupted Pacific rollers all the way to Miyazaki.",
+      "seatSide": "Pick left-side (east) windows heading Oita → Miyazaki; between Mimitsu and Tsuno, Pacific surf breaks right below the embankment"
+    },
+    "umisachi-nichinan": {
+      "badge": "🌴 Devil's Washboard · Left / East Window Southbound",
+      "title": "Nichinan Coast & Devil's Washboard",
+      "description": "Tropical cedar-clad coaches emerge from the Horikiri Pass tunnels above surreal corrugated coastal rock formations.",
+      "seatSide": "Pick left-side (east) seats heading Miyazaki → Nango to overlook Aoshima Bay's geometric wave-cut rock shelves"
+    },
+    "kirishima-sakurajima": {
+      "badge": "🌋 Sakurajima Coast · Left Window Southbound",
+      "title": "Kinko Bay & Sakurajima Volcano Gallery",
+      "description": "The Nippo Main Line's grand finale: tracks hug Kinko Bay's shoreline directly across the water from smoking Sakurajima.",
+      "seatSide": "Pick left-side seats Miyazaki → Kagoshima-Chuo (right-side returning) for close-up views of the entire volcano across the bay"
+    },
+    "ozora-karikachi": {
+      "badge": "🏔️ Karikachi Pass · Right Window Outbound",
+      "title": "Sekisho & Karikachi Pass Tokachi Plain Overlook",
+      "description": "Climbing out of Tomamu's alpine forest and long tunnels, the view suddenly drops onto Japan's largest agricultural plain.",
+      "seatSide": "Heading Sapporo → Kushiro, pick right-side D seats exiting the Shin-Karikachi Tunnel for sweeping views of Tokachi's patchwork fields"
+    },
+    "kushiro-wetland": {
+      "badge": "🦢 Kushiro Marshland · Stove-Warmed Windows",
+      "title": "Kushiro Marshland Crane & Snowfield Route",
+      "description": "A steam locomotive pulls vintage coaches through endless snow-covered wetlands as the aroma of grilled squid drifts inside.",
+      "seatSide": "Both sides open onto icy marshes and Kushiro River meanders, where wild red-crowned cranes and Ezo deer often appear"
+    }
+  },
+  "stationGuides": {
+    "tokyo": {
+      "ekibenName": "Shinkansen Fukagawa-meshi / Beef Bento",
+      "ekibenNote": "Ekibenya Matsuri near Yaesu Central Exit stocks over 200 regional ekiben from across Japan—a must-visit before boarding.",
+      "facilities": [
+        "JR East / JR Central Ticket Office · JR Pass Exchange",
+        "Ekibenya Matsuri Flagship Shop (inside gates)",
+        "Large coin lockers at Marunouchi & Yaesu exits"
+      ]
+    },
+    "yokohama": {
+      "ekibenName": "Kiyoken Shumai Bento",
+      "ekibenNote": "Yokohama's beloved Showa-era classic—savory pork shumai dumplings crafted to stay delicious even served chilled.",
+      "facilities": [
+        "Major JR / Minatomirai Line transfer hub",
+        "Kiyoken in-station counters",
+        "Oversized luggage lockers"
+      ]
+    },
+    "odawara": {
+      "ekibenName": "Tokaken Tai-meshi (Sea Bream Rice)",
+      "ekibenNote": "Century-old Tokaken specialty pairing sweet-savory sea bream flakes with soy-seasoned rice—ideal before climbing Hakone.",
+      "facilities": [
+        "Hakone Tozan Railway transfer hub",
+        "Odakyu Sightseeing Service Center",
+        "Large in-station lockers"
+      ]
+    },
+    "takasaki": {
+      "ekibenName": "Takasaki Daruma Bento / Toge no Kamameshi",
+      "ekibenNote": "Iconic red Daruma lunchbox doubles as a coin bank; Yokogawa's famed Mashiko clay-pot Kamameshi is also sold here.",
+      "facilities": [
+        "Hokuriku & Joetsu Shinkansen junction",
+        "Takasaki Meihinkan ekiben counter",
+        "Large coin lockers"
+      ]
+    },
+    "echigo-yuzawa": {
+      "ekibenName": "Snow Country Koshihikari Onigiri · Ponshukan Sake",
+      "ekibenNote": "CoCoLo Yuzawa's Ponshukan features a sake tasting museum with nearly 100 local Niigata labels.",
+      "facilities": [
+        "In-station Ponshukan sake tasting hall",
+        "Ski & snowboard storage area",
+        "Winter resort shuttle bus terminal"
+      ]
+    },
+    "niigata": {
+      "ekibenName": "Echigo Snow Crab Sushi",
+      "ekibenNote": "Senryo Chirashi Sushi—hiding generous shrimp and crab beneath thick tamago omelet—often sells out by midday.",
+      "facilities": [
+        "JR Ticket Office · Shinkansen transfers",
+        "CoCoLo souvenir promenade",
+        "Shuttle buses to Sado Kisen Ferry Port"
+      ]
+    },
+    "nagano": {
+      "ekibenName": "Shinshu Salmon & Chestnut Rice Bento",
+      "ekibenNote": "Zenkoku-ji Exit houses classic standing soba counters and regional Shinshu buckwheat-inspired ekiben.",
+      "facilities": [
+        "JR Pass exchange counter",
+        "Underground Nagaden Line transfer (to Snow Monkeys)",
+        "Hakuba & Togakushi highway bus terminal"
+      ]
+    },
+    "matsumoto": {
+      "ekibenName": "Azusa Sanzoku-yaki & Shinshu Wagyu Bento",
+      "ekibenNote": "Garlic-soy crispy fried chicken (Sanzoku-yaki) is Matsumoto's quintessential hearty local specialty.",
+      "facilities": [
+        "Kamikochi Line transfer passage",
+        "Alpico bus terminal",
+        "Alps Tourist Information Center"
+      ]
+    },
+    "toyama": {
+      "ekibenName": "Minamoto Masu no Sushi (Trout Pressed Sushi)",
+      "ekibenNote": "Bamboo-wrapped pink trout pressed over vinegared rice in a century-old round wooden tub.",
+      "facilities": [
+        "JR West Ticket Office & Pass exchange",
+        "Toyama Chiho Railway link (Tateyama Kurobe)",
+        "Tramway passing directly under Shinkansen viaduct"
+      ]
+    },
+    "kanazawa": {
+      "ekibenName": "Noto Beef Rice & Echizen Crab Sushi",
+      "ekibenNote": "Kanazawa Hyakubangai \"Anto\" by Tsuzumi-mon Gate gathers Kaga confections and artisan seafood ekiben.",
+      "facilities": [
+        "International JR Ticket Office · Pass exchange",
+        "Anto large luggage delivery counter",
+        "Kenroku-en Loop Bus stop"
+      ]
+    },
+    "tsuruga": {
+      "ekibenName": "Wakasa Sea Bream Sushi & Grilled Mackerel Bar",
+      "ekibenNote": "A sleek multi-level transfer hub since the 2024 Hokuriku Shinkansen extension—don't miss the rich grilled saba sushi.",
+      "facilities": [
+        "Rapid Shinkansen ↔ Thunderbird transfer concourse",
+        "Artisan kombu kelp shop inside station",
+        "Large luggage storage zone"
+      ]
+    },
+    "nagoya": {
+      "ekibenName": "Nagoya Miso Katsu & Hitsumabushi Eel Bento",
+      "ekibenNote": "Shinkansen concourses and underground malls stock tenmusu shrimp balls, red-miso pork cutlets, and grilled eel.",
+      "facilities": [
+        "JR Central Ticket Office · JR Pass exchange",
+        "Direct transfers to Meitetsu (Centrair Airport) & Kintetsu",
+        "Staffed baggage storage counter"
+      ]
+    },
+    "matsusaka": {
+      "ekibenName": "Aratake Original Special Beef Bento",
+      "ekibenNote": "Founded in 1895, Shin-Aratake's cow-shaped \"Motaro Bento\" plays the folk song \"Furusato\" when opened.",
+      "facilities": [
+        "Shared JR & Kintetsu transfer station",
+        "Historic Aratake flagship shop by exit (pre-order advised)",
+        "Luggage coin lockers"
+      ]
+    },
+    "takayama": {
+      "ekibenName": "Hida Beef Shigure-ni Bento",
+      "ekibenNote": "Marbled Hida beef simmered in sweet-savory soy over Koshihikari rice, great paired with hoba-miso.",
+      "facilities": [
+        "Nohi Bus Terminal adjacent (for Shirakawa-go)",
+        "Takayama Tourist Information Center",
+        "Large coin lockers"
+      ]
+    },
+    "kyoto": {
+      "ekibenName": "Kyo-Kaiseki Bamboo Shoot & Sansho Beef Bento",
+      "ekibenNote": "Seasonal Kyoto vegetables simmered in delicate dashi alongside Omi beef or grilled eel.",
+      "facilities": [
+        "JR Ticket Office · International travel desk",
+        "Underground large lockers near Central Exit",
+        "Hub for Shinkansen, Haruka & Kintetsu lines"
+      ]
+    },
+    "shin-osaka": {
+      "ekibenName": "Awajiya Hippari-dako Octopus Pot & Beef Sukiyaki",
+      "ekibenNote": "Tender braised octopus and conger eel served in a keepsake ceramic octopus-trap jar.",
+      "facilities": [
+        "Major JR Central / JR West Pass exchange counters",
+        "Multiple Tabibento shops inside Shinkansen gates",
+        "Extra-large luggage lockers"
+      ]
+    },
+    "shin-kobe": {
+      "ekibenName": "Self-Heating Kobe Beef Sukiyaki Steak Bento",
+      "ekibenNote": "Pull the built-in steam cord to enjoy piping-hot Kobe beef steak and Kansai-style sukiyaki in minutes.",
+      "facilities": [
+        "5-min walk to Nunobiki Herb Gardens Ropeway",
+        "Sanyo Shinkansen concourse",
+        "Tourist Information Center"
+      ]
+    },
+    "himeji": {
+      "ekibenName": "Platform Eki-soba & Anago-meshi (Conger Eel)",
+      "ekibenNote": "Post-war Himeji soul food: Chinese-style alkaline noodles served in light Japanese dashi right on the conventional platforms.",
+      "facilities": [
+        "Station boulevard frames direct view of Himeji Castle",
+        "Himeji Tourist Info (free bicycle rentals)",
+        "Large luggage lockers"
+      ]
+    },
+    "okayama": {
+      "ekibenName": "Momotaro Matsuri-zushi (Peach-Shaped Box)",
+      "ekibenNote": "Seto Inland Sea seafood chirashi packed in a pink peach-shaped keepsake box from Momotaro's hometown.",
+      "facilities": [
+        "Shikoku & San'in rail hub (JR Ticket Office)",
+        "Station plaza with Momotaro statue",
+        "Baggage storage center"
+      ]
+    },
+    "hiroshima": {
+      "ekibenName": "Ueno Anago-meshi (Roasted Conger Eel Rice)",
+      "ekibenNote": "Miyajima rice-paddle shaped bento filled with charcoal-kissed Setouchi conger eel and local oysters.",
+      "facilities": [
+        "New minamoa station complex with direct streetcar access",
+        "JR Ticket Office · Pass exchange",
+        "Transfer hub for Miyajimaguchi"
+      ]
+    },
+    "shin-yamaguchi": {
+      "ekibenName": "Fugu Sukiyaki Rice & SL Yamaguchi Bento",
+      "ekibenNote": "Features Yamaguchi's famed pufferfish cakes and seared fugu—a weekend favorite aboard the SL Yamaguchi.",
+      "facilities": [
+        "Dedicated SL steam train themed conventional platform",
+        "Yamaguchi City Tourist Info",
+        "Large coin lockers"
+      ]
+    },
+    "tottori": {
+      "ekibenName": "Abe Tottorido Original Crab Rice (Kani-meshi)",
+      "ekibenNote": "Sold since 1952 in a signature octagonal red-lid box, topped with sweet snow crab meat and miso-seasoned rice.",
+      "facilities": [
+        "Sand Dunes Kirin Bus & ¥1,000 sightseeing taxi counter",
+        "Historic ekiben shop outside station",
+        "Tourist Information Center"
+      ]
+    },
+    "yonago": {
+      "ekibenName": "Yonego Gozaemon Saba Pressed Sushi",
+      "ekibenNote": "Thick vinegared mackerel wrapped in real kombu kelp—widely hailed as San'in's must-buy sushi.",
+      "facilities": [
+        "Kitaro Sakai Line Platform 0 (Monster Train platform)",
+        "Yonago Tourist Information Center",
+        "Luggage coin lockers"
+      ]
+    },
+    "matsue": {
+      "ekibenName": "Izumo Lake Shinji Shijimi Clam Rice",
+      "ekibenNote": "Steamed rice infused with rich broth from plump Lake Shinji freshwater clams—warming and deeply savory.",
+      "facilities": [
+        "Lake Shinji sightseeing bus stop",
+        "Matsue local crafts & souvenir arcade",
+        "Coin luggage lockers"
+      ]
+    },
+    "izumoshi": {
+      "ekibenName": "Izumo Warigo Soba & Shimane Wagyu Bento",
+      "ekibenNote": "Right beside the Ichibata Railway (for Izumo Taisha), offering chilled handmade-style soba ekiben.",
+      "facilities": [
+        "Transfer to Ichibata Electric Railway (Dentetsu-Izumoshi)",
+        "Railfan photo spot for Sunrise Izumo sleeper",
+        "Tourist Service Center"
+      ]
+    },
+    "takamatsu": {
+      "ekibenName": "Sanuki Soy Bean Inari & Setouchi Octopus Rice",
+      "ekibenNote": "Bayfront terminus facing Takamatsu Port, also selling kids' favorite Anpanman character-shaped bento boxes.",
+      "facilities": [
+        "JR Ticket Office · Core Shikoku Pass exchange hub",
+        "Direct walk to Takamatsu Port ferries (Naoshima / Shodoshima)",
+        "Anpanman photo & display corner"
+      ]
+    },
+    "matsuyama": {
+      "ekibenName": "Shoyu-meshi (Uwajima Soy-Seasoned Sea Bream Rice)",
+      "ekibenNote": "Newly elevated station opened in 2024; local bento blends Ehime citrus zest with shredded sea bream over sweet-soy rice.",
+      "facilities": [
+        "Iyo Railway Botchan Train transfer point",
+        "New elevated station retail concourse",
+        "Coin luggage lockers"
+      ]
+    },
+    "kochi": {
+      "ekibenName": "Ryoma Straw-Seared Bonito Sushi Bento",
+      "ekibenNote": "Tosa's signature straw-seared bonito pressed with garlic and ginger slices for a smoky coastal punch.",
+      "facilities": [
+        "Giant statues of Three Bakumatsu Patriots outside station",
+        "Tosaden tramway terminus right out front",
+        "Tourist Information Center"
+      ]
+    },
+    "kokura": {
+      "ekibenName": "Kokura Platform Chicken Udon (Kashiwa Udon)",
+      "ekibenNote": "Shredded chicken simmered in sweet-savory soy over hot udon or 3-color chicken rice—a classic Kyushu gateway taste.",
+      "facilities": [
+        "Major Sanyo Shinkansen ↔ Sonic / Nichirin transfer hub",
+        "Terminus for Mojiko Retro Line",
+        "Large luggage lockers"
+      ]
+    },
+    "hakata": {
+      "ekibenName": "Hakata Chicken Rice & Mentaiko Wagyu Bento",
+      "ekibenNote": "Kyushu's busiest rail hub, serving spicy cod roe (mentaiko) draped over charcoal beef tongue or Chikuzen chicken rice.",
+      "facilities": [
+        "JR Kyushu Ticket Office · All Kyushu Pass exchange & seat booking",
+        "Oversized baggage centers in Hakata Hankyu & Amu Plaza",
+        "5-min subway link to Fukuoka Airport"
+      ]
+    },
+    "takeo-onsen": {
+      "ekibenName": "Kairodo Saga Beef Sukiyaki Kaiseki Bento",
+      "ekibenNote": "Multi-year Kyushu Ekiben Grand Prix winner—freshly seared Saga beef prepared downstairs inside the station.",
+      "facilities": [
+        "10-meter cross-platform Nishi Kyushu Shinkansen ↔ Relay Kamome/Midori transfer",
+        "12-min walk to Takeo City Library"
+      ]
+    },
+    "sasebo": {
+      "ekibenName": "Sasebo Navy Beef Curry & Harbor Burger Roll",
+      "ekibenNote": "Blends the heritage of Japan's westernmost JR station with naval-port Western comfort cuisine.",
+      "facilities": [
+        "Westernmost JR station in mainland Japan monument",
+        "Kujukushima Islands sightseeing bus terminal",
+        "Coin luggage lockers"
+      ]
+    },
+    "nagasaki": {
+      "ekibenName": "Nagasaki Kakuni Braised Pork Bento",
+      "ekibenNote": "Melt-in-your-mouth slow-braised pork belly served over fluffy white rice or steamed buns.",
+      "facilities": [
+        "Glass-walled Nishi Kyushu Shinkansen elevated terminus",
+        "Nagasaki Electric Tramway stops right outside",
+        "Large baggage storage center"
+      ]
+    },
+    "kumamoto": {
+      "ekibenName": "Hitoyoshi Chestnut Rice & Wine-Braised Horsemeat Bento",
+      "ekibenNote": "Chestnut-shaped bento filled with candied chestnuts and shiitake chicken rice; spot Stationmaster Kumamon in the hall.",
+      "facilities": [
+        "JR Kyushu Aso Boy! & A-Train transfer hub",
+        "Higo Yokamon Ichiba shopping arcade",
+        "Trans-Kyushu Aso bus stop"
+      ]
+    },
+    "oita": {
+      "ekibenName": "Bungo Seki-Saba Mackerel Sushi & Toriten Onigiri",
+      "ekibenNote": "Crispy Oita-style chicken tempura (Tori-ten) with citrus ponzu paired with firm Beppu Bay mackerel bar sushi.",
+      "facilities": [
+        "Northern / Southern Kyushu Pass boundary on Nippo Line",
+        "JR Oita City rooftop garden",
+        "Extra-large luggage lockers"
+      ]
+    },
+    "yufuin": {
+      "ekibenName": "Yufuin no Mori Exclusive Bungo Beef Bento",
+      "ekibenNote": "Cedar round box featuring Oita shiitake and yuzu-kosho flavors (top-selling onboard snack during the ride).",
+      "facilities": [
+        "Open-air station platform footbath (admission ticket required)",
+        "Minimalist black-timber station designed by Shigeru Ban",
+        "Same-day luggage delivery counter to local ryokan"
+      ]
+    },
+    "miyazaki": {
+      "ekibenName": "Miyazaki Original Shiitake-meshi & Chicken Nanban Bento",
+      "ekibenNote": "Sold since 1953 at this palm-lined station—savory simmered shiitake rice bursting with umami.",
+      "facilities": [
+        "Junction for Nichinan, Miyazaki Airport & Nippo lines",
+        "Palm-shaded Hyuga plaza & Tourist Information Center",
+        "Luggage coin lockers"
+      ]
+    },
+    "kagoshima-chuo": {
+      "ekibenName": "Kurobuta Pork Kakuni & Kagoshima Kuroge Wagyu Bento",
+      "ekibenNote": "Southernmost Shinkansen terminus featuring sweet southern-soy braised Berkshire pork and Satsuma sweet potato.",
+      "facilities": [
+        "JR Ticket Office · Seat booking for Ibusuki Tamatebako & Kirishima",
+        "Direct access to AMU PLAZA Ferris wheel landmark",
+        "Sakurajima ferry shuttle buses"
+      ]
+    },
+    "ibusuki": {
+      "ekibenName": "Kurobuta Takana Onigiri & Onsen Egg Curry Roll",
+      "ekibenNote": "Relax in the free natural hot-spring footbath right outside the station while waiting for the Ibusuki no Tamatebako.",
+      "facilities": [
+        "Free natural hot-spring footbath in front of station",
+        "Bus stop for Sand Bath Hall Saraku",
+        "Staffed luggage check counter"
+      ]
+    },
+    "sendai": {
+      "ekibenName": "Self-Heating Charcoal Beef Tongue Bento (Gyutan)",
+      "ekibenNote": "Pull the string for steaming-hot thick-cut Sendai beef tongue over barley rice in five minutes.",
+      "facilities": [
+        "JR East Travel Service Center (Foreign Tourist Ticket Office)",
+        "S-PAL Gyutan & Zunda Shake promenade",
+        "Extra-large coin lockers"
+      ]
+    },
+    "morioka": {
+      "ekibenName": "Sanriku Kaihozuke Sea Urchin & Abalone Rice",
+      "ekibenNote": "Crowds gather on the platforms to watch the famous E5 + E6 Shinkansen coupling and uncoupling maneuvers.",
+      "facilities": [
+        "Shinkansen coupling/splitting viewing platforms (Tracks 11–14)",
+        "Morioka's Three Great Noodles arcade",
+        "Large luggage lockers"
+      ]
+    },
+    "akita": {
+      "ekibenName": "Hinai-Jidori Tori-meshi (Chicken Rice) & Kiritanpo",
+      "ekibenNote": "Repeat Ekiben Grand Prix champion \"Hanazen Tori-meshi,\" cooked in rich Akita Hinai free-range chicken broth.",
+      "facilities": [
+        "Akita Dog display showcase inside concourse",
+        "JR Ticket Office · Gono Line Resort Shirakami starting point",
+        "Large coin lockers"
+      ]
+    },
+    "shin-aomori": {
+      "ekibenName": "Tsugaru Strait Grilled Scallop Kamameshi Bento",
+      "ekibenNote": "Honshu's northernmost Shinkansen gateway, topping soy-infused kettle rice with plump Mutsu Bay scallops.",
+      "facilities": [
+        "JR East / JR Hokkaido boundary station",
+        "Aomori apple-juice-only vending machines",
+        "Extra-large luggage lockers"
+      ]
+    },
+    "hakodate": {
+      "ekibenName": "Nishin Migaki Bento (Simmered Herring)",
+      "ekibenNote": "Hokkaido's oldest port-city ekiben—tender soy-simmered herring with kelp-wrapped roe, 2 min from Hakodate Morning Market.",
+      "facilities": [
+        "Steps from Hakodate Morning Market & waterfront",
+        "Mt. Hakodate ropeway shuttle bus stop",
+        "JR Hokkaido Ticket Office (Pass exchange)"
+      ]
+    },
+    "sapporo": {
+      "ekibenName": "Ishikari Salmon Roe & Three-Crab Bento",
+      "ekibenNote": "Taisho-era recipe since 1923 pairing seasoned salmon rice with king, hairy, and snow crab legs.",
+      "facilities": [
+        "JR Information Desk for Foreigners (Hokkaido Pass exchange & booking)",
+        "Direct subway link to Odori & Susukino",
+        "Large banks of oversized lockers"
+      ]
+    },
+    "obihiro": {
+      "ekibenName": "Tokachi Charcoal-Grilled Pork Bowl Bento (Butadon)",
+      "ekibenNote": "Obihiro's signature comfort dish: thick Tokachi pork loin seared over charcoal with caramelized soy glaze.",
+      "facilities": [
+        "Obihiro Tourist & Product Hall (walkable to Rokkatei & Ryugetsu)",
+        "Tokachigawa Onsen bus stop",
+        "Coin luggage lockers"
+      ]
+    },
+    "kushiro": {
+      "ekibenName": "Kushiro Seared Saury Bar Sushi (Iwashino Hokkaburi)",
+      "ekibenNote": "Charcoal-seared eastern Hokkaido saury and sardine wrapped in paper-thin pickled daikon like a headscarf.",
+      "facilities": [
+        "Dedicated departure platform for SL Fuyu-no-Shitsugen",
+        "3-min walk to Washo Market (famous for Katte-don)",
+        "Lake Akan shuttle bus stop"
+      ]
+    }
+  },
+  "fareLegs": {
+    "narita-tokyo": {
+      "from": "Narita Airport",
+      "to": "Tokyo",
+      "train": "Narita Express (N'EX)",
+      "duration": "Approx. 1h"
+    },
+    "shinjuku-kawaguchiko": {
+      "from": "Shinjuku",
+      "to": "Kawaguchiko",
+      "train": "Fuji Excursion",
+      "duration": "Approx. 1h 55m",
+      "note": "Otsuki–Kawaguchiko is on the Fujikyuko Line; Nationwide / JR East / JR East-South Hokkaido Pass holders pay a supplement."
+    },
+    "tokyo-shimoda": {
+      "from": "Tokyo",
+      "to": "Izukyu-Shimoda",
+      "train": "Odoriko",
+      "duration": "Approx. 2h 40m",
+      "note": "Ito–Izukyu-Shimoda is on the Izukyu Line; Saphir Odoriko is all-Green Car, requiring a supplement with Ordinary passes."
+    },
+    "shinjuku-hakone": {
+      "from": "Shinjuku",
+      "to": "Hakone-Yumoto",
+      "train": "Odakyu Romancecar",
+      "duration": "Approx. 1h 30m",
+      "note": "Odakyu private railway — not covered by any JR Pass (consider the Hakone Freepass)."
+    },
+    "tokyo-karuizawa": {
+      "from": "Tokyo",
+      "to": "Karuizawa",
+      "train": "Hokuriku Shinkansen Asama",
+      "duration": "Approx. 1h 05m"
+    },
+    "tokyo-nikko": {
+      "from": "Tokyo",
+      "to": "Nikko",
+      "train": "Tohoku Shinkansen + Nikko Line",
+      "duration": "Approx. 1h 55m"
+    },
+    "asakusa-nikko": {
+      "from": "Asakusa",
+      "to": "Tobu-Nikko",
+      "train": "Tobu Spacia X",
+      "duration": "Approx. 1h 50m",
+      "note": "Tobu private railway — not covered by JR Pass."
+    },
+    "tokyo-yuzawa": {
+      "from": "Tokyo",
+      "to": "Echigo-Yuzawa",
+      "train": "Joetsu Shinkansen Toki",
+      "duration": "Approx. 1h 15m"
+    },
+    "shinjuku-matsumoto": {
+      "from": "Shinjuku",
+      "to": "Matsumoto",
+      "train": "Azusa",
+      "duration": "Approx. 2h 40m",
+      "note": "JR Tokyo Wide / JR East-South Hokkaido Pass ends at Kobuchizawa and does not cover Matsumoto."
+    },
+    "tokyo-sendai": {
+      "from": "Tokyo",
+      "to": "Sendai",
+      "train": "Tohoku Shinkansen Hayabusa",
+      "duration": "Approx. 1h 35m"
+    },
+    "tokyo-shin-aomori": {
+      "from": "Tokyo",
+      "to": "Shin-Aomori",
+      "train": "Tohoku Shinkansen Hayabusa",
+      "duration": "Approx. 3h 10m"
+    },
+    "tokyo-hakodate": {
+      "from": "Tokyo",
+      "to": "Shin-Hakodate-Hokuto",
+      "train": "Tohoku / Hokkaido Shinkansen",
+      "duration": "Approx. 4h 15m",
+      "note": "North of Shin-Aomori is operated by JR Hokkaido and not covered by the JR East Pass."
+    },
+    "tokyo-akita": {
+      "from": "Tokyo",
+      "to": "Akita",
+      "train": "Akita Shinkansen Komachi",
+      "duration": "Approx. 3h 45m"
+    },
+    "tokyo-yamagata": {
+      "from": "Tokyo",
+      "to": "Yamagata",
+      "train": "Yamagata Shinkansen Tsubasa",
+      "duration": "Approx. 2h 45m"
+    },
+    "tokyo-niigata": {
+      "from": "Tokyo",
+      "to": "Niigata",
+      "train": "Joetsu Shinkansen Toki",
+      "duration": "Approx. 1h 50m"
+    },
+    "akita-aomori": {
+      "from": "Akita",
+      "to": "Aomori",
+      "train": "Resort Shirakami",
+      "duration": "Approx. 5h",
+      "note": "Via the Gono Line; all-reserved seating (reserved seat ticket ¥840), operates select dates Apr–Nov."
+    },
+    "tokyo-kanazawa": {
+      "from": "Tokyo",
+      "to": "Kanazawa",
+      "train": "Hokuriku Shinkansen Kagayaki",
+      "duration": "Approx. 2h 30m",
+      "note": "West of Joetsumyoko is operated by JR West and not covered by the JR East Pass."
+    },
+    "kanazawa-tsuruga": {
+      "from": "Kanazawa",
+      "to": "Tsuruga",
+      "train": "Hokuriku Shinkansen",
+      "duration": "Approx. 40–55 min",
+      "note": "Takayama-Hokuriku Pass covers non-reserved seats and up to 6 reserved seats."
+    },
+    "tsuruga-osaka": {
+      "from": "Tsuruga",
+      "to": "Osaka",
+      "train": "Thunderbird",
+      "duration": "Approx. 1h 20m"
+    },
+    "kanazawa-wakura": {
+      "from": "Kanazawa",
+      "to": "Wakura-Onsen",
+      "train": "Hanayome Noren",
+      "duration": "Approx. 1h",
+      "note": "All-reserved seating; through-travel required on IR Ishikawa Railway (Kanazawa–Tsubata); weekends & holidays only."
+    },
+    "nagoya-takayama": {
+      "from": "Nagoya",
+      "to": "Takayama",
+      "train": "Hida",
+      "duration": "Approx. 2h 25m"
+    },
+    "takayama-toyama": {
+      "from": "Takayama",
+      "to": "Toyama",
+      "train": "Hida",
+      "duration": "Approx. 1h 30m"
+    },
+    "nagoya-katsuura": {
+      "from": "Nagoya",
+      "to": "Kii-Katsuura",
+      "train": "Nanki",
+      "duration": "Approx. 4h",
+      "note": "Kawarada–Tsu is on the Ise Railway; Nationwide JR Pass holders pay a supplement."
+    },
+    "nagoya-iseshi": {
+      "from": "Nagoya",
+      "to": "Iseshi",
+      "train": "Rapid Mie",
+      "duration": "Approx. 1h 35m",
+      "note": "Regular-season fare includes ¥530 reserved seat fee (non-reserved ¥2,040); Kawarada–Tsu Ise Railway requires a supplement with Nationwide JR Pass."
+    },
+    "tokyo-nagoya": {
+      "from": "Tokyo",
+      "to": "Nagoya",
+      "train": "Tokaido Shinkansen",
+      "duration": "Approx. 1h 40m",
+      "note": "Nationwide JR Pass excludes Nozomi: take Hikari/Kodama, or purchase a Nozomi supplement ticket."
+    },
+    "tokyo-kyoto": {
+      "from": "Tokyo",
+      "to": "Kyoto",
+      "train": "Tokaido Shinkansen",
+      "duration": "Approx. 2h 15m",
+      "note": "Nationwide JR Pass excludes Nozomi: take Hikari/Kodama, or purchase a Nozomi supplement ticket."
+    },
+    "tokyo-shin-osaka": {
+      "from": "Tokyo",
+      "to": "Shin-Osaka",
+      "train": "Tokaido Shinkansen",
+      "duration": "Approx. 2h 30m",
+      "note": "Nationwide JR Pass excludes Nozomi: take Hikari/Kodama, or purchase a Nozomi supplement ticket."
+    },
+    "nagoya-kyoto": {
+      "from": "Nagoya",
+      "to": "Kyoto",
+      "train": "Tokaido Shinkansen",
+      "duration": "Approx. 35 min",
+      "note": "Nationwide JR Pass excludes Nozomi: take Hikari/Kodama, or purchase a Nozomi supplement ticket."
+    },
+    "kix-kyoto": {
+      "from": "Kansai Airport",
+      "to": "Kyoto",
+      "train": "Kansai Airport Express Haruka",
+      "duration": "Approx. 1h 25m",
+      "note": "Ise-Kumano-Wakayama Pass only covers up to Shin-Osaka / Osaka City, not Kyoto."
+    },
+    "kix-namba": {
+      "from": "Kansai Airport",
+      "to": "Namba",
+      "train": "Nankai Rapi:t",
+      "duration": "Approx. 40 min",
+      "note": "Nankai private railway — not covered by JR Pass; includes Regular seat fee."
+    },
+    "kyoto-osaka": {
+      "from": "Kyoto",
+      "to": "Osaka",
+      "train": "JR Kyoto Line Special Rapid",
+      "duration": "Approx. 30 min"
+    },
+    "kyoto-nara": {
+      "from": "Kyoto",
+      "to": "Nara",
+      "train": "JR Nara Line Rapid",
+      "duration": "Approx. 45 min"
+    },
+    "kyoto-amanohashidate": {
+      "from": "Kyoto",
+      "to": "Amanohashidate",
+      "train": "Hashidate",
+      "duration": "Approx. 2h 10m",
+      "note": "North of Fukuchiyama is on Kyoto Tango Railway; Nationwide JR Pass holders pay a supplement."
+    },
+    "kyoto-kinosaki": {
+      "from": "Kyoto",
+      "to": "Kinosaki-Onsen",
+      "train": "Kinosaki",
+      "duration": "Approx. 2h 25m"
+    },
+    "osaka-shirahama": {
+      "from": "Shin-Osaka",
+      "to": "Shirahama",
+      "train": "Kuroshio",
+      "duration": "Approx. 2h 30m",
+      "note": "Kansai-Hiroshima / Sanyo-Sanin Pass ends at Wakayama City and does not cover Shirahama/Shingu."
+    },
+    "shinosaka-kiikatsuura": {
+      "from": "Shin-Osaka",
+      "to": "Kii-Katsuura",
+      "train": "Kuroshio",
+      "duration": "Approx. 4h",
+      "note": "All-reserved seating; Kansai-Hiroshima / Sanyo-Sanin Pass ends at Wakayama City."
+    },
+    "kyoto-tottori": {
+      "from": "Kyoto",
+      "to": "Tottori",
+      "train": "Super Hakuto",
+      "duration": "Approx. 3h 05m",
+      "note": "Kamigori–Chizu is on Chizu Express (Nationwide JR Pass supplement required); Kansai-Hiroshima / Kansai-Hokuriku Pass excludes Tottori."
+    },
+    "osaka-okayama": {
+      "from": "Shin-Osaka",
+      "to": "Okayama",
+      "train": "Sanyo Shinkansen",
+      "duration": "Approx. 45 min",
+      "note": "Nationwide JR Pass excludes Nozomi: take Hikari/Kodama, or purchase a Nozomi supplement ticket."
+    },
+    "osaka-hiroshima": {
+      "from": "Shin-Osaka",
+      "to": "Hiroshima",
+      "train": "Sanyo Shinkansen",
+      "duration": "Approx. 1h 25m",
+      "note": "Nationwide JR Pass excludes Nozomi: take Hikari/Kodama, or purchase a Nozomi supplement ticket."
+    },
+    "hiroshima-hakata": {
+      "from": "Hiroshima",
+      "to": "Hakata",
+      "train": "Sanyo Shinkansen",
+      "duration": "Approx. 1h 05m",
+      "note": "Nationwide JR Pass excludes Nozomi: take Hikari/Kodama, or purchase a Nozomi supplement ticket."
+    },
+    "osaka-hakata": {
+      "from": "Shin-Osaka",
+      "to": "Hakata",
+      "train": "Sanyo Shinkansen",
+      "duration": "Approx. 2h 30m",
+      "note": "Nationwide JR Pass excludes Nozomi: take Hikari/Kodama, or purchase a Nozomi supplement ticket."
+    },
+    "yamaguchi-tsuwano": {
+      "from": "Shin-Yamaguchi",
+      "to": "Tsuwano",
+      "train": "SL Yamaguchi",
+      "duration": "Approx. 2h",
+      "note": "Includes ¥1,680 reserved seat ticket; operates select weekends only (excluded from Kansai-Hiroshima / Setouchi Pass)."
+    },
+    "okayama-takamatsu": {
+      "from": "Okayama",
+      "to": "Takamatsu",
+      "train": "Rapid Marine Liner",
+      "duration": "Approx. 55 min"
+    },
+    "okayama-kochi": {
+      "from": "Okayama",
+      "to": "Kochi",
+      "train": "Limited Express Nanpu",
+      "duration": "Approx. 2h 35m",
+      "note": "Crosses the Great Seto Bridge to Kochi; All Shikoku Rail Pass covers south of Kojima (Okayama–Kojima JR West segment requires ¥510); Kansai Wide / Setouchi excludes Kochi."
+    },
+    "okayama-izumo": {
+      "from": "Okayama",
+      "to": "Izumoshi",
+      "train": "Limited Express Yakumo",
+      "duration": "Approx. 3h 10m",
+      "note": "All-reserved seating (new 273 series bronze train); Kansai Wide / Kansai-Hiroshima / Setouchi Pass excludes the Hakubi Line."
+    },
+    "takamatsu-kochi": {
+      "from": "Takamatsu",
+      "to": "Kochi",
+      "train": "Shimanto",
+      "duration": "Approx. 2h 10m"
+    },
+    "takamatsu-matsuyama": {
+      "from": "Takamatsu",
+      "to": "Matsuyama",
+      "train": "Ishizuchi",
+      "duration": "Approx. 2h 30m"
+    },
+    "tadotsu-oboke": {
+      "from": "Tadotsu",
+      "to": "Oboke",
+      "train": "Shikoku Mannaka Sennen Monogatari",
+      "duration": "Approx. 2h 30m",
+      "note": "All-Green Car: Ordinary pass holders pay an additional Limited Express + Green Car fee (~¥2,500 est.); meals sold separately."
+    },
+    "hakata-kumamoto": {
+      "from": "Hakata",
+      "to": "Kumamoto",
+      "train": "Kyushu Shinkansen Sakura",
+      "duration": "Approx. 35 min",
+      "note": "Nationwide JR Pass excludes Mizuho: take Sakura or Tsubame instead."
+    },
+    "kumamoto-kagoshima": {
+      "from": "Kumamoto",
+      "to": "Kagoshima-Chuo",
+      "train": "Kyushu Shinkansen Sakura",
+      "duration": "Approx. 50 min",
+      "note": "Nationwide JR Pass excludes Mizuho: take Sakura or Tsubame instead."
+    },
+    "hakata-kagoshima": {
+      "from": "Hakata",
+      "to": "Kagoshima-Chuo",
+      "train": "Kyushu Shinkansen Sakura",
+      "duration": "Approx. 1h 25m",
+      "note": "Nationwide JR Pass excludes Mizuho: take Sakura or Tsubame instead."
+    },
+    "hakata-nagasaki": {
+      "from": "Hakata",
+      "to": "Nagasaki",
+      "train": "Relay Kamome + Nishi Kyushu Shinkansen",
+      "duration": "Approx. 1h 25m"
+    },
+    "hakata-yufuin": {
+      "from": "Hakata",
+      "to": "Yufuin",
+      "train": "Yufuin no Mori",
+      "duration": "Approx. 2h 15m",
+      "note": "All-reserved seating — advance seat reservation required."
+    },
+    "hakata-beppu": {
+      "from": "Hakata",
+      "to": "Beppu",
+      "train": "Sonic",
+      "duration": "Approx. 1h 55m"
+    },
+    "kumamoto-aso": {
+      "from": "Kumamoto",
+      "to": "Aso",
+      "train": "Aso Boy!",
+      "duration": "Approx. 1h 25m"
+    },
+    "kagoshima-ibusuki": {
+      "from": "Kagoshima-Chuo",
+      "to": "Ibusuki",
+      "train": "Ibusuki no Tamatebako",
+      "duration": "Approx. 52 min"
+    },
+    "hakata-sasebo": {
+      "from": "Hakata",
+      "to": "Sasebo",
+      "train": "Limited Express Midori",
+      "duration": "Approx. 1h 50m"
+    },
+    "oita-miyazaki": {
+      "from": "Oita",
+      "to": "Miyazaki",
+      "train": "Limited Express Nichirin",
+      "duration": "Approx. 3h 15m"
+    },
+    "miyazaki-kagoshima": {
+      "from": "Miyazaki",
+      "to": "Kagoshima-Chuo",
+      "train": "Limited Express Kirishima",
+      "duration": "Approx. 2h 10m"
+    },
+    "hakata-miyazaki-airport": {
+      "from": "Hakata",
+      "to": "Miyazaki Airport",
+      "train": "Sonic + Nichirin / Nichirin Seagaia",
+      "duration": "Approx. 5h 35m"
+    },
+    "chitose-sapporo": {
+      "from": "New Chitose Airport",
+      "to": "Sapporo",
+      "train": "Rapid Airport",
+      "duration": "Approx. 40 min"
+    },
+    "sapporo-otaru": {
+      "from": "Sapporo",
+      "to": "Otaru",
+      "train": "JR Hakodate Line Rapid",
+      "duration": "Approx. 35 min"
+    },
+    "sapporo-hakodate": {
+      "from": "Sapporo",
+      "to": "Hakodate",
+      "train": "Hokuto",
+      "duration": "Approx. 3h 45m"
+    },
+    "sapporo-obihiro": {
+      "from": "Sapporo",
+      "to": "Obihiro",
+      "train": "Ozora / Tokachi",
+      "duration": "Approx. 2h 35m",
+      "note": "All-reserved seating, traversing the Sekisho Line mountain tunnels."
+    },
+    "sapporo-kushiro": {
+      "from": "Sapporo",
+      "to": "Kushiro",
+      "train": "Limited Express Ozora",
+      "duration": "Approx. 4h",
+      "note": "All-reserved seating, connecting to the SL Fuyu-no-Shitsugen for eastern Hokkaido wetlands."
+    },
+    "sapporo-asahikawa": {
+      "from": "Sapporo",
+      "to": "Asahikawa",
+      "train": "Kamui / Lilac",
+      "duration": "Approx. 1h 25m"
+    },
+    "kushiro-shibecha": {
+      "from": "Kushiro",
+      "to": "Shibecha",
+      "train": "SL Fuyu-no-Shitsugen",
+      "duration": "Approx. 1h 30m",
+      "note": "Includes ¥1,680 reserved seat ticket; operates Jan–Mar only."
+    }
+  },
+  "liveTrains": {
+    "sunrise-seto-down": {
+      "trainName": "Sunrise Seto (Outbound)",
+      "directionLabel": "Tokyo → Takamatsu",
+      "scheduleNote": "Nightly sleeper · Dep. Tokyo 21:50 → Splits at Okayama → Arr. Takamatsu 07:27 (simulated)"
+    },
+    "sunrise-seto-up": {
+      "trainName": "Sunrise Seto (Inbound)",
+      "directionLabel": "Takamatsu → Tokyo",
+      "scheduleNote": "Nightly sleeper · Dep. Takamatsu 21:26 → Couples at Okayama → Arr. Tokyo 07:08 (simulated)"
+    },
+    "sunrise-izumo-down": {
+      "trainName": "Sunrise Izumo (Outbound)",
+      "directionLabel": "Tokyo → Izumoshi",
+      "scheduleNote": "Nightly sleeper · Dep. Tokyo 21:50 → North via Hakubi Line after Okayama → Arr. Izumoshi 10:00 (simulated)"
+    },
+    "sunrise-izumo-up": {
+      "trainName": "Sunrise Izumo (Inbound)",
+      "directionLabel": "Izumoshi → Tokyo",
+      "scheduleNote": "Nightly sleeper · Dep. Izumoshi 18:57 → Couples at Okayama → Arr. Tokyo 07:08 (simulated)"
+    },
+    "tokaido-nozomi-down": {
+      "trainName": "Nozomi (Outbound)",
+      "directionLabel": "Tokyo → Shin-Osaka",
+      "scheduleNote": "Simulated every 20 min from 06:00–21:24 representative departures (approx. 2h 27m)"
+    },
+    "tokaido-nozomi-up": {
+      "trainName": "Nozomi (Inbound)",
+      "directionLabel": "Shin-Osaka → Tokyo",
+      "scheduleNote": "Simulated every 20 min from 06:00–21:24 representative departures (approx. 2h 27m)"
+    },
+    "sanyo-down": {
+      "trainName": "Sanyo Shinkansen (Outbound)",
+      "directionLabel": "Shin-Osaka → Hakata",
+      "scheduleNote": "Simulated every 30 min from 06:00–21:15 representative departures (approx. 2h 30m)"
+    },
+    "sanyo-up": {
+      "trainName": "Sanyo Shinkansen (Inbound)",
+      "directionLabel": "Hakata → Shin-Osaka",
+      "scheduleNote": "Simulated every 30 min from 06:00–21:15 representative departures (approx. 2h 30m)"
+    },
+    "tohoku-hayabusa-down": {
+      "trainName": "Hayabusa (Outbound)",
+      "directionLabel": "Tokyo → Shin-Aomori",
+      "scheduleNote": "Estimated from Tokyo 06:32–20:32 timetable (all-reserved; approx. 3h 05m)"
+    },
+    "tohoku-hayabusa-up": {
+      "trainName": "Hayabusa (Inbound)",
+      "directionLabel": "Shin-Aomori → Tokyo",
+      "scheduleNote": "Estimated from Shin-Aomori 06:17–20:17 timetable (approx. 3h 05m)"
+    },
+    "hokkaido-hayabusa-down": {
+      "trainName": "Hokkaido Shinkansen Hayabusa",
+      "directionLabel": "Shin-Aomori → Shin-Hakodate-Hokuto",
+      "scheduleNote": "Estimated from ~hourly Seikan Tunnel timetable (approx. 58 min one-way)"
+    },
+    "hokkaido-hayabusa-up": {
+      "trainName": "Hokkaido Shinkansen Hayabusa",
+      "directionLabel": "Shin-Hakodate-Hokuto → Shin-Aomori",
+      "scheduleNote": "Estimated from ~hourly Shin-Hakodate-Hokuto timetable (approx. 58 min one-way)"
+    },
+    "hokuriku-kagayaki-down": {
+      "trainName": "Kagayaki (Outbound)",
+      "directionLabel": "Tokyo → Tsuruga",
+      "scheduleNote": "Estimated hourly from Tokyo 06:16 first departure (approx. 3h 15m full run)"
+    },
+    "hokuriku-kagayaki-up": {
+      "trainName": "Kagayaki (Inbound)",
+      "directionLabel": "Tsuruga → Tokyo",
+      "scheduleNote": "Estimated hourly from Tsuruga first departure (approx. 3h 15m full run)"
+    },
+    "kyushu-sakura-down": {
+      "trainName": "Sakura (Outbound)",
+      "directionLabel": "Hakata → Kagoshima-Chuo",
+      "scheduleNote": "Estimated every 45 min between Hakata and Kagoshima-Chuo (approx. 1h 25m)"
+    },
+    "kyushu-sakura-up": {
+      "trainName": "Sakura (Inbound)",
+      "directionLabel": "Kagoshima-Chuo → Hakata",
+      "scheduleNote": "Estimated every 45 min between Kagoshima-Chuo and Hakata (approx. 1h 25m)"
+    },
+    "joetsu-toki-down": {
+      "trainName": "Toki",
+      "directionLabel": "Tokyo → Niigata",
+      "scheduleNote": "Estimated ~hourly from Tokyo 06:12 first departure (approx. 1h 45m)"
+    },
+    "sl-fuyu-down": {
+      "trainName": "SL Fuyu-no-Shitsugen (Outbound)",
+      "directionLabel": "Kushiro → Shibecha",
+      "scheduleNote": "Select winter dates Jan–Mar · Dep. Kushiro 11:05 → Arr. Shibecha 12:35"
+    },
+    "sl-fuyu-up": {
+      "trainName": "SL Fuyu-no-Shitsugen (Inbound)",
+      "directionLabel": "Shibecha → Kushiro",
+      "scheduleNote": "Select winter dates Jan–Mar · Dep. Shibecha 14:00 → Arr. Kushiro 15:42"
+    },
+    "sennen-down": {
+      "trainName": "Shikoku Mannaka Sennen Monogatari",
+      "directionLabel": "Tadotsu → Oboke",
+      "scheduleNote": "Mainly weekends & holidays · Dep. Tadotsu 10:18 → Kotohira 10:48 → Arr. Oboke 12:48"
+    },
+    "sennen-up": {
+      "trainName": "Shikoku Mannaka Sennen Monogatari",
+      "directionLabel": "Oboke → Tadotsu",
+      "scheduleNote": "Mainly weekends & holidays · Dep. Oboke 14:21 returning to Tadotsu"
+    },
+    "yufuin-no-mori-yufuin": {
+      "trainName": "Yufuin no Mori 1 / 5",
+      "directionLabel": "Hakata → Yufuin",
+      "scheduleNote": "Daily #1 & #5 (Dep. Hakata 09:17 / 14:38 → ~2h 15m to Yufuin), timetable-estimated"
+    },
+    "yufuin-no-mori-oita": {
+      "trainName": "Yufuin no Mori 3",
+      "directionLabel": "Hakata → Yufuin · Oita",
+      "scheduleNote": "Daily #3 extended run (Hakata 10:11 → Yufuin 12:32 → Oita 13:20), timetable-estimated"
+    },
+    "resort-shirakami-down": {
+      "trainName": "Resort Shirakami 1",
+      "directionLabel": "Akita → Aomori",
+      "scheduleNote": "Estimated from weekend/peak Gono Line timetable (Dep. Akita 08:20 / 10:50)"
+    },
+    "sagano-down": {
+      "trainName": "Sagano Romantic Train",
+      "directionLabel": "Torokko Saga → Torokko Kameoka",
+      "scheduleNote": "Operating days Mar–Dec: hourly at :02 from 09:02 to 16:02 (25 min one-way)"
+    },
+    "nex-down": {
+      "trainName": "Narita Express (N'EX)",
+      "directionLabel": "Narita Airport → Tokyo / Shinjuku",
+      "scheduleNote": "Simulated from daytime 07:45–21:45 representative departures"
+    },
+    "haruka-down": {
+      "trainName": "Kansai Airport Express Haruka",
+      "directionLabel": "Kansai Airport → Kyoto",
+      "scheduleNote": "Simulated from daytime 06:30–22:00 representative departures (~80 min one-way)"
+    },
+    "hokuto-down": {
+      "trainName": "Limited Express Hokuto",
+      "directionLabel": "Hakodate → Sapporo",
+      "scheduleNote": "Estimated from daytime Hakodate–Sapporo limited express frequency (~3h 45m)"
+    },
+    "nichirin-down": {
+      "trainName": "Limited Express Nichirin",
+      "directionLabel": "Oita → Miyazaki Airport",
+      "scheduleNote": "Estimated from daytime 787 Series timetable (~3h 20m one-way)"
+    },
+    "kirishima-down": {
+      "trainName": "Limited Express Kirishima",
+      "directionLabel": "Miyazaki → Kagoshima-Chuo",
+      "scheduleNote": "Estimated from 9 daily daytime round-trips (~2h 10m one-way)"
+    },
+    "ozora-down": {
+      "trainName": "Limited Express Ozora",
+      "directionLabel": "Sapporo → Kushiro",
+      "scheduleNote": "Estimated from 6 daily round-trips (all-reserved; ~4h 00m one-way)"
+    },
+    "nanpu-down": {
+      "trainName": "Limited Express Nanpu",
+      "directionLabel": "Okayama → Kochi",
+      "scheduleNote": "Estimated from hourly daytime timetable via Seto Ohashi Bridge (~2h 32m)"
+    },
+    "yakumo-down": {
+      "trainName": "Limited Express Yakumo",
+      "directionLabel": "Okayama → Izumoshi",
+      "scheduleNote": "Estimated from hourly 273 Series timetable (~3h 10m one-way)"
+    },
+    "midori-down": {
+      "trainName": "Limited Express Midori",
+      "directionLabel": "Hakata → Sasebo",
+      "scheduleNote": "Estimated from hourly Hakata–Sasebo timetable (~1h 50m one-way)"
+    }
+  },
+  "stationBoundaries": {
+    "arai": "Echigo Tokimeki Railway section (Naoetsu–Arai): Koshino Shu*Kura terminus; Nationwide JR Pass & East-South Hokkaido Pass require private-line fare supplement (covered by JR EAST PASS)",
+    "chizu": "Northern Chizu Express boundary (Kamigori–Chizu): Super Hakuto enters the Inbi Line here toward Tottori",
+    "fukuchiyama": "JR San'in Main Line / Kyoto Tango Railway boundary: Nationwide JR Pass requires extra fare north of Fukuchiyama on the Hashidate to Amanohashidate (covered by several Kansai regional passes)",
+    "hiroshima": "Western Sanyo Shinkansen boundary for Kansai-Hiroshima Area Pass (does not cover Hiroshima–Hakata)",
+    "ito": "JR Ito Line / Izukyu Line boundary: Nationwide, JR East, and East-South Hokkaido Passes require extra fare for Ito–Izukyu-Shimoda (covered by JR Tokyo Wide Pass)",
+    "joetsu-myoko": "JR East / JR West boundary: Hokuriku Arch, JR-West All Area, and Kansai-Hokuriku Passes connect here; JR East Passes end at this station",
+    "kamigori": "Chizu Express boundary (Kamigori–Chizu): Super Hakuto uses this private section; Nationwide JR Pass requires extra fare (covered by Kansai Wide, Sanyo-San'in & JR-West All Area Passes)",
+    "kawarada": "Ise Railway boundary (Kawarada–Tsu): Nanki & Rapid Mie traverse this private section; Nationwide JR Pass requires extra fare (covered by Ise-Kumano-Wakayama Pass)",
+    "kobuchizawa": "Western Chuo Main Line boundary for JR Tokyo Wide Pass & East-South Hokkaido Pass (excludes Matsumoto)",
+    "kojima": "JR West / JR Shikoku boundary: All Shikoku Rail Pass holders riding Nanpu to/from Okayama pay ¥510 for Kojima–Okayama; Setouchi Pass covers via Takamatsu to Utazu/Kotohira",
+    "kumamoto": "Kyushu Shinkansen boundary between Northern and Southern Kyushu Passes (Northern ends at Kumamoto; Southern covers Kumamoto–Kagoshima-Chuo)",
+    "kyoto": "Shinkansen between Kyoto and Shin-Osaka is operated by JR Central (Tokaido Shinkansen) and excluded from JR West regional passes—use JR Kyoto Line Special Rapid or Haruka instead",
+    "naoetsu": "Echigo Tokimeki Railway boundary (Naoetsu–Arai): Koshino Shu*Kura runs here; Nationwide JR Pass & East-South Hokkaido Pass require private-line supplement (covered by JR EAST PASS)",
+    "oita": "Southern boundary of Northern Kyushu Pass & northern boundary of Southern Kyushu Pass (Sonic links Hakata–Oita; Nichirin links Oita–Miyazaki; All Kyushu covers both)",
+    "otsuki": "JR Chuo Line / Fujikyuko Line boundary: Nationwide, JR East, and East-South Hokkaido Passes require extra fare for Otsuki–Kawaguchiko on Fuji Excursion (covered by JR Tokyo Wide Pass)",
+    "sakudaira": "Western Hokuriku Shinkansen boundary for JR Tokyo Wide Pass & East-South Hokkaido Pass (excludes Nagano)",
+    "shin-aomori": "JR East / JR Hokkaido boundary: JR East Passes exclude the Hokkaido Shinkansen north of here; Hokkaido Rail Pass does not cover the Hokkaido Shinkansen",
+    "shin-osaka": "Tokaido Shinkansen (JR Central) / Sanyo Shinkansen (JR West) boundary: JR West regional passes cover Sanyo Shinkansen trains (incl. Nozomi & Mizuho) westward from here",
+    "toyama": "Eastern Hokuriku Shinkansen boundary for Takayama-Hokuriku Area Pass (valid Tsuruga–Toyama only; excludes Toyama–Joetsu-Myoko)",
+    "tsu": "Southern Ise Railway boundary (Kawarada–Tsu): junction for Nanki & Kintetsu; Nationwide JR Pass requires private-line supplement over Ise Railway",
+    "tsuruga": "Key Hokuriku Shinkansen ↔ Thunderbird transfer hub linking Kansai Wide, Kansai-Hokuriku, Sanyo-San'in, Hokuriku Arch, and Takayama-Hokuriku Passes",
+    "wakayama": "Kii Peninsula boundary for Kansai-Hiroshima & Sanyo-San'in Passes (ends at Wakayama City; excludes Shirahama & Shingu)"
+  },
+  "peakPeriods": {
+    "gw-2026": {
+      "label": "2026 Golden Week",
+      "lines": "Tokaido & Sanyo Shinkansen \"Nozomi\"",
+      "detail": "All-reserved seating (no non-reserved cars); riders without seat reservations may only stand in Ordinary Car aisles. Hikari and Kodama keep non-reserved cars."
+    },
+    "obon-2026": {
+      "label": "2026 Obon Holiday",
+      "lines": "Tokaido & Sanyo Shinkansen \"Nozomi\"",
+      "detail": "All-reserved seating; book 1 month ahead via SmartEX or e5489. JR Pass holders boarding Nozomi or Mizuho must purchase a dedicated supplement ticket."
+    },
+    "yearend-2026": {
+      "label": "2026–2027 Year-End / New Year",
+      "lines": "Tokaido & Sanyo Shinkansen \"Nozomi\"",
+      "detail": "All-reserved seating throughout the New Year peak with no non-reserved cars. SmartEX and e5489 release tickets 1 month ahead at 10:00 JST."
+    }
+  },
+  "privatePasses": {
+    "hakone-freepass": {
+      "name": "Hakone Freepass",
+      "note": "From Shinjuku: 2-day ¥7,100 / 3-day ¥7,500 (from Odawara: 2-day ¥6,000 / 3-day ¥6,400); includes Tozan Railway, ropeway & sightseeing cruise. Romancecar requires an extra limited express ticket."
+    },
+    "enoshima-kamakura-freepass": {
+      "name": "Enoshima-Kamakura Freepass",
+      "note": "¥1,640 adult from Shinjuku; covers Odakyu round-trip travel plus unlimited 1-day hop-on/off rides on the Enoden Line."
+    },
+    "tobu-nikko-pass": {
+      "name": "Tobu NIKKO PASS",
+      "note": "World Heritage Area 2-day ¥3,000 / All Area 4-day ¥8,000, covering Asakusa round-trip base fare; Spacia X requires a separate limited express seat fee."
+    },
+    "kintetsu-rail-pass": {
+      "name": "Kintetsu Rail Pass",
+      "note": "1-day ¥1,900 / 2-day ¥3,700 (Kyoto-Osaka-Nara) / 5-day ¥4,900 (all lines incl. Ise-Shima & Nagoya) / 5-day Plus ¥6,700; Hinotori, Shimakaze & Aoniyoshi require extra limited express tickets."
+    },
+    "seibu-chichibu-pass": {
+      "name": "Seibu Chichibu Free Kippu",
+      "note": "¥2,540 from Ikebukuro or Seibu-Shinjuku; covers Seibu round-trip and unlimited Chichibu-area rides. Laview limited express requires an extra ticket."
     }
   }
 }

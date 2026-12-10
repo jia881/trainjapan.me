@@ -439,27 +439,27 @@ export default function AttractionDrawer({
                 <div className="flex items-center justify-between text-xs">
                   <span className="inline-flex items-center gap-1.5 font-medium text-ink">
                     <Thermometer size={13} className="text-clay" />
-                    周边花期与气象参照
+                    {ex.drawerExtra.liveWeatherTitle}
                   </span>
                 </div>
                 <div className="grid grid-cols-1 gap-1.5 text-xs">
                   {nearestSakura && (
                     <div className="flex items-center justify-between py-1 border-b border-line">
                       <span className="text-ink-2">
-                        桜 · {nearestSakura.name}观测点
+                        {ex.drawerExtra.liveSakuraTitle} · {nearestSakura.name}
                       </span>
                       <span className="font-medium text-ink tabular-nums">
-                        满开 {formatCnMonthDay(nearestSakura.fullBloomDate) ?? nearestSakura.fullBloomNormal ?? '—'}
+                        {ex.controlExtra.fullBloomLabel}{formatCnMonthDay(nearestSakura.fullBloomDate) ?? nearestSakura.fullBloomNormal ?? '—'}
                       </span>
                     </div>
                   )}
                   {nearestKoyo && nearestKoyo.mapleDate && (
                     <div className="flex items-center justify-between py-1 border-b border-line">
                       <span className="text-ink-2">
-                        楓 · {nearestKoyo.name}观测点
+                        {ex.drawerExtra.liveKoyoTitle} · {nearestKoyo.name}
                       </span>
                       <span className="font-medium text-ink tabular-nums">
-                        见倾 {formatCnMonthDay(nearestKoyo.mapleDate)}
+                        {ex.controlExtra.mapleLabel}{formatCnMonthDay(nearestKoyo.mapleDate)}
                       </span>
                     </div>
                   )}
@@ -471,7 +471,7 @@ export default function AttractionDrawer({
                       <span className="font-medium text-ink tabular-nums">
                         {nearestWeather.temp != null ? `${nearestWeather.temp.toFixed(1)}°C` : '—'}
                         {' · '}
-                        降水 {nearestWeather.precipitation1h != null ? `${nearestWeather.precipitation1h.toFixed(1)}mm` : '0mm'}
+                        {ex.controlExtra.rain1hLabel}{nearestWeather.precipitation1h != null ? `${nearestWeather.precipitation1h.toFixed(1)}mm` : '0mm'}
                       </span>
                     </div>
                   )}

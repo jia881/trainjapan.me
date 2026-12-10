@@ -5,6 +5,7 @@ import { Source, Layer } from 'react-map-gl/mapbox';
 import type { ExpressionSpecification } from 'mapbox-gl';
 import type { RouteCollection, Season } from '@/hooks/useMapState';
 import { useLiveTrainMinute } from '@/lib/liveTrainClock';
+import { useLocalizedData } from '@/hooks/useLocalizedData';
 import type { RailCategory } from '@/lib/plainDate';
 
 interface LiveTrainsLayerProps {
@@ -73,6 +74,7 @@ function ActiveLiveTrainsLayer({
   allowedRouteIds,
 }: Omit<LiveTrainsLayerProps, 'visible'>) {
   const minuteOfDay = useLiveTrainMinute();
+  const locData = useLocalizedData();
   const [mod, setMod] = useState<LiveTimetableModule | null>(() => cachedTimetableMod);
 
   useEffect(() => {
@@ -104,8 +106,26 @@ function ActiveLiveTrainsLayer({
       onlyOperatingInSeason,
       allowedRouteIds
     );
-    return mod.toLiveTrainsGeoJSON(list);
-  }, [mod, stitchedTracks, minuteOfDay, season, railCategory, onlyOperatingInSeason, allowedRouteIds]);
+    const fc = mod.toLiveTrainsGeoJSON(list);
+    if (!locData?.liveTrains) return fc;
+    return {
+      ...fc,
+      features: fc.features.map((f) => {
+        const sid = String(f.properties?.serviceId ?? '');
+        const lt = locData.liveTrains?.[sid];
+        if (!lt) return f;
+        return {
+          ...f,
+          properties: {
+            ...f.properties,
+            trainName: lt.trainName,
+            directionLabel: lt.directionLabel,
+            scheduleNote: lt.scheduleNote,
+          },
+        };
+      }),
+    };
+  }, [mod, stitchedTracks, minuteOfDay, season, railCategory, onlyOperatingInSeason, allowedRouteIds, locData]);
 
   return (
     <Source id="rail-live-trains-src" type="geojson" data={data}>
