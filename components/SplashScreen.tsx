@@ -23,7 +23,7 @@ interface SplashScreenProps {
 const MIN_DISPLAY_MS = 450;
 const MAX_WAIT_MS = 4000;
 const BUFFER_GRACE_MS = 650;
-const VIDEO_DEPART_MS = 1400;
+const VIDEO_DEPART_MS = 1520;
 const MAP_SETTLE_MS = 100;
 const EXIT_DURATION_MS = 420;
 
@@ -285,14 +285,18 @@ export default function SplashScreen({ isMapReady, kigo }: SplashScreenProps) {
         )}
       </div>
 
-      {/* Narrow left/top washi feather that protects typography without slicing the departing train */}
+      {/* Narrow left/top washi feather; fades out with the left UI so it never slices the departing train */}
       <div
         aria-hidden="true"
-        className="absolute inset-0 pointer-events-none sm:hidden bg-gradient-to-b from-[#f9f8f3]/95 via-[#f9f8f3]/45 to-transparent"
+        className={`absolute inset-0 pointer-events-none sm:hidden bg-gradient-to-b from-[#f9f8f3]/95 via-[#f9f8f3]/45 to-transparent transition-opacity duration-200 ${
+          artworkReady && !isDeparting ? "opacity-100" : "opacity-0"
+        }`}
       />
       <div
         aria-hidden="true"
-        className="hidden sm:block absolute inset-0 pointer-events-none"
+        className={`hidden sm:block absolute inset-0 pointer-events-none transition-opacity duration-200 ${
+          artworkReady && !isDeparting ? "opacity-100" : "opacity-0"
+        }`}
         style={{
           background:
             "linear-gradient(90deg, #f9f8f3 0%, #f9f8f3 12%, rgba(249, 248, 243, 0.65) 18%, rgba(249, 248, 243, 0.12) 23%, transparent 28%)",
