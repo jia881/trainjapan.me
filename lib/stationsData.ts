@@ -127,6 +127,9 @@ export interface RailStationsGeoJSONOptions {
   reachabilityMap?: ReadonlyMap<string, StationReachability> | null;
   reachabilityOriginId?: string | null;
   reachabilityMaxMinutes?: number | null;
+  stationNames?: Record<string, string>;
+  originLabel?: string;
+  boundaryLabel?: string;
 }
 
 export function toRailStationsGeoJSON(
@@ -142,6 +145,9 @@ export function toRailStationsGeoJSON(
     reachabilityMap,
     reachabilityOriginId,
     reachabilityMaxMinutes,
+    stationNames,
+    originLabel = '出发',
+    boundaryLabel = '边界',
   } = opts;
 
   const filteredStations = visibleRouteIds
@@ -185,16 +191,18 @@ export function toRailStationsGeoJSON(
         isHoveredEndpoint ||
         isReachOrigin;
 
+      const displayName = stationNames?.[st.id] ?? st.name;
+
       const labelText =
         isReachOrigin
-          ? `◎ ${st.name} · 出发`
+          ? `◎ ${displayName} · ${originLabel}`
           : reachabilityMap && reachInBudget && reachMin !== null
-            ? `${st.name} · ${formatDurationCompact(reachMin)}`
+            ? `${displayName} · ${formatDurationCompact(reachMin)}`
             : isBoundaryActive
-              ? `${st.name} · 边界`
+              ? `${displayName} · ${boundaryLabel}`
               : isTripEndpoint
-                ? `★ ${st.name}`
-                : st.name;
+                ? `★ ${displayName}`
+                : displayName;
 
       return {
         type: 'Feature',
@@ -204,7 +212,7 @@ export function toRailStationsGeoJSON(
         },
         properties: {
           id: st.id,
-          name: st.name,
+          name: displayName,
           ja: st.ja,
           label: labelText,
           tier: st.tier,
@@ -218,7 +226,7 @@ export function toRailStationsGeoJSON(
           isReachOrigin,
           reachColor,
           reachInBudget,
-          reachLabel: reachabilityMap ? labelText : st.name,
+          reachLabel: reachabilityMap ? labelText : displayName,
           isFocus,
         },
       };

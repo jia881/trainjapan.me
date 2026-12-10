@@ -8,6 +8,10 @@ import type { LocalizedDataBundle } from '@/lib/i18n/dataTypes';
 const cache = new Map<Locale, LocalizedDataBundle>();
 const inflight = new Map<Locale, Promise<LocalizedDataBundle>>();
 
+export function getCachedLocalizedData(locale: Locale): LocalizedDataBundle | undefined {
+  return cache.get(locale);
+}
+
 async function loadLocaleBundle(locale: Locale): Promise<LocalizedDataBundle> {
   const existing = cache.get(locale);
   if (existing) return existing;

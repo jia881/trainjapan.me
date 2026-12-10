@@ -94,4 +94,5 @@ export interface LocalizedDataBundle {
   stationBoundaries?: Record<string, string>;
   peakPeriods?: Record<string, LocalizedPeakPeriod>;
   privatePasses?: Record<string, LocalizedPrivatePass>;
+  stations?: Record<string, string>;
 }

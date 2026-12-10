@@ -39,8 +39,11 @@ import {
 import { seasonClock } from '@/lib/seasonClock';
 import { getRouteBounds, loadLowResRoutes, loadRoutes } from '@/lib/routesData';
 import { applyBasemapTheme, resolveBasemapTheme } from '@/lib/basemapThemes';
-import { useMessages } from '@/hooks/useLocale';
+import { useLocale, useMessages } from '@/hooks/useLocale';
 import { useLocalizedData } from '@/hooks/useLocalizedData';
+import type { Locale } from '@/lib/i18n/types';
+import { getLocalizedRouteName } from '@/lib/i18n/helpers';
+import { splitLandmarkName } from '@/lib/landmarks';
 import RouteLayers from '@/components/map/RouteLayers';
 import {
   ScenicCorridorAura,
@@ -201,8 +204,36 @@ export default function Map({
     y: number;
   } | null>(null);
   const [climateZones, setClimateZones] = useState<GeoJSON.FeatureCollection | null>(null);
+  const locale = useLocale();
   const t = useMessages();
   const locData = useLocalizedData();
+  const mapboxLang = useMemo(() => {
+    const map: Record<Locale, string> = {
+      'zh-CN': 'zh-Hans',
+      'zh-TW': 'zh-Hant',
+      ja: 'ja',
+      ko: 'ko',
+      en: 'en',
+    };
+    return map[locale] ?? 'ja';
+  }, [locale]);
+  const mapboxLangRef = useRef(mapboxLang);
+  useEffect(() => {
+    mapboxLangRef.current = mapboxLang;
+    const map = mapRef.current?.getMap() as (MapboxMap & { setLanguage?: (l: string) => void; getLanguage?: () => string }) | undefined;
+    if (!map || typeof map.setLanguage !== 'function') return;
+    const applyLang = () => {
+      try {
+        if (typeof map.getLanguage !== 'function' || map.getLanguage() !== mapboxLang) {
+          map.setLanguage?.(mapboxLang);
+        }
+      } catch {
+        // Ignore transient style errors during map teardown
+      }
+    };
+    if (map.isStyleLoaded()) applyLang();
+    else map.once('style.load', applyLang);
+  }, [mapboxLang, mapLoaded]);
   const [routes, setRoutes] = useState<GeoJSON.FeatureCollection | null>(null);
   const hasFullRoutesRef = useRef(false);
   // Fetch climate zones once
@@ -655,34 +686,74 @@ export default function Map({
       return EMPTY_FC;
     }
     const tripRouteSet = new Set(effectiveHighlight?.active ? effectiveHighlight.routeIds : []);
+    let filteredFeatures: GeoJSON.Feature[];
     if (isTransitLayerActive) {
-      if (!isRouteFilterActive || !railCalendarMod) return routes;
-      return {
-        type: 'FeatureCollection',
-        features: routes.features.filter((f) => {
+      if (!isRouteFilterActive || !railCalendarMod) {
+        filteredFeatures = routes.features;
+      } else {
+        filteredFeatures = routes.features.filter((f) => {
           const rk = getRouteKey(f.properties ?? {});
           if (tripRouteSet.has(rk)) return true;
           if (!railCalendarMod.matchesRailCategory(rk, railCategory)) return false;
           if (onlyOperatingInSeason && !railCalendarMod.isRouteOperatingInSeason(rk, season)) return false;
           return true;
-        }),
-      };
+        });
+      }
+    } else if (effectiveHighlight?.active && effectiveHighlight.routeIds.length > 0) {
+      filteredFeatures = routes.features.filter((f) => tripRouteSet.has(getRouteKey(f.properties ?? {})));
+    } else {
+      return EMPTY_FC;
     }
-    if (effectiveHighlight?.active && effectiveHighlight.routeIds.length > 0) {
-      return {
-        type: 'FeatureCollection',
-        features: routes.features.filter((f) => tripRouteSet.has(getRouteKey(f.properties ?? {}))),
-      };
+
+    if (locale === 'zh-CN') {
+      return filteredFeatures === routes.features
+        ? routes
+        : { type: 'FeatureCollection', features: filteredFeatures };
     }
-    return EMPTY_FC;
-  }, [routes, isTransitLayerActive, isRouteFilterActive, railCalendarMod, railCategory, onlyOperatingInSeason, season, effectiveHighlight]);
+
+    return {
+      type: 'FeatureCollection',
+      features: filteredFeatures.map((f) => {
+        const rk = getRouteKey(f.properties ?? {});
+        const rawName = String(f.properties?.name ?? rk);
+        const locName = splitLandmarkName(getLocalizedRouteName(rk, locale, rawName)).title;
+        if (locName === rawName) return f;
+        return {
+          ...f,
+          properties: {
+            ...f.properties,
+            name: locName,
+          },
+        };
+      }),
+    };
+  }, [routes, isTransitLayerActive, isRouteFilterActive, railCalendarMod, railCategory, onlyOperatingInSeason, season, effectiveHighlight, locale]);
 
   const scenicOverlay = useMemo<ScenicOverlayData>(() => {
     if (!routes || !selectedRouteId || !scenicMod) {
       return EMPTY_SCENIC_OVERLAY;
     }
-    return scenicMod.buildScenicOverlayGeoJSON(routes as unknown as RouteCollection, selectedRouteId);
-  }, [routes, selectedRouteId, scenicMod]);
+    const base = scenicMod.buildScenicOverlayGeoJSON(routes as unknown as RouteCollection, selectedRouteId);
+    if (!locData?.scenicCorridors || base.points.features.length === 0) return base;
+    return {
+      ...base,
+      points: {
+        ...base.points,
+        features: base.points.features.map((f) => {
+          const id = String(f.properties?.corridorId ?? f.properties?.id ?? '');
+          const locC = locData.scenicCorridors?.[id];
+          if (!locC) return f;
+          return {
+            ...f,
+            properties: {
+              ...f.properties,
+              pinLabel: locC.badge || locC.title || f.properties?.pinLabel,
+            },
+          };
+        }),
+      },
+    };
+  }, [routes, selectedRouteId, scenicMod, locData]);
 
   // JR Pass 覆盖路线计算
   const passFilterState = useMemo(() => {
@@ -858,6 +929,20 @@ export default function Map({
     if (!showRailStations) return EMPTY_POINT_FC;
     const tripIds = new Set(effectiveHighlight?.active ? effectiveHighlight.stationIds : []);
     const hoveredIds = new Set(effectiveHighlight?.active ? effectiveHighlight.hoveredStationIds : []);
+    const originLabels: Record<Locale, string> = {
+      'zh-CN': '出发',
+      'zh-TW': '出發',
+      ja: '出発',
+      ko: '출발',
+      en: 'Origin',
+    };
+    const boundaryLabels: Record<Locale, string> = {
+      'zh-CN': '边界',
+      'zh-TW': '邊界',
+      ja: '境界',
+      ko: '경계',
+      en: 'Boundary',
+    };
     return toRailStationsGeoJSON({
       selectedStationId: selectedRailStationId,
       selectedRouteId,
@@ -868,6 +953,9 @@ export default function Map({
       reachabilityMap: reachabilityStationMap,
       reachabilityOriginId,
       reachabilityMaxMinutes,
+      stationNames: locData?.stations,
+      originLabel: originLabels[locale],
+      boundaryLabel: boundaryLabels[locale],
     });
   }, [
     showRailStations,
@@ -879,6 +967,8 @@ export default function Map({
     reachabilityStationMap,
     reachabilityOriginId,
     reachabilityMaxMinutes,
+    locData,
+    locale,
   ]);
 
   const interactiveLayers = useMemo(() => {
@@ -908,9 +998,10 @@ export default function Map({
 
   const handleLoad = useCallback((evt: MapEvent) => {
     const map = evt.target as MapboxMap & { setLanguage?: (l: string) => void; getLanguage?: () => string };
+    const targetLang = mapboxLangRef.current;
     if (typeof map.setLanguage === 'function') {
-      if (typeof map.getLanguage !== 'function' || map.getLanguage() !== 'ja') {
-        map.setLanguage('ja');
+      if (typeof map.getLanguage !== 'function' || map.getLanguage() !== targetLang) {
+        map.setLanguage(targetLang);
       }
     }
     setMapLoaded(true);
@@ -942,7 +1033,7 @@ export default function Map({
         id="main-map"
         mapLib={mapboxgl}
         reuseMaps
-        language="ja"
+        language={mapboxLang}
         initialViewState={INITIAL_VIEW_STATE}
         onZoom={evt => {
           const quantized = Math.round(evt.viewState.zoom * 5) / 5;

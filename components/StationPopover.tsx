@@ -130,7 +130,7 @@ export default function StationPopover({
   };
 
   if (!station) return null;
-  const stationTitle = `${getLocalizedStationName(station, locale)}${t.search.stationSuffix}`;
+  const stationTitle = `${locData?.stations?.[station.id] ?? getLocalizedStationName(station, locale)}${t.search.stationSuffix}`;
 
   return (
         <motion.aside

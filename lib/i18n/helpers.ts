@@ -1,6 +1,7 @@
 import { ROUTE_TRANSLATIONS } from '@/data/routeTranslations';
 import { splitLandmarkName } from '@/lib/landmarks';
 import type { RailStation } from '@/lib/stationsData';
+import { getCachedLocalizedData } from '@/hooks/useLocalizedData';
 import type { Locale } from './types';
 
 /** Resolves a route's localized display name for any of the 5 supported locales. */
@@ -23,6 +24,10 @@ export function getLocalizedRouteName(routeId: string, locale: Locale, fallback?
 
 /** Resolves a station's primary display name for the active locale. */
 export function getLocalizedStationName(station: Pick<RailStation, 'id' | 'name' | 'ja'>, locale: Locale): string {
+  if (locale !== 'zh-CN') {
+    const cached = getCachedLocalizedData(locale)?.stations?.[station.id];
+    if (cached) return cached;
+  }
   if (locale === 'ja') return station.ja;
   if (locale === 'en' || locale === 'ko') {
     return station.id
