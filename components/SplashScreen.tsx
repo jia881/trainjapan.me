@@ -23,8 +23,7 @@ interface SplashScreenProps {
 const MIN_DISPLAY_MS = 450;
 const MAX_WAIT_MS = 4000;
 const BUFFER_GRACE_MS = 650;
-const VIDEO_DEPART_MS = 1850;
-const RAMP_DURATION_MS = 1700;
+const VIDEO_DEPART_MAX_MS = 2800;
 const MAP_SETTLE_MS = 100;
 const EXIT_DURATION_MS = 420;
 
@@ -145,22 +144,27 @@ export default function SplashScreen({ isMapReady, kigo }: SplashScreenProps) {
       if (cancelled) return;
       setArtworkReady(true);
       setVideoFrameReady(true);
-      const playStart = performance.now();
+      const dur = Number.isFinite(vid.duration) && vid.duration > 0 ? vid.duration : 2.95;
+      // Gentle ease-in (0.95x -> 2.10x) avoids 60Hz frame-drop blur while ensuring a brisk ~2.1s exit
+      const startRate = 0.95;
+      const maxRate = 2.1;
       const stepRate = () => {
         if (cancelled || vid.paused || vid.ended) return;
-        const p = Math.min(1, (performance.now() - playStart) / RAMP_DURATION_MS);
-        // Smooth quadratic ease-in: gentle start (0.85x) -> brisk exit (2.60x)
-        vid.playbackRate = 0.85 + 1.75 * p * p;
-        if (p < 1) {
-          rafId = window.requestAnimationFrame(stepRate);
+        const p = Math.min(1, vid.currentTime / Math.max(0.5, dur - 0.12));
+        vid.playbackRate = startRate + (maxRate - startRate) * p * p;
+        // Fade out cleanly right as the train finishes exiting the frame
+        if (vid.currentTime >= dur - 0.12) {
+          setDepartureFinished(true);
+          return;
         }
+        rafId = window.requestAnimationFrame(stepRate);
       };
       rafId = window.requestAnimationFrame(stepRate);
 
       if (finishTimer === null) {
         finishTimer = window.setTimeout(() => {
           if (!cancelled) setDepartureFinished(true);
-        }, VIDEO_DEPART_MS);
+        }, VIDEO_DEPART_MAX_MS);
       }
     };
 
@@ -169,7 +173,7 @@ export default function SplashScreen({ isMapReady, kigo }: SplashScreenProps) {
       if (vid.currentTime > 0.05) {
         vid.currentTime = 0;
       }
-      vid.playbackRate = 0.85;
+      vid.playbackRate = 0.95;
       vid.play().catch(() => {
         if (!cancelled) setDepartureFinished(true);
       });
