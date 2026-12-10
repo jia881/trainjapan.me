@@ -23,7 +23,8 @@ interface SplashScreenProps {
 const MIN_DISPLAY_MS = 450;
 const MAX_WAIT_MS = 4000;
 const BUFFER_GRACE_MS = 650;
-const VIDEO_DEPART_MS = 1520;
+const VIDEO_DEPART_MS = 1850;
+const RAMP_DURATION_MS = 1700;
 const MAP_SETTLE_MS = 100;
 const EXIT_DURATION_MS = 420;
 
@@ -124,6 +125,7 @@ export default function SplashScreen({ isMapReady, kigo }: SplashScreenProps) {
     let finishTimer: number | null = null;
     let graceTimer: number | null = null;
     let playTimer: number | null = null;
+    let rafId: number | null = null;
     let started = false;
 
     const cleanupListeners = () => {
@@ -132,6 +134,7 @@ export default function SplashScreen({ isMapReady, kigo }: SplashScreenProps) {
       vid.removeEventListener("ended", onEnded);
       if (graceTimer !== null) window.clearTimeout(graceTimer);
       if (playTimer !== null) window.clearTimeout(playTimer);
+      if (rafId !== null) window.cancelAnimationFrame(rafId);
     };
 
     const onEnded = () => {
@@ -142,6 +145,18 @@ export default function SplashScreen({ isMapReady, kigo }: SplashScreenProps) {
       if (cancelled) return;
       setArtworkReady(true);
       setVideoFrameReady(true);
+      const playStart = performance.now();
+      const stepRate = () => {
+        if (cancelled || vid.paused || vid.ended) return;
+        const p = Math.min(1, (performance.now() - playStart) / RAMP_DURATION_MS);
+        // Smooth quadratic ease-in: gentle start (0.85x) -> brisk exit (2.60x)
+        vid.playbackRate = 0.85 + 1.75 * p * p;
+        if (p < 1) {
+          rafId = window.requestAnimationFrame(stepRate);
+        }
+      };
+      rafId = window.requestAnimationFrame(stepRate);
+
       if (finishTimer === null) {
         finishTimer = window.setTimeout(() => {
           if (!cancelled) setDepartureFinished(true);
@@ -154,7 +169,7 @@ export default function SplashScreen({ isMapReady, kigo }: SplashScreenProps) {
       if (vid.currentTime > 0.05) {
         vid.currentTime = 0;
       }
-      vid.playbackRate = 1.0;
+      vid.playbackRate = 0.85;
       vid.play().catch(() => {
         if (!cancelled) setDepartureFinished(true);
       });
