@@ -38,7 +38,7 @@ interface SeasonAtmosphereOverlayProps {
   enabled: boolean;
 }
 
-const BURST_DURATION_MS = 2600;
+const BURST_DURATION_MS = 1300;
 
 export default function SeasonAtmosphereOverlay({
   season,
@@ -89,6 +89,7 @@ export default function SeasonAtmosphereOverlay({
   useEffect(() => {
     const el = videoRef.current;
     if (!el || !shouldShow) return;
+    el.playbackRate = isBursting ? 1.35 : 0.85;
     if (isBursting) {
       el.currentTime = 0;
     }
@@ -109,7 +110,7 @@ export default function SeasonAtmosphereOverlay({
           initial={{ opacity: 0 }}
           animate={{ opacity: targetOpacity }}
           exit={{ opacity: 0 }}
-          transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
+          transition={{ duration: isBursting ? 0.24 : 0.45, ease: [0.22, 1, 0.36, 1] }}
           className="fixed inset-0 z-20 pointer-events-none select-none overflow-hidden no-print"
           style={{
             mixBlendMode: config.blendMode,
