@@ -23,9 +23,9 @@ interface SplashScreenProps {
 const MIN_DISPLAY_MS = 450;
 const MAX_WAIT_MS = 4000;
 const BUFFER_GRACE_MS = 650;
-const VIDEO_DEPART_MS = 1200;
+const VIDEO_DEPART_MS = 1400;
 const MAP_SETTLE_MS = 100;
-const EXIT_DURATION_MS = 450;
+const EXIT_DURATION_MS = 420;
 
 const VALID_SEASONS: readonly Season[] = ["spring", "summer", "autumn", "winter"];
 
@@ -68,12 +68,14 @@ export default function SplashScreen({ isMapReady, kigo }: SplashScreenProps) {
   const locale = useLocale();
   const reduceMotion = useReducedMotion();
 
-  // Select theme once on client mount to avoid SSR hydration mismatch & mid-load swaps
   const [theme, setTheme] = useState<SplashTheme | null>(null);
   const [minElapsed, setMinElapsed] = useState(false);
   const [timedOut, setTimedOut] = useState(false);
   const [dismissed, setDismissed] = useState(false);
-  const [videoVisible, setVideoVisible] = useState(false);
+  // True once the static poster (or frame-0 video) has decoded so artwork & left UI reveal together
+  const [artworkReady, setArtworkReady] = useState(false);
+  // True as soon as <video> has decoded frame 0 (while still paused), so play() starts in-place with zero swap jump
+  const [videoFrameReady, setVideoFrameReady] = useState(false);
   const [departureFinished, setDepartureFinished] = useState(false);
   const [unmounted, setUnmounted] = useState(false);
   const videoRef = useRef<HTMLVideoElement | null>(null);
@@ -86,9 +88,11 @@ export default function SplashScreen({ isMapReady, kigo }: SplashScreenProps) {
   }, [isMapReady]);
 
   useEffect(() => {
-    const picked = resolveInitialTheme();
-    const frame = window.requestAnimationFrame(() => setTheme(picked));
-    return () => window.cancelAnimationFrame(frame);
+    // eslint-disable-next-line react-hooks/set-state-in-effect
+    setTheme(resolveInitialTheme());
+    // Safety fallback so left UI still appears even on very slow image decode
+    const safety = window.setTimeout(() => setArtworkReady(true), 600);
+    return () => window.clearTimeout(safety);
   }, []);
 
   // Prevent jarring sub-frame flash when map tiles are already cached;
@@ -107,9 +111,7 @@ export default function SplashScreen({ isMapReady, kigo }: SplashScreenProps) {
 
   const isDeparting = !dismissed && (timedOut || (isMapReady && minElapsed));
 
-  // Once loading finishes, start playback without seeking (frame 0 is already pre-decoded and
-  // pixel-matched to the WebP poster), reveal the video instantaneously on the first rendered
-  // video frame (zero crossfade ghosting), and start fading out right as the train clears the bridge.
+  // Once loading finishes, start playback in-place on the already-visible frame-0 <video>
   useEffect(() => {
     if (!isDeparting || !theme) return;
     const vid = videoRef.current;
@@ -138,19 +140,8 @@ export default function SplashScreen({ isMapReady, kigo }: SplashScreenProps) {
 
     const onPlaying = () => {
       if (cancelled) return;
-      // Reveal instantaneously (no opacity ramp) so moving video replaces identical frame-0 poster cleanly
-      const rvfc = (
-        vid as HTMLVideoElement & {
-          requestVideoFrameCallback?: (cb: () => void) => number;
-        }
-      ).requestVideoFrameCallback;
-      if (typeof rvfc === "function") {
-        rvfc.call(vid, () => {
-          if (!cancelled) setVideoVisible(true);
-        });
-      } else {
-        setVideoVisible(true);
-      }
+      setArtworkReady(true);
+      setVideoFrameReady(true);
       if (finishTimer === null) {
         finishTimer = window.setTimeout(() => {
           if (!cancelled) setDepartureFinished(true);
@@ -160,7 +151,6 @@ export default function SplashScreen({ isMapReady, kigo }: SplashScreenProps) {
 
     const beginPlay = () => {
       if (cancelled) return;
-      // Avoid vid.currentTime = 0 seek if already at start; seeking flushes the pre-decoded frame 0
       if (vid.currentTime > 0.05) {
         vid.currentTime = 0;
       }
@@ -180,16 +170,13 @@ export default function SplashScreen({ isMapReady, kigo }: SplashScreenProps) {
       }
       vid.removeEventListener("canplay", tryStart);
 
-      // Let Mapbox finish its initial WebGL layer-paint burst if isMapReady just fired
+      // Give the left brand/SL bar ~180ms to finish fading out + let Mapbox settle before train moves
       const elapsedSinceReady =
         mapReadyAtRef.current !== null ? performance.now() - mapReadyAtRef.current : Infinity;
-      const settleDelay =
+      const mapSettle =
         elapsedSinceReady < MAP_SETTLE_MS ? Math.ceil(MAP_SETTLE_MS - elapsedSinceReady) : 0;
-      if (settleDelay > 0) {
-        playTimer = window.setTimeout(beginPlay, settleDelay);
-      } else {
-        beginPlay();
-      }
+      const settleDelay = Math.max(180, mapSettle);
+      playTimer = window.setTimeout(beginPlay, settleDelay);
     };
 
     vid.addEventListener("playing", onPlaying, { once: true });
@@ -227,12 +214,23 @@ export default function SplashScreen({ isMapReady, kigo }: SplashScreenProps) {
 
   if (unmounted) return null;
 
-  const activeTheme = theme ?? SPLASH_THEMES[0];
-  const accent = activeTheme.accentColor;
-  const particleFill = getParticleColor(activeTheme.particleKind);
+  // Before client theme resolution, render clean neutral washi paper only (prevents wrong-season petal flash)
+  if (!theme) {
+    return (
+      <div
+        role="status"
+        aria-live="polite"
+        aria-label={t.map.loading}
+        className="fixed inset-0 z-[200] bg-[#f9f8f3] select-none pointer-events-none no-print"
+      />
+    );
+  }
+
+  const accent = theme.accentColor;
+  const particleFill = getParticleColor(theme.particleKind);
   const langKey: "zh" | "ja" | "en" =
     locale === "ja" ? "ja" : locale === "en" || locale === "ko" ? "en" : "zh";
-  const captionText = `${activeTheme.trainLabel[langKey]} · ${activeTheme.locationLabel[langKey]}`;
+  const captionText = `${theme.trainLabel[langKey]} · ${theme.locationLabel[langKey]}`;
 
   return (
     <motion.div
@@ -240,69 +238,73 @@ export default function SplashScreen({ isMapReady, kigo }: SplashScreenProps) {
       role="status"
       aria-live="polite"
       aria-label={t.map.loading}
-      initial={{ opacity: 1, scale: 1 }}
+      initial={{ opacity: 1 }}
       animate={
         readyToExit
-          ? reduceMotion
-            ? { opacity: 0, transition: { duration: 0.2 } }
-            : {
-                opacity: 0,
-                scale: 1.015,
-                transition: { duration: 0.45, ease: [0.22, 1, 0.36, 1] },
-              }
-          : { opacity: 1, scale: 1 }
+          ? {
+              opacity: 0,
+              transition: { duration: reduceMotion ? 0.2 : 0.4, ease: [0.22, 1, 0.36, 1] },
+            }
+          : { opacity: 1 }
       }
       className="fixed inset-0 z-[200] overflow-hidden bg-[#f9f8f3] select-none pointer-events-none no-print"
     >
-      {/* Full-bleed 2.5K watercolor static hero + stabilized 60fps departure video */}
-      {theme && (
-        <div className="absolute inset-0 pointer-events-none">
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img
-            src={activeTheme.poster}
-            alt=""
+      {/* Full-bleed 1080p frame-0 poster + paused-at-frame-0 <video> promoted as soon as decoded */}
+      <div
+        className={`absolute inset-0 pointer-events-none transition-opacity duration-200 ${
+          artworkReady ? "opacity-100" : "opacity-0"
+        }`}
+      >
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img
+          src={theme.poster}
+          alt=""
+          aria-hidden="true"
+          decoding="async"
+          fetchPriority="high"
+          onLoad={() => setArtworkReady(true)}
+          className="w-full h-full object-cover object-[76%_50%] sm:object-[68%_50%] lg:object-right"
+        />
+        {!reduceMotion && (
+          <video
+            ref={videoRef}
+            src={theme.video}
+            poster={theme.poster}
+            muted
+            playsInline
+            preload="auto"
             aria-hidden="true"
-            decoding="async"
-            fetchPriority="high"
-            className="w-full h-full object-cover object-[76%_50%] sm:object-[68%_50%] lg:object-right"
+            onLoadedData={() => {
+              setArtworkReady(true);
+              setVideoFrameReady(true);
+            }}
+            className={`absolute inset-0 w-full h-full object-cover object-[76%_50%] sm:object-[68%_50%] lg:object-right ${
+              videoFrameReady ? "opacity-100" : "opacity-0"
+            }`}
           />
-          {!reduceMotion && (
-            <video
-              ref={videoRef}
-              src={activeTheme.video}
-              poster={activeTheme.poster}
-              muted
-              playsInline
-              preload="auto"
-              aria-hidden="true"
-              className={`absolute inset-0 w-full h-full object-cover object-[76%_50%] sm:object-[68%_50%] lg:object-right ${
-                videoVisible ? "opacity-100" : "opacity-0"
-              }`}
-            />
-          )}
-        </div>
-      )}
+        )}
+      </div>
 
-      {/* Compact left washi paper feather so text stays crisp without slicing the departing train */}
+      {/* Narrow left/top washi feather that protects typography without slicing the departing train */}
       <div
         aria-hidden="true"
-        className="absolute inset-0 pointer-events-none sm:hidden bg-gradient-to-b from-[#f9f8f3]/95 via-[#f9f8f3]/40 to-transparent"
+        className="absolute inset-0 pointer-events-none sm:hidden bg-gradient-to-b from-[#f9f8f3]/95 via-[#f9f8f3]/45 to-transparent"
       />
       <div
         aria-hidden="true"
         className="hidden sm:block absolute inset-0 pointer-events-none"
         style={{
           background:
-            "linear-gradient(90deg, #f9f8f3 0%, #f9f8f3 17%, rgba(249, 248, 243, 0.72) 23%, rgba(249, 248, 243, 0.14) 29%, transparent 34%)",
+            "linear-gradient(90deg, #f9f8f3 0%, #f9f8f3 12%, rgba(249, 248, 243, 0.65) 18%, rgba(249, 248, 243, 0.12) 23%, transparent 28%)",
         }}
       />
 
-      {/* Subtle seasonal floating particles during static load; fade cleanly once live video takes over */}
+      {/* Subtle seasonal floating particles during static load; fade out right as departure begins */}
       {!reduceMotion && (
         <div
           aria-hidden="true"
-          className={`absolute inset-0 pointer-events-none overflow-hidden transition-opacity duration-300 ${
-            videoVisible ? "opacity-0" : "opacity-100"
+          className={`absolute inset-0 pointer-events-none overflow-hidden transition-opacity duration-200 ${
+            artworkReady && !isDeparting ? "opacity-100" : "opacity-0"
           }`}
         >
           {PARTICLES.map((p) => (
@@ -320,7 +322,7 @@ export default function SplashScreen({ isMapReady, kigo }: SplashScreenProps) {
                 animationDuration: p.duration,
               }}
             >
-              {activeTheme.particleKind === "snow" ? (
+              {theme.particleKind === "snow" ? (
                 <circle cx="8" cy="6" r="4.2" fill={particleFill} />
               ) : (
                 <path
@@ -333,12 +335,16 @@ export default function SplashScreen({ isMapReady, kigo }: SplashScreenProps) {
         </div>
       )}
 
-      {/* Left editorial brand lockup & Japanese SL Steam Locomotive progress track */}
-      <div className="relative z-10 h-full w-full flex flex-col justify-start pt-14 px-7 sm:justify-center sm:pt-0 sm:px-12 md:px-16 lg:px-24 max-w-xl">
+      {/* Left editorial brand lockup & SL Steam Locomotive; reveals with artwork and fades out before train moves */}
+      <div
+        className={`relative z-10 h-full w-full flex flex-col justify-start pt-14 px-7 sm:justify-center sm:pt-0 sm:px-10 md:px-14 lg:px-20 max-w-md transition-opacity duration-200 ${
+          artworkReady && !isDeparting ? "opacity-100" : "opacity-0"
+        }`}
+      >
         <motion.div
-          initial={reduceMotion ? { opacity: 1 } : { opacity: 0, y: 12 }}
+          initial={reduceMotion ? { opacity: 1 } : { opacity: 0, y: 10 }}
           animate={reduceMotion ? { opacity: 1 } : { opacity: 1, y: 0 }}
-          transition={{ duration: 0.65, ease: [0.22, 1, 0.36, 1] }}
+          transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
           className="flex flex-col items-start gap-4"
         >
           {/* Hanko seal + brand title */}
@@ -499,11 +505,9 @@ export default function SplashScreen({ isMapReady, kigo }: SplashScreenProps) {
             <div className="flex items-center justify-between text-[11px] text-muted/90 tracking-wider">
               <span>{t.map.loading}</span>
             </div>
-            {theme && (
-              <div className="text-[11px] text-faint tracking-wide truncate max-w-full">
-                {captionText}
-              </div>
-            )}
+            <div className="text-[11px] text-faint tracking-wide truncate max-w-full">
+              {captionText}
+            </div>
           </div>
         </motion.div>
       </div>
