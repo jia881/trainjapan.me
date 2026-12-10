@@ -591,6 +591,7 @@ export default function AttractionDrawer({
                     {suggestedLegs.map((leg) => {
                       const addKey = `${attraction.id}:${leg.id}`;
                       const isAdded = lastAddedKey === addKey;
+                      const locLeg = locData?.fareLegs?.[leg.id];
                       return (
                         <div
                           key={leg.id}
@@ -598,20 +599,20 @@ export default function AttractionDrawer({
                         >
                           <div className="min-w-0">
                             <div className="text-xs font-medium text-ink truncate">
-                              {leg.from} → {leg.to}
+                              {locLeg?.from ?? leg.from} → {locLeg?.to ?? leg.to}
                             </div>
                             <div className="text-[11px] text-muted truncate">
-                              {leg.train} · {leg.duration} · ¥{leg.fare.toLocaleString('zh-CN')}
+                              {locLeg?.train ?? leg.train} · {locLeg?.duration ?? leg.duration} · ¥{leg.fare.toLocaleString()}
                             </div>
                           </div>
                           {isAdded ? (
                             <button
                               type="button"
                               onClick={() => onOpenTrip?.()}
-                              className="tactile-btn shrink-0 inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-emerald-600 text-white text-[11px] font-medium"
+                              className="tactile-btn shrink-0 inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-emerald-600 text-white text-[11px] font-medium cursor-pointer"
                             >
                               <Check size={12} />
-                              <span>查看行程</span>
+                              <span>{ex.stationExtra.goTrip}</span>
                             </button>
                           ) : (
                             <button
@@ -620,10 +621,10 @@ export default function AttractionDrawer({
                                 tripActions.addLeg({ day: clampedDay, legId: leg.id });
                                 setLastAddedKey(addKey);
                               }}
-                              className="tactile-btn shrink-0 inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-clay/10 hover:bg-clay text-clay hover:text-white border border-clay/30 text-[11px] font-medium transition-colors"
+                              className="tactile-btn shrink-0 inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-clay/10 hover:bg-clay text-clay hover:text-white border border-clay/30 text-[11px] font-medium transition-colors cursor-pointer"
                             >
                               <Plus size={12} />
-                              <span>加入第{clampedDay}天</span>
+                              <span>{t.pathfinder.dayOption(clampedDay)}</span>
                             </button>
                           )}
                         </div>
@@ -640,7 +641,7 @@ export default function AttractionDrawer({
                 <MapPin size={12} />
                 {attraction.lat.toFixed(3)}°N, {attraction.lng.toFixed(3)}°E
               </span>
-              <span>缩放 ≥ Z{attraction.minZoom ?? 0} 自动显示</span>
+              <span className="font-mono">Z{attraction.minZoom ?? 0}+</span>
             </div>
           </div>
         </motion.aside>

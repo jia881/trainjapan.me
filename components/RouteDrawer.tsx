@@ -13,7 +13,7 @@ import { ROUTE_TRANSLATIONS } from '@/data/routeTranslations';
 import { useLocale, useMessages } from '@/hooks/useLocale';
 import { useLocalizedData } from '@/hooks/useLocalizedData';
 import { useExtraMessages } from '@/lib/i18n/ui';
-import { getLocalizedRouteName } from '@/lib/i18n/helpers';
+import { getLocalizedRouteName, getLocalizedStationName } from '@/lib/i18n/helpers';
 import { FARE_LEGS } from '@/data/fare_legs';
 import { ROUTE_OPERATIONS } from '@/data/rail_calendar';
 import { SCENIC_CORRIDORS, ROUTE_ELEVATION_PROFILES, type ElevationStop } from '@/data/scenic_corridors';
@@ -161,8 +161,10 @@ export default function RouteDrawer({ routeId, activeSeason = 'spring', onSelect
 
   if (!routeId || !routeDetails) return null;
   const locRoute = locData?.routeDetails?.[routeId];
+  const locOp = locData?.railOps?.[routeId];
   const displayStops = locRoute?.stops ?? routeDetails.stops;
   const displayAmenities = locRoute?.amenities ?? routeDetails.amenities;
+  const displayTrainTypes = locRoute?.trainTypes ?? routeDetails.trainTypes;
   const activeSeasonFull = ex.drawerExtra.seasonFullLabels[activeSeason];
 
   return (
@@ -339,27 +341,27 @@ export default function RouteDrawer({ routeId, activeSeason = 'spring', onSelect
                 <div className="text-[12.5px] text-ink-2 leading-relaxed space-y-1">
                   <div>
                     <span className="font-medium text-ink">{ex.drawerExtra.opsFrequency}</span>
-                    {ops.scheduleSummary}
+                    {locOp?.scheduleSummary ?? ops.scheduleSummary}
                   </div>
-                  <div className="text-muted">{ops.seasonalNote}</div>
+                  <div className="text-muted">{locOp?.seasonalNote ?? ops.seasonalNote}</div>
                 </div>
 
-                {ops.scenicSeatTip && (
+                {(locOp?.scenicSeatTip ?? ops.scenicSeatTip) && (
                   <div className="rounded-xl bg-white/80 border border-line px-3 py-2 text-[12px] text-ink-2 flex items-start gap-2">
                     <Eye size={14} className="text-clay shrink-0 mt-0.5" />
                     <div>
                       <span className="font-medium text-ink">{ex.drawerExtra.opsScenicSeat}</span>
-                      {ops.scenicSeatTip}
+                      {locOp?.scenicSeatTip ?? ops.scenicSeatTip}
                     </div>
                   </div>
                 )}
 
-                {ops.oversizedBaggageRule && (
+                {(locOp?.oversizedBaggageRule ?? ops.oversizedBaggageRule) && (
                   <div className="rounded-xl bg-amber-500/10 border border-amber-500/25 px-3 py-2 text-[12px] text-amber-950 flex items-start gap-2">
                     <Luggage size={14} className="text-amber-700 shrink-0 mt-0.5" />
                     <div>
                       <span className="font-medium">{ex.drawerExtra.opsOversizedBaggage}</span>
-                      {ops.oversizedBaggageRule}
+                      {locOp?.oversizedBaggageRule ?? ops.oversizedBaggageRule}
                     </div>
                   </div>
                 )}
@@ -368,9 +370,9 @@ export default function RouteDrawer({ routeId, activeSeason = 'spring', onSelect
                   <div className="min-w-0 text-[12px] leading-relaxed">
                     <div className="flex items-center gap-1.5 font-medium text-ink">
                       <Ticket size={13} className="text-clay shrink-0" />
-                      <span className="truncate">{ex.drawerExtra.opsBookingChannel}{ops.booking.name}</span>
+                      <span className="truncate">{ex.drawerExtra.opsBookingChannel}{locOp?.bookingName ?? ops.booking.name}</span>
                     </div>
-                    <p className="text-muted mt-0.5">{ops.booking.windowHint}</p>
+                    <p className="text-muted mt-0.5">{locOp?.bookingHint ?? ops.booking.windowHint}</p>
                   </div>
                   <a
                     href={ops.booking.url}
@@ -389,10 +391,12 @@ export default function RouteDrawer({ routeId, activeSeason = 'spring', onSelect
               <section className="rounded-2xl border border-amber-500/30 bg-amber-500/[0.07] p-4 space-y-3">
                 <div className="flex items-center gap-1.5 text-[13px] font-semibold text-amber-950">
                   <Sparkles size={14} className="text-amber-600 shrink-0" />
-                  <span>📸 黄金车窗绝景段 · 一键飞跃</span>
+                  <span>{ex.drawerExtra.scenicCorridorTitle}</span>
                 </div>
                 <div className="space-y-2.5">
-                  {scenicCorridors.map((c) => (
+                  {scenicCorridors.map((c) => {
+                    const locC = locData?.scenicCorridors?.[c.id];
+                    return (
                     <div
                       key={c.id}
                       className="rounded-xl bg-paper/90 border border-amber-500/20 p-3 space-y-1.5"
@@ -400,9 +404,9 @@ export default function RouteDrawer({ routeId, activeSeason = 'spring', onSelect
                       <div className="flex items-start justify-between gap-2">
                         <div className="min-w-0">
                           <span className="inline-block px-2 py-0.5 rounded-full bg-amber-500/15 text-amber-900 text-[10.5px] font-medium mb-1">
-                            {c.badge}
+                            {locC?.badge ?? c.badge}
                           </span>
-                          <div className="text-[13.5px] font-semibold text-ink">{c.title}</div>
+                          <div className="text-[13.5px] font-semibold text-ink">{locC?.title ?? c.title}</div>
                         </div>
                         <button
                           type="button"
@@ -420,16 +424,17 @@ export default function RouteDrawer({ routeId, activeSeason = 'spring', onSelect
                           className="tactile-btn shrink-0 inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg bg-amber-600 hover:bg-amber-700 text-white text-[11.5px] font-medium cursor-pointer shadow-xs"
                         >
                           <Compass size={12} />
-                          <span>飞跃绝景镜头</span>
+                          <span>{msg.drawer.focusMap}</span>
                         </button>
                       </div>
-                      <p className="text-[12px] text-ink-2 leading-relaxed">{c.description}</p>
+                      <p className="text-[12px] text-ink-2 leading-relaxed">{locC?.description ?? c.description}</p>
                       <p className="text-[11.5px] text-amber-900 bg-amber-500/10 rounded-lg px-2.5 py-1.5">
-                        <span className="font-semibold">选座贴士：</span>
-                        {c.seatSide}
+                        <span className="font-semibold">{ex.drawerExtra.opsScenicSeat}</span>
+                        {locC?.seatSide ?? c.seatSide}
                       </p>
                     </div>
-                  ))}
+                    );
+                  })}
                 </div>
               </section>
             )}
@@ -487,11 +492,11 @@ export default function RouteDrawer({ routeId, activeSeason = 'spring', onSelect
               </p>
             </section>
 
-            {routeDetails.trainTypes?.length > 0 && (
+            {displayTrainTypes?.length > 0 && (
               <section className="flex flex-col gap-1">
                 <SectionTitle>{ex.drawerExtra.trainTypesTitle}</SectionTitle>
                 <ul className="divide-y divide-line">
-                  {routeDetails.trainTypes.map((train, idx) => (
+                  {displayTrainTypes.map((train, idx) => (
                     <li key={idx} className="py-3">
                       <div className="text-[14px] font-medium text-ink">{train.name}</div>
                       <p className="text-[13px] text-muted mt-0.5 leading-relaxed">{train.desc}</p>
@@ -532,6 +537,9 @@ export default function RouteDrawer({ routeId, activeSeason = 'spring', onSelect
 /** Common rides on this route, addable to the trip in one click */
 function TripLegs({ routeId, onOpenTrip }: { routeId: string; onOpenTrip: () => void }) {
   const trip = useTrip();
+  const msg = useMessages();
+  const ex = useExtraMessages();
+  const locData = useLocalizedData();
   const [added, setAdded] = useState<Record<string, number>>({});
   const legs = FARE_LEGS.filter((l) => l.routeIds.includes(routeId));
   if (legs.length === 0) return null;
@@ -542,21 +550,23 @@ function TripLegs({ routeId, onOpenTrip }: { routeId: string; onOpenTrip: () => 
   return (
     <section className="flex flex-col gap-2">
       <div className="flex items-baseline justify-between">
-        <SectionTitle>加入行程</SectionTitle>
-        <button onClick={onOpenTrip} className="text-[12px] text-clay hover:text-clay-deep">
-          打开行程 · Pass 计算
+        <SectionTitle>{ex.drawerExtra.addToTripSection}</SectionTitle>
+        <button onClick={onOpenTrip} className="text-[12px] text-clay hover:text-clay-deep cursor-pointer">
+          {ex.drawerExtra.viewInTrip}
         </button>
       </div>
       <ul className="rounded-xl border border-line divide-y divide-line">
-        {legs.map((l) => (
+        {legs.map((l) => {
+          const locLeg = locData?.fareLegs?.[l.id];
+          return (
           <li key={l.id} className="flex items-center gap-3 px-3 py-2">
             <div className="flex-1 min-w-0">
-              <div className="text-[14px] text-ink">{l.from} → {l.to}</div>
-              <div className="text-[12px] text-muted tabular-nums">参考 ¥{l.fare.toLocaleString()} · {l.duration}</div>
+              <div className="text-[14px] text-ink">{locLeg?.from ?? l.from} → {locLeg?.to ?? l.to}</div>
+              <div className="text-[12px] text-muted tabular-nums">¥{l.fare.toLocaleString()} · {locLeg?.duration ?? l.duration}</div>
             </div>
             {added[l.id] ? (
               <span className="text-[12px] text-clay flex items-center gap-1 shrink-0">
-                <Check size={13} /> 已加入第 {added[l.id]} 天
+                <Check size={13} /> {ex.drawerExtra.addedToTrip}
               </span>
             ) : (
               <button
@@ -564,13 +574,14 @@ function TripLegs({ routeId, onOpenTrip }: { routeId: string; onOpenTrip: () => 
                   tripActions.addLeg({ day, legId: l.id });
                   setAdded((a) => ({ ...a, [l.id]: day }));
                 }}
-                className="tactile-btn shrink-0 h-8 px-2.5 rounded-lg bg-wash hover:bg-clay-soft text-ink-2 hover:text-clay text-[12px] flex items-center gap-1"
+                className="tactile-btn shrink-0 h-8 px-2.5 rounded-lg bg-wash hover:bg-clay-soft text-ink-2 hover:text-clay text-[12px] flex items-center gap-1 cursor-pointer"
               >
-                <Plus size={13} /> 第 {day} 天
+                <Plus size={13} /> {msg.pathfinder.dayOption(day)}
               </button>
             )}
           </li>
-        ))}
+          );
+        })}
       </ul>
     </section>
   );
@@ -584,6 +595,8 @@ function ElevationProfileCard({
   profile: ElevationStop[];
   onJumpStation: (st: RailStation) => void;
 }) {
+  const locale = useLocale();
+  const ex = useExtraMessages();
   const width = 360;
   const height = 122;
   const padX = 28;
@@ -599,7 +612,9 @@ function ElevationProfileCard({
   const coords = profile.map((pt, i) => {
     const x = profile.length === 1 ? width / 2 : padX + (i / (profile.length - 1)) * chartW;
     const y = padTop + chartH - ((pt.elevationM - minM) / spanM) * chartH;
-    return { ...pt, x, y };
+    const matched = findStationByName(pt.station);
+    const label = matched ? getLocalizedStationName(matched, locale) : pt.station;
+    return { ...pt, x, y, matched, label };
   });
 
   const linePoints = coords.map((c) => `${c.x.toFixed(1)},${c.y.toFixed(1)}`).join(' ');
@@ -613,10 +628,10 @@ function ElevationProfileCard({
       <div className="flex items-center justify-between gap-2">
         <div className="flex items-center gap-1.5 text-[13px] font-semibold text-ink">
           <Mountain size={14} className="text-clay shrink-0" />
-          <span>⛰️ 沿线海拔纵断面图</span>
+          <span>{ex.drawerExtra.elevationTitle}</span>
         </div>
         <span className="text-[11px] text-muted tabular-nums">
-          最高 {maxM}m · 最低 {minM}m
+          MAX {maxM}m · MIN {minM}m
         </span>
       </div>
 
@@ -624,7 +639,7 @@ function ElevationProfileCard({
         viewBox={`0 0 ${width} ${height}`}
         className="w-full h-auto overflow-visible rounded-xl bg-paper/90 border border-hair p-1"
         role="img"
-        aria-label="沿线车站海拔纵断面图"
+        aria-label={ex.drawerExtra.elevationTitle}
       >
         <defs>
           <linearGradient id="rail-elev-grad" x1="0" y1="0" x2="0" y2="1">
@@ -662,24 +677,23 @@ function ElevationProfileCard({
         />
 
         {coords.map((pt, idx) => {
-          const matched = findStationByName(pt.station);
           const isPeak = pt.elevationM === maxM;
           return (
             <g
               key={`${pt.station}-${idx}`}
-              role={matched ? 'button' : undefined}
-              tabIndex={matched ? 0 : undefined}
-              onClick={() => matched && onJumpStation(matched)}
+              role={pt.matched ? 'button' : undefined}
+              tabIndex={pt.matched ? 0 : undefined}
+              onClick={() => pt.matched && onJumpStation(pt.matched)}
               onKeyDown={(e) => {
-                if ((e.key === 'Enter' || e.key === ' ') && matched) {
+                if ((e.key === 'Enter' || e.key === ' ') && pt.matched) {
                   e.preventDefault();
-                  onJumpStation(matched);
+                  onJumpStation(pt.matched);
                 }
               }}
-              className={matched ? 'cursor-pointer' : undefined}
+              className={pt.matched ? 'cursor-pointer' : undefined}
             >
               <title>
-                {pt.station} ({pt.elevationM}m){pt.note ? ` · ${pt.note}` : ''}
+                {pt.label} ({pt.elevationM}m)
               </title>
               <circle
                 cx={pt.x}
@@ -706,7 +720,7 @@ function ElevationProfileCard({
                 fontSize="9.5"
                 fill="#3d3832"
               >
-                {pt.station}
+                {pt.label}
               </text>
             </g>
           );
@@ -714,14 +728,13 @@ function ElevationProfileCard({
       </svg>
 
       <div className="flex flex-wrap gap-1.5">
-        {profile.map((pt) => {
-          const matched = findStationByName(pt.station);
-          const badge = `${pt.station} ${pt.elevationM}m${pt.note ? ` · ${pt.note}` : ''}`;
-          return matched ? (
+        {coords.map((pt) => {
+          const badge = `${pt.label} ${pt.elevationM}m`;
+          return pt.matched ? (
             <button
               key={pt.station}
               type="button"
-              onClick={() => onJumpStation(matched)}
+              onClick={() => onJumpStation(pt.matched!)}
               className="px-2 py-0.5 rounded-md bg-paper hover:bg-clay/10 border border-hair hover:border-clay/35 text-[11px] text-ink-2 hover:text-clay cursor-pointer transition-colors"
             >
               {badge}

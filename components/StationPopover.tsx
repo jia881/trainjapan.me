@@ -16,6 +16,7 @@ import { PASS_BY_ID } from '@/data/jr_passes';
 import { useTrip, tripActions } from '@/hooks/useTrip';
 import { useEscapeKey } from '@/hooks/useEscapeKey';
 import { useLocale, useMessages } from '@/hooks/useLocale';
+import { useLocalizedData } from '@/hooks/useLocalizedData';
 import { useExtraMessages } from '@/lib/i18n/ui';
 import {
   formatDurationLocalized,
@@ -59,6 +60,7 @@ export default function StationPopover({
   const locale = useLocale();
   const t = useMessages();
   const ex = useExtraMessages();
+  const locData = useLocalizedData();
   const reduceMotion = useReducedMotion();
   const [selectedDay, setSelectedDay] = useState<number>(1);
   const [addedLegId, setAddedLegId] = useState<string | null>(null);
@@ -281,7 +283,7 @@ export default function StationPopover({
                     {isBoundaryForCurrentPass ? ex.stationExtra.boundaryActiveTitle : ex.stationExtra.boundaryDefaultTitle}
                   </span>
                 </div>
-                <p>{station.boundaryNote}</p>
+                <p>{locData?.stationBoundaries?.[station.id] ?? station.boundaryNote}</p>
                 {station.boundaryPassIds && station.boundaryPassIds.length > 0 && (
                   <div className="mt-1.5 flex flex-wrap gap-1">
                     {station.boundaryPassIds.slice(0, 4).map((pid) => (
@@ -293,7 +295,7 @@ export default function StationPopover({
                             : 'bg-paper/80 border-hair text-muted'
                         }`}
                       >
-                        {PASS_BY_ID[pid]?.name ?? pid}
+                        {locData?.jrPasses?.[pid]?.name ?? PASS_BY_ID[pid]?.name ?? pid}
                       </span>
                     ))}
                   </div>
@@ -328,7 +330,10 @@ export default function StationPopover({
             )}
 
             {/* Ekiben & Local Station Tips */}
-            {guide && (
+            {guide && (() => {
+              const locGuide = locData?.stationGuides?.[station.id];
+              const facilities = locGuide?.facilities ?? guide.facilities;
+              return (
               <div className="rounded-xl p-2.5 border border-amber-500/25 bg-amber-500/[0.06] space-y-2 text-[11.5px]">
                 <div className="flex items-center gap-1.5 font-semibold text-ink">
                   <Utensils size={12} className="text-amber-700 shrink-0" />
@@ -337,15 +342,15 @@ export default function StationPopover({
                 {guide.ekiben && (
                   <div className="rounded-lg bg-paper/90 border border-hair px-2.5 py-1.5 space-y-0.5">
                     <div className="flex items-baseline justify-between gap-2">
-                      <span className="font-semibold text-ink">{guide.ekiben.name}</span>
+                      <span className="font-semibold text-ink">{locGuide?.ekibenName ?? guide.ekiben.name}</span>
                       <span className="text-[10.5px] text-muted shrink-0">{guide.ekiben.ja}</span>
                     </div>
-                    <p className="text-[11px] text-ink-2 leading-relaxed">{guide.ekiben.note}</p>
+                    <p className="text-[11px] text-ink-2 leading-relaxed">{locGuide?.ekibenNote ?? guide.ekiben.note}</p>
                   </div>
                 )}
-                {guide.facilities.length > 0 && (
+                {facilities.length > 0 && (
                   <div className="flex flex-wrap gap-1">
-                    {guide.facilities.map((fac) => (
+                    {facilities.map((fac) => (
                       <span
                         key={fac}
                         className="px-1.5 py-0.5 rounded bg-paper/85 border border-hair text-[10.5px] text-ink-2"
@@ -356,7 +361,8 @@ export default function StationPopover({
                   </div>
                 )}
               </div>
-            )}
+              );
+            })()}
 
             {/* Quick Fare Legs */}
             {legs.length > 0 ? (
@@ -402,6 +408,7 @@ export default function StationPopover({
                 <div className="space-y-1.5">
                   {filteredLegs.slice(0, 6).map((leg) => {
                     const isAdded = addedLegId === leg.id;
+                    const locLeg = locData?.fareLegs?.[leg.id];
                     return (
                       <div
                         key={leg.id}
@@ -409,10 +416,10 @@ export default function StationPopover({
                       >
                         <div className="min-w-0">
                           <div className="text-[12px] font-medium text-ink truncate">
-                            {leg.from} → {leg.to}
+                            {locLeg?.from ?? leg.from} → {locLeg?.to ?? leg.to}
                           </div>
                           <div className="text-[10.5px] text-muted truncate">
-                            {leg.train} · {leg.duration} · ¥{leg.fare.toLocaleString('zh-CN')}
+                            {locLeg?.train ?? leg.train} · {locLeg?.duration ?? leg.duration} · ¥{leg.fare.toLocaleString()}
                           </div>
                         </div>
                         {isAdded ? (

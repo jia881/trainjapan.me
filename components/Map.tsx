@@ -40,6 +40,7 @@ import { seasonClock } from '@/lib/seasonClock';
 import { getRouteBounds, loadLowResRoutes, loadRoutes } from '@/lib/routesData';
 import { applyBasemapTheme, resolveBasemapTheme } from '@/lib/basemapThemes';
 import { useMessages } from '@/hooks/useLocale';
+import { useLocalizedData } from '@/hooks/useLocalizedData';
 import RouteLayers from '@/components/map/RouteLayers';
 import {
   ScenicCorridorAura,
@@ -200,6 +201,7 @@ export default function Map({
   } | null>(null);
   const [climateZones, setClimateZones] = useState<GeoJSON.FeatureCollection | null>(null);
   const t = useMessages();
+  const locData = useLocalizedData();
   const [routes, setRoutes] = useState<GeoJSON.FeatureCollection | null>(null);
   const hasFullRoutesRef = useRef(false);
   // Fetch climate zones once
@@ -1112,7 +1114,11 @@ export default function Map({
           reachabilityMaxMinutes={reachabilityMaxMinutes}
         />
       </MapGL>
-      {hoveredTrain && (
+      {hoveredTrain && (() => {
+        const locTrain = Object.values(locData?.liveTrains ?? {}).find(
+          (lt) => lt.trainName && hoveredTrain.trainName && hoveredTrain.serviceId && locData?.liveTrains?.[hoveredTrain.serviceId]
+        ) ? locData?.liveTrains?.[hoveredTrain.serviceId] : locData?.liveTrains?.[hoveredTrain.serviceId];
+        return (
         <div
           className="pointer-events-none fixed z-50 max-w-[260px] rounded-2xl glass-clear px-3.5 py-2.5 text-[11.5px] text-ink"
           style={{
@@ -1129,17 +1135,18 @@ export default function Map({
                 : Math.max(12, hoveredTrain.y - 12),
           }}
         >
-          <div className="font-serif font-bold text-[13px] text-ink">{hoveredTrain.trainName}</div>
+          <div className="font-serif font-bold text-[13px] text-ink">{locTrain?.trainName ?? hoveredTrain.trainName}</div>
           <div className="text-ink-2 mt-0.5 flex items-center justify-between gap-2">
-            <span>{hoveredTrain.directionLabel}</span>
+            <span>{locTrain?.directionLabel ?? hoveredTrain.directionLabel}</span>
             <span className="tabular-nums font-medium text-clay">{hoveredTrain.progressPct}%</span>
           </div>
           <div className="text-[11px] text-muted tabular-nums mt-0.5">
             {hoveredTrain.depLabel} {t.map.depLabel} → {hoveredTrain.arrLabel} {t.map.arrLabel}
           </div>
-          <div className="text-[10.5px] text-faint mt-1 leading-snug">{hoveredTrain.scheduleNote}</div>
+          <div className="text-[10.5px] text-faint mt-1 leading-snug">{locTrain?.scheduleNote ?? hoveredTrain.scheduleNote}</div>
         </div>
-      )}
+        );
+      })()}
     </div>
   );
 }
