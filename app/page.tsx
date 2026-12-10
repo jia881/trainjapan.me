@@ -673,6 +673,7 @@ export default function Home() {
 
         <SplashScreen
           isMapReady={isMapReady}
+          season={season}
           kigo={themeTokens.kigo || undefined}
         />
 
