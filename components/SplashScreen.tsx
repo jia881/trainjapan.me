@@ -23,7 +23,8 @@ interface SplashScreenProps {
 const MIN_DISPLAY_MS = 450;
 const MAX_WAIT_MS = 4000;
 const BUFFER_GRACE_MS = 650;
-const VIDEO_DEPART_MAX_MS = 4200;
+const VIDEO_DEPART_MAX_MS = 2800;
+const TARGET_DEPART_EXIT_SEC = 2.25;
 const MAP_SETTLE_MS = 100;
 const EXIT_DURATION_MS = 420;
 
@@ -145,11 +146,11 @@ export default function SplashScreen({ isMapReady, kigo }: SplashScreenProps) {
       setArtworkReady(true);
       setVideoFrameReady(true);
       const dur = Number.isFinite(vid.duration) && vid.duration > 0 ? vid.duration : 2.95;
-      // Keep playbackRate strictly constant (1.0x) so Chromium presents native 60fps frames at exact VSync with zero clock jitter
+      // Keep playbackRate strictly constant (set once in beginPlay) so the video's native acceleration plays smoothly with zero clock jitter
       const checkExit = () => {
         if (cancelled || vid.paused || vid.ended) return;
         // Fade out cleanly right as the train finishes exiting the frame
-        if (vid.currentTime >= dur - 0.12) {
+        if (vid.currentTime >= dur - 0.14) {
           setDepartureFinished(true);
           return;
         }
@@ -169,7 +170,8 @@ export default function SplashScreen({ isMapReady, kigo }: SplashScreenProps) {
       if (vid.currentTime > 0.05) {
         vid.currentTime = 0;
       }
-      vid.playbackRate = 1.0;
+      const dur = Number.isFinite(vid.duration) && vid.duration > 0 ? vid.duration : 2.95;
+      vid.playbackRate = Math.min(1.65, Math.max(1.0, (dur - 0.14) / TARGET_DEPART_EXIT_SEC));
       vid.play().catch(() => {
         if (!cancelled) setDepartureFinished(true);
       });
@@ -253,14 +255,17 @@ export default function SplashScreen({ isMapReady, kigo }: SplashScreenProps) {
       role="status"
       aria-live="polite"
       aria-label={t.map.loading}
-      initial={{ opacity: 1 }}
+      initial={{ opacity: 1, scale: 1 }}
       animate={
         readyToExit
-          ? {
-              opacity: 0,
-              transition: { duration: reduceMotion ? 0.2 : 0.4, ease: [0.22, 1, 0.36, 1] },
-            }
-          : { opacity: 1 }
+          ? reduceMotion
+            ? { opacity: 0, transition: { duration: 0.2 } }
+            : {
+                opacity: 0,
+                scale: 1.015,
+                transition: { duration: 0.45, ease: [0.22, 1, 0.36, 1] },
+              }
+          : { opacity: 1, scale: 1 }
       }
       className="fixed inset-0 z-[200] overflow-hidden bg-[#f9f8f3] select-none pointer-events-none no-print"
     >
