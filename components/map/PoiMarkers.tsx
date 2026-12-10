@@ -4,13 +4,15 @@ import { memo } from 'react';
 import { Marker } from 'react-map-gl/mapbox';
 import { MapPin } from 'lucide-react';
 import SafeImage from '@/components/SafeImage';
+import { useLocale } from '@/hooks/useLocale';
+import { useLocalizedData } from '@/hooks/useLocalizedData';
 import type { Attraction, Season } from '@/hooks/useMapState';
 import { formatDurationCompact, type AttractionReachability } from '@/lib/chronotrainsMeta';
+import { getLocalizedAttractionName } from '@/lib/i18n/helpers';
 import {
   getAttractionCover,
   getLandmarkBadgeSeason,
   SEASON_THEME_CONFIG,
-  splitLandmarkName,
 } from '@/lib/landmarks';
 
 interface PoiMarkersProps {
@@ -32,13 +34,17 @@ function PoiMarkers({
   reachabilityMap,
   reachabilityMaxMinutes,
 }: PoiMarkersProps) {
+  const locale = useLocale();
+  const locData = useLocalizedData();
   const showAllLabels = zoomLevel >= 7.2;
 
   return pois.map((poi) => {
     const isSelected = selectedId === poi.id;
     const badgeSeason = getLandmarkBadgeSeason(poi.season_tags, activeSeason);
     const theme = SEASON_THEME_CONFIG[badgeSeason];
-    const { title } = splitLandmarkName(poi.name);
+    const title =
+      locData?.attractions?.[poi.id]?.name ??
+      getLocalizedAttractionName(poi.name, locale).title;
     const reach = reachabilityMap?.get(poi.id);
     const reachOutOfBudget =
       !!reachabilityMap &&
@@ -93,19 +99,6 @@ function PoiMarkers({
                 </span>
               }
             />
-          </span>
-
-          {/* Traditional seasonal hanko pip (春 / 夏 / 秋 / 冬) */}
-          <span
-            aria-hidden="true"
-            className={`absolute -bottom-0.5 -right-0.5 w-[15px] h-[15px] rounded-full border border-paper flex items-center justify-center text-[8.5px] leading-none font-serif font-bold text-white shadow-sm transition-transform duration-200 ${
-              isSelected
-                ? 'scale-110'
-                : '[@media(hover:hover)]:group-hover:scale-110'
-            }`}
-            style={{ backgroundColor: theme.accent }}
-          >
-            {theme.sealChar}
           </span>
 
           {/* Crisp washi pill label (shown when selected, hovered, or zoomed into region) */}

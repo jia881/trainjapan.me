@@ -1,7 +1,7 @@
 "use client";
 
 import React, { useEffect, useRef, useState } from 'react';
-import { Check, Eye, EyeOff, Globe, Route } from 'lucide-react';
+import { Check, Eye, EyeOff, Globe, Route, Sparkles } from 'lucide-react';
 import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
 import { useTrip } from '@/hooks/useTrip';
 import { setLocale, useLocale, useMessages } from '@/hooks/useLocale';
@@ -18,9 +18,20 @@ interface NavbarProps {
   setIsUiVisible: (visible: boolean | ((prev: boolean) => boolean)) => void;
   onOpenTrip: () => void;
   kigo?: string;
+  atmosphereEnabled?: boolean;
+  onToggleAtmosphere?: () => void;
+  hasSeasonAtmosphere?: boolean;
 }
 
-export default function Navbar({ isUiVisible, setIsUiVisible, onOpenTrip, kigo }: NavbarProps) {
+export default function Navbar({
+  isUiVisible,
+  setIsUiVisible,
+  onOpenTrip,
+  kigo,
+  atmosphereEnabled = true,
+  onToggleAtmosphere,
+  hasSeasonAtmosphere = false,
+}: NavbarProps) {
   const trip = useTrip();
   const locale = useLocale();
   const t = useMessages();
@@ -130,6 +141,39 @@ export default function Navbar({ isUiVisible, setIsUiVisible, onOpenTrip, kigo }
                 <Eye size={17} strokeWidth={1.8} className="text-clay" />
               )}
             </GlassButtonGroupItem>
+
+            {!isUiVisible && hasSeasonAtmosphere && onToggleAtmosphere && (
+              <>
+                <GlassButtonGroupSeparator />
+                <GlassButtonGroupItem
+                  size="lg"
+                  iconOnly
+                  active={atmosphereEnabled}
+                  onClick={onToggleAtmosphere}
+                  title={
+                    locale === 'ja'
+                      ? atmosphereEnabled ? '季節エフェクトをオフ' : '季節エフェクトをオン'
+                      : locale === 'en'
+                        ? atmosphereEnabled ? 'Hide seasonal atmosphere' : 'Show seasonal atmosphere'
+                        : atmosphereEnabled ? '关闭季节氛围动效' : '开启季节氛围动效'
+                  }
+                  aria-label={
+                    locale === 'ja'
+                      ? '季節エフェクト切替'
+                      : locale === 'en'
+                        ? 'Toggle seasonal atmosphere'
+                        : '切换季节氛围动效'
+                  }
+                  aria-pressed={atmosphereEnabled}
+                >
+                  <Sparkles
+                    size={16}
+                    strokeWidth={1.8}
+                    className={atmosphereEnabled ? 'text-clay' : ''}
+                  />
+                </GlassButtonGroupItem>
+              </>
+            )}
 
             <GlassButtonGroupSeparator className="hidden sm:block" />
 

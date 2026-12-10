@@ -207,33 +207,6 @@ export default function Map({
   const locale = useLocale();
   const t = useMessages();
   const locData = useLocalizedData();
-  const mapboxLang = useMemo(() => {
-    const map: Record<Locale, string> = {
-      'zh-CN': 'zh-Hans',
-      'zh-TW': 'zh-Hant',
-      ja: 'ja',
-      ko: 'ko',
-      en: 'en',
-    };
-    return map[locale] ?? 'ja';
-  }, [locale]);
-  const mapboxLangRef = useRef(mapboxLang);
-  useEffect(() => {
-    mapboxLangRef.current = mapboxLang;
-    const map = mapRef.current?.getMap() as (MapboxMap & { setLanguage?: (l: string) => void; getLanguage?: () => string }) | undefined;
-    if (!map || typeof map.setLanguage !== 'function') return;
-    const applyLang = () => {
-      try {
-        if (typeof map.getLanguage !== 'function' || map.getLanguage() !== mapboxLang) {
-          map.setLanguage?.(mapboxLang);
-        }
-      } catch {
-        // Ignore transient style errors during map teardown
-      }
-    };
-    if (map.isStyleLoaded()) applyLang();
-    else map.once('style.load', applyLang);
-  }, [mapboxLang, mapLoaded]);
   const [routes, setRoutes] = useState<GeoJSON.FeatureCollection | null>(null);
   const hasFullRoutesRef = useRef(false);
   // Fetch climate zones once
@@ -998,10 +971,9 @@ export default function Map({
 
   const handleLoad = useCallback((evt: MapEvent) => {
     const map = evt.target as MapboxMap & { setLanguage?: (l: string) => void; getLanguage?: () => string };
-    const targetLang = mapboxLangRef.current;
     if (typeof map.setLanguage === 'function') {
-      if (typeof map.getLanguage !== 'function' || map.getLanguage() !== targetLang) {
-        map.setLanguage(targetLang);
+      if (typeof map.getLanguage !== 'function' || map.getLanguage() !== 'ja') {
+        map.setLanguage('ja');
       }
     }
     setMapLoaded(true);
@@ -1033,7 +1005,7 @@ export default function Map({
         id="main-map"
         mapLib={mapboxgl}
         reuseMaps
-        language={mapboxLang}
+        language="ja"
         initialViewState={INITIAL_VIEW_STATE}
         onZoom={evt => {
           const quantized = Math.round(evt.viewState.zoom * 5) / 5;

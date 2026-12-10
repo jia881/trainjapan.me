@@ -29,6 +29,7 @@ import {
 } from "@/lib/plainDate";
 import Map, { type TripHighlightState } from "@/components/Map";
 import SplashScreen from "@/components/SplashScreen";
+import SeasonAtmosphereOverlay, { hasSeasonAtmosphereVideo } from "@/components/ui/SeasonAtmosphereOverlay";
 import Navbar from "@/components/Navbar";
 import RegionalDock from "@/components/RegionalDock";
 import ControlPanel from "@/components/ControlPanel";
@@ -45,6 +46,7 @@ const RouteDrawer = dynamic(() => import("@/components/RouteDrawer"), { ssr: fal
 
 export default function Home() {
   const [isUiVisible, setIsUiVisible] = useState(true);
+  const [atmosphereEnabled, setAtmosphereEnabled] = useState(true);
   const [isMapReady, setIsMapReady] = useState(false);
   const handleMapReady = useCallback(() => setIsMapReady(true), []);
   const ex = useExtraMessages();
@@ -663,6 +665,12 @@ export default function Home() {
           onMapReady={handleMapReady}
         />
 
+        <SeasonAtmosphereOverlay
+          season={season}
+          isImmersive={!isUiVisible}
+          enabled={atmosphereEnabled}
+        />
+
         <SplashScreen
           isMapReady={isMapReady}
           kigo={themeTokens.kigo || undefined}
@@ -675,6 +683,9 @@ export default function Home() {
             setIsUiVisible={setIsUiVisible}
             onOpenTrip={openTripDrawer}
             kigo={themeTokens.kigo || undefined}
+            atmosphereEnabled={atmosphereEnabled}
+            onToggleAtmosphere={() => setAtmosphereEnabled((v) => !v)}
+            hasSeasonAtmosphere={hasSeasonAtmosphereVideo(season)}
           />
 
           {/* Floating Search & Control Panels with AnimatePresence */}
