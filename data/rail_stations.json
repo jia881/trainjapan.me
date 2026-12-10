@@ -31,8 +31,8 @@
       "id": "akihabara",
       "name": "秋叶原",
       "ja": "秋葉原",
-      "lng": 139.773215,
-      "lat": 35.69832,
+      "lng": 139.773284,
+      "lat": 35.698312,
       "tier": "local",
       "routes": [
         "yamanote"
@@ -43,8 +43,8 @@
       "id": "akita",
       "name": "秋田",
       "ja": "秋田",
-      "lng": 140.129623,
-      "lat": 39.717425,
+      "lng": 140.129749,
+      "lat": 39.717424,
       "tier": "hub",
       "routes": [
         "akita-shinkansen",
@@ -93,8 +93,8 @@
       "id": "aomori",
       "name": "青森",
       "ja": "青森",
-      "lng": 140.73465,
-      "lat": 40.83032,
+      "lng": 140.73399,
+      "lat": 40.82889,
       "tier": "hub",
       "routes": [
         "resort-shirakami",
@@ -231,8 +231,8 @@
       "id": "atami",
       "name": "热海",
       "ja": "熱海",
-      "lng": 139.078138,
-      "lat": 35.104185,
+      "lng": 139.078043,
+      "lat": 35.104269,
       "tier": "hub",
       "routes": [
         "saphir-odoriko",
@@ -294,8 +294,8 @@
       "id": "bitchu-takahashi",
       "name": "备中高梁",
       "ja": "備中高梁",
-      "lng": 133.61654,
-      "lat": 34.78862,
+      "lng": 133.616549,
+      "lat": 34.788614,
       "tier": "major",
       "routes": [
         "yakumo"
@@ -318,8 +318,8 @@
       "id": "chiba",
       "name": "千叶",
       "ja": "千葉",
-      "lng": 140.11349,
-      "lat": 35.613556,
+      "lng": 140.113468,
+      "lat": 35.613515,
       "tier": "major",
       "routes": [
         "narita-express"
@@ -397,8 +397,8 @@
       "id": "echigo-yuzawa",
       "name": "越后汤泽",
       "ja": "越後湯沢",
-      "lng": 138.809273,
-      "lat": 36.93572,
+      "lng": 138.809261,
+      "lat": 36.935713,
       "tier": "hub",
       "routes": [
         "joetsu-shinkansen"
@@ -433,8 +433,8 @@
       "id": "fujisawa",
       "name": "藤泽",
       "ja": "藤沢",
-      "lng": 139.48723,
-      "lat": 35.337222,
+      "lng": 139.487252,
+      "lat": 35.337216,
       "tier": "local",
       "routes": [
         "enoden"
@@ -539,8 +539,8 @@
       "id": "gifu",
       "name": "岐阜",
       "ja": "岐阜",
-      "lng": 136.75656,
-      "lat": 35.409532,
+      "lng": 136.75987,
+      "lat": 35.40918,
       "tier": "major",
       "routes": [
         "hida"
@@ -587,8 +587,8 @@
       "id": "hachinohe",
       "name": "八户",
       "ja": "八戸",
-      "lng": 141.431093,
-      "lat": 40.50928,
+      "lng": 141.430966,
+      "lat": 40.509356,
       "tier": "hub",
       "routes": [
         "tohoku-emotion",
@@ -612,8 +612,8 @@
       "id": "haiki",
       "name": "早岐",
       "ja": "早岐",
-      "lng": 129.799313,
-      "lat": 33.133895,
+      "lng": 129.79931,
+      "lat": 33.1339,
       "tier": "major",
       "routes": [
         "midori"
@@ -624,8 +624,8 @@
       "id": "hakata",
       "name": "博多",
       "ja": "博多",
-      "lng": 130.420796,
-      "lat": 33.589868,
+      "lng": 130.420555,
+      "lat": 33.589875,
       "tier": "hub",
       "routes": [
         "kyushu-shinkansen",
@@ -646,8 +646,8 @@
       "id": "hakodate",
       "name": "函馆",
       "ja": "函館",
-      "lng": 140.726407,
-      "lat": 41.774003,
+      "lng": 140.726452,
+      "lat": 41.773961,
       "tier": "hub",
       "routes": [
         "hokuto",
@@ -696,8 +696,8 @@
       "id": "hanno",
       "name": "饭能",
       "ja": "飯能",
-      "lng": 139.318842,
-      "lat": 35.851204,
+      "lng": 139.3224,
+      "lat": 35.84978,
       "tier": "major",
       "routes": [
         "seibu-laview"
@@ -708,8 +708,8 @@
       "id": "harajuku",
       "name": "原宿",
       "ja": "原宿",
-      "lng": 139.702712,
-      "lat": 35.67132,
+      "lng": 139.702693,
+      "lat": 35.671323,
       "tier": "local",
       "routes": [
         "yamanote"
@@ -756,8 +756,8 @@
       "id": "higashi-maizuru",
       "name": "东舞鹤",
       "ja": "東舞鶴",
-      "lng": 135.39479,
-      "lat": 35.46858,
+      "lng": 135.394808,
+      "lat": 35.468567,
       "tier": "major",
       "routes": [
         "maizuru"
@@ -780,8 +780,8 @@
       "id": "himeji",
       "name": "姬路",
       "ja": "姫路",
-      "lng": 134.691067,
-      "lat": 34.826494,
+      "lng": 134.691051,
+      "lat": 34.826394,
       "tier": "hub",
       "routes": [
         "sanyo-shinkansen",
@@ -817,8 +817,8 @@
       "id": "hiroshima",
       "name": "广岛",
       "ja": "広島",
-      "lng": 132.47517,
-      "lat": 34.398465,
+      "lng": 132.475174,
+      "lat": 34.39847,
       "tier": "hub",
       "routes": [
         "sanyo-shinkansen"
@@ -872,8 +872,8 @@
       "id": "ikebukuro",
       "name": "池袋",
       "ja": "池袋",
-      "lng": 139.710958,
-      "lat": 35.728967,
+      "lng": 139.710533,
+      "lat": 35.7291,
       "tier": "major",
       "routes": [
         "seibu-laview",
@@ -885,8 +885,8 @@
       "id": "ikeda-hokkaido",
       "name": "池田",
       "ja": "池田",
-      "lng": 143.45312,
-      "lat": 42.92207,
+      "lng": 143.453127,
+      "lat": 42.922072,
       "tier": "major",
       "routes": [
         "ozora"
@@ -1000,8 +1000,8 @@
       "id": "itoigawa",
       "name": "糸鱼川",
       "ja": "糸魚川",
-      "lng": 137.861722,
-      "lat": 37.043345,
+      "lng": 137.861765,
+      "lat": 37.043246,
       "tier": "hub",
       "routes": [
         "hokuriku-shinkansen",
@@ -1061,8 +1061,8 @@
       "id": "izukyu-shimoda",
       "name": "伊豆急下田",
       "ja": "伊豆急下田",
-      "lng": 138.944285,
-      "lat": 34.67969,
+      "lng": 138.94443,
+      "lat": 34.68033,
       "tier": "major",
       "routes": [
         "saphir-odoriko"
@@ -1085,8 +1085,8 @@
       "id": "izumoshi",
       "name": "出云市",
       "ja": "出雲市",
-      "lng": 132.755582,
-      "lat": 35.360595,
+      "lng": 132.75559,
+      "lat": 35.36058,
       "tier": "hub",
       "routes": [
         "sunrise-izumo",
@@ -1099,8 +1099,8 @@
       "id": "joetsu-myoko",
       "name": "上越妙高",
       "ja": "上越妙高",
-      "lng": 138.248311,
-      "lat": 37.081359,
+      "lng": 138.24841,
+      "lat": 37.081424,
       "tier": "hub",
       "routes": [
         "hokuriku-shinkansen",
@@ -1133,8 +1133,8 @@
       "id": "kagoshima",
       "name": "鹿儿岛",
       "ja": "鹿児島",
-      "lng": 130.564384,
-      "lat": 31.60228,
+      "lng": 130.564404,
+      "lat": 31.602256,
       "tier": "major",
       "routes": [
         "kirishima"
@@ -1145,8 +1145,8 @@
       "id": "kagoshima-chuo",
       "name": "鹿儿岛中央",
       "ja": "鹿児島中央",
-      "lng": 130.541717,
-      "lat": 31.584114,
+      "lng": 130.542021,
+      "lat": 31.584074,
       "tier": "hub",
       "routes": [
         "ibusuki-tamatebako",
@@ -1213,8 +1213,8 @@
       "id": "kamigori",
       "name": "上郡",
       "ja": "上郡",
-      "lng": 134.353278,
-      "lat": 34.866146,
+      "lng": 134.353297,
+      "lat": 34.86618,
       "tier": "hub",
       "routes": [
         "super-hakuto"
@@ -1232,8 +1232,8 @@
       "id": "kanazawa",
       "name": "金泽",
       "ja": "金沢",
-      "lng": 136.647927,
-      "lat": 36.578089,
+      "lng": 136.648107,
+      "lat": 36.577999,
       "tier": "hub",
       "routes": [
         "hanayome-noren",
@@ -1269,8 +1269,8 @@
       "id": "kansai-airport",
       "name": "关西机场",
       "ja": "関西空港",
-      "lng": 135.243199,
-      "lat": 34.435897,
+      "lng": 135.243266,
+      "lat": 34.435825,
       "tier": "hub",
       "routes": [
         "haruka-express",
@@ -1306,8 +1306,8 @@
       "id": "kasukabe",
       "name": "春日部",
       "ja": "春日部",
-      "lng": 139.75279,
-      "lat": 35.98007,
+      "lng": 139.752783,
+      "lat": 35.980059,
       "tier": "major",
       "routes": [
         "spacia-x"
@@ -1342,8 +1342,8 @@
       "id": "kawarada",
       "name": "河原田",
       "ja": "河原田",
-      "lng": 136.599007,
-      "lat": 34.911113,
+      "lng": 136.599148,
+      "lat": 34.911048,
       "tier": "hub",
       "routes": [
         "nanki"
@@ -1383,8 +1383,8 @@
       "id": "kii-katsuura",
       "name": "纪伊胜浦",
       "ja": "紀伊勝浦",
-      "lng": 135.941405,
-      "lat": 33.62798,
+      "lng": 135.941437,
+      "lat": 33.627977,
       "tier": "major",
       "routes": [
         "nanki"
@@ -1477,8 +1477,8 @@
       "id": "kirishima-jingu",
       "name": "雾岛神宫",
       "ja": "霧島神宮",
-      "lng": 130.836993,
-      "lat": 31.818202,
+      "lng": 130.837005,
+      "lat": 31.818214,
       "tier": "major",
       "routes": [
         "kirishima"
@@ -1571,8 +1571,8 @@
       "id": "kokubu",
       "name": "国分",
       "ja": "国分",
-      "lng": 130.763607,
-      "lat": 31.743815,
+      "lng": 130.763639,
+      "lat": 31.743781,
       "tier": "major",
       "routes": [
         "kirishima"
@@ -1583,8 +1583,8 @@
       "id": "kokura",
       "name": "小仓",
       "ja": "小倉",
-      "lng": 130.883455,
-      "lat": 33.88712,
+      "lng": 130.883488,
+      "lat": 33.887201,
       "tier": "hub",
       "routes": [
         "sanyo-shinkansen",
@@ -1596,8 +1596,8 @@
       "id": "komoro",
       "name": "小诸",
       "ja": "小諸",
-      "lng": 138.422902,
-      "lat": 36.325642,
+      "lng": 138.42342,
+      "lat": 36.32501,
       "tier": "major",
       "routes": [
         "high-rail-1375"
@@ -1669,8 +1669,8 @@
       "id": "kumamoto",
       "name": "熊本",
       "ja": "熊本",
-      "lng": 130.688667,
-      "lat": 32.78972,
+      "lng": 130.688252,
+      "lat": 32.789924,
       "tier": "hub",
       "routes": [
         "a-train",
@@ -1701,8 +1701,8 @@
       "id": "kurashiki",
       "name": "仓敷",
       "ja": "倉敷",
-      "lng": 133.76551,
-      "lat": 34.601715,
+      "lng": 133.7655,
+      "lat": 34.601724,
       "tier": "major",
       "routes": [
         "yakumo"
@@ -1713,8 +1713,8 @@
       "id": "kurayoshi",
       "name": "仓吉",
       "ja": "倉吉",
-      "lng": 133.849033,
-      "lat": 35.45499,
+      "lng": 133.85117,
+      "lat": 35.45413,
       "tier": "major",
       "routes": [
         "super-hakuto"
@@ -1725,8 +1725,8 @@
       "id": "kurume",
       "name": "久留米",
       "ja": "久留米",
-      "lng": 130.501226,
-      "lat": 33.320691,
+      "lng": 130.501373,
+      "lat": 33.320716,
       "tier": "hub",
       "routes": [
         "kyushu-shinkansen",
@@ -1763,8 +1763,8 @@
       "id": "kyoto",
       "name": "京都",
       "ja": "京都",
-      "lng": 135.758521,
-      "lat": 34.9854,
+      "lng": 135.75849,
+      "lat": 34.985727,
       "tier": "hub",
       "routes": [
         "aoniyoshi",
@@ -1805,8 +1805,8 @@
       "id": "machida",
       "name": "町田",
       "ja": "町田",
-      "lng": 139.445003,
-      "lat": 35.543845,
+      "lng": 139.444986,
+      "lat": 35.543855,
       "tier": "major",
       "routes": [
         "romancecar"
@@ -1842,8 +1842,8 @@
       "id": "matsue",
       "name": "松江",
       "ja": "松江",
-      "lng": 133.063965,
-      "lat": 35.46409,
+      "lng": 133.063966,
+      "lat": 35.464085,
       "tier": "hub",
       "routes": [
         "sunrise-izumo",
@@ -1855,8 +1855,8 @@
       "id": "matsumoto",
       "name": "松本",
       "ja": "松本",
-      "lng": 137.964625,
-      "lat": 36.23027,
+      "lng": 137.9652,
+      "lat": 36.22914,
       "tier": "major",
       "routes": [
         "azusa"
@@ -1867,8 +1867,8 @@
       "id": "matsusaka",
       "name": "松阪",
       "ja": "松阪",
-      "lng": 136.53579,
-      "lat": 34.57685,
+      "lng": 136.535799,
+      "lat": 34.576856,
       "tier": "major",
       "routes": [
         "nanki"
@@ -1954,8 +1954,8 @@
       "id": "misumi",
       "name": "三角",
       "ja": "三角",
-      "lng": 130.46973,
-      "lat": 32.60788,
+      "lng": 130.47062,
+      "lat": 32.60851,
       "tier": "major",
       "routes": [
         "a-train"
@@ -2028,8 +2028,8 @@
       "id": "miyazaki-airport",
       "name": "宫崎机场",
       "ja": "宮崎空港",
-      "lng": 131.43958,
-      "lat": 31.872478,
+      "lng": 131.439576,
+      "lat": 31.87245,
       "tier": "hub",
       "routes": [
         "nichirin"
@@ -2066,8 +2066,8 @@
       "id": "motomachi-chukagai",
       "name": "元町·中华街",
       "ja": "元町・中華街",
-      "lng": 139.65074,
-      "lat": 35.442305,
+      "lng": 139.64977,
+      "lat": 35.44296,
       "tier": "local",
       "routes": [
         "minatomirai"
@@ -2078,8 +2078,8 @@
       "id": "mt-fuji",
       "name": "富士山",
       "ja": "富士山",
-      "lng": 138.794835,
-      "lat": 35.48359,
+      "lng": 138.79154,
+      "lat": 35.48391,
       "tier": "major",
       "routes": [
         "fuji-excursion"
@@ -2127,8 +2127,8 @@
       "id": "nagasaki",
       "name": "长崎",
       "ja": "長崎",
-      "lng": 129.868887,
-      "lat": 32.752433,
+      "lng": 129.869079,
+      "lat": 32.752425,
       "tier": "hub",
       "routes": [
         "nishi-kyushu-shinkansen",
@@ -2140,8 +2140,8 @@
       "id": "nagoya",
       "name": "名古屋",
       "ja": "名古屋",
-      "lng": 136.88172,
-      "lat": 35.170271,
+      "lng": 136.882155,
+      "lat": 35.170421,
       "tier": "hub",
       "routes": [
         "hida",
@@ -2184,8 +2184,8 @@
       "id": "namba",
       "name": "难波",
       "ja": "難波",
-      "lng": 135.50225,
-      "lat": 34.66315,
+      "lng": 135.50232,
+      "lat": 34.66304,
       "tier": "hub",
       "routes": [
         "nankai-rapit"
@@ -2208,8 +2208,8 @@
       "id": "nango",
       "name": "南乡",
       "ja": "南郷",
-      "lng": 131.3721,
-      "lat": 31.535915,
+      "lng": 131.37249,
+      "lat": 31.53595,
       "tier": "major",
       "routes": [
         "umisachi-yamasachi"
@@ -2282,8 +2282,8 @@
       "id": "nihongi",
       "name": "二本木",
       "ja": "二本木",
-      "lng": 138.232714,
-      "lat": 36.989746,
+      "lng": 138.233681,
+      "lat": 36.98877,
       "tier": "major",
       "routes": [
         "setsugekka"
@@ -2294,8 +2294,8 @@
       "id": "niigata",
       "name": "新潟",
       "ja": "新潟",
-      "lng": 139.061745,
-      "lat": 37.912005,
+      "lng": 139.06014,
+      "lat": 37.91162,
       "tier": "hub",
       "routes": [
         "joetsu-shinkansen",
@@ -2319,8 +2319,8 @@
       "id": "niimi",
       "name": "新见",
       "ja": "新見",
-      "lng": 133.456703,
-      "lat": 34.987197,
+      "lng": 133.456699,
+      "lat": 34.987188,
       "tier": "major",
       "routes": [
         "yakumo"
@@ -2369,8 +2369,8 @@
       "id": "nobeoka",
       "name": "延冈",
       "ja": "延岡",
-      "lng": 131.672528,
-      "lat": 32.589962,
+      "lng": 131.67249,
+      "lat": 32.589961,
       "tier": "hub",
       "routes": [
         "nichirin"
@@ -2467,8 +2467,8 @@
       "id": "odawara",
       "name": "小田原",
       "ja": "小田原",
-      "lng": 139.154987,
-      "lat": 35.256258,
+      "lng": 139.154869,
+      "lat": 35.256328,
       "tier": "hub",
       "routes": [
         "romancecar",
@@ -2504,8 +2504,8 @@
       "id": "ohiradai",
       "name": "大平台",
       "ja": "大平台",
-      "lng": 139.07386,
-      "lat": 35.239065,
+      "lng": 139.07538,
+      "lat": 35.23824,
       "tier": "local",
       "routes": [
         "hakone-tozan"
@@ -2536,8 +2536,8 @@
       "id": "oiwake",
       "name": "追分",
       "ja": "追分",
-      "lng": 141.8107,
-      "lat": 42.87328,
+      "lng": 141.810685,
+      "lat": 42.873277,
       "tier": "major",
       "routes": [
         "ozora"
@@ -2548,8 +2548,8 @@
       "id": "okayama",
       "name": "冈山",
       "ja": "岡山",
-      "lng": 133.918197,
-      "lat": 34.666698,
+      "lng": 133.918171,
+      "lat": 34.666709,
       "tier": "hub",
       "routes": [
         "nanpu",
@@ -2588,8 +2588,8 @@
       "id": "omi-imazu",
       "name": "近江今津",
       "ja": "近江今津",
-      "lng": 136.032302,
-      "lat": 35.398198,
+      "lng": 136.032288,
+      "lat": 35.398201,
       "tier": "major",
       "routes": [
         "thunderbird"
@@ -2600,8 +2600,8 @@
       "id": "omiya",
       "name": "大宫",
       "ja": "大宮",
-      "lng": 139.623097,
-      "lat": 35.90617,
+      "lng": 139.623068,
+      "lat": 35.906163,
       "tier": "hub",
       "routes": [
         "akita-shinkansen",
@@ -2664,8 +2664,8 @@
       "id": "osaka",
       "name": "大阪",
       "ja": "大阪",
-      "lng": 135.496267,
-      "lat": 34.70238,
+      "lng": 135.496065,
+      "lat": 34.70272,
       "tier": "hub",
       "routes": [
         "super-hakuto",
@@ -2678,8 +2678,8 @@
       "id": "osaka-namba",
       "name": "大阪难波",
       "ja": "大阪難波",
-      "lng": 135.49903,
-      "lat": 34.667057,
+      "lng": 135.499029,
+      "lat": 34.667044,
       "tier": "hub",
       "routes": [
         "aoniyoshi",
@@ -2811,8 +2811,8 @@
       "id": "sapporo",
       "name": "札幌",
       "ja": "札幌",
-      "lng": 141.349993,
-      "lat": 43.068373,
+      "lng": 141.349977,
+      "lat": 43.068451,
       "tier": "hub",
       "routes": [
         "hokuto",
@@ -2836,8 +2836,8 @@
       "id": "seibu-chichibu",
       "name": "西武秩父",
       "ja": "西武秩父",
-      "lng": 139.082995,
-      "lat": 35.99001,
+      "lng": 139.08237,
+      "lat": 35.9889,
       "tier": "major",
       "routes": [
         "seibu-laview"
@@ -2848,8 +2848,8 @@
       "id": "sendai",
       "name": "仙台",
       "ja": "仙台",
-      "lng": 140.882155,
-      "lat": 38.260973,
+      "lng": 140.882094,
+      "lat": 38.260981,
       "tier": "hub",
       "routes": [
         "akita-shinkansen",
@@ -2909,8 +2909,8 @@
       "id": "shibuya",
       "name": "涩谷",
       "ja": "渋谷",
-      "lng": 139.701724,
-      "lat": 35.658082,
+      "lng": 139.701657,
+      "lat": 35.658065,
       "tier": "major",
       "routes": [
         "narita-express",
@@ -2946,8 +2946,8 @@
       "id": "shimbashi",
       "name": "新桥",
       "ja": "新橋",
-      "lng": 139.75889,
-      "lat": 35.666535,
+      "lng": 139.75896,
+      "lat": 35.66612,
       "tier": "local",
       "routes": [
         "yamanote",
@@ -2983,8 +2983,8 @@
       "id": "shimonoseki",
       "name": "下关",
       "ja": "下関",
-      "lng": 130.921607,
-      "lat": 33.94915,
+      "lng": 130.92233,
+      "lat": 33.95029,
       "tier": "major",
       "routes": [
         "twilight-mizukaze"
@@ -3030,8 +3030,8 @@
       "id": "shin-hakodate-hokuto",
       "name": "新函馆北斗",
       "ja": "新函館北斗",
-      "lng": 140.648775,
-      "lat": 41.904728,
+      "lng": 140.648826,
+      "lat": 41.904838,
       "tier": "hub",
       "routes": [
         "hokkaido-shinkansen",
@@ -3059,8 +3059,8 @@
       "id": "shin-kobe",
       "name": "新神户",
       "ja": "新神戸",
-      "lng": 135.197035,
-      "lat": 34.70732,
+      "lng": 135.197058,
+      "lat": 34.707294,
       "tier": "hub",
       "routes": [
         "sanyo-shinkansen"
@@ -3083,8 +3083,8 @@
       "id": "shin-osaka",
       "name": "新大阪",
       "ja": "新大阪",
-      "lng": 135.500907,
-      "lat": 34.733768,
+      "lng": 135.500957,
+      "lat": 34.733662,
       "tier": "hub",
       "routes": [
         "haruka-express",
@@ -3113,8 +3113,8 @@
       "id": "shin-sapporo",
       "name": "新札幌",
       "ja": "新札幌",
-      "lng": 141.472515,
-      "lat": 43.038685,
+      "lng": 141.47252,
+      "lat": 43.038695,
       "tier": "major",
       "routes": [
         "ozora"
@@ -3137,8 +3137,8 @@
       "id": "shin-tosu",
       "name": "新鸟栖",
       "ja": "新鳥栖",
-      "lng": 130.490926,
-      "lat": 33.369691,
+      "lng": 130.490921,
+      "lat": 33.369705,
       "tier": "major",
       "routes": [
         "midori"
@@ -3161,8 +3161,8 @@
       "id": "shin-yamaguchi",
       "name": "新山口",
       "ja": "新山口",
-      "lng": 131.396892,
-      "lat": 34.093526,
+      "lng": 131.397126,
+      "lat": 34.093238,
       "tier": "hub",
       "routes": [
         "sanyo-shinkansen",
@@ -3186,8 +3186,8 @@
       "id": "shin-yubari",
       "name": "新夕张",
       "ja": "新夕張",
-      "lng": 142.035975,
-      "lat": 42.936375,
+      "lng": 142.035984,
+      "lat": 42.93637,
       "tier": "major",
       "routes": [
         "ozora"
@@ -3198,8 +3198,8 @@
       "id": "shinagawa",
       "name": "品川",
       "ja": "品川",
-      "lng": 139.739441,
-      "lat": 35.628962,
+      "lng": 139.739022,
+      "lat": 35.62895,
       "tier": "hub",
       "routes": [
         "narita-express",
@@ -3238,8 +3238,8 @@
       "id": "shinjuku",
       "name": "新宿",
       "ja": "新宿",
-      "lng": 139.700233,
-      "lat": 35.690562,
+      "lng": 139.700134,
+      "lat": 35.690556,
       "tier": "hub",
       "routes": [
         "azusa",
@@ -3278,8 +3278,8 @@
       "id": "shirahama",
       "name": "白滨",
       "ja": "白浜",
-      "lng": 135.387442,
-      "lat": 33.676201,
+      "lng": 135.387395,
+      "lat": 33.676211,
       "tier": "hub",
       "routes": [
         "kuroshio"
@@ -3302,8 +3302,8 @@
       "id": "shizuoka",
       "name": "静冈",
       "ja": "静岡",
-      "lng": 138.389372,
-      "lat": 34.97176,
+      "lng": 138.38947,
+      "lat": 34.971639,
       "tier": "hub",
       "routes": [
         "sunrise-izumo",
@@ -3379,8 +3379,8 @@
       "id": "takamatsu",
       "name": "高松",
       "ja": "高松",
-      "lng": 134.045335,
-      "lat": 34.35056,
+      "lng": 134.04421,
+      "lat": 34.35006,
       "tier": "hub",
       "routes": [
         "ishizuchi",
@@ -3404,7 +3404,7 @@
       "id": "takasaki",
       "name": "高崎",
       "ja": "高崎",
-      "lng": 139.013024,
+      "lng": 139.01303,
       "lat": 36.322644,
       "tier": "hub",
       "routes": [
@@ -3429,8 +3429,8 @@
       "id": "takeo-onsen",
       "name": "武雄温泉",
       "ja": "武雄温泉",
-      "lng": 130.023277,
-      "lat": 33.196451,
+      "lng": 130.023207,
+      "lat": 33.196541,
       "tier": "hub",
       "routes": [
         "midori",
@@ -3478,8 +3478,8 @@
       "id": "tango-yura",
       "name": "丹后由良",
       "ja": "丹後由良",
-      "lng": 135.27948,
-      "lat": 35.515803,
+      "lng": 135.279485,
+      "lat": 35.515807,
       "tier": "major",
       "routes": [
         "tango-railway"
@@ -3490,8 +3490,8 @@
       "id": "tateno",
       "name": "立野",
       "ja": "立野",
-      "lng": 130.96514,
-      "lat": 32.87763,
+      "lng": 130.962698,
+      "lat": 32.878628,
       "tier": "major",
       "routes": [
         "aso-boy"
@@ -3538,8 +3538,8 @@
       "id": "tennoji",
       "name": "天王寺",
       "ja": "天王寺",
-      "lng": 135.51546,
-      "lat": 34.647032,
+      "lng": 135.515501,
+      "lat": 34.64692,
       "tier": "hub",
       "routes": [
         "haruka-express",
@@ -3599,8 +3599,8 @@
       "id": "tokyo",
       "name": "东京",
       "ja": "東京",
-      "lng": 139.767394,
-      "lat": 35.681167,
+      "lng": 139.767315,
+      "lat": 35.681181,
       "tier": "hub",
       "routes": [
         "akita-shinkansen",
@@ -3753,8 +3753,8 @@
       "id": "tosu",
       "name": "鸟栖",
       "ja": "鳥栖",
-      "lng": 130.519843,
-      "lat": 33.374217,
+      "lng": 130.51987,
+      "lat": 33.374208,
       "tier": "hub",
       "routes": [
         "midori",
@@ -3778,8 +3778,8 @@
       "id": "toya",
       "name": "洞爷",
       "ja": "洞爺",
-      "lng": 140.763452,
-      "lat": 42.55105,
+      "lng": 140.763441,
+      "lat": 42.551043,
       "tier": "major",
       "routes": [
         "hokuto"
@@ -3790,8 +3790,8 @@
       "id": "toyama",
       "name": "富山",
       "ja": "富山",
-      "lng": 137.213258,
-      "lat": 36.701565,
+      "lng": 137.213206,
+      "lat": 36.701483,
       "tier": "hub",
       "routes": [
         "hida",
@@ -3875,8 +3875,8 @@
       "id": "tsuruga",
       "name": "敦贺",
       "ja": "敦賀",
-      "lng": 136.077164,
-      "lat": 35.644829,
+      "lng": 136.077442,
+      "lat": 35.644589,
       "tier": "hub",
       "routes": [
         "hokuriku-shinkansen",
@@ -3898,7 +3898,7 @@
       "name": "鹤桥",
       "ja": "鶴橋",
       "lng": 135.530835,
-      "lat": 34.665198,
+      "lat": 34.665193,
       "tier": "major",
       "routes": [
         "hinotori"
@@ -3909,8 +3909,8 @@
       "id": "tsuwano",
       "name": "津和野",
       "ja": "津和野",
-      "lng": 131.77376,
-      "lat": 34.47254,
+      "lng": 131.77353,
+      "lat": 34.4719,
       "tier": "major",
       "routes": [
         "sl-yamaguchi"
@@ -3921,8 +3921,8 @@
       "id": "ueno",
       "name": "上野",
       "ja": "上野",
-      "lng": 139.776878,
-      "lat": 35.712927,
+      "lng": 139.776838,
+      "lat": 35.712946,
       "tier": "hub",
       "routes": [
         "akita-shinkansen",
@@ -3939,7 +3939,7 @@
       "id": "ujiyamada",
       "name": "宇治山田",
       "ja": "宇治山田",
-      "lng": 136.714022,
+      "lng": 136.71403,
       "lat": 34.48831,
       "tier": "major",
       "routes": [
@@ -4044,8 +4044,8 @@
       "id": "wakura-onsen",
       "name": "和仓温泉",
       "ja": "和倉温泉",
-      "lng": 136.925833,
-      "lat": 37.0747,
+      "lng": 136.925831,
+      "lat": 37.074696,
       "tier": "major",
       "routes": [
         "hanayome-noren"
@@ -4080,8 +4080,8 @@
       "id": "yamato-yagi",
       "name": "大和八木",
       "ja": "大和八木",
-      "lng": 135.791918,
-      "lat": 34.513182,
+      "lng": 135.791914,
+      "lat": 34.513147,
       "tier": "hub",
       "routes": [
         "hinotori",
@@ -4129,8 +4129,8 @@
       "id": "yokkaichi",
       "name": "四日市",
       "ja": "四日市",
-      "lng": 136.629877,
-      "lat": 34.962103,
+      "lng": 136.62987,
+      "lat": 34.962105,
       "tier": "major",
       "routes": [
         "nanki"
@@ -4141,8 +4141,8 @@
       "id": "yokohama",
       "name": "横滨",
       "ja": "横浜",
-      "lng": 139.622325,
-      "lat": 35.465991,
+      "lng": 139.622358,
+      "lat": 35.465971,
       "tier": "hub",
       "routes": [
         "minatomirai",
@@ -4193,8 +4193,8 @@
       "id": "yufuin",
       "name": "由布院",
       "ja": "由布院",
-      "lng": 131.354916,
-      "lat": 33.262452,
+      "lng": 131.354942,
+      "lat": 33.262462,
       "tier": "hub",
       "routes": [
         "seven-stars",
