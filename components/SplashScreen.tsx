@@ -11,11 +11,11 @@ interface SplashScreenProps {
   kigo?: string;
 }
 
-const MIN_DISPLAY_MS = 520;
+const MIN_DISPLAY_MS = 450;
 const MAX_WAIT_MS = 4000;
-const VIDEO_DEPART_MS = 1950;
+const VIDEO_DEPART_MS = 1250;
 const VIDEO_PLAYBACK_RATE = 1.0;
-const EXIT_DURATION_MS = 500;
+const EXIT_DURATION_MS = 450;
 
 const PETALS = [
   { id: "p1", right: "14%", top: "62%", size: 11, delay: "0s", duration: "6.4s", opacity: 0.65 },
