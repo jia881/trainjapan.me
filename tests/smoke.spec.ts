@@ -102,7 +102,7 @@ test.describe('Japan Rail & Season Map smoke checks', () => {
 
     await page.goto('/', { waitUntil: 'domcontentloaded' });
 
-    await expect(page.getByRole('status', { name: '正在展开地图…' })).toBeHidden();
+    await expect(page.getByRole('status', { name: '正在展开地图…' })).toBeHidden({ timeout: 20000 });
     await expect(page.locator('header').getByText('四季の旅')).toBeVisible();
     await expect(
       page.getByRole('combobox', { name: '搜索日本铁道路线、车站或四季景点' })
@@ -125,11 +125,12 @@ test.describe('Japan Rail & Season Map smoke checks', () => {
   });
 
   test('search opens route and attraction drawers with loaded images', async ({ page }) => {
+    test.setTimeout(60_000);
     await page.setViewportSize({ width: 1440, height: 900 });
     const guards = await attachHealthGuards(page);
 
     await page.goto('/', { waitUntil: 'domcontentloaded' });
-    await expect(page.getByRole('status', { name: '正在展开地图…' })).toBeHidden();
+    await expect(page.getByRole('status', { name: '正在展开地图…' })).toBeHidden({ timeout: 20000 });
 
     const searchInput = page.getByRole('combobox', {
       name: '搜索日本铁道路线、车站或四季景点',
@@ -224,6 +225,7 @@ test.describe('Japan Rail & Season Map smoke checks', () => {
   });
 
   test('language switcher cycles zh-TW, ja, ko, en and restores zh-CN', async ({ page }) => {
+    test.setTimeout(60_000);
     await page.setViewportSize({ width: 1440, height: 900 });
     const guards = await attachHealthGuards(page);
 
@@ -258,7 +260,7 @@ test.describe('Japan Rail & Season Map smoke checks', () => {
 
     // Open TRAIN SUITE Shiki-Shima in English and verify zero Chinese characters in route metadata
     const enSearch = page.getByRole('combobox', {
-      name: 'Search Japan rail routes, stations, or attractions',
+      name: 'Search Japan rail routes, stations, or seasonal attractions',
     });
     await enSearch.click();
     await enSearch.fill('Shiki-Shima');
@@ -269,7 +271,7 @@ test.describe('Japan Rail & Season Map smoke checks', () => {
     const enDrawer = page.locator('aside[aria-label*="Shiki-Shima"]');
     await expect(enDrawer).toBeVisible();
     await expect(enDrawer.locator('dl')).toContainText('JR East');
-    const bodyText = await enDrawer.locator('dl').innerText();
+    const bodyText = await enDrawer.locator('div.px-6.py-6').innerText();
     expect(bodyText).not.toMatch(/[\u4e00-\u9fff]/);
     await enDrawer.getByRole('button', { name: 'Close details' }).click();
     await expect(enDrawer).toBeHidden();

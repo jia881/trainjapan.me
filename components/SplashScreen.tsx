@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useEffect, useState } from "react";
+import React, { useEffect, useRef, useState } from "react";
 import { motion, useReducedMotion } from "framer-motion";
 import { useMessages } from "@/hooks/useLocale";
 
@@ -13,7 +13,8 @@ interface SplashScreenProps {
 
 const MIN_DISPLAY_MS = 520;
 const MAX_WAIT_MS = 4000;
-const DEPARTURE_DURATION_MS = 640;
+const VIDEO_DEPART_MS = 1950;
+const VIDEO_PLAYBACK_RATE = 1.0;
 const EXIT_DURATION_MS = 500;
 
 const PETALS = [
@@ -29,8 +30,10 @@ export default function SplashScreen({ isMapReady, kigo }: SplashScreenProps) {
   const [minElapsed, setMinElapsed] = useState(false);
   const [timedOut, setTimedOut] = useState(false);
   const [dismissed, setDismissed] = useState(false);
+  const [videoPlaying, setVideoPlaying] = useState(false);
   const [departureFinished, setDepartureFinished] = useState(false);
   const [unmounted, setUnmounted] = useState(false);
+  const videoRef = useRef<HTMLVideoElement | null>(null);
 
   // Prevent jarring sub-frame flash when map tiles are already cached;
   // dismiss immediately if the user interacts with the page early.
@@ -48,18 +51,37 @@ export default function SplashScreen({ isMapReady, kigo }: SplashScreenProps) {
 
   const isDeparting = !dismissed && (timedOut || (isMapReady && minElapsed));
 
-  // Once loading finishes, let the right-side Shinkansen accelerate down the viaduct before fading out
+  // Once loading finishes, play the Veo i2v departure clip so the Shinkansen curves smoothly off the viaduct;
+  // if video isn't buffered yet (slow network) or reduced motion is enabled, fade out immediately without extra delay.
   useEffect(() => {
     if (!isDeparting) return;
-    if (reduceMotion) {
+    const vid = videoRef.current;
+    if (reduceMotion || !vid || vid.readyState < 2) {
       const immediate = window.setTimeout(() => setDepartureFinished(true), 0);
       return () => window.clearTimeout(immediate);
     }
-    const departTimer = window.setTimeout(
-      () => setDepartureFinished(true),
-      DEPARTURE_DURATION_MS
-    );
-    return () => window.clearTimeout(departTimer);
+
+    let cancelled = false;
+    vid.currentTime = 0;
+    vid.playbackRate = VIDEO_PLAYBACK_RATE;
+
+    const finishTimer = window.setTimeout(() => {
+      if (!cancelled) setDepartureFinished(true);
+    }, VIDEO_DEPART_MS);
+
+    vid
+      .play()
+      .then(() => {
+        if (!cancelled) setVideoPlaying(true);
+      })
+      .catch(() => {
+        if (!cancelled) setDepartureFinished(true);
+      });
+
+    return () => {
+      cancelled = true;
+      window.clearTimeout(finishTimer);
+    };
   }, [isDeparting, reduceMotion]);
 
   const readyToExit = dismissed || departureFinished;
@@ -96,13 +118,8 @@ export default function SplashScreen({ isMapReady, kigo }: SplashScreenProps) {
       }
       className="fixed inset-0 z-50 overflow-hidden bg-[#f9f8f3] select-none pointer-events-none no-print"
     >
-          {/* Full-bleed empty-viaduct watercolor + independent Shinkansen layer */}
-          <motion.div
-            initial={reduceMotion ? { opacity: 1 } : { opacity: 0, scale: 1.035 }}
-            animate={reduceMotion ? { opacity: 1 } : { opacity: 1, scale: 1 }}
-            transition={{ duration: 2.2, ease: [0.22, 1, 0.36, 1] }}
-            className="absolute inset-0 pointer-events-none"
-          >
+          {/* Full-bleed 2.7K watercolor static hero + seamless i2v departure video overlay */}
+          <div className="absolute inset-0 pointer-events-none">
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img
               src="/splash-hero.webp"
@@ -112,19 +129,20 @@ export default function SplashScreen({ isMapReady, kigo }: SplashScreenProps) {
               fetchPriority="high"
               className="w-full h-full object-cover object-[76%_50%] sm:object-[68%_50%] lg:object-right"
             />
-            {/* Separate Shinkansen sprite layer: pixel-aligned on viaduct, accelerates down-left on departure */}
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img
-              src="/splash-train.webp"
-              alt=""
-              aria-hidden="true"
-              decoding="async"
-              fetchPriority="high"
-              className={`absolute inset-0 w-full h-full object-cover object-[76%_50%] sm:object-[68%_50%] lg:object-right ${
-                isDeparting && !reduceMotion ? "splash-shinkansen-depart" : ""
-              }`}
-            />
-          </motion.div>
+            {!reduceMotion && (
+              <video
+                ref={videoRef}
+                src="/splash-depart.mp4"
+                muted
+                playsInline
+                preload="auto"
+                aria-hidden="true"
+                className={`absolute inset-0 w-full h-full object-cover object-[76%_50%] sm:object-[68%_50%] lg:object-right transition-opacity duration-200 ${
+                  videoPlaying ? "opacity-100" : "opacity-0"
+                }`}
+              />
+            )}
+          </div>
 
           {/* Soft washi paper gradient feather on left 38% only so right watercolor stays vivid */}
           <div

@@ -4,7 +4,9 @@ import { useEffect, useMemo, useState } from 'react';
 import { motion, useReducedMotion } from 'framer-motion';
 import { useMap } from 'react-map-gl/mapbox';
 import SafeImage from '@/components/SafeImage';
+import AmbientVideoSlide from '@/components/ui/AmbientVideoSlide';
 import MobileSheetHandle from '@/components/ui/MobileSheetHandle';
+import { ATTRACTION_AMBIENT_VIDEOS } from '@/data/ambientVideos';
 import { useEscapeKey } from '@/hooks/useEscapeKey';
 import { useGalleryCarousel } from '@/hooks/useGalleryCarousel';
 import {
@@ -85,7 +87,11 @@ function AttractionGallery({
   onToggleSave,
   onClose,
 }: AttractionGalleryProps) {
+  const locale = useLocale();
   const t = useMessages();
+  const [liveMotionEnabled, setLiveMotionEnabled] = useState(true);
+  const ambientVideo = ATTRACTION_AMBIENT_VIDEOS[String(attraction.id)];
+  const liveLabel = locale === 'ja' ? 'ライブ' : locale === 'en' ? 'Live' : '实景';
   const images = useMemo(() => getAttractionGallery(attraction), [attraction]);
   const {
     currentImage,
@@ -109,21 +115,38 @@ function AttractionGallery({
         onScroll={handleScroll}
         className="w-full h-full flex overflow-x-auto snap-x snap-mandatory hide-scrollbar"
       >
-        {images.map((img, idx) => (
-          <SafeImage
-            key={`${attraction.id}-${idx}`}
-            src={img}
-            alt={`${title} ${idx + 1}`}
-            loading={idx === 0 ? 'eager' : 'lazy'}
-            fetchPriority={idx === 0 ? 'high' : 'low'}
-            className="w-full h-full shrink-0 snap-center object-cover"
-            fallback={
-              <div className="w-full h-full shrink-0 snap-center flex items-center justify-center text-muted">
-                <MapPin size={32} />
-              </div>
-            }
-          />
-        ))}
+        {images.map((img, idx) =>
+          idx === 0 && ambientVideo ? (
+            <AmbientVideoSlide
+              key={`${attraction.id}-video`}
+              src={ambientVideo.src}
+              poster={ambientVideo.poster || img}
+              alt={`${title} 1`}
+              active={currentImage === 0}
+              enabled={liveMotionEnabled}
+              reduceMotion={reduceMotion}
+              fallback={
+                <div className="w-full h-full shrink-0 snap-center flex items-center justify-center text-muted">
+                  <MapPin size={32} />
+                </div>
+              }
+            />
+          ) : (
+            <SafeImage
+              key={`${attraction.id}-${idx}`}
+              src={img}
+              alt={`${title} ${idx + 1}`}
+              loading={idx === 0 ? 'eager' : 'lazy'}
+              fetchPriority={idx === 0 ? 'high' : 'low'}
+              className="w-full h-full shrink-0 snap-center object-cover"
+              fallback={
+                <div className="w-full h-full shrink-0 snap-center flex items-center justify-center text-muted">
+                  <MapPin size={32} />
+                </div>
+              }
+            />
+          )
+        )}
       </div>
       <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/60 via-black/15 to-black/25" />
 
@@ -139,6 +162,32 @@ function AttractionGallery({
           <Heart size={15} fill={isSaved ? 'currentColor' : 'none'} />
           {isSaved ? t.drawer.saved : t.drawer.save}
         </button>
+
+        {ambientVideo && !reduceMotion && (
+          <button
+            type="button"
+            onClick={() => {
+              const next = !liveMotionEnabled;
+              setLiveMotionEnabled(next);
+              if (next && currentImage !== 0) scrollToImage(0);
+            }}
+            aria-pressed={liveMotionEnabled && currentImage === 0}
+            className={`tactile-btn h-9 px-3 rounded-full flex items-center gap-1.5 text-[12.5px] font-medium cursor-pointer ${
+              liveMotionEnabled && currentImage === 0
+                ? 'glass-clear text-ink'
+                : 'glass-clear-dark text-white/85'
+            }`}
+          >
+            <span
+              className={`w-2 h-2 rounded-full ${
+                liveMotionEnabled && currentImage === 0
+                  ? 'bg-emerald-500 animate-pulse'
+                  : 'bg-white/55'
+              }`}
+            />
+            {liveLabel}
+          </button>
+        )}
       </div>
 
       <button
