@@ -5,9 +5,7 @@ import { motion, useReducedMotion } from 'framer-motion';
 import { X, ChevronLeft, ChevronRight, ExternalLink, Heart, Plus, Check, TrainFront, Calendar, Eye, Luggage, Ticket, Link2, Mountain, Sparkles, Compass } from 'lucide-react';
 import { useMap } from 'react-map-gl/mapbox';
 import SafeImage from '@/components/SafeImage';
-import AmbientVideoSlide from '@/components/ui/AmbientVideoSlide';
 import MobileSheetHandle from '@/components/ui/MobileSheetHandle';
-import { ROUTE_AMBIENT_VIDEOS } from '@/data/ambientVideos';
 import { useEscapeKey } from '@/hooks/useEscapeKey';
 import { useGalleryCarousel } from '@/hooks/useGalleryCarousel';
 import { splitLandmarkName } from '@/lib/landmarks';
@@ -84,10 +82,7 @@ export default function RouteDrawer({ routeId, activeSeason = 'spring', onSelect
   const [routeDetails, setRouteDetails] = useState<RouteDetails | null>(null);
   const [expandedRouteId, setExpandedRouteId] = useState<string | null>(null);
   const [copiedForRoute, setCopiedForRoute] = useState<string | null>(null);
-  const [liveMotionEnabled, setLiveMotionEnabled] = useState(true);
   const reduceMotion = useReducedMotion();
-  const ambientVideo = routeId ? ROUTE_AMBIENT_VIDEOS[routeId] : undefined;
-  const liveLabel = locale === 'ja' ? 'ライブ' : locale === 'en' ? 'Live' : '实景';
 
   const {
     currentImage,
@@ -203,38 +198,21 @@ export default function RouteDrawer({ routeId, activeSeason = 'spring', onSelect
               onScroll={handleScroll}
               className="w-full h-full flex overflow-x-auto snap-x snap-mandatory hide-scrollbar"
             >
-              {routeDetails.images.map((img, idx) =>
-                idx === 0 && ambientVideo ? (
-                  <AmbientVideoSlide
-                    key={`${routeId}-video`}
-                    src={ambientVideo.src}
-                    poster={ambientVideo.poster || img}
-                    alt={`${routeDetails.name} 1`}
-                    active={currentImage === 0}
-                    enabled={liveMotionEnabled}
-                    reduceMotion={!!reduceMotion}
-                    fallback={
-                      <div className="w-full h-full shrink-0 snap-center flex items-center justify-center bg-wash text-muted">
-                        <TrainFront size={32} />
-                      </div>
-                    }
-                  />
-                ) : (
-                  <SafeImage
-                    key={`${routeId}-${idx}`}
-                    src={img}
-                    alt={`${routeDetails.name} ${idx + 1}`}
-                    loading={idx === 0 ? 'eager' : 'lazy'}
-                    fetchPriority={idx === 0 ? 'high' : 'low'}
-                    className="w-full h-full shrink-0 snap-center object-cover"
-                    fallback={
-                      <div className="w-full h-full shrink-0 snap-center flex items-center justify-center bg-wash text-muted">
-                        <TrainFront size={32} />
-                      </div>
-                    }
-                  />
-                )
-              )}
+              {routeDetails.images.map((img, idx) => (
+                <SafeImage
+                  key={`${routeId}-${idx}`}
+                  src={img}
+                  alt={`${routeDetails.name} ${idx + 1}`}
+                  loading={idx === 0 ? 'eager' : 'lazy'}
+                  fetchPriority={idx === 0 ? 'high' : 'low'}
+                  className="w-full h-full shrink-0 snap-center object-cover"
+                  fallback={
+                    <div className="w-full h-full shrink-0 snap-center flex items-center justify-center bg-wash text-muted">
+                      <TrainFront size={32} />
+                    </div>
+                  }
+                />
+              ))}
             </div>
             <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/75 via-black/15 to-black/25" />
 
@@ -269,32 +247,6 @@ export default function RouteDrawer({ routeId, activeSeason = 'spring', onSelect
                 {isCopied ? <Check size={14} /> : <Link2 size={14} />}
                 {isCopied ? msg.drawer.copied : msg.drawer.share}
               </button>
-
-              {ambientVideo && !reduceMotion && (
-                <button
-                  type="button"
-                  onClick={() => {
-                    const next = !liveMotionEnabled;
-                    setLiveMotionEnabled(next);
-                    if (next && currentImage !== 0) scrollToImage(0);
-                  }}
-                  aria-pressed={liveMotionEnabled && currentImage === 0}
-                  className={`tactile-btn h-9 px-3 rounded-full flex items-center gap-1.5 text-[12.5px] font-medium cursor-pointer ${
-                    liveMotionEnabled && currentImage === 0
-                      ? 'glass-clear text-ink'
-                      : 'glass-clear-dark text-white/85'
-                  }`}
-                >
-                  <span
-                    className={`w-2 h-2 rounded-full ${
-                      liveMotionEnabled && currentImage === 0
-                        ? 'bg-emerald-500 animate-pulse'
-                        : 'bg-white/55'
-                    }`}
-                  />
-                  {liveLabel}
-                </button>
-              )}
             </div>
 
             {routeDetails.images.length > 1 && (
