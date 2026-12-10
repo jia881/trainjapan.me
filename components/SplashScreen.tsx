@@ -23,8 +23,7 @@ interface SplashScreenProps {
 const MIN_DISPLAY_MS = 450;
 const MAX_WAIT_MS = 4000;
 const BUFFER_GRACE_MS = 650;
-const VIDEO_DEPART_MAX_MS = 2800;
-const TARGET_DEPART_EXIT_SEC = 2.25;
+const VIDEO_DEPART_MAX_MS = 4000;
 const MAP_SETTLE_MS = 100;
 const EXIT_DURATION_MS = 420;
 
@@ -170,8 +169,7 @@ export default function SplashScreen({ isMapReady, kigo }: SplashScreenProps) {
       if (vid.currentTime > 0.05) {
         vid.currentTime = 0;
       }
-      const dur = Number.isFinite(vid.duration) && vid.duration > 0 ? vid.duration : 2.95;
-      vid.playbackRate = Math.min(1.65, Math.max(1.0, (dur - 0.14) / TARGET_DEPART_EXIT_SEC));
+      vid.playbackRate = 1.0;
       vid.play().catch(() => {
         if (!cancelled) setDepartureFinished(true);
       });
