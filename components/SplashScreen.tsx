@@ -116,7 +116,7 @@ export default function SplashScreen({ isMapReady, kigo }: SplashScreenProps) {
               }
           : { opacity: 1, scale: 1 }
       }
-      className="fixed inset-0 z-50 overflow-hidden bg-[#f9f8f3] select-none pointer-events-none no-print"
+      className="fixed inset-0 z-[200] overflow-hidden bg-[#f9f8f3] select-none pointer-events-none no-print"
     >
           {/* Full-bleed 2.7K watercolor static hero + seamless i2v departure video overlay */}
           <div className="absolute inset-0 pointer-events-none">
