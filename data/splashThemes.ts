@@ -11,6 +11,12 @@ export interface SplashTheme {
   particleKind: "sakura" | "breeze" | "maple" | "snow";
   poster: string;
   video: string;
+  /** Seconds from start to begin the 460ms fade-out while the train is still gliding */
+  exitAt?: number;
+  /** Earlier fade-out start (seconds) for <640px portrait viewports where left-moving trains exit crop sooner */
+  exitAtMobile?: number;
+  /** Optional mobile object-position class when the train nose sits further left */
+  mobileFocusClass?: string;
 }
 
 export const SPLASH_THEMES: readonly SplashTheme[] = [
@@ -24,6 +30,8 @@ export const SPLASH_THEMES: readonly SplashTheme[] = [
     particleKind: "sakura",
     poster: "/splash/spring-n700s.webp",
     video: "/splash/spring-n700s.mp4",
+    exitAt: 2.30,
+    exitAtMobile: 1.50,
   },
   {
     id: "spring-enoden",
@@ -34,6 +42,8 @@ export const SPLASH_THEMES: readonly SplashTheme[] = [
     particleKind: "sakura",
     poster: "/splash/spring-enoden.webp",
     video: "/splash/spring-enoden.mp4",
+    exitAt: 2.35,
+    exitAtMobile: 1.85,
   },
   {
     id: "spring-e5",
@@ -44,6 +54,8 @@ export const SPLASH_THEMES: readonly SplashTheme[] = [
     particleKind: "sakura",
     poster: "/splash/spring-e5.webp",
     video: "/splash/spring-e5.mp4",
+    exitAt: 2.48,
+    exitAtMobile: 2.38,
   },
 
   // ── Summer (夏 · 3) ───────────────────────────────────────────────────────
@@ -56,6 +68,8 @@ export const SPLASH_THEMES: readonly SplashTheme[] = [
     particleKind: "breeze",
     poster: "/splash/summer-yufuin.webp",
     video: "/splash/summer-yufuin.mp4",
+    exitAt: 2.60,
+    exitAtMobile: 2.50,
   },
   {
     id: "summer-iyonada",
@@ -66,6 +80,8 @@ export const SPLASH_THEMES: readonly SplashTheme[] = [
     particleKind: "breeze",
     poster: "/splash/summer-iyonada.webp",
     video: "/splash/summer-iyonada.mp4",
+    exitAt: 2.55,
+    exitAtMobile: 2.25,
   },
   {
     id: "summer-asoboy",
@@ -76,6 +92,9 @@ export const SPLASH_THEMES: readonly SplashTheme[] = [
     particleKind: "breeze",
     poster: "/splash/summer-asoboy.webp",
     video: "/splash/summer-asoboy.mp4",
+    exitAt: 2.50,
+    exitAtMobile: 2.45,
+    mobileFocusClass: "object-[66%_50%]",
   },
 
   // ── Autumn (秋 · 3) ───────────────────────────────────────────────────────
@@ -88,16 +107,22 @@ export const SPLASH_THEMES: readonly SplashTheme[] = [
     particleKind: "maple",
     poster: "/splash/autumn-sagano.webp",
     video: "/splash/autumn-sagano.mp4",
+    exitAt: 2.60,
+    exitAtMobile: 2.55,
+    mobileFocusClass: "object-[66%_50%]",
   },
   {
     id: "autumn-e7",
     season: "autumn",
     trainLabel: { zh: "E7/W7 北陆新干线", ja: "E7/W7系 北陸新幹線", en: "E7/W7 Hokuriku Shinkansen" },
-    locationLabel: { zh: "轻井泽 · 立山秋枫", ja: "軽井沢・立山連峰", en: "Karuizawa · Tateyama Alps" },
+    locationLabel: { zh: "富山 · 立山连峰", ja: "富山・立山連峰", en: "Toyama · Tateyama Alps" },
     accentColor: "#b86b2b",
     particleKind: "maple",
     poster: "/splash/autumn-e7.webp",
     video: "/splash/autumn-e7.mp4",
+    exitAt: 2.40,
+    exitAtMobile: 2.10,
+    mobileFocusClass: "object-[66%_50%]",
   },
   {
     id: "autumn-shirakami",
@@ -108,6 +133,8 @@ export const SPLASH_THEMES: readonly SplashTheme[] = [
     particleKind: "maple",
     poster: "/splash/autumn-shirakami.webp",
     video: "/splash/autumn-shirakami.mp4",
+    exitAt: 2.45,
+    exitAtMobile: 2.15,
   },
 
   // ── Winter (冬 · 3) ───────────────────────────────────────────────────────
@@ -120,6 +147,8 @@ export const SPLASH_THEMES: readonly SplashTheme[] = [
     particleKind: "snow",
     poster: "/splash/winter-sl-shitsugen.webp",
     video: "/splash/winter-sl-shitsugen.mp4",
+    exitAt: 2.60,
+    exitAtMobile: 2.50,
   },
   {
     id: "winter-e6",
@@ -130,6 +159,8 @@ export const SPLASH_THEMES: readonly SplashTheme[] = [
     particleKind: "snow",
     poster: "/splash/winter-e6.webp",
     video: "/splash/winter-e6.mp4",
+    exitAt: 2.10,
+    exitAtMobile: 1.95,
   },
   {
     id: "winter-tadami",
@@ -140,6 +171,8 @@ export const SPLASH_THEMES: readonly SplashTheme[] = [
     particleKind: "snow",
     poster: "/splash/winter-tadami.webp",
     video: "/splash/winter-tadami.mp4",
+    exitAt: 2.55,
+    exitAtMobile: 2.45,
   },
 ] as const;
 

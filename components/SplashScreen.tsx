@@ -23,9 +23,9 @@ interface SplashScreenProps {
 const MIN_DISPLAY_MS = 450;
 const MAX_WAIT_MS = 4000;
 const BUFFER_GRACE_MS = 650;
-const VIDEO_DEPART_MAX_MS = 4000;
+const VIDEO_DEPART_MAX_MS = 7000;
 const MAP_SETTLE_MS = 100;
-const EXIT_DURATION_MS = 420;
+const EXIT_DURATION_MS = 460;
 
 const VALID_SEASONS: readonly Season[] = ["spring", "summer", "autumn", "winter"];
 
@@ -126,11 +126,15 @@ export default function SplashScreen({ isMapReady, kigo }: SplashScreenProps) {
     let playTimer: number | null = null;
     let rafId: number | null = null;
     let started = false;
+    let activeFadeAt: number | null = null;
 
     const cleanupListeners = () => {
       vid.removeEventListener("canplay", tryStart);
       vid.removeEventListener("playing", onPlaying);
+      vid.removeEventListener("play", onResume);
+      vid.removeEventListener("waiting", onWaiting);
       vid.removeEventListener("ended", onEnded);
+      document.removeEventListener("visibilitychange", onVisibility);
       if (graceTimer !== null) window.clearTimeout(graceTimer);
       if (playTimer !== null) window.clearTimeout(playTimer);
       if (rafId !== null) window.cancelAnimationFrame(rafId);
@@ -140,27 +144,59 @@ export default function SplashScreen({ isMapReady, kigo }: SplashScreenProps) {
       if (!cancelled) setDepartureFinished(true);
     };
 
-    const onPlaying = () => {
-      if (cancelled) return;
-      setArtworkReady(true);
-      setVideoFrameReady(true);
-      const dur = Number.isFinite(vid.duration) && vid.duration > 0 ? vid.duration : 2.95;
-      // Keep playbackRate strictly constant (set once in beginPlay) so the video's native acceleration plays smoothly with zero clock jitter
+    const armExitCheck = (fadeAt: number) => {
+      if (rafId !== null) window.cancelAnimationFrame(rafId);
       const checkExit = () => {
         if (cancelled || vid.paused || vid.ended) return;
-        // Fade out cleanly right as the train finishes exiting the frame
-        if (vid.currentTime >= dur - 0.14) {
+        if (vid.currentTime >= fadeAt) {
           setDepartureFinished(true);
           return;
         }
         rafId = window.requestAnimationFrame(checkExit);
       };
       rafId = window.requestAnimationFrame(checkExit);
+    };
+
+    const onResume = () => {
+      if (!cancelled && activeFadeAt !== null) {
+        armExitCheck(activeFadeAt);
+      }
+    };
+
+    const onWaiting = () => {
+      if (!cancelled && vid.currentTime > 1.5) {
+        setDepartureFinished(true);
+      }
+    };
+
+    const onVisibility = () => {
+      if (!cancelled && !document.hidden && activeFadeAt !== null && !vid.paused) {
+        armExitCheck(activeFadeAt);
+      }
+    };
+
+    const onPlaying = () => {
+      if (cancelled) return;
+      setArtworkReady(true);
+      setVideoFrameReady(true);
+      const dur = Number.isFinite(vid.duration) && vid.duration > 0 ? vid.duration : 3.0;
+      const isMobileViewport = window.matchMedia("(max-width: 639px)").matches;
+      const configuredExit = isMobileViewport
+        ? (theme.exitAtMobile ?? theme.exitAt)
+        : theme.exitAt;
+      // Start fade slightly before clip ends (clamped against dur) so the train dissolves while gliding
+      const fadeAt = Math.min(
+        configuredExit ?? Math.max(0, dur - 0.55),
+        Math.max(0, dur - 0.5)
+      );
+      activeFadeAt = fadeAt;
+      armExitCheck(fadeAt);
 
       if (finishTimer === null) {
+        const cap = Math.min(fadeAt * 1000 + 600, VIDEO_DEPART_MAX_MS);
         finishTimer = window.setTimeout(() => {
           if (!cancelled) setDepartureFinished(true);
-        }, VIDEO_DEPART_MAX_MS);
+        }, cap);
       }
     };
 
@@ -195,7 +231,10 @@ export default function SplashScreen({ isMapReady, kigo }: SplashScreenProps) {
     };
 
     vid.addEventListener("playing", onPlaying, { once: true });
+    vid.addEventListener("play", onResume);
+    vid.addEventListener("waiting", onWaiting);
     vid.addEventListener("ended", onEnded, { once: true });
+    document.addEventListener("visibilitychange", onVisibility);
 
     if (vid.readyState >= 3) {
       tryStart();
@@ -261,7 +300,7 @@ export default function SplashScreen({ isMapReady, kigo }: SplashScreenProps) {
             : {
                 opacity: 0,
                 scale: 1.015,
-                transition: { duration: 0.45, ease: [0.22, 1, 0.36, 1] },
+                transition: { duration: EXIT_DURATION_MS / 1000, ease: [0.22, 1, 0.36, 1] },
               }
           : { opacity: 1, scale: 1 }
       }
@@ -281,7 +320,7 @@ export default function SplashScreen({ isMapReady, kigo }: SplashScreenProps) {
           decoding="async"
           fetchPriority="high"
           onLoad={() => setArtworkReady(true)}
-          className="w-full h-full object-cover object-[76%_50%] sm:object-[68%_50%] lg:object-right"
+          className={`w-full h-full object-cover ${theme.mobileFocusClass ?? "object-[76%_50%]"} sm:object-[68%_50%] lg:object-right`}
         />
         {!reduceMotion && (
           <video
@@ -296,7 +335,7 @@ export default function SplashScreen({ isMapReady, kigo }: SplashScreenProps) {
               setArtworkReady(true);
               setVideoFrameReady(true);
             }}
-            className={`absolute inset-0 w-full h-full object-cover object-[76%_50%] sm:object-[68%_50%] lg:object-right ${
+            className={`absolute inset-0 w-full h-full object-cover ${theme.mobileFocusClass ?? "object-[76%_50%]"} sm:object-[68%_50%] lg:object-right ${
               videoFrameReady ? "opacity-100" : "opacity-0"
             }`}
           />
