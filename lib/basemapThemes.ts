@@ -223,7 +223,7 @@ export function applyBasemapTheme(map: MapboxMap, t: BasemapTheme) {
     }
   }
 
-  applyDemAndCoastalEnhancements(map, t);
+  applyCoastalAndMainlandLayers(map, t);
 }
 
 const MAINLAND_WASH_GEOJSON: GeoJSON.FeatureCollection = {
@@ -255,7 +255,68 @@ const MAINLAND_WASH_GEOJSON: GeoJSON.FeatureCollection = {
   ],
 };
 
-function applyDemAndCoastalEnhancements(map: MapboxMap, t: BasemapTheme) {
+function applyCoastalAndMainlandLayers(map: MapboxMap, t: BasemapTheme) {
+  const waterBeforeId = ['waterway-shadow', 'water-shadow', 'water'].find((id) => map.getLayer(id));
+
+  // 1. Muted fog wash over surrounding Asian mainland (clipped at coastline by water layer)
+  try {
+    if (!map.getSource('basemap-mainland-wash')) {
+      map.addSource('basemap-mainland-wash', {
+        type: 'geojson',
+        data: MAINLAND_WASH_GEOJSON,
+      });
+    }
+    if (!map.getLayer('basemap-mainland-wash')) {
+      map.addLayer(
+        {
+          id: 'basemap-mainland-wash',
+          type: 'fill',
+          source: 'basemap-mainland-wash',
+          paint: {
+            'fill-color': t.mainlandWash,
+            'fill-opacity': 0.78,
+            'fill-antialias': false,
+          },
+        },
+        waterBeforeId,
+      );
+    } else {
+      map.setPaintProperty('basemap-mainland-wash', 'fill-color', t.mainlandWash);
+    }
+  } catch { /* ignore */ }
+
+  // 2. Soft shallow-water watercolor glow along coastlines
+  try {
+    if (map.getSource('composite') && map.getLayer('water')) {
+      const coastBeforeId = ['water-depth', 'water-line-label', 'admin-0-boundary'].find((id) => map.getLayer(id));
+      if (!map.getLayer('basemap-water-coast-glow')) {
+        map.addLayer(
+          {
+            id: 'basemap-water-coast-glow',
+            type: 'line',
+            source: 'composite',
+            'source-layer': 'water',
+            paint: {
+              'line-color': t.waterCoast,
+              'line-width': ['interpolate', ['linear'], ['zoom'], 4, 18, 8, 28, 12, 12],
+              'line-blur': ['interpolate', ['linear'], ['zoom'], 4, 16, 8, 24, 12, 10],
+              'line-opacity': ['interpolate', ['linear'], ['zoom'], 4, 0.78, 11, 0.35],
+            },
+          },
+          coastBeforeId,
+        );
+      } else {
+        map.setPaintProperty('basemap-water-coast-glow', 'line-color', t.waterCoast);
+      }
+    }
+  } catch { /* ignore */ }
+}
+
+/**
+ * Mount raster-dem hillshade and ocean fill-pattern after initial map load so
+ * they never block Mapbox's initial `load` event or delay splash dismissal.
+ */
+export function applyDeferredBasemapTextures(map: MapboxMap, t: BasemapTheme) {
   const waterBeforeId = ['waterway-shadow', 'water-shadow', 'water'].find((id) => map.getLayer(id));
 
   // 1. Real raster-dem hillshade under water so coastlines stay crisp
@@ -292,60 +353,7 @@ function applyDemAndCoastalEnhancements(map: MapboxMap, t: BasemapTheme) {
     }
   } catch { /* ignore if DEM source unavailable */ }
 
-  // 2. Muted fog wash over surrounding Asian mainland (clipped at coastline by water layer)
-  try {
-    if (!map.getSource('basemap-mainland-wash')) {
-      map.addSource('basemap-mainland-wash', {
-        type: 'geojson',
-        data: MAINLAND_WASH_GEOJSON,
-      });
-    }
-    if (!map.getLayer('basemap-mainland-wash')) {
-      map.addLayer(
-        {
-          id: 'basemap-mainland-wash',
-          type: 'fill',
-          source: 'basemap-mainland-wash',
-          paint: {
-            'fill-color': t.mainlandWash,
-            'fill-opacity': 0.78,
-            'fill-antialias': false,
-          },
-        },
-        waterBeforeId,
-      );
-    } else {
-      map.setPaintProperty('basemap-mainland-wash', 'fill-color', t.mainlandWash);
-    }
-  } catch { /* ignore */ }
-
-  // 3. Soft shallow-water watercolor glow along coastlines
-  try {
-    if (map.getSource('composite') && map.getLayer('water')) {
-      const coastBeforeId = ['water-depth', 'water-line-label', 'admin-0-boundary'].find((id) => map.getLayer(id));
-      if (!map.getLayer('basemap-water-coast-glow')) {
-        map.addLayer(
-          {
-            id: 'basemap-water-coast-glow',
-            type: 'line',
-            source: 'composite',
-            'source-layer': 'water',
-            paint: {
-              'line-color': t.waterCoast,
-              'line-width': ['interpolate', ['linear'], ['zoom'], 4, 18, 8, 28, 12, 12],
-              'line-blur': ['interpolate', ['linear'], ['zoom'], 4, 16, 8, 24, 12, 10],
-              'line-opacity': ['interpolate', ['linear'], ['zoom'], 4, 0.78, 11, 0.35],
-            },
-          },
-          coastBeforeId,
-        );
-      } else {
-        map.setPaintProperty('basemap-water-coast-glow', 'line-color', t.waterCoast);
-      }
-    }
-  } catch { /* ignore */ }
-
-  // 4. Seamless watercolor ocean fill-pattern on water layer
+  // 2. Seamless watercolor ocean fill-pattern on water layer
   if (t.oceanPatternOpacity > 0 && typeof window !== 'undefined') {
     const ensureOceanPatternLayer = () => {
       try {

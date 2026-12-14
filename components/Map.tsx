@@ -38,7 +38,7 @@ import {
 } from '@/lib/liveSeasons';
 import { seasonClock } from '@/lib/seasonClock';
 import { getRouteBounds, loadLowResRoutes, loadRoutes } from '@/lib/routesData';
-import { applyBasemapTheme, resolveBasemapTheme } from '@/lib/basemapThemes';
+import { applyBasemapTheme, applyDeferredBasemapTextures, resolveBasemapTheme } from '@/lib/basemapThemes';
 import { useLocale, useMessages } from '@/hooks/useLocale';
 import { useLocalizedData } from '@/hooks/useLocalizedData';
 import type { Locale } from '@/lib/i18n/types';
@@ -977,7 +977,10 @@ export default function Map({
       }
     }
     setMapLoaded(true);
-  }, []);
+    if (basemapTheme) {
+      applyDeferredBasemapTextures(map, basemapTheme);
+    }
+  }, [basemapTheme]);
 
   
 
