@@ -1179,6 +1179,19 @@ export default function Map({
           reachabilityMaxMinutes={reachabilityMaxMinutes}
         />
       </MapGL>
+      {basemapTheme && basemapTheme.paperOpacity > 0 && (
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0 z-[1]"
+          style={{
+            backgroundImage: "url('/textures/watercolor_paper.jpg')",
+            backgroundRepeat: 'repeat',
+            backgroundSize: '360px 360px',
+            mixBlendMode: 'multiply',
+            opacity: basemapTheme.paperOpacity,
+          }}
+        />
+      )}
       {hoveredTrain && (() => {
         const locTrain = locData?.liveTrains?.[hoveredTrain.serviceId];
         return (
