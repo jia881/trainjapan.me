@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useMemo, useEffect, useRef, useCallback, useSyncExternalStore } from 'react';
+import { memo, useState, useMemo, useEffect, useRef, useCallback, useSyncExternalStore } from 'react';
 import MapGL from 'react-map-gl/mapbox';
 import type { MapRef, MapEvent } from 'react-map-gl/mapbox';
 import mapboxgl from 'mapbox-gl';
@@ -140,7 +140,7 @@ const EMPTY_SUBSCRIBE = () => () => {};
 const GET_CLIENT_TRUE = () => true;
 const GET_SERVER_FALSE = () => false;
 
-export default function Map({ 
+function Map({ 
   season, 
   climateVisible,
   climateMode,
@@ -178,6 +178,9 @@ export default function Map({
   const [zoomLevel, setZoomLevel] = useState<number>(INITIAL_VIEW_STATE.zoom);
 
   const mapRef = useRef<MapRef>(null);
+  const paperOverlayRef = useRef<HTMLDivElement>(null);
+  const paperRestoreTimerRef = useRef<number | null>(null);
+  const deferredBasemapCleanupRef = useRef<(() => void) | null>(null);
   const [basemapTheme] = useState(resolveBasemapTheme);
   // Recolour on style.load rather than onLoad: 'load' waits for every tile, so the
   // stock style would flash first
@@ -654,11 +657,15 @@ export default function Map({
     return !(poi.minZoom && zoomLevel < poi.minZoom);
   }), [attractions, isPOIVisibleInSeason, season, isTransitLayerActive, zoomLevel, selectedPOI?.id]);
 
+  const tripHighlightActive = !!effectiveHighlight?.active;
+  const tripRouteIdsKey =
+    tripHighlightActive && effectiveHighlight?.routeIds ? effectiveHighlight.routeIds.join(',') : '';
+
   const routesGeoJSON = useMemo<GeoJSON.FeatureCollection>(() => {
     if (!routes) {
       return EMPTY_FC;
     }
-    const tripRouteSet = new Set(effectiveHighlight?.active ? effectiveHighlight.routeIds : []);
+    const tripRouteSet = new Set(tripRouteIdsKey ? tripRouteIdsKey.split(',') : []);
     let filteredFeatures: GeoJSON.Feature[];
     if (isTransitLayerActive) {
       if (!isRouteFilterActive || !railCalendarMod) {
@@ -672,7 +679,7 @@ export default function Map({
           return true;
         });
       }
-    } else if (effectiveHighlight?.active && effectiveHighlight.routeIds.length > 0) {
+    } else if (tripHighlightActive && tripRouteSet.size > 0) {
       filteredFeatures = routes.features.filter((f) => tripRouteSet.has(getRouteKey(f.properties ?? {})));
     } else {
       return EMPTY_FC;
@@ -700,7 +707,7 @@ export default function Map({
         };
       }),
     };
-  }, [routes, isTransitLayerActive, isRouteFilterActive, railCalendarMod, railCategory, onlyOperatingInSeason, season, effectiveHighlight, locale]);
+  }, [routes, isTransitLayerActive, isRouteFilterActive, railCalendarMod, railCategory, onlyOperatingInSeason, season, tripHighlightActive, tripRouteIdsKey, locale]);
 
   const scenicOverlay = useMemo<ScenicOverlayData>(() => {
     if (!routes || !selectedRouteId || !scenicMod) {
@@ -969,6 +976,42 @@ export default function Map({
     }
   }, [mapLoaded, mounted, mapboxToken, onMapReady]);
 
+  useEffect(() => {
+    return () => {
+      if (paperRestoreTimerRef.current !== null) {
+        window.clearTimeout(paperRestoreTimerRef.current);
+      }
+      deferredBasemapCleanupRef.current?.();
+    };
+  }, []);
+
+  const handleMoveStart = useCallback(() => {
+    if (paperRestoreTimerRef.current !== null) {
+      window.clearTimeout(paperRestoreTimerRef.current);
+      paperRestoreTimerRef.current = null;
+    }
+    const el = paperOverlayRef.current;
+    if (el) {
+      el.style.opacity = '0';
+      el.style.visibility = 'hidden';
+    }
+  }, []);
+
+  const handleMoveEnd = useCallback(() => {
+    if (!basemapTheme || basemapTheme.paperOpacity <= 0) return;
+    if (paperRestoreTimerRef.current !== null) {
+      window.clearTimeout(paperRestoreTimerRef.current);
+    }
+    paperRestoreTimerRef.current = window.setTimeout(() => {
+      paperRestoreTimerRef.current = null;
+      const el = paperOverlayRef.current;
+      if (el) {
+        el.style.visibility = 'visible';
+        el.style.opacity = String(basemapTheme.paperOpacity);
+      }
+    }, 120);
+  }, [basemapTheme]);
+
   const handleLoad = useCallback((evt: MapEvent) => {
     const map = evt.target as MapboxMap & { setLanguage?: (l: string) => void; getLanguage?: () => string };
     if (typeof map.setLanguage === 'function') {
@@ -978,7 +1021,27 @@ export default function Map({
     }
     setMapLoaded(true);
     if (basemapTheme) {
-      applyDeferredBasemapTextures(map, basemapTheme);
+      deferredBasemapCleanupRef.current?.();
+      let cancelled = false;
+      const runDeferred = () => {
+        if (!cancelled) applyDeferredBasemapTextures(map, basemapTheme);
+      };
+      // Stagger DEM hillshade & ocean pattern after splash exit so they don't compete with 4K video decode
+      const timer = window.setTimeout(() => {
+        if (typeof window.requestIdleCallback === 'function') {
+          const idleId = window.requestIdleCallback(runDeferred, { timeout: 1200 });
+          deferredBasemapCleanupRef.current = () => {
+            cancelled = true;
+            window.cancelIdleCallback(idleId);
+          };
+        } else {
+          runDeferred();
+        }
+      }, 1600);
+      deferredBasemapCleanupRef.current = () => {
+        cancelled = true;
+        window.clearTimeout(timer);
+      };
     }
   }, [basemapTheme]);
 
@@ -1014,6 +1077,8 @@ export default function Map({
           const quantized = Math.round(evt.viewState.zoom * 5) / 5;
           setZoomLevel(prev => (prev === quantized ? prev : quantized));
         }}
+        onMoveStart={handleMoveStart}
+        onMoveEnd={handleMoveEnd}
         onLoad={handleLoad}
         onError={(evt) => {
           console.warn('[Mapbox Notice]', evt.error?.message || evt);
@@ -1184,8 +1249,9 @@ export default function Map({
       </MapGL>
       {basemapTheme && basemapTheme.paperOpacity > 0 && (
         <div
+          ref={paperOverlayRef}
           aria-hidden="true"
-          className="pointer-events-none absolute inset-0 z-[1]"
+          className="pointer-events-none absolute inset-0 z-[1] transition-opacity duration-150"
           style={{
             backgroundImage: "url('/textures/watercolor_paper.jpg')",
             backgroundRepeat: 'repeat',
@@ -1229,3 +1295,5 @@ export default function Map({
     </div>
   );
 }
+
+export default memo(Map);

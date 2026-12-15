@@ -298,9 +298,9 @@ function applyCoastalAndMainlandLayers(map: MapboxMap, t: BasemapTheme) {
             'source-layer': 'water',
             paint: {
               'line-color': t.waterCoast,
-              'line-width': ['interpolate', ['linear'], ['zoom'], 4, 18, 8, 28, 12, 12],
-              'line-blur': ['interpolate', ['linear'], ['zoom'], 4, 16, 8, 24, 12, 10],
-              'line-opacity': ['interpolate', ['linear'], ['zoom'], 4, 0.78, 11, 0.35],
+              'line-width': ['interpolate', ['linear'], ['zoom'], 4, 10, 8, 14, 12, 8],
+              'line-blur': ['interpolate', ['linear'], ['zoom'], 4, 7, 8, 10, 12, 5],
+              'line-opacity': ['interpolate', ['linear'], ['zoom'], 4, 0.72, 11, 0.3],
             },
           },
           coastBeforeId,

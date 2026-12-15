@@ -44,6 +44,15 @@ const StationPopover = dynamic(() => import("@/components/StationPopover"), { ss
 const AttractionDrawer = dynamic(() => import("@/components/AttractionDrawer"), { ssr: false });
 const RouteDrawer = dynamic(() => import("@/components/RouteDrawer"), { ssr: false });
 
+const INACTIVE_TRIP_HIGHLIGHT: TripHighlightState = {
+  active: false,
+  routeIds: [],
+  stationIds: [],
+  hoveredRouteIds: [],
+  hoveredStationIds: [],
+  fitRequest: null,
+};
+
 export default function Home() {
   const [isUiVisible, setIsUiVisible] = useState(true);
   const [atmosphereEnabled, setAtmosphereEnabled] = useState(true);
@@ -501,6 +510,7 @@ export default function Home() {
   const tripHighlight = useMemo<TripHighlightState>(() => {
     const active = (isTripOpen || keepMapHighlight) && trip.legs.length > 0;
     if (!active) {
+      if (!tripFitRequest) return INACTIVE_TRIP_HIGHLIGHT;
       return { active: false, routeIds: [], stationIds: [], hoveredRouteIds: [], hoveredStationIds: [], fitRequest: tripFitRequest };
     }
     const targetLegs =

@@ -107,8 +107,8 @@ function PoiMarkers({
               isSelected
                 ? 'opacity-100 translate-y-0 text-white border-transparent'
                 : showAllLabels
-                  ? 'opacity-100 translate-y-0 bg-paper/95 border-line text-ink backdrop-blur-sm'
-                  : 'opacity-0 -translate-y-0.5 bg-paper/95 border-line text-ink backdrop-blur-sm [@media(hover:hover)]:group-hover:opacity-100 [@media(hover:hover)]:group-hover:translate-y-0'
+                  ? 'opacity-100 translate-y-0 bg-paper/95 border-line text-ink'
+                  : 'opacity-0 -translate-y-0.5 bg-paper/95 border-line text-ink [@media(hover:hover)]:group-hover:opacity-100 [@media(hover:hover)]:group-hover:translate-y-0'
             }`}
             style={
               isSelected
