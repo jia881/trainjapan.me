@@ -67,14 +67,14 @@ export default function Navbar({
     <header className="fixed top-3 left-3 right-3 sm:top-5 sm:left-5 sm:right-5 z-30 pointer-events-none flex items-start justify-between">
       {/* Brand capsule: 48px height, clear liquid glass over live map */}
       <div className="pointer-events-auto flex items-center gap-3 h-12 pl-2 pr-2 sm:pr-4.5 rounded-full glass-clear select-none">
-        <div className="hanko-seal w-8 h-8 flex items-center justify-center font-serif text-[17px] font-bold leading-none transition-colors duration-300 shrink-0">
+        <div aria-hidden="true" className="hanko-seal w-8 h-8 flex items-center justify-center font-serif text-[17px] font-bold leading-none transition-colors duration-300 shrink-0">
           <span>{t.brand.sealChar}</span>
         </div>
-        <div className="hidden sm:flex flex-col leading-tight">
+        <div className="sr-only sm:not-sr-only sm:flex sm:flex-col leading-tight">
           <div className="flex items-baseline gap-2">
-            <span className="font-serif text-[15px] font-bold tracking-wide text-ink">
+            <h1 className="font-serif text-[15px] font-bold tracking-wide text-ink">
               {t.brand.title}
-            </span>
+            </h1>
             {kigo && (
               <span className="font-serif text-[11px] font-medium text-clay tracking-wider transition-colors duration-300">
                 {kigo}

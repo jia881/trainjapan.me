@@ -397,6 +397,8 @@ try {
         attrImgCount++;
         checkLocalPublicAsset(`attraction:${id}`, img);
       }
+      attrImgCount++;
+      checkLocalPublicAsset(`attraction-thumb:${id}`, `/images/thumbs/attractions/${id}.webp`);
     }
 
     if (dupAttrIds.length) fail(`attractions.json 存在重复 id: ${dupAttrIds.join(', ')}`);

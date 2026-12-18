@@ -17,6 +17,7 @@ import {
   getPeakAlertsForTrip,
 } from '@/data/rail_calendar';
 import { ATTRACTION_BY_ID, Attraction } from '@/hooks/useMapState';
+import { useDrawerFocus } from '@/hooks/useDrawerFocus';
 import { useEscapeKey } from '@/hooks/useEscapeKey';
 import { splitLandmarkName } from '@/lib/landmarks';
 import {
@@ -81,6 +82,7 @@ export default function TripPanel({
   }, [pickerDay, onClose]);
 
   useEscapeKey(open && !exportOpen, handleEscape);
+  const drawerRef = useDrawerFocus<HTMLElement>(open);
 
   const hidden = reduceMotion ? { opacity: 0 } : { transform: 'translateX(100%)' };
   const shown = reduceMotion ? { opacity: 1 } : { transform: 'translateX(0%)' };
@@ -90,10 +92,14 @@ export default function TripPanel({
     <>
         {open && (
           <motion.aside
+            ref={drawerRef}
+            role="dialog"
+            aria-modal="false"
+            tabIndex={-1}
             aria-label={t.trip.ariaLabel}
             initial={hidden}
             animate={{ ...shown, transition: { duration: 0.42, ease: DRAWER_EASE } }}
-            className="no-print fixed top-0 right-0 h-full w-full sm:w-[460px] z-[90] flex flex-col glass-panel text-ink"
+            className="no-print fixed top-0 right-0 h-full w-full sm:w-[460px] z-[90] flex flex-col glass-panel text-ink outline-none"
           >
             {/* Header */}
             <div className="shrink-0 px-5 pt-5 pb-3 flex items-center justify-between gap-3">
@@ -257,6 +263,7 @@ function ShareButton({ trip }: { trip: TripState }) {
 function Stepper({ label, value, min, max, onChange, suffix }: {
   label: string; value: number; min: number; max: number; onChange: (v: number) => void; suffix?: string;
 }) {
+  const ex = useExtraMessages();
   return (
     <div className="flex flex-col gap-1">
       <span className="text-[12px] text-muted">{label}</span>
@@ -264,7 +271,7 @@ function Stepper({ label, value, min, max, onChange, suffix }: {
         <button
           onClick={() => onChange(value - 1)}
           disabled={value <= min}
-          aria-label={`减少${label}`}
+          aria-label={ex.tripExtra.decreaseAria(label)}
           className="w-8 h-full flex items-center justify-center text-ink-2 disabled:text-faint/60"
         >
           <Minus size={14} />
@@ -273,7 +280,7 @@ function Stepper({ label, value, min, max, onChange, suffix }: {
         <button
           onClick={() => onChange(value + 1)}
           disabled={value >= max}
-          aria-label={`增加${label}`}
+          aria-label={ex.tripExtra.increaseAria(label)}
           className="w-8 h-full flex items-center justify-center text-ink-2 disabled:text-faint/60"
         >
           <Plus size={14} />
@@ -763,6 +770,7 @@ function Itinerary({
 }
 
 function FareInput({ leg, value, reference }: { leg: string; value: number; reference?: number }) {
+  const ex = useExtraMessages();
   const [draft, setDraft] = useState<string | null>(null);
   const edited = reference != null && value !== reference;
   const commit = () => {
@@ -777,7 +785,7 @@ function FareInput({ leg, value, reference }: { leg: string; value: number; refe
       <span className="text-[12px] text-muted">¥</span>
       <input
         inputMode="numeric"
-        aria-label="票价"
+        aria-label={ex.tripExtra.fareInputAria}
         value={draft ?? value.toLocaleString()}
         maxLength={7}
         onFocus={(e) => { setDraft(String(value)); const el = e.target; setTimeout(() => el.select(), 0); }}
@@ -1110,6 +1118,7 @@ function SavedList({ trip, onOpenRoute, onOpenAttraction }: {
 function SavedRow({ icon, title, subtitle, onOpen, onRemove }: {
   icon: React.ReactNode; title: string; subtitle?: string; onOpen: () => void; onRemove: () => void;
 }) {
+  const ex = useExtraMessages();
   return (
     <div className="flex items-center gap-2 rounded-lg hover:bg-wash/70 -mx-2 px-2">
       <button onClick={onOpen} className="flex-1 min-w-0 py-2.5 flex items-center gap-3 text-left">
@@ -1121,7 +1130,7 @@ function SavedRow({ icon, title, subtitle, onOpen, onRemove }: {
       </button>
       <button
         onClick={onRemove}
-        aria-label={`取消收藏 ${title}`}
+        aria-label={ex.tripExtra.unsaveAria(title)}
         className="w-8 h-8 shrink-0 rounded-md text-faint hover:text-clay flex items-center justify-center"
       >
         <Trash2 size={14} />

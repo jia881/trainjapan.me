@@ -40,6 +40,9 @@ if (!existsSync(OUT_DIR) || !statSync(OUT_DIR).isDirectory()) {
     'climate-zones.json',
     'CNAME',
     'icon.svg',
+    'icon-192.png',
+    'icon-512.png',
+    'apple-touch-icon.png',
   ];
 
   for (const rel of requiredFiles) {

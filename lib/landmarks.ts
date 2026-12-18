@@ -11,9 +11,14 @@ export function getAttractionGallery(poi: Pick<Attraction, 'image' | 'images'>):
   return poi.image ? [poi.image] : [];
 }
 
-/** Returns the primary thumbnail photo URL used on map pins and search rows. */
+/** Returns the primary photo URL used in galleries/drawers. */
 export function getAttractionCover(poi: Pick<Attraction, 'image' | 'images'>): string {
   return getAttractionGallery(poi)[0] ?? '';
+}
+
+/** Returns the lightweight 128x128 WebP thumbnail URL used on map pins and search rows. */
+export function getAttractionThumb(poi: Pick<Attraction, 'id' | 'image' | 'images'>): string {
+  return poi.id ? `/images/thumbs/attractions/${poi.id}.webp` : getAttractionCover(poi);
 }
 
 /** Splits `"富士山 (Mount Fuji)"` into clean title and optional subtitle. */

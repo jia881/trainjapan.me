@@ -16,6 +16,7 @@ const eslintConfig = defineConfig([
     "test-results/**",
     // One-off tooling, not app code
     ".claude/**",
+    ".agents/**",
     "scripts/**",
     "legacy/**",
   ]),

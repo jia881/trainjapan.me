@@ -6,6 +6,7 @@ import { X, ChevronLeft, ChevronRight, ExternalLink, Heart, Plus, Check, TrainFr
 import { useMap } from 'react-map-gl/mapbox';
 import SafeImage from '@/components/SafeImage';
 import MobileSheetHandle from '@/components/ui/MobileSheetHandle';
+import { useDrawerFocus } from '@/hooks/useDrawerFocus';
 import { useEscapeKey } from '@/hooks/useEscapeKey';
 import { useGalleryCarousel } from '@/hooks/useGalleryCarousel';
 import { splitLandmarkName } from '@/lib/landmarks';
@@ -99,6 +100,7 @@ export default function RouteDrawer({ routeId, activeSeason = 'spring', onSelect
   });
 
   useEscapeKey(!!routeId, onClose);
+  const drawerRef = useDrawerFocus<HTMLElement>(!!routeId && !!routeDetails, routeId);
 
   useEffect(() => {
     if (!routeId) return;
@@ -169,12 +171,16 @@ export default function RouteDrawer({ routeId, activeSeason = 'spring', onSelect
 
   return (
         <motion.aside
+          ref={drawerRef}
+          role="dialog"
+          aria-modal="false"
+          tabIndex={-1}
           aria-label={title}
           initial={hidden}
           animate={{ ...shown, transition: { duration: 0.42, ease: DRAWER_EASE } }}
           className={`fixed inset-x-0 bottom-0 sm:inset-x-auto sm:top-0 sm:right-0 sm:bottom-0 ${
             mobileExpanded ? 'h-[90dvh]' : 'h-[52dvh]'
-          } sm:h-full w-full sm:w-[440px] z-[100] overflow-y-auto custom-scrollbar glass-panel rounded-t-3xl sm:rounded-none transition-[height] duration-300 ease-out text-ink select-text`}
+          } sm:h-full w-full sm:w-[440px] z-[100] overflow-y-auto custom-scrollbar glass-panel rounded-t-3xl sm:rounded-none transition-[height] duration-300 ease-out text-ink select-text outline-none`}
         >
           {/* Mobile half-sheet grabber & swipe handle */}
           <MobileSheetHandle
@@ -288,7 +294,7 @@ export default function RouteDrawer({ routeId, activeSeason = 'spring', onSelect
                       className={`h-1.5 rounded-full transition-[width,background-color] duration-300 ${
                         idx === currentImage ? 'w-4 bg-white' : 'w-1.5 bg-white/45 hover:bg-white/75'
                       }`}
-                      aria-label={`切换到图片 ${idx + 1}`}
+                      aria-label={ex.drawerExtra.switchToImageAria(idx + 1)}
                     />
                   ))}
                 </div>

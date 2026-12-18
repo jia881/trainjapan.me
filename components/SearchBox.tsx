@@ -8,7 +8,7 @@ import { motion, AnimatePresence } from 'framer-motion';
 import { ATTRACTIONS, Attraction, RouteFeature, getRouteKey } from '@/hooks/useMapState';
 import { ROUTE_TRANSLATIONS } from '@/data/routeTranslations';
 import { loadLowResRoutes } from '@/lib/routesData';
-import { getAttractionCover, splitLandmarkName } from '@/lib/landmarks';
+import { getAttractionThumb, splitLandmarkName } from '@/lib/landmarks';
 import { RAIL_STATIONS, type RailStation } from '@/lib/stationsData';
 import { useLocale, useMessages } from '@/hooks/useLocale';
 import { useLocalizedData } from '@/hooks/useLocalizedData';
@@ -462,7 +462,7 @@ export default function SearchBox({
                           <TrainFront size={14} className="text-clay" strokeWidth={2} />
                         ) : (
                           <SafeImage
-                            src={poiData ? getAttractionCover(poiData) : undefined}
+                            src={poiData ? getAttractionThumb(poiData) : undefined}
                             alt={title}
                             loading="lazy"
                             fetchPriority="low"

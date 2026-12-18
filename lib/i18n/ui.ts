@@ -105,6 +105,7 @@ export interface ExtraMessages {
     liveSakuraTitle: string;
     liveKoyoTitle: string;
     distanceKm: (km: string) => string;
+    switchToImageAria: (index: number) => string;
   };
   tripExtra: {
     sharedNotice: (days: number, legs: number) => string;
@@ -145,6 +146,10 @@ export interface ExtraMessages {
     savedAttractionsTitle: string;
     savedEmpty: string;
     removeBtn: string;
+    decreaseAria: (label: string) => string;
+    increaseAria: (label: string) => string;
+    fareInputAria: string;
+    unsaveAria: (title: string) => string;
     legRegions: Record<string, string>;
   };
   exploreExtra: {
@@ -267,6 +272,7 @@ const ZH_CN: ExtraMessages = {
     liveSakuraTitle: '附近樱花实况',
     liveKoyoTitle: '附近红叶实况',
     distanceKm: (km) => `约 ${km} km`,
+    switchToImageAria: (index) => `切换到第 ${index} 张图片`,
   },
   tripExtra: {
     sharedNotice: (d, l) => `这是别人分享的行程（${d} 天 · ${l} 段乘车）。导入后会替换你当前的行程，收藏不受影响。`,
@@ -307,6 +313,10 @@ const ZH_CN: ExtraMessages = {
     savedAttractionsTitle: '收藏的景点',
     savedEmpty: '还没有收藏任何路线或景点，点击地图上的线路或地标即可收藏。',
     removeBtn: '移除',
+    decreaseAria: (label) => `减少${label}`,
+    increaseAria: (label) => `增加${label}`,
+    fareInputAria: '票价',
+    unsaveAria: (title) => `取消收藏 ${title}`,
     legRegions: {
       all: '全部',
       shinkansen: '新干线',
@@ -442,6 +452,7 @@ const ZH_TW: ExtraMessages = {
     liveSakuraTitle: '附近櫻花實況',
     liveKoyoTitle: '附近紅葉實況',
     distanceKm: (km) => `約 ${km} km`,
+    switchToImageAria: (index) => `切換到第 ${index} 張圖片`,
   },
   tripExtra: {
     sharedNotice: (d, l) => `這是別人分享的行程（${d} 天 · ${l} 段乘車）。匯入後會取代你目前的行程，收藏不受影響。`,
@@ -482,6 +493,10 @@ const ZH_TW: ExtraMessages = {
     savedAttractionsTitle: '收藏的景點',
     savedEmpty: '還沒有收藏任何路線或景點，點擊地圖上的路線或地標即可收藏。',
     removeBtn: '移除',
+    decreaseAria: (label) => `減少${label}`,
+    increaseAria: (label) => `增加${label}`,
+    fareInputAria: '票價',
+    unsaveAria: (title) => `取消收藏 ${title}`,
     legRegions: {
       all: '全部',
       shinkansen: '新幹線',
@@ -617,6 +632,7 @@ const JA: ExtraMessages = {
     liveSakuraTitle: '周辺の桜実況',
     liveKoyoTitle: '周辺の紅葉実況',
     distanceKm: (km) => `約 ${km} km`,
+    switchToImageAria: (index) => `${index} 枚目の写真に切り替え`,
   },
   tripExtra: {
     sharedNotice: (d, l) => `共有された旅程（${d}日間・${l}区間）です。読み込むと現在の旅程が上書きされます（保存済みは維持）。`,
@@ -657,6 +673,10 @@ const JA: ExtraMessages = {
     savedAttractionsTitle: '保存したスポット',
     savedEmpty: '保存した路線やスポットはまだありません。地図から気になる項目を保存できます。',
     removeBtn: '削除',
+    decreaseAria: (label) => `${label}を減らす`,
+    increaseAria: (label) => `${label}を増やす`,
+    fareInputAria: '運賃',
+    unsaveAria: (title) => `${title}の保存を解除`,
     legRegions: {
       all: 'すべて',
       shinkansen: '新幹線',
@@ -792,6 +812,7 @@ const KO: ExtraMessages = {
     liveSakuraTitle: '인근 벚꽃 실황',
     liveKoyoTitle: '인근 단풍 실황',
     distanceKm: (km) => `약 ${km} km`,
+    switchToImageAria: (index) => `${index}번째 사진으로 전환`,
   },
   tripExtra: {
     sharedNotice: (d, l) => `공유된 일정(${d}일 · ${l}개 구간)입니다. 가져오면 현재 일정이 대체됩니다(저장 목록 유지).`,
@@ -832,6 +853,10 @@ const KO: ExtraMessages = {
     savedAttractionsTitle: '저장한 명소',
     savedEmpty: '저장한 노선이나 명소가 아직 없습니다. 지도에서 원하는 항목을 저장해 보세요.',
     removeBtn: '삭제',
+    decreaseAria: (label) => `${label} 줄이기`,
+    increaseAria: (label) => `${label} 늘리기`,
+    fareInputAria: '운임',
+    unsaveAria: (title) => `${title} 저장 취소`,
     legRegions: {
       all: '전체',
       shinkansen: '신칸센',
@@ -967,6 +992,7 @@ const EN: ExtraMessages = {
     liveSakuraTitle: 'Nearby Sakura Forecast',
     liveKoyoTitle: 'Nearby Foliage Forecast',
     distanceKm: (km) => `~${km} km`,
+    switchToImageAria: (index) => `Switch to photo ${index}`,
   },
   tripExtra: {
     sharedNotice: (d, l) => `Shared itinerary (${d} days · ${l} legs). Importing replaces your current itinerary while keeping saved items.`,
@@ -1007,6 +1033,10 @@ const EN: ExtraMessages = {
     savedAttractionsTitle: 'Saved Places',
     savedEmpty: 'No saved routes or places yet. Click any line or landmark on the map to save.',
     removeBtn: 'Remove',
+    decreaseAria: (label) => `Decrease ${label}`,
+    increaseAria: (label) => `Increase ${label}`,
+    fareInputAria: 'Fare',
+    unsaveAria: (title) => `Remove ${title} from saved`,
     legRegions: {
       all: 'All',
       shinkansen: 'Shinkansen',

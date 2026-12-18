@@ -10,7 +10,7 @@ import type { Attraction, Season } from '@/hooks/useMapState';
 import { formatDurationCompact, type AttractionReachability } from '@/lib/chronotrainsMeta';
 import { getLocalizedAttractionName } from '@/lib/i18n/helpers';
 import {
-  getAttractionCover,
+  getAttractionThumb,
   getLandmarkBadgeSeason,
   SEASON_THEME_CONFIG,
 } from '@/lib/landmarks';
@@ -88,7 +88,7 @@ function PoiMarkers({
             }}
           >
             <SafeImage
-              src={getAttractionCover(poi)}
+              src={getAttractionThumb(poi)}
               alt={title}
               loading="lazy"
               fetchPriority="low"

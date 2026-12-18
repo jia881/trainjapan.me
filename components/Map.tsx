@@ -57,6 +57,21 @@ import AmedasLayer from '@/components/map/AmedasLayer';
 import SeasonCitiesLayer from '@/components/map/SeasonCitiesLayer';
 import { toRailStationsGeoJSON } from '@/lib/stationsData';
 
+function positionHoveredTrainTooltip(el: HTMLDivElement, x: number, y: number) {
+  const left = Math.max(
+    12,
+    Math.min(
+      typeof window !== 'undefined' ? window.innerWidth - 275 : x + 14,
+      x + 14
+    )
+  );
+  const top =
+    typeof window !== 'undefined' && y + 140 > window.innerHeight
+      ? Math.max(12, y - 126)
+      : Math.max(12, y - 12);
+  el.style.transform = `translate3d(${left}px, ${top}px, 0)`;
+}
+
 export interface TripHighlightState {
   active: boolean;
   routeIds: string[];
@@ -203,9 +218,19 @@ function Map({
     arrLabel: string;
     progressPct: number;
     scheduleNote: string;
-    x: number;
-    y: number;
   } | null>(null);
+  const hoveredTrainPosRef = useRef<{ x: number; y: number }>({ x: 0, y: 0 });
+  const hoveredTrainTooltipRef = useRef<HTMLDivElement | null>(null);
+  const setHoveredTrainTooltipEl = useCallback((el: HTMLDivElement | null) => {
+    hoveredTrainTooltipRef.current = el;
+    if (el) {
+      positionHoveredTrainTooltip(
+        el,
+        hoveredTrainPosRef.current.x,
+        hoveredTrainPosRef.current.y
+      );
+    }
+  }, []);
   const [climateZones, setClimateZones] = useState<GeoJSON.FeatureCollection | null>(null);
   const locale = useLocale();
   const t = useMessages();
@@ -1162,16 +1187,39 @@ function Map({
             const props = liveTrainFeature.properties as Record<string, unknown>;
             e.target.getCanvas().style.cursor = 'pointer';
             if (hoveredRouteId) setHoveredRouteId(null);
-            setHoveredTrain({
-              serviceId: String(props.serviceId ?? ''),
-              trainName: String(props.trainName ?? ''),
-              directionLabel: String(props.directionLabel ?? ''),
-              depLabel: String(props.depLabel ?? ''),
-              arrLabel: String(props.arrLabel ?? ''),
-              progressPct: Number(props.progressPct ?? 0),
-              scheduleNote: String(props.scheduleNote ?? ''),
-              x: e.point.x,
-              y: e.point.y,
+            hoveredTrainPosRef.current = { x: e.point.x, y: e.point.y };
+            if (hoveredTrainTooltipRef.current) {
+              positionHoveredTrainTooltip(hoveredTrainTooltipRef.current, e.point.x, e.point.y);
+            }
+            const nextServiceId = String(props.serviceId ?? '');
+            const nextTrainName = String(props.trainName ?? '');
+            const nextDirectionLabel = String(props.directionLabel ?? '');
+            const nextDepLabel = String(props.depLabel ?? '');
+            const nextArrLabel = String(props.arrLabel ?? '');
+            const nextProgressPct = Number(props.progressPct ?? 0);
+            const nextScheduleNote = String(props.scheduleNote ?? '');
+            setHoveredTrain((prev) => {
+              if (
+                prev &&
+                prev.serviceId === nextServiceId &&
+                prev.trainName === nextTrainName &&
+                prev.directionLabel === nextDirectionLabel &&
+                prev.depLabel === nextDepLabel &&
+                prev.arrLabel === nextArrLabel &&
+                prev.progressPct === nextProgressPct &&
+                prev.scheduleNote === nextScheduleNote
+              ) {
+                return prev;
+              }
+              return {
+                serviceId: nextServiceId,
+                trainName: nextTrainName,
+                directionLabel: nextDirectionLabel,
+                depLabel: nextDepLabel,
+                arrLabel: nextArrLabel,
+                progressPct: nextProgressPct,
+                scheduleNote: nextScheduleNote,
+              };
             });
             return;
           }
@@ -1265,20 +1313,8 @@ function Map({
         const locTrain = locData?.liveTrains?.[hoveredTrain.serviceId];
         return (
         <div
-          className="pointer-events-none fixed z-50 max-w-[260px] rounded-2xl glass-clear px-3.5 py-2.5 text-[11.5px] text-ink"
-          style={{
-            left: Math.max(
-              12,
-              Math.min(
-                typeof window !== 'undefined' ? window.innerWidth - 275 : hoveredTrain.x + 14,
-                hoveredTrain.x + 14
-              )
-            ),
-            top:
-              typeof window !== 'undefined' && hoveredTrain.y + 140 > window.innerHeight
-                ? Math.max(12, hoveredTrain.y - 126)
-                : Math.max(12, hoveredTrain.y - 12),
-          }}
+          ref={setHoveredTrainTooltipEl}
+          className="pointer-events-none fixed left-0 top-0 z-50 max-w-[260px] rounded-2xl glass-clear px-3.5 py-2.5 text-[11.5px] text-ink will-change-transform"
         >
           <div className="font-serif font-bold text-[13px] text-ink">{locTrain?.trainName ?? hoveredTrain.trainName}</div>
           <div className="text-ink-2 mt-0.5 flex items-center justify-between gap-2">

@@ -231,6 +231,7 @@ export default function Home() {
   const [pathFromId, setPathFromId] = useState<string | null>(null);
   const [pathToId, setPathToId] = useState<string | null>(null);
   const urlReadyRef = useRef(false);
+  const defaultSeasonRef = useRef<Season>('spring');
   const [railPathState, setRailPathState] = useState<{
     key: string;
     result: RailPathResult | null;
@@ -377,6 +378,8 @@ export default function Home() {
   useEffect(() => {
     const applySearchParams = () => {
       const params = new URLSearchParams(window.location.search);
+      const calendarSeason = seasonFromMonth(new Date().getMonth() + 1);
+      defaultSeasonRef.current = calendarSeason;
       const seasonParam = params.get('season');
       if (
         seasonParam === 'spring' ||
@@ -385,6 +388,8 @@ export default function Home() {
         seasonParam === 'winter'
       ) {
         setSeason(seasonParam as Season);
+      } else {
+        setSeason(calendarSeason);
       }
 
       const passParam = params.get('pass');
@@ -446,14 +451,21 @@ export default function Home() {
   // Keep shareable URL query params synced with active view state while preserving #trip=
   useEffect(() => {
     if (!urlReadyRef.current) return;
-    const params = new URLSearchParams();
+    const params = new URLSearchParams(window.location.search);
     if (selectedRouteId) params.set('route', selectedRouteId);
+    else params.delete('route');
     if (selectedRailStationId) params.set('station', selectedRailStationId);
+    else params.delete('station');
     if (selectedPOI) params.set('poi', String(selectedPOI.id));
+    else params.delete('poi');
     if (selectedJrPassId) params.set('pass', selectedJrPassId);
-    if (season !== 'spring') params.set('season', season);
+    else params.delete('pass');
+    if (season !== defaultSeasonRef.current) params.set('season', season);
+    else params.delete('season');
     if (pathFromId) params.set('from', pathFromId);
+    else params.delete('from');
     if (pathToId) params.set('to', pathToId);
+    else params.delete('to');
 
     const qs = params.toString();
     const nextUrl = `${window.location.pathname}${qs ? `?${qs}` : ''}${window.location.hash}`;
