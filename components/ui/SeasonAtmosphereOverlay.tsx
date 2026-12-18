@@ -1,34 +1,9 @@
 'use client';
 
-import { useEffect, useRef, useState, useSyncExternalStore } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
 import type { Season } from '@/hooks/useMapState';
-
-interface NetworkInformationLike {
-  saveData?: boolean;
-  addEventListener?: (type: string, listener: () => void) => void;
-  removeEventListener?: (type: string, listener: () => void) => void;
-}
-
-function getNavigatorConnection(): NetworkInformationLike | undefined {
-  if (typeof navigator === 'undefined') return undefined;
-  return (navigator as Navigator & { connection?: NetworkInformationLike }).connection;
-}
-
-function subscribeSaveData(onStoreChange: () => void): () => void {
-  const conn = getNavigatorConnection();
-  if (!conn?.addEventListener || !conn?.removeEventListener) return () => {};
-  conn.addEventListener('change', onStoreChange);
-  return () => conn.removeEventListener?.('change', onStoreChange);
-}
-
-function getSaveDataSnapshot(): boolean {
-  return Boolean(getNavigatorConnection()?.saveData);
-}
-
-function getSaveDataServerSnapshot(): boolean {
-  return false;
-}
+import { useIsConstrainedNetwork } from '@/lib/network';
 
 export interface SeasonAtmosphereConfig {
   src: string;
@@ -75,11 +50,7 @@ export default function SeasonAtmosphereOverlay({
   enabled,
 }: SeasonAtmosphereOverlayProps) {
   const reduceMotion = useReducedMotion();
-  const saveData = useSyncExternalStore(
-    subscribeSaveData,
-    getSaveDataSnapshot,
-    getSaveDataServerSnapshot
-  );
+  const isConstrainedNetwork = useIsConstrainedNetwork();
   const prevSeasonRef = useRef<Season>(season);
   const videoRef = useRef<HTMLVideoElement>(null);
   const [burstSeason, setBurstSeason] = useState<Season | null>(null);
@@ -90,7 +61,7 @@ export default function SeasonAtmosphereOverlay({
     if (prevSeasonRef.current === season) return;
     prevSeasonRef.current = season;
 
-    if (reduceMotion || !enabled || saveData || !SEASON_ATMOSPHERE_VIDEOS[season]) {
+    if (reduceMotion || !enabled || isConstrainedNetwork || !SEASON_ATMOSPHERE_VIDEOS[season]) {
       return;
     }
 
@@ -103,14 +74,14 @@ export default function SeasonAtmosphereOverlay({
       window.clearTimeout(startTimer);
       window.clearTimeout(endTimer);
     };
-  }, [season, enabled, reduceMotion, saveData]);
+  }, [season, enabled, reduceMotion, isConstrainedNetwork]);
 
   const config = SEASON_ATMOSPHERE_VIDEOS[season];
   const isBursting = burstSeason === season;
   const shouldShow =
     !reduceMotion &&
     enabled &&
-    !saveData &&
+    !isConstrainedNetwork &&
     Boolean(config) &&
     videoFailed !== config?.src &&
     (isBursting || isImmersive);
@@ -138,7 +109,7 @@ export default function SeasonAtmosphereOverlay({
     }
   }, [shouldShow, isBursting, isImmersive, config]);
 
-  if (!config || reduceMotion || !enabled || saveData || videoFailed === config.src) {
+  if (!config || reduceMotion || !enabled || isConstrainedNetwork || videoFailed === config.src) {
     return null;
   }
 

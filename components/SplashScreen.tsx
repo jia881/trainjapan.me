@@ -5,6 +5,7 @@ import { motion, useReducedMotion } from "framer-motion";
 import { useLocale, useMessages } from "@/hooks/useLocale";
 import type { Season } from "@/hooks/useMapState";
 import { seasonFromMonth } from "@/lib/plainDate";
+import { useIsConstrainedNetwork } from "@/lib/network";
 import {
   SPLASH_THEMES,
   pickSplashTheme,
@@ -30,40 +31,7 @@ const EXIT_DURATION_MS = 460;
 const VALID_SEASONS: readonly Season[] = ["spring", "summer", "autumn", "winter"];
 const MOBILE_MEDIA_QUERY = "(max-width: 639px)";
 
-interface NetworkInformationLike {
-  saveData?: boolean;
-  effectiveType?: string;
-  addEventListener?: (type: string, listener: () => void) => void;
-  removeEventListener?: (type: string, listener: () => void) => void;
-}
-
-type NavigatorWithConnection = Navigator & {
-  connection?: NetworkInformationLike;
-};
-
 const getFalseSnapshot = () => false;
-
-function getNetworkConnection(): NetworkInformationLike | undefined {
-  if (typeof navigator === "undefined") return undefined;
-  return (navigator as NavigatorWithConnection).connection;
-}
-
-function subscribeConstrainedNetwork(onStoreChange: () => void): () => void {
-  const conn = getNetworkConnection();
-  if (!conn?.addEventListener) return () => {};
-  conn.addEventListener("change", onStoreChange);
-  return () => conn.removeEventListener?.("change", onStoreChange);
-}
-
-function getConstrainedNetworkSnapshot(): boolean {
-  const conn = getNetworkConnection();
-  if (!conn) return false;
-  return (
-    conn.saveData === true ||
-    conn.effectiveType === "2g" ||
-    conn.effectiveType === "slow-2g"
-  );
-}
 
 function subscribeMobileViewport(onStoreChange: () => void): () => void {
   if (typeof window === "undefined" || typeof window.matchMedia !== "function") {
@@ -119,11 +87,7 @@ export default function SplashScreen({ isMapReady, kigo }: SplashScreenProps) {
   const t = useMessages();
   const locale = useLocale();
   const reduceMotion = useReducedMotion();
-  const isConstrainedNetwork = useSyncExternalStore(
-    subscribeConstrainedNetwork,
-    getConstrainedNetworkSnapshot,
-    getFalseSnapshot
-  );
+  const isConstrainedNetwork = useIsConstrainedNetwork();
   const isMobileViewport = useSyncExternalStore(
     subscribeMobileViewport,
     getMobileViewportSnapshot,

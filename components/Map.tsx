@@ -38,6 +38,7 @@ import {
 } from '@/lib/liveSeasons';
 import { seasonClock } from '@/lib/seasonClock';
 import { getRouteBounds, loadLowResRoutes, loadRoutes } from '@/lib/routesData';
+import { isCompactViewport, isConstrainedNetwork } from '@/lib/network';
 import { applyBasemapTheme, applyDeferredBasemapTextures, resolveBasemapTheme } from '@/lib/basemapThemes';
 import { useLocale, useMessages } from '@/hooks/useLocale';
 import { useLocalizedData } from '@/hooks/useLocalizedData';
@@ -328,7 +329,7 @@ function Map({
         cancelIdle();
       };
     }
-    if (isTransitLayerActive) {
+    if (isTransitLayerActive && !isConstrainedNetwork() && !isCompactViewport()) {
       const cancelIdle = scheduleIdleTask(() => {
         loadRoutes()
           .then((data) => {
@@ -1301,7 +1302,7 @@ function Map({
           aria-hidden="true"
           className="pointer-events-none absolute inset-0 z-[1] transition-opacity duration-150"
           style={{
-            backgroundImage: "url('/textures/watercolor_paper.jpg')",
+            backgroundImage: "url('/textures/watercolor_paper.webp')",
             backgroundRepeat: 'repeat',
             backgroundSize: '360px 360px',
             mixBlendMode: 'multiply',

@@ -385,7 +385,7 @@ export function applyDeferredBasemapTextures(map: MapboxMap, t: BasemapTheme) {
       if (map.hasImage('basemap-ocean-pattern')) {
         ensureOceanPatternLayer();
       } else {
-        map.loadImage('/textures/watercolor_ocean.png', (err, image) => {
+        map.loadImage('/textures/watercolor_ocean.webp', (err, image) => {
           if (err || !image) return;
           try {
             if (!map.hasImage('basemap-ocean-pattern')) {
