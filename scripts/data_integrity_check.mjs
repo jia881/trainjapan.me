@@ -419,6 +419,35 @@ if (!missingAssets.length && !emptyAssets.length) {
   pass(`路线与景点本地图片全部存在且非空 (检查引用 ${routeImgCount + attrImgCount} 处)`);
 }
 
+try {
+  const splashSource = readFileSync(join(ROOT, 'data/splashThemes.ts'), 'utf8');
+  const splashAssets = Array.from(
+    new Set(Array.from(splashSource.matchAll(/["'](\/splash\/[^"']+)["']/g), (m) => m[1]))
+  );
+  if (splashAssets.length !== 48) {
+    fail(`data/splashThemes.ts 应包含 48 个 /splash/ 媒体路径 (12 主题 × 4)，实际提取 ${splashAssets.length} 个`);
+  } else {
+    const missingBefore = missingAssets.length;
+    const emptyBefore = emptyAssets.length;
+    for (const assetPath of splashAssets) {
+      checkLocalPublicAsset('splash', assetPath);
+    }
+    const splashMissing = missingAssets.slice(missingBefore);
+    const splashEmpty = emptyAssets.slice(emptyBefore);
+    if (splashMissing.length) {
+      fail(`引用了不存在的 splash 静态资源 (${splashMissing.length}): ${splashMissing.slice(0, 10).join('; ')}`);
+    }
+    if (splashEmpty.length) {
+      fail(`引用了空字节的 splash 静态资源 (${splashEmpty.length}): ${splashEmpty.slice(0, 10).join('; ')}`);
+    }
+    if (!splashMissing.length && !splashEmpty.length) {
+      pass(`splashThemes.ts 本地媒体资源全部存在且非空 (${splashAssets.length} 个文件)`);
+    }
+  }
+} catch (err) {
+  fail(`splashThemes.ts 校验异常: ${err.message}`);
+}
+
 for (const jsonRel of [
   'public/climate-zones.json',
   'data/rail_stations.json',

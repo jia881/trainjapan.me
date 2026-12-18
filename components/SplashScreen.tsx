@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useEffect, useRef, useState } from "react";
+import React, { useEffect, useRef, useState, useSyncExternalStore } from "react";
 import { motion, useReducedMotion } from "framer-motion";
 import { useLocale, useMessages } from "@/hooks/useLocale";
 import type { Season } from "@/hooks/useMapState";
@@ -28,6 +28,58 @@ const MAP_SETTLE_MS = 100;
 const EXIT_DURATION_MS = 460;
 
 const VALID_SEASONS: readonly Season[] = ["spring", "summer", "autumn", "winter"];
+const MOBILE_MEDIA_QUERY = "(max-width: 639px)";
+
+interface NetworkInformationLike {
+  saveData?: boolean;
+  effectiveType?: string;
+  addEventListener?: (type: string, listener: () => void) => void;
+  removeEventListener?: (type: string, listener: () => void) => void;
+}
+
+type NavigatorWithConnection = Navigator & {
+  connection?: NetworkInformationLike;
+};
+
+const getFalseSnapshot = () => false;
+
+function getNetworkConnection(): NetworkInformationLike | undefined {
+  if (typeof navigator === "undefined") return undefined;
+  return (navigator as NavigatorWithConnection).connection;
+}
+
+function subscribeConstrainedNetwork(onStoreChange: () => void): () => void {
+  const conn = getNetworkConnection();
+  if (!conn?.addEventListener) return () => {};
+  conn.addEventListener("change", onStoreChange);
+  return () => conn.removeEventListener?.("change", onStoreChange);
+}
+
+function getConstrainedNetworkSnapshot(): boolean {
+  const conn = getNetworkConnection();
+  if (!conn) return false;
+  return (
+    conn.saveData === true ||
+    conn.effectiveType === "2g" ||
+    conn.effectiveType === "slow-2g"
+  );
+}
+
+function subscribeMobileViewport(onStoreChange: () => void): () => void {
+  if (typeof window === "undefined" || typeof window.matchMedia !== "function") {
+    return () => {};
+  }
+  const mql = window.matchMedia(MOBILE_MEDIA_QUERY);
+  mql.addEventListener("change", onStoreChange);
+  return () => mql.removeEventListener("change", onStoreChange);
+}
+
+function getMobileViewportSnapshot(): boolean {
+  if (typeof window === "undefined" || typeof window.matchMedia !== "function") {
+    return false;
+  }
+  return window.matchMedia(MOBILE_MEDIA_QUERY).matches;
+}
 
 const PARTICLES = [
   { id: "p1", right: "14%", top: "62%", size: 11, delay: "0s", duration: "6.4s", opacity: 0.65 },
@@ -67,6 +119,17 @@ export default function SplashScreen({ isMapReady, kigo }: SplashScreenProps) {
   const t = useMessages();
   const locale = useLocale();
   const reduceMotion = useReducedMotion();
+  const isConstrainedNetwork = useSyncExternalStore(
+    subscribeConstrainedNetwork,
+    getConstrainedNetworkSnapshot,
+    getFalseSnapshot
+  );
+  const isMobileViewport = useSyncExternalStore(
+    subscribeMobileViewport,
+    getMobileViewportSnapshot,
+    getFalseSnapshot
+  );
+  const skipVideo = Boolean(reduceMotion) || isConstrainedNetwork;
 
   const [theme, setTheme] = useState<SplashTheme | null>(null);
   const [minElapsed, setMinElapsed] = useState(false);
@@ -115,7 +178,7 @@ export default function SplashScreen({ isMapReady, kigo }: SplashScreenProps) {
   useEffect(() => {
     if (!isDeparting || !theme) return;
     const vid = videoRef.current;
-    if (reduceMotion || !vid) {
+    if (skipVideo || !vid) {
       const immediate = window.setTimeout(() => setDepartureFinished(true), 0);
       return () => window.clearTimeout(immediate);
     }
@@ -134,6 +197,7 @@ export default function SplashScreen({ isMapReady, kigo }: SplashScreenProps) {
       vid.removeEventListener("play", onResume);
       vid.removeEventListener("waiting", onWaiting);
       vid.removeEventListener("ended", onEnded);
+      vid.removeEventListener("error", onEnded);
       document.removeEventListener("visibilitychange", onVisibility);
       if (graceTimer !== null) window.clearTimeout(graceTimer);
       if (playTimer !== null) window.clearTimeout(playTimer);
@@ -180,8 +244,8 @@ export default function SplashScreen({ isMapReady, kigo }: SplashScreenProps) {
       setArtworkReady(true);
       setVideoFrameReady(true);
       const dur = Number.isFinite(vid.duration) && vid.duration > 0 ? vid.duration : 3.0;
-      const isMobileViewport = window.matchMedia("(max-width: 639px)").matches;
-      const configuredExit = isMobileViewport
+      const isMobile = window.matchMedia(MOBILE_MEDIA_QUERY).matches;
+      const configuredExit = isMobile
         ? (theme.exitAtMobile ?? theme.exitAt)
         : theme.exitAt;
       // Start fade slightly before clip ends (clamped against dur) so the train dissolves while gliding
@@ -192,12 +256,13 @@ export default function SplashScreen({ isMapReady, kigo }: SplashScreenProps) {
       activeFadeAt = fadeAt;
       armExitCheck(fadeAt);
 
-      if (finishTimer === null) {
-        const cap = Math.min(fadeAt * 1000 + 600, VIDEO_DEPART_MAX_MS);
-        finishTimer = window.setTimeout(() => {
-          if (!cancelled) setDepartureFinished(true);
-        }, cap);
+      if (finishTimer !== null) {
+        window.clearTimeout(finishTimer);
       }
+      const cap = Math.min(fadeAt * 1000 + 600, VIDEO_DEPART_MAX_MS);
+      finishTimer = window.setTimeout(() => {
+        if (!cancelled) setDepartureFinished(true);
+      }, cap);
     };
 
     const beginPlay = () => {
@@ -221,6 +286,11 @@ export default function SplashScreen({ isMapReady, kigo }: SplashScreenProps) {
       }
       vid.removeEventListener("canplay", tryStart);
 
+      // Unconditional watchdog in case decode stalls before the `playing` event fires
+      finishTimer = window.setTimeout(() => {
+        if (!cancelled) setDepartureFinished(true);
+      }, VIDEO_DEPART_MAX_MS);
+
       // Give the left brand/SL bar ~180ms to finish fading out + let Mapbox settle before train moves
       const elapsedSinceReady =
         mapReadyAtRef.current !== null ? performance.now() - mapReadyAtRef.current : Infinity;
@@ -234,6 +304,7 @@ export default function SplashScreen({ isMapReady, kigo }: SplashScreenProps) {
     vid.addEventListener("play", onResume);
     vid.addEventListener("waiting", onWaiting);
     vid.addEventListener("ended", onEnded, { once: true });
+    vid.addEventListener("error", onEnded, { once: true });
     document.addEventListener("visibilitychange", onVisibility);
 
     if (vid.readyState >= 3) {
@@ -252,7 +323,7 @@ export default function SplashScreen({ isMapReady, kigo }: SplashScreenProps) {
       cleanupListeners();
       if (finishTimer !== null) window.clearTimeout(finishTimer);
     };
-  }, [isDeparting, reduceMotion, theme]);
+  }, [isDeparting, skipVideo, theme]);
 
   const readyToExit = dismissed || departureFinished;
 
@@ -285,6 +356,8 @@ export default function SplashScreen({ isMapReady, kigo }: SplashScreenProps) {
   const langKey: "zh" | "ja" | "en" =
     locale === "ja" ? "ja" : locale === "en" || locale === "ko" ? "en" : "zh";
   const captionText = `${theme.trainLabel[langKey]} · ${theme.locationLabel[langKey]}`;
+  const activeVideoSrc = isMobileViewport ? theme.videoMobile : theme.video;
+  const activePosterSrc = isMobileViewport ? theme.posterMobile : theme.poster;
 
   return (
     <motion.div
@@ -306,27 +379,34 @@ export default function SplashScreen({ isMapReady, kigo }: SplashScreenProps) {
       }
       className="fixed inset-0 z-[200] overflow-hidden bg-[#f9f8f3] select-none pointer-events-none no-print"
     >
-      {/* Full-bleed 1080p frame-0 poster + paused-at-frame-0 <video> promoted as soon as decoded */}
+      {/* Full-bleed responsive 1080p/720p frame-0 poster + paused-at-frame-0 <video> promoted as soon as decoded */}
       <div
         className={`absolute inset-0 pointer-events-none transition-opacity duration-200 ${
           artworkReady ? "opacity-100" : "opacity-0"
         }`}
       >
-        {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img
-          src={theme.poster}
-          alt=""
-          aria-hidden="true"
-          decoding="async"
-          fetchPriority="high"
-          onLoad={() => setArtworkReady(true)}
-          className={`w-full h-full object-cover ${theme.mobileFocusClass ?? "object-[76%_50%]"} sm:object-[68%_50%] lg:object-right`}
-        />
-        {!reduceMotion && (
+        <picture className="block w-full h-full">
+          <source media={MOBILE_MEDIA_QUERY} srcSet={theme.posterMobile} type="image/webp" />
+          <img
+            src={theme.poster}
+            width={1920}
+            height={1080}
+            alt=""
+            aria-hidden="true"
+            loading="eager"
+            decoding="async"
+            fetchPriority="high"
+            onLoad={() => setArtworkReady(true)}
+            className={`w-full h-full object-cover ${theme.mobileFocusClass ?? "object-[76%_50%]"} sm:object-[68%_50%] lg:object-right`}
+          />
+        </picture>
+        {!skipVideo && (
           <video
             ref={videoRef}
-            src={theme.video}
-            poster={theme.poster}
+            src={activeVideoSrc}
+            poster={activePosterSrc}
+            width={isMobileViewport ? 1280 : 1920}
+            height={isMobileViewport ? 720 : 1080}
             muted
             playsInline
             preload="auto"
