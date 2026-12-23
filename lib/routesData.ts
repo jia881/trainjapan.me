@@ -6,14 +6,56 @@ let fullCache: RouteCollection | null = null;
 let lowPending: Promise<RouteCollection> | null = null;
 const SHINKANSEN_SET = new Set(SHINKANSEN_IDS);
 
-/** Fetches full-resolution /routes.json once and shares the result between the map and UI panels. */
+function parseJsonInWorker<T>(rawText: string): Promise<T> {
+  if (typeof Worker === 'undefined' || typeof Blob === 'undefined' || typeof URL === 'undefined') {
+    return Promise.resolve(JSON.parse(rawText) as T);
+  }
+  return new Promise<T>((resolve, reject) => {
+    const workerCode = 'self.onmessage=function(e){try{self.postMessage({ok:true,data:JSON.parse(e.data)})}catch(err){self.postMessage({ok:false,err:String(err)})}};';
+    let workerUrl = '';
+    let worker: Worker | null = null;
+    try {
+      workerUrl = URL.createObjectURL(new Blob([workerCode], { type: 'application/javascript' }));
+      worker = new Worker(workerUrl);
+      const cleanup = () => {
+        worker?.terminate();
+        if (workerUrl) URL.revokeObjectURL(workerUrl);
+      };
+      worker.onmessage = (evt: MessageEvent<{ ok: boolean; data?: T; err?: string }>) => {
+        cleanup();
+        if (evt.data.ok) resolve(evt.data.data as T);
+        else reject(new Error(evt.data.err || 'JSON worker parse failed'));
+      };
+      worker.onerror = () => {
+        cleanup();
+        try {
+          resolve(JSON.parse(rawText) as T);
+        } catch (err) {
+          reject(err);
+        }
+      };
+      worker.postMessage(rawText);
+    } catch {
+      worker?.terminate();
+      if (workerUrl) URL.revokeObjectURL(workerUrl);
+      try {
+        resolve(JSON.parse(rawText) as T);
+      } catch (err) {
+        reject(err);
+      }
+    }
+  });
+}
+
+/** Fetches full-resolution /routes.json once (parsed off the main thread in a Web Worker). */
 export function loadRoutes(): Promise<RouteCollection> {
   if (!pending) {
     pending = fetch('/routes.json')
       .then((r) => {
         if (!r.ok) throw new Error(`routes.json: ${r.status}`);
-        return r.json() as Promise<RouteCollection>;
+        return r.text();
       })
+      .then((text) => parseJsonInWorker<RouteCollection>(text))
       .then((data) => {
         fullCache = data;
         return data;

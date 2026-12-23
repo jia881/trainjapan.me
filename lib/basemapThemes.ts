@@ -285,7 +285,7 @@ function applyCoastalAndMainlandLayers(map: MapboxMap, t: BasemapTheme) {
     }
   } catch { /* ignore */ }
 
-  // 2. Soft shallow-water watercolor glow along coastlines
+  // 2. Crisp shallow-water coastal edge (no expensive line-blur overdraw during pan/pinch)
   try {
     if (map.getSource('composite') && map.getLayer('water')) {
       const coastBeforeId = ['water-depth', 'water-line-label', 'admin-0-boundary'].find((id) => map.getLayer(id));
@@ -296,11 +296,11 @@ function applyCoastalAndMainlandLayers(map: MapboxMap, t: BasemapTheme) {
             type: 'line',
             source: 'composite',
             'source-layer': 'water',
+            maxzoom: 8,
             paint: {
               'line-color': t.waterCoast,
-              'line-width': ['interpolate', ['linear'], ['zoom'], 4, 10, 8, 14, 12, 8],
-              'line-blur': ['interpolate', ['linear'], ['zoom'], 4, 7, 8, 10, 12, 5],
-              'line-opacity': ['interpolate', ['linear'], ['zoom'], 4, 0.72, 11, 0.3],
+              'line-width': ['interpolate', ['linear'], ['zoom'], 4, 3, 7, 4, 8, 2],
+              'line-opacity': ['interpolate', ['linear'], ['zoom'], 4, 0.58, 8, 0.25],
             },
           },
           coastBeforeId,
@@ -313,45 +313,48 @@ function applyCoastalAndMainlandLayers(map: MapboxMap, t: BasemapTheme) {
 }
 
 /**
- * Mount raster-dem hillshade and ocean fill-pattern after initial map load so
- * they never block Mapbox's initial `load` event or delay splash dismissal.
+ * Mount raster-dem hillshade (desktop/unconstrained only, minzoom 7) and ocean fill-pattern
+ * after initial map load so they never block Mapbox's initial `load` event or delay splash dismissal.
  */
-export function applyDeferredBasemapTextures(map: MapboxMap, t: BasemapTheme) {
+export function applyDeferredBasemapTextures(map: MapboxMap, t: BasemapTheme, enableDem = true) {
   const waterBeforeId = ['waterway-shadow', 'water-shadow', 'water'].find((id) => map.getLayer(id));
 
   // 1. Real raster-dem hillshade under water so coastlines stay crisp
-  try {
-    if (!map.getSource('basemap-dem')) {
-      map.addSource('basemap-dem', {
-        type: 'raster-dem',
-        url: 'mapbox://mapbox.mapbox-terrain-dem-v1',
-        tileSize: 512,
-        maxzoom: 14,
-      });
-    }
-    if (!map.getLayer('basemap-dem-hillshade')) {
-      map.addLayer(
-        {
-          id: 'basemap-dem-hillshade',
-          type: 'hillshade',
-          source: 'basemap-dem',
-          paint: {
-            'hillshade-shadow-color': t.demShadow,
-            'hillshade-highlight-color': t.demHighlight,
-            'hillshade-accent-color': t.demShadow,
-            'hillshade-exaggeration': t.demExaggeration,
-            'hillshade-illumination-direction': 315,
+  if (enableDem) {
+    try {
+      if (!map.getSource('basemap-dem')) {
+        map.addSource('basemap-dem', {
+          type: 'raster-dem',
+          url: 'mapbox://mapbox.mapbox-terrain-dem-v1',
+          tileSize: 512,
+          maxzoom: 14,
+        });
+      }
+      if (!map.getLayer('basemap-dem-hillshade')) {
+        map.addLayer(
+          {
+            id: 'basemap-dem-hillshade',
+            type: 'hillshade',
+            source: 'basemap-dem',
+            minzoom: 7,
+            paint: {
+              'hillshade-shadow-color': t.demShadow,
+              'hillshade-highlight-color': t.demHighlight,
+              'hillshade-accent-color': t.demShadow,
+              'hillshade-exaggeration': t.demExaggeration,
+              'hillshade-illumination-direction': 315,
+            },
           },
-        },
-        waterBeforeId,
-      );
-    } else {
-      map.setPaintProperty('basemap-dem-hillshade', 'hillshade-shadow-color', t.demShadow);
-      map.setPaintProperty('basemap-dem-hillshade', 'hillshade-highlight-color', t.demHighlight);
-      map.setPaintProperty('basemap-dem-hillshade', 'hillshade-accent-color', t.demShadow);
-      map.setPaintProperty('basemap-dem-hillshade', 'hillshade-exaggeration', t.demExaggeration);
-    }
-  } catch { /* ignore if DEM source unavailable */ }
+          waterBeforeId,
+        );
+      } else {
+        map.setPaintProperty('basemap-dem-hillshade', 'hillshade-shadow-color', t.demShadow);
+        map.setPaintProperty('basemap-dem-hillshade', 'hillshade-highlight-color', t.demHighlight);
+        map.setPaintProperty('basemap-dem-hillshade', 'hillshade-accent-color', t.demShadow);
+        map.setPaintProperty('basemap-dem-hillshade', 'hillshade-exaggeration', t.demExaggeration);
+      }
+    } catch { /* ignore if DEM source unavailable */ }
+  }
 
   // 2. Seamless watercolor ocean fill-pattern on water layer
   if (t.oceanPatternOpacity > 0 && typeof window !== 'undefined') {

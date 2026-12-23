@@ -93,10 +93,11 @@ function RouteLayers({ data, opacity, glowOpacity, labelOpacity }: RouteLayersPr
   }), [labelOpacity]);
 
   return (
-    <Source id="train-routes" type="geojson" data={data}>
+    <Source id="train-routes" type="geojson" data={data} tolerance={0.4} buffer={64}>
       <Layer
         id="train-routes-glow"
         type="line"
+        minzoom={8}
         paint={glowPaint}
         layout={ROUND}
       />
@@ -139,6 +140,7 @@ function RouteLayers({ data, opacity, glowOpacity, labelOpacity }: RouteLayersPr
       <Layer
         id="train-routes-label"
         type="symbol"
+        minzoom={8}
         layout={LABEL_LAYOUT}
         paint={labelPaint}
       />

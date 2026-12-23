@@ -224,7 +224,10 @@ function Map({
   }, [basemapTheme]);
   const mounted = useSyncExternalStore(EMPTY_SUBSCRIBE, GET_CLIENT_TRUE, GET_SERVER_FALSE);
   const [mapLoaded, setMapLoaded] = useState(false);
-  const [hoveredRouteId, setHoveredRouteId] = useState<string | null>(null);
+  const hoveredRouteKeyRef = useRef<string | null>(null);
+  const hoverRafRef = useRef<number | null>(null);
+  const lastHoverPointRef = useRef<{ x: number; y: number } | null>(null);
+  const paperIdleListenerRef = useRef<(() => void) | null>(null);
   const [hoveredTrain, setHoveredTrain] = useState<{
     serviceId: string;
     trainName: string;
@@ -236,6 +239,7 @@ function Map({
   } | null>(null);
   const hoveredTrainPosRef = useRef<{ x: number; y: number }>({ x: 0, y: 0 });
   const hoveredTrainTooltipRef = useRef<HTMLDivElement | null>(null);
+  const hoveredTrainProgressRef = useRef<HTMLSpanElement | null>(null);
   const setHoveredTrainTooltipEl = useCallback((el: HTMLDivElement | null) => {
     hoveredTrainTooltipRef.current = el;
     if (el) {
@@ -702,9 +706,13 @@ function Map({
   const tripRouteIdsKey =
     tripHighlightActive && effectiveHighlight?.routeIds ? effectiveHighlight.routeIds.join(',') : '';
 
-  const routesGeoJSON = useMemo<GeoJSON.FeatureCollection>(() => {
+  const { routesGeoJSON, routeKeyToFeatureIds } = useMemo<{
+    routesGeoJSON: GeoJSON.FeatureCollection;
+    routeKeyToFeatureIds: ReadonlyMap<string, number[]>;
+  }>(() => {
+    const keyToIds = new globalThis.Map<string, number[]>();
     if (!routes) {
-      return EMPTY_FC;
+      return { routesGeoJSON: EMPTY_FC, routeKeyToFeatureIds: keyToIds };
     }
     const tripRouteSet = new Set(tripRouteIdsKey ? tripRouteIdsKey.split(',') : []);
     let filteredFeatures: GeoJSON.Feature[];
@@ -723,32 +731,70 @@ function Map({
     } else if (tripHighlightActive && tripRouteSet.size > 0) {
       filteredFeatures = routes.features.filter((f) => tripRouteSet.has(getRouteKey(f.properties ?? {})));
     } else {
-      return EMPTY_FC;
+      return { routesGeoJSON: EMPTY_FC, routeKeyToFeatureIds: keyToIds };
     }
 
-    if (locale === 'zh-CN') {
-      return filteredFeatures === routes.features
-        ? routes
-        : { type: 'FeatureCollection', features: filteredFeatures };
-    }
+    const withIds = filteredFeatures.map((f, idx) => {
+      const fid = idx + 1;
+      const rk = getRouteKey(f.properties ?? {});
+      if (rk) {
+        const list = keyToIds.get(rk);
+        if (list) list.push(fid);
+        else keyToIds.set(rk, [fid]);
+      }
+      if (locale === 'zh-CN') {
+        return { ...f, id: fid };
+      }
+      const rawName = String(f.properties?.name ?? rk);
+      const locName = splitLandmarkName(getLocalizedRouteName(rk, locale, rawName)).title;
+      if (locName === rawName) return { ...f, id: fid };
+      return {
+        ...f,
+        id: fid,
+        properties: {
+          ...f.properties,
+          name: locName,
+        },
+      };
+    });
 
     return {
-      type: 'FeatureCollection',
-      features: filteredFeatures.map((f) => {
-        const rk = getRouteKey(f.properties ?? {});
-        const rawName = String(f.properties?.name ?? rk);
-        const locName = splitLandmarkName(getLocalizedRouteName(rk, locale, rawName)).title;
-        if (locName === rawName) return f;
-        return {
-          ...f,
-          properties: {
-            ...f.properties,
-            name: locName,
-          },
-        };
-      }),
+      routesGeoJSON: { type: 'FeatureCollection', features: withIds },
+      routeKeyToFeatureIds: keyToIds,
     };
   }, [routes, isTransitLayerActive, isRouteFilterActive, railCalendarMod, railCategory, onlyOperatingInSeason, season, tripHighlightActive, tripRouteIdsKey, locale]);
+
+  const setHoveredRouteState = useCallback(
+    (nextKey: string | null) => {
+      const prevKey = hoveredRouteKeyRef.current;
+      if (prevKey === nextKey) return;
+      hoveredRouteKeyRef.current = nextKey;
+      const map = mapRef.current?.getMap();
+      if (!map || !map.getSource('train-routes')) return;
+      if (prevKey) {
+        const prevIds = routeKeyToFeatureIds.get(prevKey);
+        if (prevIds) {
+          for (let i = 0; i < prevIds.length; i++) {
+            map.setFeatureState({ source: 'train-routes', id: prevIds[i] }, { hover: false });
+          }
+        }
+      }
+      if (nextKey) {
+        const nextIds = routeKeyToFeatureIds.get(nextKey);
+        if (nextIds) {
+          for (let i = 0; i < nextIds.length; i++) {
+            map.setFeatureState({ source: 'train-routes', id: nextIds[i] }, { hover: true });
+          }
+        }
+      }
+    },
+    [routeKeyToFeatureIds]
+  );
+
+  // Clear stale hover pointer when underlying route collection changes
+  useEffect(() => {
+    hoveredRouteKeyRef.current = null;
+  }, [routesGeoJSON]);
 
   const scenicOverlay = useMemo<ScenicOverlayData>(() => {
     if (!routes || !selectedRouteId || !scenicMod) {
@@ -790,9 +836,9 @@ function Map({
   }, [selectedJrPassId]);
 
 
-  // 路线与轨道文字不透明度计算（所见即所得：悬停/选中高亮当前线路，行程高亮聚焦行程路线）
+  // 路线与轨道文字不透明度计算（选中/行程走表达式，悬停走 feature-state 避免 React 提交与全网重算）
   const { routeOpacity, routeGlowOpacity, routeLabelOpacity } = useMemo(() => {
-    const activeRoute = selectedRouteId || hoveredRouteId;
+    const activeRoute = selectedRouteId;
     const hasTripRoutes = !!effectiveHighlight?.active && effectiveHighlight.routeIds.length > 0;
     const hasHoveredTripLeg = hasTripRoutes && effectiveHighlight.hoveredRouteIds.length > 0;
 
@@ -831,26 +877,28 @@ function Map({
         ]
       : true;
 
-    const baseRouteExpr: ExpressionSpecification | number = activeRoute
-      ? ['case', matchActive, 1.0, selectedRouteId ? 0.16 : 0.28]
-      : hasTripRoutes && matchTripRoute
-        ? hasHoveredTripLeg && matchHoveredTripRoute
-          ? ['case', matchHoveredTripRoute, 1.0, matchTripRoute, 0.42, 0.12]
-          : ['case', matchTripRoute, 1.0, 0.14]
-        : passFilterState ? 0.92 : 0.84;
+    const isHoveredExpr: ExpressionSpecification = ['boolean', ['feature-state', 'hover'], false];
 
-    const baseGlowExpr: ExpressionSpecification | number = activeRoute
-      ? ['case', matchActive, 0.72, 0.08]
+    const baseRouteExpr: ExpressionSpecification = activeRoute
+      ? ['case', matchActive, 1.0, isHoveredExpr, 0.72, 0.16]
       : hasTripRoutes && matchTripRoute
         ? hasHoveredTripLeg && matchHoveredTripRoute
-          ? ['case', matchHoveredTripRoute, 0.92, matchTripRoute, 0.18, 0.0]
-          : ['case', matchTripRoute, 0.78, 0.02]
-        : passFilterState ? 0.45 : 0.25;
+          ? ['case', matchHoveredTripRoute, 1.0, matchTripRoute, 0.42, isHoveredExpr, 0.6, 0.12]
+          : ['case', matchTripRoute, 1.0, isHoveredExpr, 0.6, 0.14]
+        : ['case', isHoveredExpr, 1.0, passFilterState ? 0.92 : 0.84];
+
+    const baseGlowExpr: ExpressionSpecification = activeRoute
+      ? ['case', matchActive, 0.72, isHoveredExpr, 0.48, 0.08]
+      : hasTripRoutes && matchTripRoute
+        ? hasHoveredTripLeg && matchHoveredTripRoute
+          ? ['case', matchHoveredTripRoute, 0.92, matchTripRoute, 0.18, isHoveredExpr, 0.4, 0.0]
+          : ['case', matchTripRoute, 0.78, isHoveredExpr, 0.4, 0.02]
+        : ['case', isHoveredExpr, 0.78, passFilterState ? 0.45 : 0.25];
 
     const baseLabelExpr: ExpressionSpecification | number = activeRoute
-      ? ['case', matchActive, 1.0, 0.0]
+      ? ['case', matchActive, 1.0, isHoveredExpr, 1.0, 0.0]
       : hasTripRoutes && matchTripRoute
-        ? ['case', matchTripRoute, 1.0, 0.0]
+        ? ['case', matchTripRoute, 1.0, isHoveredExpr, 1.0, 0.0]
         : 1.0;
 
     // 主干线路不透明度
@@ -869,7 +917,7 @@ function Map({
       : baseLabelExpr;
 
     return { routeOpacity: finalRouteOpacity, routeGlowOpacity: finalGlowOpacity, routeLabelOpacity: finalLabelOpacity };
-  }, [selectedRouteId, hoveredRouteId, passFilterState, effectiveHighlight]);
+  }, [selectedRouteId, passFilterState, effectiveHighlight]);
 
   // Same rule as the isCoveredByPass paint expression, for click/hover handling
   const isFeatureCovered = useCallback((p: Partial<RouteFeatureProperties>) => {
@@ -1017,6 +1065,11 @@ function Map({
       if (paperRestoreTimerRef.current !== null) {
         window.clearTimeout(paperRestoreTimerRef.current);
       }
+      if (hoverRafRef.current !== null) {
+        window.cancelAnimationFrame(hoverRafRef.current);
+      }
+      paperIdleListenerRef.current?.();
+      document.documentElement.classList.remove('is-map-moving');
       deferredBasemapCleanupRef.current?.();
     };
   }, []);
@@ -1026,6 +1079,9 @@ function Map({
       window.clearTimeout(paperRestoreTimerRef.current);
       paperRestoreTimerRef.current = null;
     }
+    paperIdleListenerRef.current?.();
+    paperIdleListenerRef.current = null;
+    document.documentElement.classList.add('is-map-moving');
     const el = paperOverlayRef.current;
     if (el) {
       el.style.opacity = '0';
@@ -1034,18 +1090,39 @@ function Map({
   }, []);
 
   const handleMoveEnd = useCallback(() => {
+    document.documentElement.classList.remove('is-map-moving');
     if (!basemapTheme || basemapTheme.paperOpacity <= 0) return;
     if (paperRestoreTimerRef.current !== null) {
       window.clearTimeout(paperRestoreTimerRef.current);
-    }
-    paperRestoreTimerRef.current = window.setTimeout(() => {
       paperRestoreTimerRef.current = null;
+    }
+    paperIdleListenerRef.current?.();
+    paperIdleListenerRef.current = null;
+
+    const revealPaper = () => {
+      if (paperRestoreTimerRef.current !== null) {
+        window.clearTimeout(paperRestoreTimerRef.current);
+        paperRestoreTimerRef.current = null;
+      }
+      paperIdleListenerRef.current?.();
+      paperIdleListenerRef.current = null;
       const el = paperOverlayRef.current;
       if (el) {
         el.style.visibility = 'visible';
         el.style.opacity = String(basemapTheme.paperOpacity);
       }
-    }, 120);
+    };
+
+    const map = mapRef.current?.getMap();
+    if (!map || map.areTilesLoaded()) {
+      paperRestoreTimerRef.current = window.setTimeout(revealPaper, 120);
+      return;
+    }
+    const onIdle = () => revealPaper();
+    map.once('idle', onIdle);
+    paperIdleListenerRef.current = () => map.off('idle', onIdle);
+    // Safety cap so paper texture never stays hidden if a tile hangs
+    paperRestoreTimerRef.current = window.setTimeout(revealPaper, 1200);
   }, [basemapTheme]);
 
   const handleLoad = useCallback((evt: MapEvent) => {
@@ -1059,8 +1136,9 @@ function Map({
     if (basemapTheme) {
       deferredBasemapCleanupRef.current?.();
       let cancelled = false;
+      const enableDem = !isConstrainedNetwork() && !isCompactViewport();
       const runDeferred = () => {
-        if (!cancelled) applyDeferredBasemapTextures(map, basemapTheme);
+        if (!cancelled) applyDeferredBasemapTextures(map, basemapTheme, enableDem);
       };
       // Stagger DEM hillshade & ocean pattern after splash exit so they don't compete with splash video decode
       const timer = window.setTimeout(() => {
@@ -1196,7 +1274,7 @@ function Map({
           if (liveTrainFeature?.properties) {
             const props = liveTrainFeature.properties as Record<string, unknown>;
             e.target.getCanvas().style.cursor = 'pointer';
-            if (hoveredRouteId) setHoveredRouteId(null);
+            setHoveredRouteState(null);
             hoveredTrainPosRef.current = { x: e.point.x, y: e.point.y };
             if (hoveredTrainTooltipRef.current) {
               positionHoveredTrainTooltip(hoveredTrainTooltipRef.current, e.point.x, e.point.y);
@@ -1208,6 +1286,9 @@ function Map({
             const nextArrLabel = String(props.arrLabel ?? '');
             const nextProgressPct = Number(props.progressPct ?? 0);
             const nextScheduleNote = String(props.scheduleNote ?? '');
+            if (hoveredTrainProgressRef.current) {
+              hoveredTrainProgressRef.current.textContent = `${nextProgressPct}%`;
+            }
             setHoveredTrain((prev) => {
               if (
                 prev &&
@@ -1216,7 +1297,6 @@ function Map({
                 prev.directionLabel === nextDirectionLabel &&
                 prev.depLabel === nextDepLabel &&
                 prev.arrLabel === nextArrLabel &&
-                prev.progressPct === nextProgressPct &&
                 prev.scheduleNote === nextScheduleNote
               ) {
                 return prev;
@@ -1234,18 +1314,37 @@ function Map({
             return;
           }
           if (hoveredTrain) setHoveredTrain(null);
+          const px = e.point.x;
+          const py = e.point.y;
+          const prevPt = lastHoverPointRef.current;
+          if (prevPt && Math.abs(px - prevPt.x) < 4 && Math.abs(py - prevPt.y) < 4) {
+            return;
+          }
+          lastHoverPointRef.current = { x: px, y: py };
           const hasRailStation = !!e.features?.some((f) => f.layer?.id?.startsWith('rail-stations-hit'));
           const hasScenic = !!e.features?.some((f) => f.layer?.id === SCENIC_RIBBON_HIT_LAYER_ID);
           const p = hasRailStation ? null : pickCoveredRouteFeature(e.features);
           const routeId = p ? getRouteKey(p) : null;
           const hasPoint = hasRailStation || hasScenic || (!routeId &&
             !!e.features?.some((f) => f.layer?.id?.startsWith('amedas-stations-hit') || f.layer?.id === 'season-cities-hit'));
-          e.target.getCanvas().style.cursor = routeId || hasPoint ? 'pointer' : '';
-          if (routeId !== hoveredRouteId) setHoveredRouteId(routeId);
+          const canvas = e.target.getCanvas();
+          if (hoverRafRef.current !== null) {
+            window.cancelAnimationFrame(hoverRafRef.current);
+          }
+          hoverRafRef.current = window.requestAnimationFrame(() => {
+            hoverRafRef.current = null;
+            canvas.style.cursor = routeId || hasPoint ? 'pointer' : '';
+            setHoveredRouteState(routeId);
+          });
         }}
         onMouseLeave={(e) => {
+          if (hoverRafRef.current !== null) {
+            window.cancelAnimationFrame(hoverRafRef.current);
+            hoverRafRef.current = null;
+          }
+          lastHoverPointRef.current = null;
           e.target.getCanvas().style.cursor = '';
-          setHoveredRouteId(null);
+          setHoveredRouteState(null);
           setHoveredTrain(null);
         }}
       >
@@ -1328,7 +1427,7 @@ function Map({
           <div className="font-serif font-bold text-[13px] text-ink">{locTrain?.trainName ?? hoveredTrain.trainName}</div>
           <div className="text-ink-2 mt-0.5 flex items-center justify-between gap-2">
             <span>{locTrain?.directionLabel ?? hoveredTrain.directionLabel}</span>
-            <span className="tabular-nums font-medium text-clay">{hoveredTrain.progressPct}%</span>
+            <span ref={hoveredTrainProgressRef} className="tabular-nums font-medium text-clay">{hoveredTrain.progressPct}%</span>
           </div>
           <div className="text-[11px] text-muted tabular-nums mt-0.5">
             {hoveredTrain.depLabel} {t.map.depLabel} → {hoveredTrain.arrLabel} {t.map.arrLabel}

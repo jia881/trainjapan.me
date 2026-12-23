@@ -27,7 +27,7 @@ import {
   seasonFromMonth,
   type RailCategory,
 } from "@/lib/plainDate";
-import Map, { type TripHighlightState } from "@/components/Map";
+import type { TripHighlightState } from "@/components/Map";
 import SplashScreen from "@/components/SplashScreen";
 import SeasonAtmosphereOverlay, { hasSeasonAtmosphereVideo } from "@/components/ui/SeasonAtmosphereOverlay";
 import Navbar from "@/components/Navbar";
@@ -36,6 +36,12 @@ import ControlPanel from "@/components/ControlPanel";
 import SearchBox from "@/components/SearchBox";
 import { MapProvider } from "react-map-gl/mapbox";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
+
+// Split ~1.8 MB mapbox-gl chunk out of initial hydration so the splash poster renders immediately
+const Map = dynamic(() => import("@/components/Map"), {
+  ssr: false,
+  loading: () => <div className="w-full h-full bg-paper" aria-hidden="true" />,
+});
 
 // Lazy-load secondary drawers and panels that are closed on initial load to shrink critical JS
 const PathfinderBar = dynamic(() => import("@/components/PathfinderBar"), { ssr: false });

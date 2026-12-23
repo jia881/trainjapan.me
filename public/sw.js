@@ -1,7 +1,9 @@
-const CACHE_NAME = 'japan-rail-v9';
+const CACHE_NAME = 'japan-rail-v10';
 const MEDIA_CACHE_NAME = 'japan-rail-media-v1';
+const SPLASH_CACHE_NAME = 'japan-rail-splash-v1';
 const MAX_MEDIA_ENTRIES = 120;
-const ACTIVE_CACHES = new Set([CACHE_NAME, MEDIA_CACHE_NAME]);
+const MAX_SPLASH_ENTRIES = 4;
+const ACTIVE_CACHES = new Set([CACHE_NAME, MEDIA_CACHE_NAME, SPLASH_CACHE_NAME]);
 const PRECACHE_URLS = [
   '/',
   '/climate-zones.json',
@@ -36,6 +38,10 @@ function isImmutableBundle(pathname) {
   return pathname.startsWith('/_next/static/');
 }
 
+function isSplashAsset(pathname) {
+  return pathname.startsWith('/splash/');
+}
+
 function isMediaAsset(pathname) {
   return (
     pathname.startsWith('/photo/') ||
@@ -44,7 +50,7 @@ function isMediaAsset(pathname) {
   );
 }
 
-function isCoreSwrAsset(pathname) {
+function isVersionedDataAsset(pathname) {
   return (
     pathname === '/climate-zones.json' ||
     pathname === '/routes.low.json' ||
@@ -92,7 +98,7 @@ self.addEventListener('fetch', (event) => {
     return;
   }
 
-  // CacheFirst for content-hashed immutable Next.js static bundles (JS/CSS/fonts)
+  // CacheFirst for immutable Next.js static bundles (JS/CSS/fonts)
   if (isImmutableBundle(url.pathname)) {
     event.respondWith(
       caches.open(CACHE_NAME).then(async (cache) => {
@@ -108,30 +114,44 @@ self.addEventListener('fetch', (event) => {
     return;
   }
 
+  // CacheFirst with tiny cap for active splash poster/video so repeat visits don't re-download MP4s
+  if (isSplashAsset(url.pathname) && !request.headers.has('range')) {
+    event.respondWith(
+      caches.open(SPLASH_CACHE_NAME).then(async (cache) => {
+        const cached = await cache.match(request);
+        if (cached) return cached;
+        const response = await fetch(request);
+        if (response && response.ok && response.status === 200 && response.type === 'basic') {
+          cache
+            .put(request, response.clone())
+            .then(() => pruneCache(cache, MAX_SPLASH_ENTRIES))
+            .catch(() => undefined);
+        }
+        return response;
+      })
+    );
+    return;
+  }
+
+  // CacheFirst for versioned core JSONs, textures, and capped static photos (bump CACHE_NAME on release)
   const isMedia = isMediaAsset(url.pathname);
-  if (!isMedia && !isCoreSwrAsset(url.pathname)) return;
+  if (!isMedia && !isVersionedDataAsset(url.pathname)) return;
 
   const targetCache = isMedia ? MEDIA_CACHE_NAME : CACHE_NAME;
-
-  // Stale-while-revalidate for map geometry, climate zones, textures, and capped static photos
   event.respondWith(
     caches.open(targetCache).then(async (cache) => {
       const cached = await cache.match(request);
-      const networkPromise = fetch(request)
-        .then((response) => {
-          if (response && response.ok && response.type === 'basic') {
-            const putTask = cache.put(request, response.clone());
-            if (isMedia) {
-              putTask.then(() => pruneCache(cache, MAX_MEDIA_ENTRIES)).catch(() => undefined);
-            } else {
-              putTask.catch(() => undefined);
-            }
-          }
-          return response;
-        })
-        .catch(() => undefined);
-
-      return cached || (await networkPromise) || Response.error();
+      if (cached) return cached;
+      const response = await fetch(request);
+      if (response && response.ok && response.type === 'basic') {
+        const putTask = cache.put(request, response.clone());
+        if (isMedia) {
+          putTask.then(() => pruneCache(cache, MAX_MEDIA_ENTRIES)).catch(() => undefined);
+        } else {
+          putTask.catch(() => undefined);
+        }
+      }
+      return response;
     })
   );
 });

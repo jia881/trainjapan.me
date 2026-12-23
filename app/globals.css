@@ -192,6 +192,16 @@
   }
 }
 
+/* Suspend expensive full-surface backdrop blurs while Mapbox is actively panning/zooming */
+html.is-map-moving .surface,
+html.is-map-moving .glass-clear,
+html.is-map-moving .glass-panel,
+html.is-map-moving .mapboxgl-ctrl-attrib {
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+  background: rgb(250 249 245 / 0.94) !important;
+}
+
 /* Carved Japanese vermilion hanko seal effect */
 .hanko-seal {
   position: relative;

@@ -1,10 +1,10 @@
 'use client';
 
-import { memo, useEffect, useMemo, useState } from 'react';
-import { Source, Layer } from 'react-map-gl/mapbox';
-import type { ExpressionSpecification } from 'mapbox-gl';
+import { memo, useEffect, useMemo, useRef, useState } from 'react';
+import { Source, Layer, useMap } from 'react-map-gl/mapbox';
+import type { ExpressionSpecification, GeoJSONSource } from 'mapbox-gl';
 import type { RouteCollection, Season } from '@/hooks/useMapState';
-import { useLiveTrainMinute } from '@/lib/liveTrainClock';
+import { liveTrainClock } from '@/lib/liveTrainClock';
 import { useLocalizedData } from '@/hooks/useLocalizedData';
 import type { RailCategory } from '@/lib/plainDate';
 
@@ -73,9 +73,14 @@ function ActiveLiveTrainsLayer({
   onlyOperatingInSeason,
   allowedRouteIds,
 }: Omit<LiveTrainsLayerProps, 'visible'>) {
-  const minuteOfDay = useLiveTrainMinute();
+  const { current: mapRef } = useMap();
   const locData = useLocalizedData();
   const [mod, setMod] = useState<LiveTimetableModule | null>(() => cachedTimetableMod);
+  const locDataRef = useRef(locData);
+
+  useEffect(() => {
+    locDataRef.current = locData;
+  }, [locData]);
 
   useEffect(() => {
     if (mod) return;
@@ -96,39 +101,55 @@ function ActiveLiveTrainsLayer({
     [mod, routes]
   );
 
-  const data = useMemo<GeoJSON.FeatureCollection<GeoJSON.Point>>(() => {
-    if (!mod || !stitchedTracks) return EMPTY_POINT_FC;
-    const list = mod.computeActiveTrains(
-      minuteOfDay,
-      stitchedTracks,
-      season,
-      railCategory,
-      onlyOperatingInSeason,
-      allowedRouteIds
-    );
-    const fc = mod.toLiveTrainsGeoJSON(list);
-    if (!locData?.liveTrains) return fc;
-    return {
-      ...fc,
-      features: fc.features.map((f) => {
-        const sid = String(f.properties?.serviceId ?? '');
-        const lt = locData.liveTrains?.[sid];
-        if (!lt) return f;
-        return {
-          ...f,
-          properties: {
-            ...f.properties,
-            trainName: lt.trainName,
-            directionLabel: lt.directionLabel,
-            scheduleNote: lt.scheduleNote,
-          },
-        };
-      }),
+  // Imperatively push updated GeoJSON directly to Mapbox on each 250ms simulation tick
+  // so the simulation avoids React re-renders and full VDOM/prop diffs.
+  useEffect(() => {
+    if (!mod || !stitchedTracks) return;
+    const pushFrame = () => {
+      const map = mapRef?.getMap();
+      if (!map) return;
+      const src = map.getSource('rail-live-trains-src') as GeoJSONSource | undefined;
+      if (!src || typeof src.setData !== 'function') return;
+
+      const list = mod.computeActiveTrains(
+        liveTrainClock.get(),
+        stitchedTracks,
+        season,
+        railCategory,
+        onlyOperatingInSeason,
+        allowedRouteIds
+      );
+      const fc = mod.toLiveTrainsGeoJSON(list);
+      const localized = locDataRef.current?.liveTrains;
+      if (!localized) {
+        src.setData(fc);
+        return;
+      }
+      src.setData({
+        ...fc,
+        features: fc.features.map((f) => {
+          const sid = String(f.properties?.serviceId ?? '');
+          const lt = localized[sid];
+          if (!lt) return f;
+          return {
+            ...f,
+            properties: {
+              ...f.properties,
+              trainName: lt.trainName,
+              directionLabel: lt.directionLabel,
+              scheduleNote: lt.scheduleNote,
+            },
+          };
+        }),
+      });
     };
-  }, [mod, stitchedTracks, minuteOfDay, season, railCategory, onlyOperatingInSeason, allowedRouteIds, locData]);
+
+    pushFrame();
+    return liveTrainClock.subscribe(pushFrame);
+  }, [mapRef, mod, stitchedTracks, season, railCategory, onlyOperatingInSeason, allowedRouteIds, locData]);
 
   return (
-    <Source id="rail-live-trains-src" type="geojson" data={data}>
+    <Source id="rail-live-trains-src" type="geojson" data={EMPTY_POINT_FC}>
       {/* Warm outer halo to distinguish active simulated trains from static stations */}
       <Layer id="rail-live-trains-halo" type="circle" paint={HALO_PAINT} />
       <Layer id="rail-live-trains-dot" type="circle" paint={DOT_PAINT} />

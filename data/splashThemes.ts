@@ -207,15 +207,21 @@ export const SPLASH_THEME_BY_ID: Record<string, SplashTheme> = Object.fromEntrie
 );
 
 const ROTATION_STORAGE_KEY = "japan_map_splash_rot_v1";
+let resolvedInitialSplash: SplashTheme | null = null;
 
 /**
  * Pick a splash theme for the given season (or an explicit `?splash=<id>` query override).
  * Rotates deterministically across the 3 themes within each season across refreshes so
  * returning visitors see a fresh train & landscape each time.
+ * Result is memoized per page load so preloading and mounting share the exact same theme.
  */
 export function pickSplashTheme(season: Season, explicitId?: string | null): SplashTheme {
   if (explicitId && SPLASH_THEME_BY_ID[explicitId]) {
-    return SPLASH_THEME_BY_ID[explicitId];
+    resolvedInitialSplash = SPLASH_THEME_BY_ID[explicitId];
+    return resolvedInitialSplash;
+  }
+  if (resolvedInitialSplash && resolvedInitialSplash.season === season) {
+    return resolvedInitialSplash;
   }
   const pool = SPLASH_THEMES.filter((t) => t.season === season);
   if (pool.length === 0) return SPLASH_THEMES[0];
@@ -231,8 +237,10 @@ export function pickSplashTheme(season: Season, explicitId?: string | null): Spl
     const next = (prev + 1) % pool.length;
     map[season] = next;
     window.sessionStorage.setItem(ROTATION_STORAGE_KEY, JSON.stringify(map));
-    return pool[next];
+    resolvedInitialSplash = pool[next];
+    return resolvedInitialSplash;
   } catch {
+    resolvedInitialSplash = pool[0];
     return pool[0];
   }
 }

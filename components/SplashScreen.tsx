@@ -83,6 +83,32 @@ function getParticleColor(kind: SplashTheme["particleKind"]): string {
   }
 }
 
+function preloadInitialSplashPoster(theme: SplashTheme) {
+  if (typeof document === "undefined") return;
+  const isMobile =
+    typeof window !== "undefined" &&
+    typeof window.matchMedia === "function" &&
+    window.matchMedia(MOBILE_MEDIA_QUERY).matches;
+  const href = isMobile ? theme.posterMobile : theme.poster;
+  if (document.querySelector(`link[rel="preload"][href="${href}"]`)) return;
+  const link = document.createElement("link");
+  link.rel = "preload";
+  link.as = "image";
+  link.type = "image/webp";
+  link.href = href;
+  link.setAttribute("fetchpriority", "high");
+  document.head.appendChild(link);
+}
+
+// Kick off poster preload as soon as this module evaluates on the client (reuses memoized pickSplashTheme)
+if (typeof window !== "undefined") {
+  try {
+    preloadInitialSplashPoster(resolveInitialTheme());
+  } catch {
+    // Ignore preload failures
+  }
+}
+
 export default function SplashScreen({ isMapReady, kigo }: SplashScreenProps) {
   const t = useMessages();
   const locale = useLocale();
@@ -107,6 +133,7 @@ export default function SplashScreen({ isMapReady, kigo }: SplashScreenProps) {
   const [unmounted, setUnmounted] = useState(false);
   const videoRef = useRef<HTMLVideoElement | null>(null);
   const mapReadyAtRef = useRef<number | null>(null);
+  const shouldAttachVideoSrc = isMapReady && !skipVideo;
 
   useEffect(() => {
     if (isMapReady && mapReadyAtRef.current === null) {
@@ -367,13 +394,13 @@ export default function SplashScreen({ isMapReady, kigo }: SplashScreenProps) {
         {!skipVideo && (
           <video
             ref={videoRef}
-            src={activeVideoSrc}
+            src={shouldAttachVideoSrc ? activeVideoSrc : undefined}
             poster={activePosterSrc}
             width={isMobileViewport ? 1280 : 1920}
             height={isMobileViewport ? 720 : 1080}
             muted
             playsInline
-            preload="auto"
+            preload={shouldAttachVideoSrc ? "auto" : "none"}
             aria-hidden="true"
             onLoadedData={() => {
               setArtworkReady(true);
