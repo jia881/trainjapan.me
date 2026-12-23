@@ -15,7 +15,6 @@ const ROUND = { 'line-cap': 'round', 'line-join': 'round' } as const;
 const BUTT_ROUND = { 'line-cap': 'butt', 'line-join': 'round' } as const;
 
 const GLOW_WIDTH: ExpressionSpecification = [...ZOOM, 4, byKind(5.5, 2.5), 8, byKind(8.5, 4.0), 12, byKind(11.5, 6.0)];
-const GLOW_BLUR = byKind(4, 2);
 const CASING_WIDTH: ExpressionSpecification = [...ZOOM, 4, byKind(4.4, 3.0), 8, byKind(6.4, 4.0), 12, byKind(8.5, 5.0)];
 const CORE_WIDTH: ExpressionSpecification = [...ZOOM, 4, byKind(3.2, 1.8), 8, byKind(4.8, 2.4), 12, byKind(6.5, 3.2)];
 const SHINKANSEN_BED_WIDTH: ExpressionSpecification = [...ZOOM, 4, 1.8, 8, 3.0, 12, 4.2];
@@ -47,7 +46,6 @@ function RouteLayers({ data, opacity, glowOpacity, labelOpacity }: RouteLayersPr
   const glowPaint = useMemo(() => ({
     'line-color': ['get', 'color'] as ExpressionSpecification,
     'line-width': GLOW_WIDTH,
-    'line-blur': GLOW_BLUR,
     'line-offset': LINE_OFFSET,
     'line-opacity': glowOpacity,
   }), [glowOpacity]);
@@ -93,7 +91,7 @@ function RouteLayers({ data, opacity, glowOpacity, labelOpacity }: RouteLayersPr
   }), [labelOpacity]);
 
   return (
-    <Source id="train-routes" type="geojson" data={data} tolerance={0.4} buffer={64}>
+    <Source id="train-routes" type="geojson" data={data} buffer={128}>
       <Layer
         id="train-routes-glow"
         type="line"

@@ -192,14 +192,19 @@
   }
 }
 
-/* Suspend expensive full-surface backdrop blurs while Mapbox is actively panning/zooming */
+/* Suspend expensive full-surface backdrop blurs & ambient blend/mask while Mapbox is panning/zooming */
 html.is-map-moving .surface,
 html.is-map-moving .glass-clear,
 html.is-map-moving .glass-panel,
 html.is-map-moving .mapboxgl-ctrl-attrib {
   backdrop-filter: none !important;
   -webkit-backdrop-filter: none !important;
-  background: rgb(250 249 245 / 0.94) !important;
+}
+
+html.is-map-moving .season-atmosphere-overlay {
+  mix-blend-mode: normal !important;
+  mask-image: none !important;
+  -webkit-mask-image: none !important;
 }
 
 /* Carved Japanese vermilion hanko seal effect */

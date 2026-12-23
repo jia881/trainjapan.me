@@ -23,7 +23,7 @@ interface SplashScreenProps {
 
 const MIN_DISPLAY_MS = 450;
 const MAX_WAIT_MS = 4000;
-const BUFFER_GRACE_MS = 650;
+const BUFFER_GRACE_MS = 2500;
 const VIDEO_DEPART_MAX_MS = 7000;
 const MAP_SETTLE_MS = 100;
 const EXIT_DURATION_MS = 460;
@@ -169,7 +169,8 @@ export default function SplashScreen({ isMapReady, kigo }: SplashScreenProps) {
   useEffect(() => {
     if (!isDeparting || !theme) return;
     const vid = videoRef.current;
-    if (skipVideo || !vid) {
+    // If timed out before map became ready, src was never attached — exit cleanly without video
+    if (skipVideo || !vid || !shouldAttachVideoSrc) {
       const immediate = window.setTimeout(() => setDepartureFinished(true), 0);
       return () => window.clearTimeout(immediate);
     }
@@ -314,7 +315,7 @@ export default function SplashScreen({ isMapReady, kigo }: SplashScreenProps) {
       cleanupListeners();
       if (finishTimer !== null) window.clearTimeout(finishTimer);
     };
-  }, [isDeparting, skipVideo, theme]);
+  }, [isDeparting, skipVideo, shouldAttachVideoSrc, theme]);
 
   const readyToExit = dismissed || departureFinished;
 

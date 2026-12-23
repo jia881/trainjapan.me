@@ -101,12 +101,26 @@ export default function SeasonAtmosphereOverlay({
     if (isBursting && !isImmersive) {
       el.currentTime = 0;
     }
-    const p = el.play();
-    if (p && typeof p.catch === 'function') {
-      p.catch(() => {
-        // Ignore autoplay restrictions gracefully
-      });
-    }
+
+    // Pause looping ambient video while the map is actively panning/zooming
+    const syncPlayback = () => {
+      if (document.documentElement.classList.contains('is-map-moving')) {
+        el.pause();
+        return;
+      }
+      const p = el.play();
+      if (p && typeof p.catch === 'function') {
+        p.catch(() => {
+          // Ignore autoplay restrictions gracefully
+        });
+      }
+    };
+
+    syncPlayback();
+    if (typeof MutationObserver === 'undefined') return;
+    const obs = new MutationObserver(syncPlayback);
+    obs.observe(document.documentElement, { attributes: true, attributeFilter: ['class'] });
+    return () => obs.disconnect();
   }, [shouldShow, isBursting, isImmersive, config]);
 
   if (!config || reduceMotion || !enabled || isConstrainedNetwork || videoFailed === config.src) {
@@ -146,7 +160,7 @@ export default function SeasonAtmosphereOverlay({
               opacity: { duration: isBursting ? 0.24 : 0.45, ease: [0.22, 1, 0.36, 1] },
               scale: { duration: isBursting ? 0.85 : 0.6, ease: [0.22, 1, 0.36, 1] },
             }}
-            className="fixed inset-0 z-20 pointer-events-none select-none overflow-hidden no-print will-change-[opacity,transform]"
+            className="season-atmosphere-overlay fixed inset-0 z-20 pointer-events-none select-none overflow-hidden no-print will-change-[opacity,transform]"
             style={{
               mixBlendMode: config.blendMode,
               maskImage:

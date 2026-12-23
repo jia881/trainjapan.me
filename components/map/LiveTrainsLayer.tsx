@@ -121,27 +121,31 @@ function ActiveLiveTrainsLayer({
       );
       const fc = mod.toLiveTrainsGeoJSON(list);
       const localized = locDataRef.current?.liveTrains;
-      if (!localized) {
-        src.setData(fc);
-        return;
+      try {
+        if (!localized) {
+          src.setData(fc);
+          return;
+        }
+        src.setData({
+          ...fc,
+          features: fc.features.map((f) => {
+            const sid = String(f.properties?.serviceId ?? '');
+            const lt = localized[sid];
+            if (!lt) return f;
+            return {
+              ...f,
+              properties: {
+                ...f.properties,
+                trainName: lt.trainName,
+                directionLabel: lt.directionLabel,
+                scheduleNote: lt.scheduleNote,
+              },
+            };
+          }),
+        });
+      } catch {
+        // Ignore transient style-reload errors so the clock subscription keeps running
       }
-      src.setData({
-        ...fc,
-        features: fc.features.map((f) => {
-          const sid = String(f.properties?.serviceId ?? '');
-          const lt = localized[sid];
-          if (!lt) return f;
-          return {
-            ...f,
-            properties: {
-              ...f.properties,
-              trainName: lt.trainName,
-              directionLabel: lt.directionLabel,
-              scheduleNote: lt.scheduleNote,
-            },
-          };
-        }),
-      });
     };
 
     pushFrame();

@@ -7,6 +7,7 @@ import mapboxgl from 'mapbox-gl';
 import type { CanvasSource, ExpressionSpecification, Map as MapboxMap } from 'mapbox-gl';
 import { Season, ClimateMode, SeasonDataMode, Attraction, RouteCollection, RouteFeature, RouteFeatureProperties, getRouteKey } from '@/hooks/useMapState';
 import { PASS_BY_ID } from '@/data/jr_passes';
+import { liveTrainClock } from '@/lib/liveTrainClock';
 import type { StationReachability, AttractionReachability } from '@/lib/chronotrainsMeta';
 import type { RailCategory } from '@/lib/plainDate';
 import type { ScenicOverlayData } from '@/data/scenic_corridors';
@@ -229,6 +230,7 @@ function Map({
   const lastHoverPointRef = useRef<{ x: number; y: number } | null>(null);
   const paperIdleListenerRef = useRef<(() => void) | null>(null);
   const [hoveredTrain, setHoveredTrain] = useState<{
+    instanceId: string;
     serviceId: string;
     trainName: string;
     directionLabel: string;
@@ -240,6 +242,13 @@ function Map({
   const hoveredTrainPosRef = useRef<{ x: number; y: number }>({ x: 0, y: 0 });
   const hoveredTrainTooltipRef = useRef<HTMLDivElement | null>(null);
   const hoveredTrainProgressRef = useRef<HTMLSpanElement | null>(null);
+  const hoveredTrainProgressValueRef = useRef<number>(0);
+  const setHoveredTrainProgressEl = useCallback((el: HTMLSpanElement | null) => {
+    hoveredTrainProgressRef.current = el;
+    if (el) {
+      el.textContent = `${hoveredTrainProgressValueRef.current}%`;
+    }
+  }, []);
   const setHoveredTrainTooltipEl = useCallback((el: HTMLDivElement | null) => {
     hoveredTrainTooltipRef.current = el;
     if (el) {
@@ -791,9 +800,21 @@ function Map({
     [routeKeyToFeatureIds]
   );
 
-  // Clear stale hover pointer when underlying route collection changes
+  // Cancel pending hover rAF and clear stale feature-state when route collection rebuilds
   useEffect(() => {
+    if (hoverRafRef.current !== null) {
+      window.cancelAnimationFrame(hoverRafRef.current);
+      hoverRafRef.current = null;
+    }
     hoveredRouteKeyRef.current = null;
+    const map = mapRef.current?.getMap();
+    if (map && map.getSource('train-routes')) {
+      try {
+        map.removeFeatureState({ source: 'train-routes' });
+      } catch {
+        // Ignore if style is still reloading
+      }
+    }
   }, [routesGeoJSON]);
 
   const scenicOverlay = useMemo<ScenicOverlayData>(() => {
@@ -1040,9 +1061,8 @@ function Map({
     if (liveTrainsEnabled && isTransitLayerActive) ids.push(LIVE_TRAINS_HIT_LAYER_ID);
     if (showRailStations) ids.push(...STATION_HIT_LAYER_IDS);
     if (scenicOverlay.points.features.length > 0) ids.push(SCENIC_RIBBON_HIT_LAYER_ID);
-    if (isTransitLayerActive || (!!effectiveHighlight?.active && effectiveHighlight.routeIds.length > 0)) {
-      ids.push('train-routes-hit');
-    }
+    // NOTE: train-routes-hit is intentionally excluded from interactiveLayerIds so react-map-gl
+    // does not run queryRenderedFeatures on every mousemove; route hit-testing runs in rAF & onClick.
     if (amedasStationsGeoJSON) {
       ids.push('amedas-stations-hit-primary', 'amedas-stations-hit-minor');
     }
@@ -1050,7 +1070,7 @@ function Map({
       ids.push('season-cities-hit');
     }
     return ids;
-  }, [liveTrainsEnabled, showRailStations, scenicOverlay.points.features.length, isTransitLayerActive, effectiveHighlight, amedasStationsGeoJSON, seasonCitiesGeoJSON]);
+  }, [liveTrainsEnabled, showRailStations, scenicOverlay.points.features.length, isTransitLayerActive, amedasStationsGeoJSON, seasonCitiesGeoJSON]);
 
   const mapboxToken = process.env.NEXT_PUBLIC_MAPBOX_TOKEN;
 
@@ -1074,6 +1094,73 @@ function Map({
     };
   }, []);
 
+  // Keep stationary live-train tooltip synced to the exact train instance after each setData frame renders
+  useEffect(() => {
+    if (!hoveredTrain) return;
+    const activeInstanceId = hoveredTrain.instanceId;
+    let cancelled = false;
+    let detachPending: (() => void) | null = null;
+
+    const clearPending = () => {
+      detachPending?.();
+      detachPending = null;
+    };
+
+    const inspectRenderedFrame = () => {
+      if (cancelled) return;
+      const map = mapRef.current?.getMap();
+      if (!map || !map.getLayer(LIVE_TRAINS_HIT_LAYER_ID)) {
+        setHoveredTrain(null);
+        return;
+      }
+      try {
+        const { x, y } = hoveredTrainPosRef.current;
+        const hits = map.queryRenderedFeatures([x, y], { layers: [LIVE_TRAINS_HIT_LAYER_ID] });
+        const match = hits.find((f) => String(f.properties?.instanceId ?? '') === activeInstanceId);
+        if (!match?.properties) {
+          setHoveredTrain(null);
+          return;
+        }
+        const nextPct = Number(match.properties.progressPct ?? 0);
+        hoveredTrainProgressValueRef.current = nextPct;
+        if (hoveredTrainProgressRef.current) {
+          hoveredTrainProgressRef.current.textContent = `${nextPct}%`;
+        }
+      } catch {
+        // Ignore transient style-reload query errors
+      }
+    };
+
+    const unsub = liveTrainClock.subscribe(() => {
+      if (cancelled) return;
+      const map = mapRef.current?.getMap();
+      if (!map) return;
+      clearPending();
+
+      const onRender = () => {
+        clearPending();
+        inspectRenderedFrame();
+      };
+      const onSourceData = (evt: { sourceId?: string; isSourceLoaded?: boolean }) => {
+        if (evt.sourceId !== 'rail-live-trains-src' || !evt.isSourceLoaded) return;
+        map.off('sourcedata', onSourceData);
+        map.once('render', onRender);
+        detachPending = () => map.off('render', onRender);
+      };
+      map.on('sourcedata', onSourceData);
+      detachPending = () => {
+        map.off('sourcedata', onSourceData);
+        map.off('render', onRender);
+      };
+    });
+
+    return () => {
+      cancelled = true;
+      clearPending();
+      unsub();
+    };
+  }, [hoveredTrain]);
+
   const handleMoveStart = useCallback(() => {
     if (paperRestoreTimerRef.current !== null) {
       window.clearTimeout(paperRestoreTimerRef.current);
@@ -1081,17 +1168,27 @@ function Map({
     }
     paperIdleListenerRef.current?.();
     paperIdleListenerRef.current = null;
+    if (hoverRafRef.current !== null) {
+      window.cancelAnimationFrame(hoverRafRef.current);
+      hoverRafRef.current = null;
+    }
+    lastHoverPointRef.current = null;
+    setHoveredRouteState(null);
+    setHoveredTrain(null);
     document.documentElement.classList.add('is-map-moving');
     const el = paperOverlayRef.current;
     if (el) {
       el.style.opacity = '0';
       el.style.visibility = 'hidden';
     }
-  }, []);
+  }, [setHoveredRouteState]);
 
   const handleMoveEnd = useCallback(() => {
-    document.documentElement.classList.remove('is-map-moving');
-    if (!basemapTheme || basemapTheme.paperOpacity <= 0) return;
+    const map = mapRef.current?.getMap();
+    if (map) {
+      const quantized = Math.round(map.getZoom() * 5) / 5;
+      setZoomLevel((prev) => (prev === quantized ? prev : quantized));
+    }
     if (paperRestoreTimerRef.current !== null) {
       window.clearTimeout(paperRestoreTimerRef.current);
       paperRestoreTimerRef.current = null;
@@ -1099,30 +1196,32 @@ function Map({
     paperIdleListenerRef.current?.();
     paperIdleListenerRef.current = null;
 
-    const revealPaper = () => {
+    const revealAfterSettle = () => {
       if (paperRestoreTimerRef.current !== null) {
         window.clearTimeout(paperRestoreTimerRef.current);
         paperRestoreTimerRef.current = null;
       }
       paperIdleListenerRef.current?.();
       paperIdleListenerRef.current = null;
-      const el = paperOverlayRef.current;
-      if (el) {
-        el.style.visibility = 'visible';
-        el.style.opacity = String(basemapTheme.paperOpacity);
+      document.documentElement.classList.remove('is-map-moving');
+      if (basemapTheme && basemapTheme.paperOpacity > 0) {
+        const el = paperOverlayRef.current;
+        if (el) {
+          el.style.visibility = 'visible';
+          el.style.opacity = String(basemapTheme.paperOpacity);
+        }
       }
     };
 
-    const map = mapRef.current?.getMap();
     if (!map || map.areTilesLoaded()) {
-      paperRestoreTimerRef.current = window.setTimeout(revealPaper, 120);
+      paperRestoreTimerRef.current = window.setTimeout(revealAfterSettle, 120);
       return;
     }
-    const onIdle = () => revealPaper();
+    const onIdle = () => revealAfterSettle();
     map.once('idle', onIdle);
     paperIdleListenerRef.current = () => map.off('idle', onIdle);
-    // Safety cap so paper texture never stays hidden if a tile hangs
-    paperRestoreTimerRef.current = window.setTimeout(revealPaper, 1200);
+    // Safety cap so blur & paper texture never stay suspended if a tile hangs
+    paperRestoreTimerRef.current = window.setTimeout(revealAfterSettle, 1200);
   }, [basemapTheme]);
 
   const handleLoad = useCallback((evt: MapEvent) => {
@@ -1187,10 +1286,6 @@ function Map({
         reuseMaps
         language="ja"
         initialViewState={INITIAL_VIEW_STATE}
-        onZoom={evt => {
-          const quantized = Math.round(evt.viewState.zoom * 5) / 5;
-          setZoomLevel(prev => (prev === quantized ? prev : quantized));
-        }}
         onMoveStart={handleMoveStart}
         onMoveEnd={handleMoveEnd}
         onLoad={handleLoad}
@@ -1234,11 +1329,15 @@ function Map({
               return;
             }
           }
-          const p = pickCoveredRouteFeature(e.features);
-          if (p) {
-            setSelectedRailStationId(null);
-            setSelectedRouteId(getRouteKey(p));
-            return;
+          const routeMap = e.target;
+          if (routeMap.getLayer('train-routes-hit')) {
+            const routeHits = routeMap.queryRenderedFeatures(e.point, { layers: ['train-routes-hit'] });
+            const p = pickCoveredRouteFeature(routeHits);
+            if (p) {
+              setSelectedRailStationId(null);
+              setSelectedRouteId(getRouteKey(p));
+              return;
+            }
           }
           if (selectedRailStationId) {
             setSelectedRailStationId(null);
@@ -1270,15 +1369,38 @@ function Map({
           }
         }}
         onMouseMove={(e) => {
-          const liveTrainFeature = e.features?.find((f) => f.layer?.id === LIVE_TRAINS_HIT_LAYER_ID);
+          if (document.documentElement.classList.contains('is-map-moving')) return;
+          const trainHits = e.features?.filter((f) => f.layer?.id === LIVE_TRAINS_HIT_LAYER_ID);
+          let liveTrainFeature = trainHits?.[0];
+          if (trainHits && trainHits.length > 1) {
+            let bestDistSq = Infinity;
+            for (const f of trainHits) {
+              const coords = (f.geometry as GeoJSON.Point | undefined)?.coordinates;
+              if (!coords) continue;
+              const projected = e.target.project([coords[0], coords[1]]);
+              const dx = projected.x - e.point.x;
+              const dy = projected.y - e.point.y;
+              const d2 = dx * dx + dy * dy;
+              if (d2 < bestDistSq) {
+                bestDistSq = d2;
+                liveTrainFeature = f;
+              }
+            }
+          }
           if (liveTrainFeature?.properties) {
             const props = liveTrainFeature.properties as Record<string, unknown>;
+            if (hoverRafRef.current !== null) {
+              window.cancelAnimationFrame(hoverRafRef.current);
+              hoverRafRef.current = null;
+            }
+            lastHoverPointRef.current = null;
             e.target.getCanvas().style.cursor = 'pointer';
             setHoveredRouteState(null);
             hoveredTrainPosRef.current = { x: e.point.x, y: e.point.y };
             if (hoveredTrainTooltipRef.current) {
               positionHoveredTrainTooltip(hoveredTrainTooltipRef.current, e.point.x, e.point.y);
             }
+            const nextInstanceId = String(props.instanceId ?? props.serviceId ?? '');
             const nextServiceId = String(props.serviceId ?? '');
             const nextTrainName = String(props.trainName ?? '');
             const nextDirectionLabel = String(props.directionLabel ?? '');
@@ -1286,12 +1408,14 @@ function Map({
             const nextArrLabel = String(props.arrLabel ?? '');
             const nextProgressPct = Number(props.progressPct ?? 0);
             const nextScheduleNote = String(props.scheduleNote ?? '');
+            hoveredTrainProgressValueRef.current = nextProgressPct;
             if (hoveredTrainProgressRef.current) {
               hoveredTrainProgressRef.current.textContent = `${nextProgressPct}%`;
             }
             setHoveredTrain((prev) => {
               if (
                 prev &&
+                prev.instanceId === nextInstanceId &&
                 prev.serviceId === nextServiceId &&
                 prev.trainName === nextTrainName &&
                 prev.directionLabel === nextDirectionLabel &&
@@ -1302,6 +1426,7 @@ function Map({
                 return prev;
               }
               return {
+                instanceId: nextInstanceId,
                 serviceId: nextServiceId,
                 trainName: nextTrainName,
                 directionLabel: nextDirectionLabel,
@@ -1323,16 +1448,21 @@ function Map({
           lastHoverPointRef.current = { x: px, y: py };
           const hasRailStation = !!e.features?.some((f) => f.layer?.id?.startsWith('rail-stations-hit'));
           const hasScenic = !!e.features?.some((f) => f.layer?.id === SCENIC_RIBBON_HIT_LAYER_ID);
-          const p = hasRailStation ? null : pickCoveredRouteFeature(e.features);
-          const routeId = p ? getRouteKey(p) : null;
-          const hasPoint = hasRailStation || hasScenic || (!routeId &&
-            !!e.features?.some((f) => f.layer?.id?.startsWith('amedas-stations-hit') || f.layer?.id === 'season-cities-hit'));
-          const canvas = e.target.getCanvas();
+          const hasOtherPoint = !!e.features?.some((f) => f.layer?.id?.startsWith('amedas-stations-hit') || f.layer?.id === 'season-cities-hit');
+          const map = e.target;
+          const canvas = map.getCanvas();
           if (hoverRafRef.current !== null) {
             window.cancelAnimationFrame(hoverRafRef.current);
           }
           hoverRafRef.current = window.requestAnimationFrame(() => {
             hoverRafRef.current = null;
+            let routeId: string | null = null;
+            if (!hasRailStation && map.getLayer('train-routes-hit')) {
+              const routeHits = map.queryRenderedFeatures([px, py], { layers: ['train-routes-hit'] });
+              const p = pickCoveredRouteFeature(routeHits);
+              routeId = p ? getRouteKey(p) : null;
+            }
+            const hasPoint = hasRailStation || hasScenic || (!routeId && hasOtherPoint);
             canvas.style.cursor = routeId || hasPoint ? 'pointer' : '';
             setHoveredRouteState(routeId);
           });
@@ -1427,7 +1557,7 @@ function Map({
           <div className="font-serif font-bold text-[13px] text-ink">{locTrain?.trainName ?? hoveredTrain.trainName}</div>
           <div className="text-ink-2 mt-0.5 flex items-center justify-between gap-2">
             <span>{locTrain?.directionLabel ?? hoveredTrain.directionLabel}</span>
-            <span ref={hoveredTrainProgressRef} className="tabular-nums font-medium text-clay">{hoveredTrain.progressPct}%</span>
+            <span ref={setHoveredTrainProgressEl} className="tabular-nums font-medium text-clay" />
           </div>
           <div className="text-[11px] text-muted tabular-nums mt-0.5">
             {hoveredTrain.depLabel} {t.map.depLabel} → {hoveredTrain.arrLabel} {t.map.arrLabel}

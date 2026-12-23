@@ -1,3 +1,4 @@
+// Bump CACHE_NAME whenever /routes*.json, /climate-zones.json, or /textures/* change.
 const CACHE_NAME = 'japan-rail-v10';
 const MEDIA_CACHE_NAME = 'japan-rail-media-v1';
 const SPLASH_CACHE_NAME = 'japan-rail-splash-v1';
