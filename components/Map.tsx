@@ -152,6 +152,20 @@ const FIELD_LAYER = 'season-field';
 const SEASONS: Season[] = ['spring', 'summer', 'autumn', 'winter'];
 // Overlay goes under the basemap's water layers, so the sea and lakes clip it at the coastline
 const OVERLAY_BEFORE_IDS = ['waterway-shadow', 'water-shadow', 'water'];
+const ORIGIN_LABELS: Record<Locale, string> = {
+  'zh-CN': '出发',
+  'zh-TW': '出發',
+  ja: '出発',
+  ko: '출발',
+  en: 'Origin',
+};
+const BOUNDARY_LABELS: Record<Locale, string> = {
+  'zh-CN': '边界',
+  'zh-TW': '邊界',
+  ja: '境界',
+  ko: '경계',
+  en: 'Boundary',
+};
 const EMPTY_SUBSCRIBE = () => () => {};
 const GET_CLIENT_TRUE = () => true;
 const GET_SERVER_FALSE = () => false;
@@ -282,7 +296,7 @@ function Map({
     !!(effectiveHighlight?.active && effectiveHighlight.routeIds.length > 0);
 
   // Dual-stage on-demand LOD: avoid competing with Mapbox tiles when transit layer is off;
-  // fetch lightweight <170KB routes.low.json immediately when needed, and only fetch full 3.4MB
+  // fetch lightweight ~251KB routes.low.json (47KB gz) immediately when needed, and only fetch full 3.5MB
   // routes.json when zoomed in (>=7.5), selecting a route/train, or highlighting trips.
   useEffect(() => {
     let cancelled = false;
@@ -633,8 +647,9 @@ function Map({
 
       setOverlayVisibility('visible');
 
-      // Pre-build remaining seasons during idle time, yielding between each season so user input stays responsive
-      if (climateMode === 'season') {
+      // Pre-build remaining seasons during idle time on desktop/unconstrained networks,
+      // yielding between each season so user input stays responsive.
+      if (climateMode === 'season' && !isConstrainedNetwork() && !isCompactViewport()) {
         let cancelled = false;
         const yieldToMain = (): Promise<void> => {
           const sched = (window as unknown as { scheduler?: { yield?: () => Promise<void> } }).scheduler;
@@ -867,11 +882,20 @@ function Map({
   }, [passFilterState]);
 
   // Uncovered routes are drawn transparent but still hit-testable, so skip past them
-  // to the first visible route under the cursor.
-  const pickCoveredFeature = useCallback((features?: { properties: GeoJSON.GeoJsonProperties }[]) =>
-    features?.map(f => f.properties as Partial<RouteFeatureProperties> | null)
-      .find((p): p is Partial<RouteFeatureProperties> => !!p?.id && isFeatureCovered(p)),
-  [isFeatureCovered]);
+  // to the first visible route under the cursor without allocating intermediate arrays.
+  const pickCoveredRouteFeature = useCallback(
+    (features?: { layer?: { id?: string }; properties: GeoJSON.GeoJsonProperties }[]) => {
+      if (!features) return null;
+      for (let i = 0; i < features.length; i++) {
+        const f = features[i];
+        if (f.layer?.id !== 'train-routes-hit') continue;
+        const p = f.properties as Partial<RouteFeatureProperties> | null;
+        if (p?.id && isFeatureCovered(p)) return p;
+      }
+      return null;
+    },
+    [isFeatureCovered]
+  );
 
   const liveAmedasLayerMetric = useMemo<AmedasMetric | null>(() => {
     if (!climateVisible) return null;
@@ -935,20 +959,6 @@ function Map({
     if (!showRailStations) return EMPTY_POINT_FC;
     const tripIds = new Set(effectiveHighlight?.active ? effectiveHighlight.stationIds : []);
     const hoveredIds = new Set(effectiveHighlight?.active ? effectiveHighlight.hoveredStationIds : []);
-    const originLabels: Record<Locale, string> = {
-      'zh-CN': '出发',
-      'zh-TW': '出發',
-      ja: '出発',
-      ko: '출발',
-      en: 'Origin',
-    };
-    const boundaryLabels: Record<Locale, string> = {
-      'zh-CN': '边界',
-      'zh-TW': '邊界',
-      ja: '境界',
-      ko: '경계',
-      en: 'Boundary',
-    };
     return toRailStationsGeoJSON({
       selectedStationId: selectedRailStationId,
       selectedRouteId,
@@ -960,8 +970,8 @@ function Map({
       reachabilityOriginId,
       reachabilityMaxMinutes,
       stationNames: locData?.stations,
-      originLabel: originLabels[locale],
-      boundaryLabel: boundaryLabels[locale],
+      originLabel: ORIGIN_LABELS[locale],
+      boundaryLabel: BOUNDARY_LABELS[locale],
     });
   }, [
     showRailStations,
@@ -1052,7 +1062,7 @@ function Map({
       const runDeferred = () => {
         if (!cancelled) applyDeferredBasemapTextures(map, basemapTheme);
       };
-      // Stagger DEM hillshade & ocean pattern after splash exit so they don't compete with 4K video decode
+      // Stagger DEM hillshade & ocean pattern after splash exit so they don't compete with splash video decode
       const timer = window.setTimeout(() => {
         if (typeof window.requestIdleCallback === 'function') {
           const idleId = window.requestIdleCallback(runDeferred, { timeout: 1200 });
@@ -1146,8 +1156,7 @@ function Map({
               return;
             }
           }
-          const routeFeatures = e.features?.filter((f) => f.layer?.id === 'train-routes-hit');
-          const p = pickCoveredFeature(routeFeatures);
+          const p = pickCoveredRouteFeature(e.features);
           if (p) {
             setSelectedRailStationId(null);
             setSelectedRouteId(getRouteKey(p));
@@ -1227,8 +1236,7 @@ function Map({
           if (hoveredTrain) setHoveredTrain(null);
           const hasRailStation = !!e.features?.some((f) => f.layer?.id?.startsWith('rail-stations-hit'));
           const hasScenic = !!e.features?.some((f) => f.layer?.id === SCENIC_RIBBON_HIT_LAYER_ID);
-          const routeFeatures = e.features?.filter((f) => f.layer?.id === 'train-routes-hit');
-          const p = hasRailStation ? null : pickCoveredFeature(routeFeatures);
+          const p = hasRailStation ? null : pickCoveredRouteFeature(e.features);
           const routeId = p ? getRouteKey(p) : null;
           const hasPoint = hasRailStation || hasScenic || (!routeId &&
             !!e.features?.some((f) => f.layer?.id?.startsWith('amedas-stations-hit') || f.layer?.id === 'season-cities-hit'));

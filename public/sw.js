@@ -1,4 +1,7 @@
-const CACHE_NAME = 'japan-rail-v8';
+const CACHE_NAME = 'japan-rail-v9';
+const MEDIA_CACHE_NAME = 'japan-rail-media-v1';
+const MAX_MEDIA_ENTRIES = 120;
+const ACTIVE_CACHES = new Set([CACHE_NAME, MEDIA_CACHE_NAME]);
 const PRECACHE_URLS = [
   '/',
   '/climate-zones.json',
@@ -23,7 +26,7 @@ self.addEventListener('activate', (event) => {
     caches
       .keys()
       .then((keys) =>
-        Promise.all(keys.filter((k) => k !== CACHE_NAME).map((k) => caches.delete(k)))
+        Promise.all(keys.filter((k) => !ACTIVE_CACHES.has(k)).map((k) => caches.delete(k)))
       )
       .then(() => self.clients.claim())
   );
@@ -33,7 +36,15 @@ function isImmutableBundle(pathname) {
   return pathname.startsWith('/_next/static/');
 }
 
-function isSwrAsset(pathname) {
+function isMediaAsset(pathname) {
+  return (
+    pathname.startsWith('/photo/') ||
+    pathname.startsWith('/images/attractions/') ||
+    pathname.startsWith('/images/thumbs/')
+  );
+}
+
+function isCoreSwrAsset(pathname) {
   return (
     pathname === '/climate-zones.json' ||
     pathname === '/routes.low.json' ||
@@ -43,11 +54,17 @@ function isSwrAsset(pathname) {
     pathname === '/icon-192.png' ||
     pathname === '/icon-512.png' ||
     pathname === '/apple-touch-icon.png' ||
-    pathname.startsWith('/photo/') ||
-    pathname.startsWith('/images/attractions/') ||
-    pathname.startsWith('/images/thumbs/') ||
     pathname.startsWith('/textures/')
   );
+}
+
+async function pruneCache(cache, maxEntries) {
+  const keys = await cache.keys();
+  const excess = keys.length - maxEntries;
+  if (excess <= 0) return;
+  for (let i = 0; i < excess; i++) {
+    await cache.delete(keys[i]);
+  }
 }
 
 self.addEventListener('fetch', (event) => {
@@ -91,16 +108,24 @@ self.addEventListener('fetch', (event) => {
     return;
   }
 
-  if (!isSwrAsset(url.pathname)) return;
+  const isMedia = isMediaAsset(url.pathname);
+  if (!isMedia && !isCoreSwrAsset(url.pathname)) return;
 
-  // Stale-while-revalidate for map geometry, climate zones, and static photos
+  const targetCache = isMedia ? MEDIA_CACHE_NAME : CACHE_NAME;
+
+  // Stale-while-revalidate for map geometry, climate zones, textures, and capped static photos
   event.respondWith(
-    caches.open(CACHE_NAME).then(async (cache) => {
+    caches.open(targetCache).then(async (cache) => {
       const cached = await cache.match(request);
       const networkPromise = fetch(request)
         .then((response) => {
           if (response && response.ok && response.type === 'basic') {
-            cache.put(request, response.clone()).catch(() => undefined);
+            const putTask = cache.put(request, response.clone());
+            if (isMedia) {
+              putTask.then(() => pruneCache(cache, MAX_MEDIA_ENTRIES)).catch(() => undefined);
+            } else {
+              putTask.catch(() => undefined);
+            }
           }
           return response;
         })
