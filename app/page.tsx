@@ -95,7 +95,7 @@ export default function Home() {
     clearSelectedRoute,
     selectedJrPassId,
     setSelectedJrPassId
-  } = useMapState();
+  } = useMapState({ initialLayers: ['transit'] });
 
   const [amedasSnapshot, setAmedasSnapshot] = useState<AmedasSnapshot | null>(null);
   const [amedasLoading, setAmedasLoading] = useState(false);
@@ -230,7 +230,7 @@ export default function Home() {
   const [hoveredTripLegUid, setHoveredTripLegUid] = useState<string | null>(null);
   const [tripFitRequest, setTripFitRequest] = useState<{ key: number; bounds: [number, number, number, number] } | null>(null);
   const [railCategory, setRailCategory] = useState<RailCategory>('all');
-  const [onlyOperatingInSeason, setOnlyOperatingInSeason] = useState(false);
+  const [onlyOperatingInSeason, setOnlyOperatingInSeason] = useState(true);
   const prefersReducedMotion = useReducedMotion();
 
   // Phase 6: A -> B rail pathfinder state & URL deep-link sync guard

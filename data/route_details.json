@@ -165,7 +165,6 @@
     "images": [
       "/photo/hokkaido-shinkansen_1.jpg",
       "/photo/hokkaido-shinkansen_2.jpg",
-      "/photo/hokkaido-shinkansen_3.jpg",
       "/photo/hokkaido-shinkansen_5.jpg"
     ],
     "operator": "JR 北海道",
@@ -300,8 +299,7 @@
       "/photo/hokuriku-shinkansen_1.jpg",
       "/photo/hokuriku-shinkansen_2.jpg",
       "/photo/hokuriku-shinkansen_3.jpg",
-      "/photo/hokuriku-shinkansen_4.jpg",
-      "/photo/hokuriku-shinkansen_5.jpg"
+      "/photo/hokuriku-shinkansen_4.jpg"
     ],
     "operator": "JR 东日本 / JR 西日本",
     "fare": "约 14,000 日元 (东京-金泽)",
@@ -336,8 +334,7 @@
       "/photo/haruka-express_1.jpg",
       "/photo/haruka-express_2.jpg",
       "/photo/haruka-express_3.jpg",
-      "/photo/haruka-express_4.jpg",
-      "/photo/haruka-express_5.jpg"
+      "/photo/haruka-express_4.jpg"
     ],
     "operator": "JR 西日本",
     "fare": "约 3,000 日元 (关西机场-京都)",
@@ -449,7 +446,6 @@
       "/photo/yamagata-shinkansen_1.jpg",
       "/photo/yamagata-shinkansen_2.jpg",
       "/photo/yamagata-shinkansen_3.jpg",
-      "/photo/yamagata-shinkansen_4.jpg",
       "/photo/yamagata-shinkansen_5.jpg"
     ],
     "trainTypes": [
@@ -719,7 +715,6 @@
     ],
     "description": "连接关西与北陆地区的主力特急列车。北陆新干线延伸后，主要作为接驳列车运行于大阪至敦贺之间。",
     "images": [
-      "/photo/thunderbird_1.jpg",
       "/photo/thunderbird_2.jpg",
       "/photo/thunderbird_3.jpg",
       "/photo/thunderbird_4.jpg",
@@ -764,8 +759,7 @@
       "/photo/azusa_1.jpg",
       "/photo/azusa_2.jpg",
       "/photo/azusa_3.jpg",
-      "/photo/azusa_4.jpg",
-      "/photo/azusa_5.jpg"
+      "/photo/azusa_4.jpg"
     ],
     "trainTypes": [
       {
