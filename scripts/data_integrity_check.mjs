@@ -20,7 +20,8 @@ const ALLOW_JUMP = {
   'hokkaido-shinkansen': 9.0,
   'hokuriku-shinkansen-west': 7.5,
   'kyushu-shinkansen-south': 3.6,
-  'shiki-shima': 4.0,
+  'shiki-shima': 9.0,
+  'shiki-shima-winter': 4.0,
 };
 
 /** 允许保留 MultiLineString 的路线 id (折返单线化路线) */

@@ -1184,20 +1184,29 @@
       ]
     },
     "shiki-shima": {
-      "duration": "Multi-day cruise itineraries",
-      "fare": "Approx. ¥400,000–1,000,000",
+      "duration": "3 nights / 4 days cruise itinerary",
+      "fare": "Approx. ¥750,000–1,200,000",
       "operator": "JR East",
-      "frequency": "Scheduled departures (Tohoku / Hokkaido routes)",
+      "frequency": "Spring / Summer / Autumn scheduled departures (3N4D Tohoku & Hokkaido)",
       "reservation": "Advance lottery application required",
       "passCoverage": "Not covered by any rail pass",
       "stops": [
         "Ueno",
-        "Nikko",
+        "Utsunomiya",
+        "Fukushima",
+        "Sendai",
+        "Morioka",
+        "Aomori",
         "Hakodate",
         "Noboribetsu",
-        "Aomori"
+        "Akita",
+        "Murakami",
+        "Niigata",
+        "Nagaoka",
+        "Takasaki",
+        "Ueno"
       ],
-      "description": "JR East's futuristic champagne-gold luxury cruise train showcases striking geometric windows, hinoki cypress baths in top suites, and refined French-inspired regional gastronomy.",
+      "description": "JR East's champagne-gold luxury cruise train (Series E001). This 3-night, 4-day spring/summer/autumn course departs Ueno north through Tohoku and the Seikan Tunnel to Hakodate and Noboribetsu, returning along the Sea of Japan coast via Niigata and Takasaki.",
       "trainTypes": [
         {
           "name": "Series E001",
@@ -2304,6 +2313,41 @@
         "Cross-platform Nishi Kyushu Shinkansen transfer at Takeo-Onsen",
         "Access to Arita porcelain town & Huis Ten Bosch",
         "Classic direction-reversal switchback at Hayaki"
+      ]
+    },
+    "shiki-shima-winter": {
+      "duration": "2 nights / 3 days cruise itinerary",
+      "fare": "Approx. ¥550,000–900,000",
+      "operator": "JR East",
+      "frequency": "Winter scheduled departures (2N3D Tohoku snow & crafts)",
+      "reservation": "Advance lottery application required",
+      "passCoverage": "Not covered by any rail pass",
+      "stops": [
+        "Ueno",
+        "Mito",
+        "Iwaki",
+        "Sendai",
+        "Morioka",
+        "Aomori",
+        "Hirosaki",
+        "Akita",
+        "Yamagata",
+        "Fukushima",
+        "Koriyama",
+        "Utsunomiya",
+        "Ueno"
+      ],
+      "description": "Winter-exclusive 2-night, 3-day Tohoku loop departing Ueno via the Pacific-side Joban Line to Sendai, Morioka, and Aomori, returning inland through Hirosaki, Akita, Yamagata, and Fukushima.",
+      "trainTypes": [
+        {
+          "name": "Series E001",
+          "desc": "10-car dual-mode electric/diesel trainset in champagne gold, able to traverse both electrified and non-electrified lines."
+        }
+      ],
+      "amenities": [
+        "Futuristic geometric window design",
+        "Wooden bathtubs (select suites)",
+        "Upscale observation lounge"
       ]
     }
   },

@@ -446,11 +446,19 @@ export const ROUTE_OPERATIONS: Record<string, RouteOperationsInfo> = {
   },
   'shiki-shima': {
     categories: ['scenic_sleeper'],
-    seasons: ['spring', 'summer', 'autumn', 'winter'],
-    seasonalNote: '顶级邮轮列车（含春夏秋 1–3 泊行程与冬季限定东日本路线）',
-    scheduleSummary: '按官方旅行行程发班（高倍率事前抽签制）',
+    seasons: ['spring', 'summer', 'autumn'],
+    seasonalNote: '顶级邮轮列车（春夏秋 3 晚 4 日东北·北海道行程，经青函隧道往返函馆与登别）',
+    scheduleSummary: '春/夏/秋按官方行程发班（高倍率事前抽签制）',
     booking: { ...PORTALS.cruise_lottery, url: 'https://www.jreast.co.jp/shiki-shima/' },
-    verifiedAt: '2026-11-14',
+    verifiedAt: '2026-12-25',
+  },
+  'shiki-shima-winter': {
+    categories: ['scenic_sleeper'],
+    seasons: ['winter'],
+    seasonalNote: '顶级邮轮列车（冬季限定 2 晚 3 日东北雪景与工艺环线）',
+    scheduleSummary: '冬季（12–3月）按官方行程发班（高倍率事前抽签制）',
+    booking: { ...PORTALS.cruise_lottery, url: 'https://www.jreast.co.jp/shiki-shima/' },
+    verifiedAt: '2026-12-25',
   },
   'hinotori': {
     categories: ['private_urban'],

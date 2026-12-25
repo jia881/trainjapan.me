@@ -413,7 +413,6 @@
       "/photo/akita-shinkansen_1.jpg",
       "/photo/akita-shinkansen_2.jpg",
       "/photo/akita-shinkansen_3.jpg",
-      "/photo/akita-shinkansen_4.jpg",
       "/photo/akita-shinkansen_5.jpg"
     ],
     "trainTypes": [
@@ -1162,16 +1161,25 @@
   },
   "shiki-shima": {
     "id": "shiki-shima",
-    "name": "四季岛号 (Train Suite Shiki-shima)",
-    "duration": "多日巡游路线",
+    "name": "四季岛号 春夏秋 (Train Suite Shiki-shima)",
+    "duration": "3晚4日巡游路线",
     "stops": [
       "上野",
-      "日光",
+      "宇都宫",
+      "福岛",
+      "仙台",
+      "盛冈",
+      "青森",
       "函馆",
       "登别",
-      "青森"
+      "秋田",
+      "村上",
+      "新潟",
+      "长冈",
+      "高崎",
+      "上野"
     ],
-    "description": "JR东日本推出的未来派豪华卧铺列车，外观采用香槟金色，拥有极具科幻感的几何车窗设计和顶级法式料理体验。",
+    "description": "JR东日本推出的香槟金色豪华邮轮卧铺列车（E001形）。本条为春夏秋3晚4日主行程，从上野出发经东北干线穿过青函隧道前往函馆与登别，再沿日本海侧羽越本线与信越·上越·高崎线返回上野。",
     "images": [
       "/photo/shiki-shima_1.jpg",
       "/photo/shiki-shima_2.jpg",
@@ -1186,8 +1194,8 @@
       }
     ],
     "operator": "JR 东日本",
-    "fare": "约 40万 - 100万 日元",
-    "frequency": "定期发车 (东北/北海道行程)",
+    "fare": "约 75万 - 120万 日元",
+    "frequency": "春/夏/秋定期发车（3晚4日东北·北海道行程）",
     "reservation": "需提前申请抽选",
     "passCoverage": "不适用任何铁路通票",
     "amenities": [
@@ -1196,7 +1204,53 @@
       "高级休息室"
     ],
     "website": "https://www.jreast.co.jp/shiki-shima/en/",
-    "verifiedAt": "2026-10-26"
+    "verifiedAt": "2026-12-25"
+  },
+  "shiki-shima-winter": {
+    "id": "shiki-shima-winter",
+    "name": "四季岛号 冬季 (Train Suite Shiki-shima Winter)",
+    "duration": "2晚3日巡游路线",
+    "stops": [
+      "上野",
+      "水户",
+      "磐城",
+      "仙台",
+      "盛冈",
+      "青森",
+      "弘前",
+      "秋田",
+      "山形",
+      "福岛",
+      "郡山",
+      "宇都宫",
+      "上野"
+    ],
+    "description": "JR东日本四季岛号冬季限定2晚3日东北环线行程，从上野出发经太平洋侧常磐线北上至仙台、盛冈与青森，再沿奥羽本线与东北本线经弘前、秋田、山形、福岛返回上野，主打雪国工艺与冬季海鲜体验。",
+    "images": [
+      "/photo/shiki-shima_1.jpg",
+      "/photo/shiki-shima_2.jpg",
+      "/photo/shiki-shima_3.jpg",
+      "/photo/shiki-shima_4.jpg",
+      "/photo/shiki-shima_5.jpg"
+    ],
+    "trainTypes": [
+      {
+        "name": "E001形",
+        "desc": "10节编组，可在电化与非电化区间运行的电力/柴油双动力列车，香槟金色车身。"
+      }
+    ],
+    "operator": "JR 东日本",
+    "fare": "约 55万 - 90万 日元",
+    "frequency": "冬季限定发车（2晚3日东北雪景工艺行程）",
+    "reservation": "需提前申请抽选",
+    "passCoverage": "不适用任何铁路通票",
+    "amenities": [
+      "未来感几何车窗设计",
+      "木制浴缸(部分房型)",
+      "高级休息室"
+    ],
+    "website": "https://www.jreast.co.jp/shiki-shima/en/",
+    "verifiedAt": "2026-12-25"
   },
   "hinotori": {
     "id": "hinotori",
