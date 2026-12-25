@@ -209,7 +209,6 @@
       "/photo/kyushu-shinkansen_1.jpg",
       "/photo/kyushu-shinkansen_2.jpg",
       "/photo/kyushu-shinkansen_3.jpg",
-      "/photo/kyushu-shinkansen_4.jpg",
       "/photo/kyushu-shinkansen_5.jpg"
     ],
     "operator": "JR 九州",
@@ -445,8 +444,7 @@
     "images": [
       "/photo/yamagata-shinkansen_1.jpg",
       "/photo/yamagata-shinkansen_2.jpg",
-      "/photo/yamagata-shinkansen_3.jpg",
-      "/photo/yamagata-shinkansen_5.jpg"
+      "/photo/yamagata-shinkansen_3.jpg"
     ],
     "trainTypes": [
       {
@@ -2687,5 +2685,254 @@
     ],
     "website": "https://www.jrkyushu.co.jp/cn/train/index.html",
     "verifiedAt": "2026-11-18"
+  },
+  "soya": {
+    "id": "soya",
+    "name": "特急 宗谷号 (そうや / Soya)",
+    "duration": "约 5小时10分钟 (札幌 - 稚内)",
+    "stops": [
+      "札幌",
+      "岩见泽",
+      "泷川",
+      "深川",
+      "旭川",
+      "名寄",
+      "音威子府",
+      "幌延",
+      "南稚内",
+      "稚内"
+    ],
+    "description": "JR北海道运行于札幌与日本最北端车站稚内之间的看板特急列车，全程396.2公里，使用キハ261系0番台气动车，沿途穿越上川盆地、天盐川峡谷，晴天可在幌延至稚内间远眺利尻富士。",
+    "images": [
+      "/photo/soya_1.jpg",
+      "/photo/soya_2.jpg",
+      "/photo/soya_3.jpg",
+      "/photo/soya_4.jpg"
+    ],
+    "trainTypes": [
+      {
+        "name": "キハ261系0番台",
+        "desc": "具备车体倾斜装置的蓝色车头特急气动车，另有薰衣草紫特别编组。"
+      }
+    ],
+    "operator": "JR 北海道",
+    "fare": "约 11,090 日元 (指定席)",
+    "frequency": "每日 1 往复 (另有旭川—稚内区间サロベツ号)",
+    "reservation": "指定席与自由席并设",
+    "passCoverage": "适用 JR Pass 全日本版 / JR 北海道铁路周游券",
+    "amenities": [
+      "大面积观景车窗",
+      "耐寒双层玻璃",
+      "日本最北端到达证"
+    ],
+    "website": "https://www.jrhokkaido.co.jp/",
+    "verifiedAt": "2026-12-25"
+  },
+  "okhotsk": {
+    "id": "okhotsk",
+    "name": "特急 鄂霍次克号 (オホーツク / Okhotsk)",
+    "duration": "约 5小时25分钟 (札幌 - 网走)",
+    "stops": [
+      "札幌",
+      "岩见泽",
+      "旭川",
+      "上川",
+      "远轻",
+      "生田原",
+      "北见",
+      "美幌",
+      "网走"
+    ],
+    "description": "连接札幌与道东鄂霍次克海沿岸网走的代表性长距离特急列车，翻越石北峠并经远轻站折返换向，直抵网走湖与冬季流冰门户。",
+    "images": [
+      "/photo/okhotsk_1.jpg",
+      "/photo/okhotsk_2.jpg",
+      "/photo/okhotsk_3.jpg",
+      "/photo/okhotsk_4.jpg"
+    ],
+    "trainTypes": [
+      {
+        "name": "キハ283系",
+        "desc": "全车指定席的蓝色特急气动车（继承自经典キハ183系时代）。"
+      }
+    ],
+    "operator": "JR 北海道",
+    "fare": "约 10,870 日元 (指定席)",
+    "frequency": "每日 2 往复",
+    "reservation": "全车指定席",
+    "passCoverage": "适用 JR Pass 全日本版 / JR 北海道铁路周游券",
+    "amenities": [
+      "石北峠雪原景观",
+      "远轻站折返体验",
+      "网走湖畔视野"
+    ],
+    "website": "https://www.jrhokkaido.co.jp/",
+    "verifiedAt": "2026-12-25"
+  },
+  "rapid-airport": {
+    "id": "rapid-airport",
+    "name": "快速 Airport 号 (エアポート / Rapid Airport)",
+    "duration": "约 37分钟 (新千岁机场 - 札幌) / 约 1小时15分钟 (至小樽)",
+    "stops": [
+      "新千岁机场",
+      "南千岁",
+      "千岁",
+      "惠庭",
+      "北广岛",
+      "新札幌",
+      "札幌",
+      "琴似",
+      "手稻",
+      "小樽筑港",
+      "南小樽",
+      "小樽"
+    ],
+    "description": "北海道最繁忙的机场联络与海岸景观快速列车，高频连接新千岁机场、札幌市区与浪漫港城小樽。钱函至小樽筑港区间紧贴石狩湾海面疾驰。",
+    "images": [
+      "/photo/rapid-airport_1.jpg",
+      "/photo/rapid-airport_2.jpg",
+      "/photo/rapid-airport_3.jpg"
+    ],
+    "trainTypes": [
+      {
+        "name": "733系3000番台 / 721系",
+        "desc": "配有多用途行李空间与 u-seat 指定席车厢。"
+      }
+    ],
+    "operator": "JR 北海道",
+    "fare": "新千岁机场—札幌 1,230 日元 (自由席) / u-seat +840 日元",
+    "frequency": "日间每 10–12 分钟 1 班",
+    "reservation": "自由席为主，第 4 节为 u-seat 指定席",
+    "passCoverage": "适用 JR Pass 全日本版 / JR 北海道铁路周游券",
+    "amenities": [
+      "u-seat 指定席",
+      "大件行李架",
+      "石狩湾海岸景观"
+    ],
+    "website": "https://www.jrhokkaido.co.jp/",
+    "verifiedAt": "2026-12-25"
+  },
+  "shiretoko-mashu": {
+    "id": "shiretoko-mashu",
+    "name": "快速 知床摩周号 (しれとこ摩周号)",
+    "duration": "约 3小时15分钟 (钏路 - 网走)",
+    "stops": [
+      "钏路",
+      "东钏路",
+      "塘路",
+      "标茶",
+      "摩周",
+      "川汤温泉",
+      "绿",
+      "知床斜里",
+      "滨小清水",
+      "北滨",
+      "网走"
+    ],
+    "description": "沿着钏网本线纵贯道东的观光向快速列车，把钏路湿原、摩周湖方向、知床世界自然遗产门户与鄂霍次克海海岸串联为一体。",
+    "images": [
+      "/photo/shiretoko-mashu_1.jpg",
+      "/photo/shiretoko-mashu_2.jpg",
+      "/photo/shiretoko-mashu_3.jpg",
+      "/photo/shiretoko-mashu_4.jpg"
+    ],
+    "trainTypes": [
+      {
+        "name": "キハ54系500番台",
+        "desc": "极寒规格不锈钢单节/双节气动车，配部分旋转座椅与流冰慢行期彩绘。"
+      }
+    ],
+    "operator": "JR 北海道",
+    "fare": "约 4,070 日元 (自由席)",
+    "frequency": "每日 1 往复",
+    "reservation": "全车自由席",
+    "passCoverage": "适用 JR Pass 全日本版 / JR 北海道铁路周游券",
+    "amenities": [
+      "钏路湿原视野",
+      "北滨站紧邻海岸",
+      "无需提前划位"
+    ],
+    "website": "https://www.jrhokkaido.co.jp/",
+    "verifiedAt": "2026-12-25"
+  },
+  "hanasaki": {
+    "id": "hanasaki",
+    "name": "快速 花咲号 (花咲線 / Hanasaki Line)",
+    "duration": "约 2小时15分钟 (钏路 - 根室)",
+    "stops": [
+      "钏路",
+      "东钏路",
+      "尾幌",
+      "厚岸",
+      "茶内",
+      "浜中",
+      "厚床",
+      "落石",
+      "根室"
+    ],
+    "description": "行驶于日本最东端“地球探索铁路”根室本线东段（通称花咲线）的快速列车，穿越别寒边牛湿原、厚岸湖与太平洋海崖，直抵日本最东端有人车站根室。",
+    "images": [
+      "/photo/hanasaki_1.jpg",
+      "/photo/hanasaki_2.jpg",
+      "/photo/hanasaki_3.jpg",
+      "/photo/hanasaki_4.jpg"
+    ],
+    "trainTypes": [
+      {
+        "name": "キハ54系500番台",
+        "desc": "包含粉色“花咲线”涂装与“地球探索铁路”纪念涂装车。"
+      }
+    ],
+    "operator": "JR 北海道",
+    "fare": "约 2,860 日元 (自由席)",
+    "frequency": "每日 1 往复 (快速)",
+    "reservation": "全车自由席",
+    "passCoverage": "适用 JR Pass 全日本版 / JR 北海道铁路周游券",
+    "amenities": [
+      "落石海岸海崖绝景",
+      "厚岸湾湿原景观",
+      "野生丹顶鹤与虾夷鹿出没区"
+    ],
+    "website": "https://www.jrhokkaido.co.jp/",
+    "verifiedAt": "2026-12-25"
+  },
+  "furano-biei-norokko": {
+    "id": "furano-biei-norokko",
+    "name": "富良野・美瑛诺罗科号 (富良野・美瑛ノロッコ号)",
+    "duration": "约 1小时30分钟 (旭川 - 富良野)",
+    "stops": [
+      "旭川",
+      "美瑛",
+      "美马牛",
+      "上富良野",
+      "薰衣草花田",
+      "中富良野",
+      "富良野"
+    ],
+    "description": "夏秋季节限定的敞篷式慢行观光列车，由 DE15 绿紫涂装内燃机车牵引木质长凳展望车厢，以悠闲车速穿梭美瑛丘陵与富良野薰衣草花海之间。",
+    "images": [
+      "/photo/furano-biei-norokko_1.jpg",
+      "/photo/furano-biei-norokko_2.jpg",
+      "/photo/furano-biei-norokko_3.jpg",
+      "/photo/furano-biei-norokko_4.jpg"
+    ],
+    "trainTypes": [
+      {
+        "name": "DE15形 + オハテフ510形",
+        "desc": "绿色/紫色特涂机关车牵引开放式大车窗木制座椅观光客车。"
+      }
+    ],
+    "operator": "JR 北海道",
+    "fare": "旭川—富良野 1,290 日元 (自由席) / 指定席 +840 日元",
+    "frequency": "夏秋运营季每日 3 往复",
+    "reservation": "自由席与指定席并设 (指定席建议提前预约)",
+    "passCoverage": "适用 JR Pass 全日本版 / JR 北海道铁路周游券",
+    "amenities": [
+      "半开放式展望车窗",
+      "木质观景长凳",
+      "限定停靠薰衣草花田站"
+    ],
+    "website": "https://www.jrhokkaido.co.jp/",
+    "verifiedAt": "2026-12-25"
   }
 }

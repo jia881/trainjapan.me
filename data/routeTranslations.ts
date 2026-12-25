@@ -83,5 +83,11 @@ export const ROUTE_TRANSLATIONS: Record<string, RouteTranslationEntry> = {
   "ozora": { zh: "特急 大空号", zhHant: "特急 大空號", ja: "特急 おおぞら", ko: "특급 오조라", en: "Ozora" },
   "nanpu": { zh: "特急 南风号", zhHant: "特急 南風號", ja: "特急 南風", ko: "특급 난푸", en: "Nanpu" },
   "yakumo": { zh: "特急 八云号", zhHant: "特急 八雲號", ja: "特急 やくも", ko: "특급 야쿠모", en: "Yakumo" },
-  "midori": { zh: "特急 绿号", zhHant: "特急 綠號", ja: "特急 みどり", ko: "특급 미도리", en: "Midori" }
+  "midori": { zh: "特急 绿号", zhHant: "特急 綠號", ja: "特急 みどり", ko: "특급 미도리", en: "Midori" },
+  "soya": { zh: "特急 宗谷号", zhHant: "特急 宗谷號", ja: "特急 宗谷", ko: "특급 소야", en: "Soya" },
+  "okhotsk": { zh: "特急 鄂霍次克号", zhHant: "特急 鄂霍次克號", ja: "特急 オホーツク", ko: "특급 오호츠크", en: "Okhotsk" },
+  "rapid-airport": { zh: "快速 Airport 号", zhHant: "快速 Airport 號", ja: "快速エアポート", ko: "쾌속 에어포트", en: "Rapid Airport" },
+  "shiretoko-mashu": { zh: "快速 知床摩周号", zhHant: "快速 知床摩周號", ja: "快速 しれとこ摩周号", ko: "쾌속 시레토코 마슈호", en: "Rapid Shiretoko Mashu" },
+  "hanasaki": { zh: "快速 花咲号 (花咲线)", zhHant: "快速 花咲號 (花咲線)", ja: "快速 はなさき（花咲線）", ko: "쾌속 하나사키 (하나사키선)", en: "Rapid Hanasaki (Hanasaki Line)" },
+  "furano-biei-norokko": { zh: "富良野・美瑛诺罗科号", zhHant: "富良野・美瑛諾羅科號", ja: "富良野・美瑛ノロッコ号", ko: "후라노·비에이 노롯코호", en: "Furano-Biei Norokko" }
 };

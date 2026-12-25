@@ -2349,6 +2349,196 @@
         "Wooden bathtubs (select suites)",
         "Upscale observation lounge"
       ]
+    },
+    "soya": {
+      "duration": "Approx. 5 hr 10 min (Sapporo - Wakkanai)",
+      "fare": "Approx. ¥11,090 (Reserved)",
+      "operator": "JR Hokkaido",
+      "frequency": "1 round trip daily (plus Sarobetsu between Asahikawa & Wakkanai)",
+      "reservation": "Reserved & non-reserved seating",
+      "passCoverage": "Covered by JR Pass / JR Hokkaido Rail Pass",
+      "stops": [
+        "Sapporo",
+        "Iwamizawa",
+        "Takikawa",
+        "Fukagawa",
+        "Asahikawa",
+        "Nayoro",
+        "Otoineppu",
+        "Horonobe",
+        "Minami-Wakkanai",
+        "Wakkanai"
+      ],
+      "description": "JR Hokkaido's flagship limited express to Wakkanai, Japan's northernmost station, operating Series KiHa 261-0 tilting DMUs across northern plains with views of Rishiri-Fuji on clear days.",
+      "trainTypes": [
+        {
+          "name": "Series KiHa 261-0",
+          "desc": "Blue-nosed tilting limited express DMU, also occasionally operated by the lavender special set."
+        }
+      ],
+      "amenities": [
+        "Wide panoramic windows",
+        "Double-glazed winter windows",
+        "Northernmost rail route"
+      ]
+    },
+    "okhotsk": {
+      "duration": "Approx. 5 hr 25 min (Sapporo - Abashiri)",
+      "fare": "Approx. ¥10,870 (Reserved)",
+      "operator": "JR Hokkaido",
+      "frequency": "2 round trips daily",
+      "reservation": "All-Reserved Seating",
+      "passCoverage": "Covered by JR Pass / JR Hokkaido Rail Pass",
+      "stops": [
+        "Sapporo",
+        "Iwamizawa",
+        "Asahikawa",
+        "Kamikawa",
+        "Engaru",
+        "Ikutahara",
+        "Kitami",
+        "Bihoro",
+        "Abashiri"
+      ],
+      "description": "Long-distance limited express linking Sapporo across the Sekihoku Pass to Abashiri on the Sea of Okhotsk, featuring a switchback stop at Engaru.",
+      "trainTypes": [
+        {
+          "name": "Series KiHa 283",
+          "desc": "All-reserved blue limited express DMU operating the Sekihoku corridor."
+        }
+      ],
+      "amenities": [
+        "Sekihoku Pass snowscapes",
+        "Engaru switchback",
+        "Lake Abashiri views"
+      ]
+    },
+    "rapid-airport": {
+      "duration": "Approx. 37 min (CTS Airport - Sapporo) / 1 hr 15 min (to Otaru)",
+      "fare": "¥1,230 (CTS–Sapporo, unreserved) / +¥840 u-seat",
+      "operator": "JR Hokkaido",
+      "frequency": "Every 10–12 min during daytime",
+      "reservation": "Unreserved cars + Car 4 u-seat reserved",
+      "passCoverage": "Covered by JR Pass / JR Hokkaido Rail Pass",
+      "stops": [
+        "New Chitose Airport",
+        "Minami-Chitose",
+        "Chitose",
+        "Eniwa",
+        "Kitahiroshima",
+        "Shin-Sapporo",
+        "Sapporo",
+        "Kotoni",
+        "Teine",
+        "Otaru-Chikko",
+        "Minami-Otaru",
+        "Otaru"
+      ],
+      "description": "Hokkaido's busiest airport rail link connecting New Chitose Airport, central Sapporo, and the port city of Otaru right along the Sea of Japan coastline.",
+      "trainTypes": [
+        {
+          "name": "Series 733-3000 / 721",
+          "desc": "Equipped with luggage racks and optional u-seat reserved seating."
+        }
+      ],
+      "amenities": [
+        "u-seat reserved car",
+        "Luggage storage",
+        "Ishikari Bay coastal views"
+      ]
+    },
+    "shiretoko-mashu": {
+      "duration": "Approx. 3 hr 15 min (Kushiro - Abashiri)",
+      "fare": "Approx. ¥4,070 (Unreserved)",
+      "operator": "JR Hokkaido",
+      "frequency": "1 round trip daily",
+      "reservation": "All non-reserved seating",
+      "passCoverage": "Covered by JR Pass / JR Hokkaido Rail Pass",
+      "stops": [
+        "Kushiro",
+        "Higashi-Kushiro",
+        "Toro",
+        "Shibecha",
+        "Mashu",
+        "Kawayu-Onsen",
+        "Midori",
+        "Shiretoko-Shari",
+        "Hamakoshimizu",
+        "Kitahama",
+        "Abashiri"
+      ],
+      "description": "Scenic rapid service along the Senmo Main Line connecting Kushiro Marsh, Lake Mashu, the Shiretoko gateway, and the Sea of Okhotsk.",
+      "trainTypes": [
+        {
+          "name": "Series KiHa 54-500",
+          "desc": "Cold-weather stainless-steel DMU built for eastern Hokkaido."
+        }
+      ],
+      "amenities": [
+        "Kushiro Marsh views",
+        "Sea of Okhotsk coastline at Kitahama",
+        "No reservation needed"
+      ]
+    },
+    "hanasaki": {
+      "duration": "Approx. 2 hr 15 min (Kushiro - Nemuro)",
+      "fare": "Approx. ¥2,860 (Unreserved)",
+      "operator": "JR Hokkaido",
+      "frequency": "1 round trip daily (Rapid)",
+      "reservation": "All non-reserved seating",
+      "passCoverage": "Covered by JR Pass / JR Hokkaido Rail Pass",
+      "stops": [
+        "Kushiro",
+        "Higashi-Kushiro",
+        "Oboro",
+        "Akkeshi",
+        "Chanai",
+        "Hamanaka",
+        "Attoko",
+        "Ochiishi",
+        "Nemuro"
+      ],
+      "description": "Japan's easternmost rail line (nicknamed the Earth Explorer Railway), skimming marshes, Akkeshi Bay, and Pacific sea cliffs on the way to Nemuro.",
+      "trainTypes": [
+        {
+          "name": "Series KiHa 54-500",
+          "desc": "Includes pink Hanasaki livery and Earth Explorer special wraps."
+        }
+      ],
+      "amenities": [
+        "Ochiishi sea cliff views",
+        "Akkeshi wetlands",
+        "Wildlife spotting area"
+      ]
+    },
+    "furano-biei-norokko": {
+      "duration": "Approx. 1 hr 30 min (Asahikawa - Furano)",
+      "fare": "¥1,290 (Unreserved) / +¥840 Reserved",
+      "operator": "JR Hokkaido",
+      "frequency": "3 round trips daily in season",
+      "reservation": "Reserved & non-reserved seating",
+      "passCoverage": "Covered by JR Pass / JR Hokkaido Rail Pass",
+      "stops": [
+        "Asahikawa",
+        "Biei",
+        "Bibaushi",
+        "Kami-Furano",
+        "Lavender Farm",
+        "Naka-Furano",
+        "Furano"
+      ],
+      "description": "Summer–autumn open-air sightseeing train pulled by a DE15 locomotive through the rolling hills of Biei and lavender fields of Furano.",
+      "trainTypes": [
+        {
+          "name": "DE15 + Series 510",
+          "desc": "Custom green/purple locomotive hauling wood-benched panoramic observation cars."
+        }
+      ],
+      "amenities": [
+        "Open-air observation windows",
+        "Wooden bench seating",
+        "Seasonal Lavender Farm stop"
+      ]
     }
   },
   "railOps": {
