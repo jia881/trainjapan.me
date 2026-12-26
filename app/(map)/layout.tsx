@@ -3,7 +3,8 @@ import { preload } from "react-dom";
 import { Noto_Serif_SC } from "next/font/google";
 import PwaRegistrar from "@/components/PwaRegistrar";
 import Telemetry from "@/components/Telemetry";
-import "./globals.css";
+import SeoLink from "@/components/seo/SeoLink";
+import "../globals.css";
 
 // Display serif for headings only; single bold weight halves CSS @font-face rules while keeping heading styling
 const notoSerif = Noto_Serif_SC({
@@ -20,6 +21,12 @@ export const metadata: Metadata = {
   description: "日本全域铁道与四季风物交互图鉴 — 整合新干线/特急路网、JMA 实况气象、樱花红叶前线、双站寻路与 JR Pass 回本测算。Interactive Japan Railway, Live Season & JR Pass Map.",
   alternates: {
     canonical: "/",
+    languages: {
+      "zh-CN": "/zh/",
+      ja: "/ja/",
+      en: "/en/",
+      "x-default": "/",
+    },
   },
   openGraph: {
     type: "website",
@@ -66,10 +73,15 @@ export default function RootLayout({
         <link rel="dns-prefetch" href="https://api.mapbox.com" />
         <link rel="dns-prefetch" href="https://seasons.kooexperience.com" />
       </head>
-      <body className="h-full w-full m-0 p-0 overflow-hidden bg-paper text-ink">
+      <body className="h-full w-full m-0 p-0 overflow-hidden select-none bg-paper text-ink">
         <PwaRegistrar />
         <Telemetry />
         {children}
+        <nav aria-label="Rail & Season Directory" className="sr-only">
+          <SeoLink href="/zh/">日本铁道与四季风物全站目录（简体中文）</SeoLink>
+          <SeoLink href="/ja/">日本鉄道・四季ガイド一覧（日本語）</SeoLink>
+          <SeoLink href="/en/">Japan Rail &amp; Season Directory (English)</SeoLink>
+        </nav>
       </body>
     </html>
   );

@@ -304,4 +304,50 @@ test.describe('Japan Rail & Season Map smoke checks', () => {
 
     guards.assertHealthy();
   });
+
+  test('SEO static landing pages expose localized html lang, hreflang, JSON-LD, and OG cards', async ({ page }) => {
+    await page.setViewportSize({ width: 1280, height: 800 });
+    const guards = await attachHealthGuards(page);
+
+    await page.goto('/en/route/hokuriku-shinkansen/', { waitUntil: 'domcontentloaded' });
+    await expect(page.locator('html')).toHaveAttribute('lang', 'en');
+    await expect(page.locator('h1')).toContainText('Hokuriku Shinkansen');
+    await expect(page.locator('link[rel="alternate"][hreflang="ja"]')).toHaveAttribute(
+      'href',
+      /\/ja\/route\/hokuriku-shinkansen\/$/
+    );
+    await expect(page.locator('link[rel="alternate"][hreflang="zh-CN"]')).toHaveAttribute(
+      'href',
+      /\/zh\/route\/hokuriku-shinkansen\/$/
+    );
+    await expect(page.locator('meta[property="og:image"]')).toHaveAttribute(
+      'content',
+      /\/og\/route-hokuriku-shinkansen\.jpg$/
+    );
+    const routeLdCount = await page.locator('script[type="application/ld+json"]').count();
+    expect(routeLdCount).toBeGreaterThanOrEqual(2);
+
+    const ogRes = await page.request.get('/og/route-hokuriku-shinkansen.jpg');
+    expect(ogRes.status()).toBe(200);
+
+    await page.goto('/ja/pass/all-japan/', { waitUntil: 'domcontentloaded' });
+    await expect(page.locator('html')).toHaveAttribute('lang', 'ja');
+    await expect(page.locator('h1')).toBeVisible();
+    await expect(page.locator('meta[property="og:image"]')).toHaveAttribute(
+      'content',
+      /\/og\/pass-all-japan\.jpg$/
+    );
+
+    await page.goto('/zh/station/tokyo/', { waitUntil: 'domcontentloaded' });
+    await expect(page.locator('html')).toHaveAttribute('lang', 'zh-CN');
+    await expect(page.locator('h1')).toContainText('东京站');
+
+    const smRes = await page.request.get('/sitemap.xml');
+    expect(smRes.status()).toBe(200);
+    const smText = await smRes.text();
+    expect(smText).toContain('/en/route/hokuriku-shinkansen/');
+    expect(smText).toContain('/ja/pass/all-japan/');
+
+    guards.assertHealthy();
+  });
 });

@@ -1,5 +1,5 @@
 // Bump CACHE_NAME whenever /routes*.json, /climate-zones.json, or /textures/* change.
-const CACHE_NAME = 'japan-rail-v13';
+const CACHE_NAME = 'japan-rail-v14';
 const MEDIA_CACHE_NAME = 'japan-rail-media-v5';
 const SPLASH_CACHE_NAME = 'japan-rail-splash-v1';
 const MAX_MEDIA_ENTRIES = 160;
@@ -82,18 +82,25 @@ self.addEventListener('fetch', (event) => {
   if (url.origin !== self.location.origin) return;
   if (url.pathname.startsWith('/_next/webpack-hmr')) return;
 
-  // NetworkFirst for top-level HTML navigations with offline fallback to precached '/'
+  // NetworkFirst for top-level HTML navigations; cache each normalized path separately so
+  // static SEO subpages never overwrite the root '/' app shell cache entry.
   if (request.mode === 'navigate' || url.pathname === '/' || url.pathname === '/index.html') {
+    const cacheKey = url.pathname === '/index.html' ? '/' : url.pathname;
     event.respondWith(
       caches.open(CACHE_NAME).then(async (cache) => {
         try {
           const response = await fetch(request);
           if (response && response.ok && response.type === 'basic') {
-            cache.put('/', response.clone()).catch(() => undefined);
+            cache.put(cacheKey, response.clone()).catch(() => undefined);
           }
           return response;
         } catch {
-          return (await cache.match(request)) || (await cache.match('/')) || Response.error();
+          return (
+            (await cache.match(cacheKey)) ||
+            (await cache.match(request)) ||
+            (await cache.match('/')) ||
+            Response.error()
+          );
         }
       })
     );

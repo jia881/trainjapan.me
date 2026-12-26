@@ -45,8 +45,6 @@
     font-family: var(--font-sans);
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
-    overflow: hidden;
-    user-select: none;
   }
 
   :focus-visible {

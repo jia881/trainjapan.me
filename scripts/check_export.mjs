@@ -103,7 +103,7 @@ if (!existsSync(OUT_DIR) || !statSync(OUT_DIR).isDirectory()) {
     }
   }
 
-  // Responsive WebP variants check (640w + 1280w for every route & attraction JPEG)
+  // Responsive WebP variants check (800w + 1280w for every route & attraction JPEG)
   for (const relDir of ['photo', 'images/attractions']) {
     const srcDir = join(OUT_DIR, relDir);
     const webpDir = join(srcDir, '_webp');
@@ -118,6 +118,50 @@ if (!existsSync(OUT_DIR) || !statSync(OUT_DIR).isDirectory()) {
     } else {
       pass(`out/${relDir}/_webp 响应式变体完整 (${webpCount} 个 WebP / ${jpgCount} 张源图)`);
     }
+  }
+
+  // Build-time OG cards check (routes + attractions + passes + itineraries)
+  const ogDir = join(OUT_DIR, 'og');
+  if (!existsSync(ogDir)) {
+    fail('缺少构建期 OG 图目录: out/og/');
+  } else {
+    const ogJpgs = readdirSync(ogDir).filter((f) => /\.jpe?g$/i.test(f));
+    if (ogJpgs.length < 140) {
+      fail(`out/og/ 合成 OG 图数量不足: ${ogJpgs.length} < 140`);
+    } else {
+      pass(`out/og/ 构建期 OG 图完整 (${ogJpgs.length} 张 JPEG)`);
+    }
+  }
+
+  // Dynamic localized sitemap.xml & sample trilingual static SEO pages check
+  const sitemapPath = join(OUT_DIR, 'sitemap.xml');
+  if (!existsSync(sitemapPath)) {
+    fail('缺少静态导出的 out/sitemap.xml');
+  } else {
+    const xml = readFileSync(sitemapPath, 'utf8');
+    const urlCount = (xml.match(/<url>/g) || []).length;
+    if (urlCount < 800) {
+      fail(`out/sitemap.xml URL 数量异常偏少: ${urlCount} < 800`);
+    } else {
+      pass(`out/sitemap.xml 已生成 (${urlCount} 个索引 URL)`);
+    }
+  }
+
+  const sampleSeoPages = [
+    'zh/index.html',
+    'ja/index.html',
+    'en/index.html',
+    'en/route/hokuriku-shinkansen/index.html',
+    'ja/pass/all-japan/index.html',
+    'zh/station/tokyo/index.html',
+    'en/attraction/mount-fuji/index.html',
+    'ja/itinerary/kyushu-loop/index.html',
+  ];
+  const missingSeo = sampleSeoPages.filter((rel) => !existsSync(join(OUT_DIR, rel)));
+  if (missingSeo.length > 0) {
+    fail(`缺少三语静态 SEO 页面: ${missingSeo.join(', ')}`);
+  } else {
+    pass(`三语静态 SEO 页面抽样校验通过 (${sampleSeoPages.length} 处关键路由均已落盘)`);
   }
 
   const staticDir = join(OUT_DIR, '_next', 'static');
