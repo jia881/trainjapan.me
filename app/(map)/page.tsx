@@ -12,7 +12,7 @@ import {
   type LiveKoyoSnapshot,
   type LiveSakuraSnapshot,
 } from "@/lib/liveSeasons";
-import { decodeItinerary, SharedItinerary, tripActions, useTrip } from "@/hooks/useTrip";
+import { decodeItineraryFromHash, SharedItinerary, tripActions, useTrip } from "@/hooks/useTrip";
 import { FARE_LEG_BY_ID } from "@/data/fare_legs";
 import { JR_PASSES } from "@/data/jr_passes";
 import { getRouteBounds, loadRoutes } from "@/lib/routesData";
@@ -355,19 +355,24 @@ export default function Home() {
     return () => window.removeEventListener('keydown', onKey);
   }, [isUiVisible]);
 
-  // Share links carry the itinerary in the hash: #trip=... (on load, or pasted into an open tab)
+  // Share links carry the itinerary in the hash: #trip=... or #tripz=... (on load, or pasted into an open tab)
   useEffect(() => {
+    let cancelled = false;
+    let seq = 0;
     const readHash = () => {
-      const match = window.location.hash.match(/^#trip=([\w-]+)/);
-      const shared = match && decodeItinerary(match[1]);
-      if (shared) {
+      const currentSeq = ++seq;
+      const hash = window.location.hash;
+      if (!/^#tripz?=/.test(hash)) return;
+      void decodeItineraryFromHash(hash).then((shared) => {
+        if (cancelled || currentSeq !== seq || !shared) return;
         setPendingImport(shared);
         setIsTripOpen(true);
-      }
+      });
     };
     window.addEventListener('hashchange', readHash);
     const initial = setTimeout(readHash, 0);
     return () => {
+      cancelled = true;
       window.removeEventListener('hashchange', readHash);
       clearTimeout(initial);
     };

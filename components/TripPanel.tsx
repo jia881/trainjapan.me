@@ -21,8 +21,9 @@ import { useDrawerFocus } from '@/hooks/useDrawerFocus';
 import { useEscapeKey } from '@/hooks/useEscapeKey';
 import { splitLandmarkName } from '@/lib/landmarks';
 import {
-  useTrip, tripActions, legFare, legTitle, encodeItinerary, MAX_DAYS, SharedItinerary, TripState,
+  useTrip, tripActions, legFare, legTitle, encodeItineraryShareHash, MAX_DAYS, SharedItinerary, TripState,
 } from '@/hooks/useTrip';
+import { shareOrCopyLink } from '@/lib/share';
 import { useLocale, useMessages } from '@/hooks/useLocale';
 import { useLocalizedData } from '@/hooks/useLocalizedData';
 import { useExtraMessages } from '@/lib/i18n/ui';
@@ -238,15 +239,25 @@ export default function TripPanel({
 
 function ShareButton({ trip }: { trip: TripState }) {
   const [copied, setCopied] = useState(false);
+  const timerRef = useRef<number | null>(null);
   const ex = useExtraMessages();
+
+  useEffect(() => () => {
+    if (timerRef.current !== null) window.clearTimeout(timerRef.current);
+  }, []);
+
   const share = async () => {
-    const url = `${location.origin}${location.pathname}#trip=${encodeItinerary(trip)}`;
-    try {
-      await navigator.clipboard.writeText(url);
+    const hash = await encodeItineraryShareHash(trip);
+    const url = `${location.origin}${location.pathname}${hash}`;
+    const outcome = await shareOrCopyLink({
+      title: ex.exportExtra.docTitle,
+      url,
+      promptLabel: ex.tripExtra.shareTripBtn,
+    });
+    if (outcome === 'copied' || outcome === 'shared') {
       setCopied(true);
-      setTimeout(() => setCopied(false), 1800);
-    } catch {
-      window.prompt(ex.tripExtra.shareTripBtn, url);
+      if (timerRef.current !== null) window.clearTimeout(timerRef.current);
+      timerRef.current = window.setTimeout(() => setCopied(false), 1800);
     }
   };
   return (

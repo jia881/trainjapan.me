@@ -9,7 +9,7 @@ import { ATTRACTIONS, Attraction, RouteFeature, getRouteKey } from '@/hooks/useM
 import { ROUTE_TRANSLATIONS } from '@/data/routeTranslations';
 import { loadLowResRoutes } from '@/lib/routesData';
 import { getAttractionThumb, splitLandmarkName } from '@/lib/landmarks';
-import { RAIL_STATIONS, type RailStation } from '@/lib/stationsData';
+import { type RailStation } from '@/lib/stationsData';
 import { useLocale, useMessages } from '@/hooks/useLocale';
 import { useLocalizedData } from '@/hooks/useLocalizedData';
 import {
@@ -17,6 +17,7 @@ import {
   getLocalizedRouteName,
   getLocalizedStationName,
 } from '@/lib/i18n/helpers';
+import { matchStations, parseTwoStationQuery } from '@/lib/searchStation';
 
 interface SearchBoxProps {
   enableBaseLayer: () => void;
@@ -61,34 +62,6 @@ type SearchResult =
       description: string;
       data: RailStation;
     };
-
-const TIER_RANK: Record<RailStation['tier'], number> = {
-  hub: 0,
-  major: 1,
-  local: 2,
-};
-
-function findBestStationMatch(rawToken: string): RailStation | null {
-  const token = rawToken.trim().toLowerCase().replace(/[站駅]$/u, '').trim();
-  if (token.length < 1) return null;
-  const exact = RAIL_STATIONS.filter(
-    (st) =>
-      st.name.toLowerCase() === token ||
-      st.ja.toLowerCase() === token ||
-      st.id.toLowerCase() === token ||
-      (st.aliases?.some((a) => a.toLowerCase() === token) ?? false)
-  ).sort((a, b) => TIER_RANK[a.tier] - TIER_RANK[b.tier]);
-  if (exact.length > 0) return exact[0];
-  if (token.length < 2) return null;
-  const partial = RAIL_STATIONS.filter(
-    (st) =>
-      st.name.toLowerCase().includes(token) ||
-      st.ja.toLowerCase().includes(token) ||
-      st.id.replace(/-/g, ' ').includes(token) ||
-      (st.aliases?.some((a) => a.toLowerCase().includes(token)) ?? false)
-  ).sort((a, b) => TIER_RANK[a.tier] - TIER_RANK[b.tier]);
-  return partial[0] ?? null;
-}
 
 export default function SearchBox({
   enableBaseLayer,
@@ -143,24 +116,22 @@ export default function SearchBox({
     if (!trimmed) return [];
 
     const lowerQuery = trimmed.toLowerCase();
-    const stationQuery = lowerQuery.replace(/[站駅]$/u, '') || lowerQuery;
+    const localizedStations = locData?.stations;
 
     const pathResults: SearchResult[] = [];
     if (onStartPathfinding) {
-      const twoPartMatch = trimmed.match(/^(.+?)\s*(?:->|→|➡|至|到|-|—|\s+)\s*(.+)$/);
-      if (twoPartMatch) {
-        const fromSt = findBestStationMatch(twoPartMatch[1]);
-        const toSt = findBestStationMatch(twoPartMatch[2]);
-        if (fromSt && toSt && fromSt.id !== toSt.id) {
-          pathResults.push({
-            type: 'path',
-            id: `${fromSt.id}->${toSt.id}`,
-            name: `${t.search.pathTitlePrefix}${getLocalizedStationName(fromSt, locale)} → ${getLocalizedStationName(toSt, locale)}`,
-            description: t.search.pathDesc,
-            fromId: fromSt.id,
-            toId: toSt.id,
-          });
-        }
+      const pair = parseTwoStationQuery(trimmed, localizedStations);
+      if (pair) {
+        const fromName = localizedStations?.[pair.from.id] ?? getLocalizedStationName(pair.from, locale);
+        const toName = localizedStations?.[pair.to.id] ?? getLocalizedStationName(pair.to, locale);
+        pathResults.push({
+          type: 'path',
+          id: `${pair.from.id}->${pair.to.id}`,
+          name: `${t.search.pathTitlePrefix}${fromName} → ${toName}`,
+          description: t.search.pathDesc,
+          fromId: pair.from.id,
+          toId: pair.to.id,
+        });
       }
     }
 
@@ -216,39 +187,14 @@ export default function SearchBox({
       });
     }
 
-    const matchedStations = RAIL_STATIONS.filter((st) => {
-      const idText = st.id.replace(/-/g, ' ');
-      return (
-        st.name.toLowerCase().includes(stationQuery) ||
-        st.ja.toLowerCase().includes(stationQuery) ||
-        idText.includes(stationQuery) ||
-        (st.aliases?.some((a) => a.toLowerCase().includes(stationQuery)) ?? false)
-      );
-    })
-      .sort((a, b) => {
-        const aExact =
-          a.name.toLowerCase() === stationQuery ||
-          a.ja.toLowerCase() === stationQuery ||
-          a.id === stationQuery
-            ? 0
-            : 1;
-        const bExact =
-          b.name.toLowerCase() === stationQuery ||
-          b.ja.toLowerCase() === stationQuery ||
-          b.id === stationQuery
-            ? 0
-            : 1;
-        if (aExact !== bExact) return aExact - bExact;
-        return TIER_RANK[a.tier] - TIER_RANK[b.tier];
-      })
-      .slice(0, 8);
+    const matchedStations = matchStations(trimmed, localizedStations, 8);
 
     const stationResults: SearchResult[] = matchedStations.map((st) => {
       const routeLabels = st.routes
         .slice(0, 3)
         .map((rid) => splitLandmarkName(getLocalizedRouteName(rid, locale, rid)).title)
         .join(' · ');
-      const primarySt = getLocalizedStationName(st, locale);
+      const primarySt = localizedStations?.[st.id] ?? getLocalizedStationName(st, locale);
       return {
         type: 'station',
         id: st.id,

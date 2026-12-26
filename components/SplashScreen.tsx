@@ -6,6 +6,7 @@ import { useLocale, useMessages } from "@/hooks/useLocale";
 import type { Season } from "@/hooks/useMapState";
 import { seasonFromMonth } from "@/lib/plainDate";
 import { useIsConstrainedNetwork } from "@/lib/network";
+import { shouldSkipSplash, SPLASH_SEEN_KEY } from "@/lib/splashSkip";
 import {
   SPLASH_THEMES,
   pickSplashTheme,
@@ -32,6 +33,29 @@ const VALID_SEASONS: readonly Season[] = ["spring", "summer", "autumn", "winter"
 const MOBILE_MEDIA_QUERY = "(max-width: 639px)";
 
 const getFalseSnapshot = () => false;
+const subscribeNoop = () => () => {};
+
+let cachedSkipDecision: boolean | null = null;
+
+function safeReadSessionSeen(): boolean {
+  try {
+    return window.sessionStorage.getItem(SPLASH_SEEN_KEY) === "1";
+  } catch {
+    return false;
+  }
+}
+
+function getInitialSkipSplash(): boolean {
+  if (typeof window === "undefined") return false;
+  if (cachedSkipDecision === null) {
+    cachedSkipDecision = shouldSkipSplash(
+      window.location.search,
+      window.location.hash,
+      safeReadSessionSeen()
+    );
+  }
+  return cachedSkipDecision;
+}
 
 function subscribeMobileViewport(onStoreChange: () => void): () => void {
   if (typeof window === "undefined" || typeof window.matchMedia !== "function") {
@@ -100,8 +124,8 @@ function preloadInitialSplashPoster(theme: SplashTheme) {
   document.head.appendChild(link);
 }
 
-// Kick off poster preload as soon as this module evaluates on the client (reuses memoized pickSplashTheme)
-if (typeof window !== "undefined") {
+// Kick off poster preload as soon as this module evaluates on the client (unless skipping splash)
+if (typeof window !== "undefined" && !getInitialSkipSplash()) {
   try {
     preloadInitialSplashPoster(resolveInitialTheme());
   } catch {
@@ -114,6 +138,11 @@ export default function SplashScreen({ isMapReady, kigo }: SplashScreenProps) {
   const locale = useLocale();
   const reduceMotion = useReducedMotion();
   const isConstrainedNetwork = useIsConstrainedNetwork();
+  const skipSplash = useSyncExternalStore(
+    subscribeNoop,
+    getInitialSkipSplash,
+    getFalseSnapshot
+  );
   const isMobileViewport = useSyncExternalStore(
     subscribeMobileViewport,
     getMobileViewportSnapshot,
@@ -133,25 +162,33 @@ export default function SplashScreen({ isMapReady, kigo }: SplashScreenProps) {
   const [unmounted, setUnmounted] = useState(false);
   const videoRef = useRef<HTMLVideoElement | null>(null);
   const mapReadyAtRef = useRef<number | null>(null);
-  const shouldAttachVideoSrc = isMapReady && !skipVideo;
+  const shouldAttachVideoSrc = !skipSplash && isMapReady && !skipVideo;
 
   useEffect(() => {
+    if (skipSplash) return;
     if (isMapReady && mapReadyAtRef.current === null) {
       mapReadyAtRef.current = performance.now();
     }
-  }, [isMapReady]);
+  }, [skipSplash, isMapReady]);
 
   useEffect(() => {
+    if (skipSplash) return;
+    try {
+      window.sessionStorage.setItem(SPLASH_SEEN_KEY, "1");
+    } catch {
+      // Ignore storage write errors (e.g. private browsing restrictions)
+    }
     // eslint-disable-next-line react-hooks/set-state-in-effect
     setTheme(resolveInitialTheme());
     // Safety fallback so left UI still appears even on very slow image decode
     const safety = window.setTimeout(() => setArtworkReady(true), 600);
     return () => window.clearTimeout(safety);
-  }, []);
+  }, [skipSplash]);
 
   // Prevent jarring sub-frame flash when map tiles are already cached;
   // dismiss immediately if the user interacts with the page early.
   useEffect(() => {
+    if (skipSplash) return;
     const minTimer = window.setTimeout(() => setMinElapsed(true), MIN_DISPLAY_MS);
     const maxTimer = window.setTimeout(() => setTimedOut(true), MAX_WAIT_MS);
     const onEarlyInteract = () => setDismissed(true);
@@ -161,13 +198,13 @@ export default function SplashScreen({ isMapReady, kigo }: SplashScreenProps) {
       window.clearTimeout(maxTimer);
       window.removeEventListener("pointerdown", onEarlyInteract);
     };
-  }, []);
+  }, [skipSplash]);
 
-  const isDeparting = !dismissed && (timedOut || (isMapReady && minElapsed));
+  const isDeparting = !skipSplash && !dismissed && (timedOut || (isMapReady && minElapsed));
 
   // Once loading finishes, start playback in-place on the already-visible frame-0 <video>
   useEffect(() => {
-    if (!isDeparting || !theme) return;
+    if (skipSplash || !isDeparting || !theme) return;
     const vid = videoRef.current;
     // If timed out before map became ready, src was never attached — exit cleanly without video
     if (skipVideo || !vid || !shouldAttachVideoSrc) {
@@ -315,21 +352,21 @@ export default function SplashScreen({ isMapReady, kigo }: SplashScreenProps) {
       cleanupListeners();
       if (finishTimer !== null) window.clearTimeout(finishTimer);
     };
-  }, [isDeparting, skipVideo, shouldAttachVideoSrc, theme]);
+  }, [skipSplash, isDeparting, skipVideo, shouldAttachVideoSrc, theme]);
 
   const readyToExit = dismissed || departureFinished;
 
   // Deterministic DOM unmount right after fade-out completes
   useEffect(() => {
-    if (!readyToExit) return;
+    if (skipSplash || !readyToExit) return;
     const unmountTimer = window.setTimeout(
       () => setUnmounted(true),
       reduceMotion ? 220 : EXIT_DURATION_MS
     );
     return () => window.clearTimeout(unmountTimer);
-  }, [readyToExit, reduceMotion]);
+  }, [skipSplash, readyToExit, reduceMotion]);
 
-  if (unmounted) return null;
+  if (skipSplash || unmounted) return null;
 
   // Before client theme resolution, render clean neutral washi paper only (prevents wrong-season petal flash)
   if (!theme) {

@@ -221,7 +221,10 @@ export function legTitle(leg: TripLeg): string {
   return known ? `${known.from} → ${known.to}` : leg.label ?? '';
 }
 
-// ---- Share links: #trip=<base64url JSON> ----
+// ---- Share links: #trip=<base64url JSON> and #tripz=<base64url deflate-raw JSON> ----
+
+const MAX_DECOMPRESSED_BYTES = 256 * 1024;
+const COMPRESS_THRESHOLD_LEN = 120;
 
 export type SharedItinerary = Pick<TripState, 'days' | 'adults' | 'children' | 'startDate'> & {
   legs: Omit<TripLeg, 'uid'>[];
@@ -229,8 +232,8 @@ export type SharedItinerary = Pick<TripState, 'days' | 'adults' | 'children' | '
 
 type Packed = { d: number; a: number; c: number; s?: string; l: [string, number, (number | null)?, string[]?][] };
 
-export function encodeItinerary(s: TripState): string {
-  const packed: Packed = {
+function packItinerary(s: TripState): Packed {
+  return {
     d: s.days,
     a: s.adults,
     c: s.children,
@@ -244,32 +247,167 @@ export function encodeItinerary(s: TripState): string {
       return l.fare != null ? [key, l.day, l.fare] : [key, l.day];
     }),
   };
-  const bytes = new TextEncoder().encode(JSON.stringify(packed));
+}
+
+function unpackItinerary(packed: Packed): SharedItinerary | null {
+  if (!packed || typeof packed !== 'object' || !Array.isArray(packed.l)) return null;
+  const validStart = typeof packed.s === 'string' && parsePlainDate(packed.s) ? packed.s : undefined;
+  return {
+    days: packed.d,
+    adults: packed.a,
+    children: packed.c,
+    ...(validStart ? { startDate: validStart } : {}),
+    legs: packed.l.slice(0, MAX_LEGS).map(([key, day, fare, routeIds]) => ({
+      day,
+      ...(String(key).startsWith('~') ? { label: String(key).slice(1) } : { legId: String(key) }),
+      ...(fare != null ? { fare } : {}),
+      ...(Array.isArray(routeIds) ? { routeIds } : {}),
+    })),
+  };
+}
+
+function bytesToBase64Url(bytes: Uint8Array): string {
   let bin = '';
-  bytes.forEach((b) => (bin += String.fromCharCode(b)));
+  for (let i = 0; i < bytes.length; i++) {
+    bin += String.fromCharCode(bytes[i]);
+  }
   return btoa(bin).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+}
+
+function base64UrlToBytes(code: string): Uint8Array {
+  if (!/^[A-Za-z0-9_-]+$/.test(code)) {
+    throw new Error('Invalid base64url characters');
+  }
+  const normalized = code.replace(/-/g, '+').replace(/_/g, '/');
+  const padded = normalized + '='.repeat((4 - (normalized.length % 4)) % 4);
+  const bin = atob(padded);
+  const out = new Uint8Array(bin.length);
+  for (let i = 0; i < bin.length; i++) {
+    out[i] = bin.charCodeAt(i);
+  }
+  return out;
+}
+
+async function compressDeflateRaw(bytes: Uint8Array): Promise<Uint8Array | null> {
+  if (typeof CompressionStream === 'undefined') return null;
+  let writePromise: Promise<void> | null = null;
+  try {
+    const cs = new CompressionStream('deflate-raw');
+    const writer = cs.writable.getWriter();
+    const copy = new Uint8Array(bytes);
+    writePromise = writer.write(copy).then(() => writer.close());
+    writePromise.catch(() => undefined);
+    const reader = cs.readable.getReader();
+    const chunks: Uint8Array[] = [];
+    let total = 0;
+    while (true) {
+      const { value, done } = await reader.read();
+      if (done) break;
+      chunks.push(value);
+      total += value.byteLength;
+    }
+    await writePromise;
+    const out = new Uint8Array(total);
+    let offset = 0;
+    for (const chunk of chunks) {
+      out.set(chunk, offset);
+      offset += chunk.byteLength;
+    }
+    return out;
+  } catch {
+    if (writePromise) await writePromise.catch(() => undefined);
+    return null;
+  }
+}
+
+async function decompressDeflateRaw(bytes: Uint8Array): Promise<Uint8Array | null> {
+  if (typeof DecompressionStream === 'undefined') return null;
+  let writePromise: Promise<void> | null = null;
+  try {
+    const ds = new DecompressionStream('deflate-raw');
+    const writer = ds.writable.getWriter();
+    const copy = new Uint8Array(bytes);
+    writePromise = writer.write(copy).then(() => writer.close());
+    writePromise.catch(() => undefined);
+    const reader = ds.readable.getReader();
+    const chunks: Uint8Array[] = [];
+    let total = 0;
+    while (true) {
+      const { value, done } = await reader.read();
+      if (done) break;
+      total += value.byteLength;
+      if (total > MAX_DECOMPRESSED_BYTES) {
+        await reader.cancel();
+        return null;
+      }
+      chunks.push(value);
+    }
+    await writePromise;
+    const out = new Uint8Array(total);
+    let offset = 0;
+    for (const chunk of chunks) {
+      out.set(chunk, offset);
+      offset += chunk.byteLength;
+    }
+    return out;
+  } catch {
+    if (writePromise) await writePromise.catch(() => undefined);
+    return null;
+  }
+}
+
+export function encodeItinerary(s: TripState): string {
+  const bytes = new TextEncoder().encode(JSON.stringify(packItinerary(s)));
+  return bytesToBase64Url(bytes);
 }
 
 export function decodeItinerary(code: string): SharedItinerary | null {
   if (!code || code.length > MAX_SHARE_CODE_LEN) return null;
   try {
-    const bin = atob(code.replace(/-/g, '+').replace(/_/g, '/'));
-    const packed = JSON.parse(new TextDecoder().decode(Uint8Array.from(bin, (c) => c.charCodeAt(0)))) as Packed;
-    if (!Array.isArray(packed.l)) return null;
-    const validStart = typeof packed.s === 'string' && parsePlainDate(packed.s) ? packed.s : undefined;
-    return {
-      days: packed.d,
-      adults: packed.a,
-      children: packed.c,
-      ...(validStart ? { startDate: validStart } : {}),
-      legs: packed.l.slice(0, MAX_LEGS).map(([key, day, fare, routeIds]) => ({
-        day,
-        ...(String(key).startsWith('~') ? { label: String(key).slice(1) } : { legId: String(key) }),
-        ...(fare != null ? { fare } : {}),
-        ...(Array.isArray(routeIds) ? { routeIds } : {}),
-      })),
-    };
+    const bytes = base64UrlToBytes(code);
+    const packed = JSON.parse(new TextDecoder().decode(bytes)) as Packed;
+    return unpackItinerary(packed);
   } catch {
     return null;
   }
 }
+
+export async function encodeItineraryCompressed(s: TripState): Promise<string | null> {
+  const bytes = new TextEncoder().encode(JSON.stringify(packItinerary(s)));
+  const compressed = await compressDeflateRaw(bytes);
+  if (!compressed) return null;
+  return bytesToBase64Url(compressed);
+}
+
+export async function encodeItineraryShareHash(s: TripState): Promise<string> {
+  const plain = encodeItinerary(s);
+  const plainHash = `#trip=${plain}`;
+  if (plain.length < COMPRESS_THRESHOLD_LEN) {
+    return plainHash;
+  }
+  const compressed = await encodeItineraryCompressed(s);
+  if (!compressed) return plainHash;
+  const zHash = `#tripz=${compressed}`;
+  return zHash.length < plainHash.length ? zHash : plainHash;
+}
+
+export async function decodeItineraryFromHash(hash: string): Promise<SharedItinerary | null> {
+  if (!hash) return null;
+  const match = hash.match(/^#?(tripz|trip)=([\w-]+)$/);
+  if (!match) return null;
+  const [, prefix, code] = match;
+  if (!code || code.length > MAX_SHARE_CODE_LEN) return null;
+  if (prefix === 'trip') {
+    return decodeItinerary(code);
+  }
+  try {
+    const compressedBytes = base64UrlToBytes(code);
+    const rawBytes = await decompressDeflateRaw(compressedBytes);
+    if (!rawBytes) return null;
+    const packed = JSON.parse(new TextDecoder().decode(rawBytes)) as Packed;
+    return unpackItinerary(packed);
+  } catch {
+    return null;
+  }
+}
+

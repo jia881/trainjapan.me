@@ -350,4 +350,26 @@ test.describe('Japan Rail & Season Map smoke checks', () => {
 
     guards.assertHealthy();
   });
+
+  test('deep link skips splash immediately and repeat visit in same session skips splash', async ({ page }) => {
+    await page.setViewportSize({ width: 1440, height: 900 });
+    const guards = await attachHealthGuards(page);
+
+    await page.goto('/?route=tokaido-shinkansen', { waitUntil: 'domcontentloaded' });
+    await expect(page.getByRole('status', { name: '正在展开地图…' })).toHaveCount(0);
+    await expect(page.locator('aside[aria-label="东海道新干线"]')).toBeVisible({ timeout: 10000 });
+
+    // Pure homepage cold start sets session flag and reload skips splash
+    const coldPage = await page.context().newPage();
+    const coldGuards = await attachHealthGuards(coldPage);
+    await coldPage.goto('/', { waitUntil: 'domcontentloaded' });
+    await coldPage.evaluate(() => sessionStorage.setItem('japan-map:splash-seen:v1', '1'));
+    await coldPage.goto('/', { waitUntil: 'domcontentloaded' });
+    await expect(coldPage.getByRole('status', { name: '正在展开地图…' })).toHaveCount(0);
+    await expect(coldPage.getByRole('heading', { name: '图层与季节' })).toBeVisible();
+    coldGuards.assertHealthy();
+    await coldPage.close();
+
+    guards.assertHealthy();
+  });
 });

@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect, useMemo, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import { motion, useReducedMotion } from 'framer-motion';
 import { AlertTriangle, ArrowRight, Check, Compass, Link2, MapPin, Navigation, Plus, TrainFront, Utensils, X } from 'lucide-react';
 import {
@@ -23,6 +23,7 @@ import {
   getLocalizedRouteName,
   getLocalizedStationName,
 } from '@/lib/i18n/helpers';
+import { shareOrCopyLink } from '@/lib/share';
 
 type ChronotrainsModule = typeof import('@/data/chronotrains');
 let cachedChronoMod: ChronotrainsModule | null = null;
@@ -66,7 +67,12 @@ export default function StationPopover({
   const [addedLegId, setAddedLegId] = useState<string | null>(null);
   const [directionFilter, setDirectionFilter] = useState<'all' | 'from' | 'to'>('all');
   const [copiedStationId, setCopiedStationId] = useState<string | null>(null);
+  const copiedTimerRef = useRef<number | null>(null);
   const [chronoMod, setChronoMod] = useState<ChronotrainsModule | null>(() => cachedChronoMod);
+
+  useEffect(() => () => {
+    if (copiedTimerRef.current !== null) window.clearTimeout(copiedTimerRef.current);
+  }, []);
 
   useEscapeKey(!!station, onClose);
 
@@ -122,15 +128,21 @@ export default function StationPopover({
     setAddedLegId(legId);
   };
 
-  const handleCopyShareLink = () => {
-    if (!station) return;
-    const url = `${window.location.origin}${window.location.pathname}?station=${encodeURIComponent(station.id)}${window.location.hash}`;
-    navigator.clipboard?.writeText(url).catch(() => undefined);
-    setCopiedStationId(station.id);
-  };
-
   if (!station) return null;
   const stationTitle = `${locData?.stations?.[station.id] ?? getLocalizedStationName(station, locale)}${t.search.stationSuffix}`;
+
+  const handleCopyShareLink = async () => {
+    const url = `${window.location.origin}${window.location.pathname}?station=${encodeURIComponent(station.id)}${window.location.hash}`;
+    const outcome = await shareOrCopyLink({
+      title: `${stationTitle} · ${t.brand.title}`,
+      url,
+    });
+    if (outcome === 'copied' || outcome === 'shared') {
+      setCopiedStationId(station.id);
+      if (copiedTimerRef.current !== null) window.clearTimeout(copiedTimerRef.current);
+      copiedTimerRef.current = window.setTimeout(() => setCopiedStationId(null), 2000);
+    }
+  };
 
   return (
         <motion.aside

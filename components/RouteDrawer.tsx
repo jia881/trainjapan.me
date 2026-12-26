@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { motion, useReducedMotion } from 'framer-motion';
 import { X, ChevronLeft, ChevronRight, ExternalLink, Heart, Plus, Check, TrainFront, Calendar, Eye, Luggage, Ticket, Link2, Mountain, Sparkles, Compass } from 'lucide-react';
 import { useMap } from 'react-map-gl/mapbox';
@@ -21,6 +21,7 @@ import { SCENIC_CORRIDORS, ROUTE_ELEVATION_PROFILES, type ElevationStop } from '
 import { findStationByName, type RailStation } from '@/lib/stationsData';
 import type { Season } from '@/hooks/useMapState';
 import { useTrip, tripActions } from '@/hooks/useTrip';
+import { shareOrCopyLink } from '@/lib/share';
 
 interface TrainType {
   name: string;
@@ -83,7 +84,12 @@ export default function RouteDrawer({ routeId, activeSeason = 'spring', onSelect
   const [routeDetails, setRouteDetails] = useState<RouteDetails | null>(null);
   const [expandedRouteId, setExpandedRouteId] = useState<string | null>(null);
   const [copiedForRoute, setCopiedForRoute] = useState<string | null>(null);
+  const copiedTimerRef = useRef<number | null>(null);
   const reduceMotion = useReducedMotion();
+
+  useEffect(() => () => {
+    if (copiedTimerRef.current !== null) window.clearTimeout(copiedTimerRef.current);
+  }, []);
 
   const {
     currentImage,
@@ -154,11 +160,18 @@ export default function RouteDrawer({ routeId, activeSeason = 'spring', onSelect
       : { transform: 'translateX(100%)' };
   const shown = reduceMotion ? { opacity: 1 } : { transform: 'translate3d(0, 0, 0)' };
 
-  const handleCopyShareLink = () => {
+  const handleCopyShareLink = async () => {
     if (!routeId) return;
     const url = `${window.location.origin}${window.location.pathname}?route=${encodeURIComponent(routeId)}${window.location.hash}`;
-    navigator.clipboard?.writeText(url).catch(() => undefined);
-    setCopiedForRoute(routeId);
+    const outcome = await shareOrCopyLink({
+      title: `${title} · ${msg.brand.title}`,
+      url,
+    });
+    if (outcome === 'copied' || outcome === 'shared') {
+      setCopiedForRoute(routeId);
+      if (copiedTimerRef.current !== null) window.clearTimeout(copiedTimerRef.current);
+      copiedTimerRef.current = window.setTimeout(() => setCopiedForRoute(null), 2000);
+    }
   };
 
   if (!routeId || !routeDetails) return null;
