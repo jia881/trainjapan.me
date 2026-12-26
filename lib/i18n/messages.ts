@@ -218,11 +218,18 @@ export interface Messages {
     formatAria: string;
     markdown: string;
     plainText: string;
+    cardTab: string;
     copied: string;
     copyPrefix: string;
     downloadMd: string;
     downloadIcs: string;
+    downloadPng: string;
+    sharePng: string;
     printPdf: string;
+    cardGenerating: string;
+    cardError: string;
+    cardSubtitle: string;
+    cardAlt: string;
   };
   map: {
     loading: string;
@@ -462,11 +469,18 @@ const ZH_CN: Messages = {
     formatAria: '导出文本格式',
     markdown: 'Markdown',
     plainText: '纯文本',
+    cardTab: '路线卡片',
     copied: '已复制',
     copyPrefix: '复制',
     downloadMd: '下载 .md',
     downloadIcs: '下载 .ics 日历',
+    downloadPng: '导出 PNG 卡片',
+    sharePng: '分享图片',
     printPdf: '打印 / PDF',
+    cardGenerating: '正在绘制行程路线海报卡片…',
+    cardError: '路线卡片生成失败，请重试',
+    cardSubtitle: '纯前端 Canvas 高清渲染日本简化路网与 Pass 推荐摘要',
+    cardAlt: '日本铁道行程路线海报卡片预览',
   },
   map: {
     loading: '正在展开地图…',
@@ -706,11 +720,18 @@ const ZH_TW: Messages = {
     formatAria: '匯出文字格式',
     markdown: 'Markdown',
     plainText: '純文字',
+    cardTab: '路線卡片',
     copied: '已複製',
     copyPrefix: '複製',
     downloadMd: '下載 .md',
     downloadIcs: '下載 .ics 行事曆',
+    downloadPng: '匯出 PNG 卡片',
+    sharePng: '分享圖片',
     printPdf: '列印 / PDF',
+    cardGenerating: '正在繪製行程路線海報卡片…',
+    cardError: '路線卡片產生失敗，請重試',
+    cardSubtitle: '純前端 Canvas 高解析度繪製日本簡化路網與 Pass 推薦摘要',
+    cardAlt: '日本鐵道行程路線海報卡片預覽',
   },
   map: {
     loading: '正在展開地圖…',
@@ -950,11 +971,18 @@ const JA: Messages = {
     formatAria: '出力形式',
     markdown: 'Markdown',
     plainText: 'テキスト',
+    cardTab: 'ルートカード',
     copied: 'コピー済',
     copyPrefix: 'コピー: ',
     downloadMd: '.md を保存',
     downloadIcs: '.ics カレンダー',
+    downloadPng: 'PNG カード保存',
+    sharePng: '画像を共有',
     printPdf: '印刷 / PDF',
+    cardGenerating: 'ルートカード画像を生成中…',
+    cardError: 'カードの生成に失敗しました',
+    cardSubtitle: 'ブラウザ内で日本簡略路線図とパス比較カードを PNG 描画',
+    cardAlt: '日本鉄道旅程ルートカードプレビュー',
   },
   map: {
     loading: '地図を読み込み中…',
@@ -1194,11 +1222,18 @@ const KO: Messages = {
     formatAria: '내보내기 형식',
     markdown: 'Markdown',
     plainText: '일반 텍스트',
+    cardTab: '노선 카드',
     copied: '복사됨',
     copyPrefix: '복사: ',
     downloadMd: '.md 다운로드',
     downloadIcs: '.ics 캘린더',
+    downloadPng: 'PNG 카드 저장',
+    sharePng: '이미지 공유',
     printPdf: '인쇄 / PDF',
+    cardGenerating: '노선 포스터 카드를 생성하는 중…',
+    cardError: '노선 카드 생성에 실패했습니다',
+    cardSubtitle: '브라우저 Canvas로 일본 간략 노선도와 패스 추천 요약 렌더링',
+    cardAlt: '일본 철도 일정 노선 카드 미리보기',
   },
   map: {
     loading: '지도를 불러오는 중…',
@@ -1438,11 +1473,18 @@ const EN: Messages = {
     formatAria: 'Export text format',
     markdown: 'Markdown',
     plainText: 'Plain Text',
+    cardTab: 'Route Card',
     copied: 'Copied',
     copyPrefix: 'Copy ',
     downloadMd: 'Download .md',
     downloadIcs: 'Download .ics',
+    downloadPng: 'Export PNG',
+    sharePng: 'Share Image',
     printPdf: 'Print / PDF',
+    cardGenerating: 'Rendering route poster card…',
+    cardError: 'Failed to generate route card. Please retry.',
+    cardSubtitle: 'Rendered locally via Canvas with simplified Japan rail map & Pass summary',
+    cardAlt: 'Japan rail itinerary poster card preview',
   },
   map: {
     loading: 'Loading map…',

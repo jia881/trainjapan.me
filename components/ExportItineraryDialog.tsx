@@ -1,12 +1,13 @@
 'use client';
 
-import { useEffect, useMemo, useRef, useState } from 'react';
-import { Calendar, Check, Copy, Download, FileText, Printer, X } from 'lucide-react';
+import { useCallback, useEffect, useMemo, useRef, useState, useSyncExternalStore } from 'react';
+import { Calendar, Check, Copy, Download, FileText, Image as ImageIcon, Loader2, Printer, Share2, X } from 'lucide-react';
 import { useLocale, useMessages } from '@/hooks/useLocale';
 import { useLocalizedData } from '@/hooks/useLocalizedData';
 import { useExtraMessages, type ExtraMessages } from '@/lib/i18n/ui';
 import type { Locale } from '@/lib/i18n/types';
 import type { LocalizedDataBundle } from '@/lib/i18n/dataTypes';
+import { canShareImageFile, renderItineraryCardPng } from '@/lib/itineraryCard';
 import { getLocalizedAttractionName, getLocalizedRouteName } from '@/lib/i18n/helpers';
 import { splitLandmarkName } from '@/lib/landmarks';
 import { GlassTabs } from '@/components/ui/GlassTabs';
@@ -279,6 +280,9 @@ function buildExportStrings(
   };
 }
 
+const subscribeNoop = () => () => {};
+const getFalseSnapshot = () => false;
+
 export default function ExportItineraryDialog({
   open,
   trip,
@@ -289,11 +293,94 @@ export default function ExportItineraryDialog({
   const t = useMessages();
   const ex = useExtraMessages();
   const locData = useLocalizedData();
-  const [format, setFormat] = useState<'markdown' | 'text'>('markdown');
+  const canShareFiles = useSyncExternalStore(subscribeNoop, canShareImageFile, getFalseSnapshot);
+  const [format, setFormat] = useState<'markdown' | 'text' | 'card'>('markdown');
   const [copiedMode, setCopiedMode] = useState<'markdown' | 'text' | null>(null);
+  const [cardBusy, setCardBusy] = useState(false);
+  const [cardRetryNonce, setCardRetryNonce] = useState(0);
+  const [cardResult, setCardResult] = useState<{
+    key: string;
+    url: string | null;
+    blob: Blob | null;
+    error: boolean;
+  } | null>(null);
+  const cardUrlRef = useRef<string | null>(null);
 
   const exportData = useMemo(() => buildExportStrings(trip, locale, ex, locData), [trip, locale, ex, locData]);
   const previewContent = format === 'markdown' ? exportData.markdown : exportData.plainText;
+
+  const cardKey = useMemo(
+    () =>
+      `${locale}|${cardRetryNonce}|${trip.days}|${trip.adults}|${trip.children}|${trip.startDate ?? ''}|${trip.legs
+        .map((l) => `${l.uid}:${l.day}:${l.legId ?? ''}:${l.label ?? ''}:${l.fare ?? ''}:${(l.routeIds ?? []).join(',')}`)
+        .join(';')}`,
+    [locale, cardRetryNonce, trip]
+  );
+
+  const activeCard = cardResult?.key === cardKey ? cardResult : null;
+  const cardLoading = format === 'card' && !activeCard;
+
+  useEffect(() => {
+    return () => {
+      if (cardUrlRef.current) {
+        URL.revokeObjectURL(cardUrlRef.current);
+        cardUrlRef.current = null;
+      }
+    };
+  }, []);
+
+  useEffect(() => {
+    if (!open || format !== 'card') return;
+    if (cardResult?.key === cardKey && (cardResult.blob || cardResult.error)) return;
+    let cancelled = false;
+    renderItineraryCardPng({
+      trip,
+      locale,
+      ex,
+      locData,
+      comparison: exportData.result,
+    })
+      .then((blob) => {
+        if (cancelled) return;
+        if (cardUrlRef.current) URL.revokeObjectURL(cardUrlRef.current);
+        const url = URL.createObjectURL(blob);
+        cardUrlRef.current = url;
+        setCardResult({ key: cardKey, url, blob, error: false });
+      })
+      .catch((err) => {
+        if (cancelled) return;
+        console.error('[ItineraryCard] Render failed:', err);
+        setCardResult({ key: cardKey, url: null, blob: null, error: true });
+      });
+    return () => {
+      cancelled = true;
+    };
+  }, [open, format, cardKey, cardResult, trip, locale, ex, locData, exportData.result]);
+
+  const ensureCardBlob = useCallback(async (): Promise<Blob | null> => {
+    if (activeCard?.blob) return activeCard.blob;
+    setCardBusy(true);
+    try {
+      const blob = await renderItineraryCardPng({
+        trip,
+        locale,
+        ex,
+        locData,
+        comparison: exportData.result,
+      });
+      if (cardUrlRef.current) URL.revokeObjectURL(cardUrlRef.current);
+      const url = URL.createObjectURL(blob);
+      cardUrlRef.current = url;
+      setCardResult({ key: cardKey, url, blob, error: false });
+      return blob;
+    } catch (err) {
+      console.error('[ItineraryCard] Render failed:', err);
+      setCardResult({ key: cardKey, url: null, blob: null, error: true });
+      return null;
+    } finally {
+      setCardBusy(false);
+    }
+  }, [activeCard, trip, locale, ex, locData, exportData.result, cardKey]);
 
   // Manage native modal lifecycle + closedby="any" + Safari fallback (modern-web-guidance: dialog & light-dismiss-a-dialog)
   useEffect(() => {
@@ -390,6 +477,38 @@ export default function ExportItineraryDialog({
     URL.revokeObjectURL(url);
   };
 
+  const handleDownloadPng = async () => {
+    const blob = await ensureCardBlob();
+    if (!blob) return;
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = `japan-rail-card-${trip.startDate || 'plan'}.png`;
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    URL.revokeObjectURL(url);
+  };
+
+  const handleSharePng = async () => {
+    const blob = await ensureCardBlob();
+    if (!blob) return;
+    const file = new File([blob], `japan-rail-card-${trip.startDate || 'plan'}.png`, {
+      type: 'image/png',
+    });
+    try {
+      await navigator.share({
+        files: [file],
+        title: ex.exportExtra.docTitle,
+      });
+    } catch (err) {
+      if (err && typeof err === 'object' && 'name' in err && err.name === 'AbortError') {
+        return;
+      }
+      console.error('[ItineraryCard] Share failed:', err);
+    }
+  };
+
   const handlePrint = () => {
     window.print();
   };
@@ -400,7 +519,7 @@ export default function ExportItineraryDialog({
         ref={dialogRef}
         aria-labelledby="export-dialog-title"
         onClose={handleNativeClose}
-        className="m-auto p-0 glass-panel text-ink rounded-3xl w-[min(92vw,660px)] max-h-[86vh] overflow-hidden"
+        className="m-auto p-0 glass-panel text-ink rounded-3xl w-[min(92vw,720px)] max-h-[86vh] overflow-hidden"
       >
         <div className="flex flex-col max-h-[86vh]">
           {/* Header */}
@@ -434,27 +553,56 @@ export default function ExportItineraryDialog({
               options={[
                 { value: 'markdown', label: t.exportDialog.markdown },
                 { value: 'text', label: t.exportDialog.plainText },
+                { value: 'card', label: t.exportDialog.cardTab },
               ]}
             />
 
             <div className="flex flex-wrap items-center gap-2">
+              {format !== 'card' && (
+                <GlassButton
+                  material="frosted"
+                  size="sm"
+                  onClick={() => handleCopy(format)}
+                >
+                  {copiedMode === format ? (
+                    <>
+                      <Check size={13} className="text-emerald-600" />
+                      <span>{t.exportDialog.copied}</span>
+                    </>
+                  ) : (
+                    <>
+                      <Copy size={13} className="text-clay" />
+                      <span>{t.exportDialog.copyPrefix}{format === 'markdown' ? t.exportDialog.markdown : t.exportDialog.plainText}</span>
+                    </>
+                  )}
+                </GlassButton>
+              )}
+
               <GlassButton
                 material="frosted"
                 size="sm"
-                onClick={() => handleCopy(format)}
+                onClick={handleDownloadPng}
+                disabled={cardBusy}
               >
-                {copiedMode === format ? (
-                  <>
-                    <Check size={13} className="text-emerald-600" />
-                    <span>{t.exportDialog.copied}</span>
-                  </>
+                {cardBusy ? (
+                  <Loader2 size={13} className="text-clay animate-spin" />
                 ) : (
-                  <>
-                    <Copy size={13} className="text-clay" />
-                    <span>{t.exportDialog.copyPrefix}{format === 'markdown' ? t.exportDialog.markdown : t.exportDialog.plainText}</span>
-                  </>
+                  <ImageIcon size={13} className="text-clay" />
                 )}
+                <span>{t.exportDialog.downloadPng}</span>
               </GlassButton>
+
+              {canShareFiles && (
+                <GlassButton
+                  material="frosted"
+                  size="sm"
+                  onClick={handleSharePng}
+                  disabled={cardBusy}
+                >
+                  <Share2 size={13} className="text-clay" />
+                  <span>{t.exportDialog.sharePng}</span>
+                </GlassButton>
+              )}
 
               <GlassButton
                 material="frosted"
@@ -488,13 +636,50 @@ export default function ExportItineraryDialog({
 
           {/* Live Preview */}
           <div className="p-5 overflow-y-auto custom-scrollbar flex-1 min-h-0">
-            <div className="flex items-center gap-1.5 text-[11.5px] text-muted mb-2">
-              <FileText size={13} />
-              <span>{t.exportDialog.subtitle}</span>
-            </div>
-            <pre className="rounded-xl border border-line bg-wash/60 p-4 text-[12px] leading-relaxed font-mono whitespace-pre-wrap break-words text-ink select-text">
-              {previewContent}
-            </pre>
+            {format === 'card' ? (
+              <div className="space-y-3">
+                <div className="flex items-center gap-1.5 text-[11.5px] text-muted">
+                  <ImageIcon size={13} />
+                  <span>{t.exportDialog.cardSubtitle}</span>
+                </div>
+                {cardLoading ? (
+                  <div className="aspect-[1200/760] rounded-2xl border border-line bg-wash/70 flex flex-col items-center justify-center gap-2 text-muted text-[13px]">
+                    <Loader2 size={22} className="animate-spin text-clay" />
+                    <span>{t.exportDialog.cardGenerating}</span>
+                  </div>
+                ) : activeCard?.error || !activeCard?.url ? (
+                  <div className="aspect-[1200/760] rounded-2xl border border-line bg-wash/70 flex flex-col items-center justify-center gap-3 text-muted text-[13px]">
+                    <span>{t.exportDialog.cardError}</span>
+                    <GlassButton
+                      material="frosted"
+                      size="sm"
+                      onClick={() => setCardRetryNonce((n) => n + 1)}
+                    >
+                      {t.exportDialog.downloadPng}
+                    </GlassButton>
+                  </div>
+                ) : (
+                  <div className="overflow-hidden rounded-2xl border border-line bg-wash shadow-sm">
+                    {/* eslint-disable-next-line @next/next/no-img-element */}
+                    <img
+                      src={activeCard.url}
+                      alt={t.exportDialog.cardAlt}
+                      className="w-full h-auto block"
+                    />
+                  </div>
+                )}
+              </div>
+            ) : (
+              <>
+                <div className="flex items-center gap-1.5 text-[11.5px] text-muted mb-2">
+                  <FileText size={13} />
+                  <span>{t.exportDialog.subtitle}</span>
+                </div>
+                <pre className="rounded-xl border border-line bg-wash/60 p-4 text-[12px] leading-relaxed font-mono whitespace-pre-wrap break-words text-ink select-text">
+                  {previewContent}
+                </pre>
+              </>
+            )}
           </div>
         </div>
       </dialog>

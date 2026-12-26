@@ -165,6 +165,10 @@ export interface ExtraMessages {
     dayHeading: (d: number) => string;
     savedPlacesHeading: string;
     emptyPreview: string;
+    cardMapLegend: (count: number) => string;
+    cardMoreLegs: (count: number) => string;
+    cardNoRides: string;
+    cardDailySummaryTitle: string;
   };
 }
 
@@ -345,6 +349,10 @@ const ZH_CN: ExtraMessages = {
     dayHeading: (d) => `第 ${d} 天`,
     savedPlacesHeading: '收藏景点备忘',
     emptyPreview: '暂无行程内容',
+    cardMapLegend: (c) => `高亮 ${c} 条行程线路`,
+    cardMoreLegs: (c) => `…其余 ${c} 天乘车详见完整行程单`,
+    cardNoRides: '暂未添加乘车区间',
+    cardDailySummaryTitle: '每日关键乘车摘要',
   },
 };
 
@@ -525,6 +533,10 @@ const ZH_TW: ExtraMessages = {
     dayHeading: (d) => `第 ${d} 天`,
     savedPlacesHeading: '收藏景點備忘',
     emptyPreview: '暫無行程內容',
+    cardMapLegend: (c) => `高亮 ${c} 條行程路線`,
+    cardMoreLegs: (c) => `…其餘 ${c} 天乘車詳見完整行程單`,
+    cardNoRides: '尚未新增乘車區間',
+    cardDailySummaryTitle: '每日關鍵乘車摘要',
   },
 };
 
@@ -705,6 +717,10 @@ const JA: ExtraMessages = {
     dayHeading: (d) => `${d}日目`,
     savedPlacesHeading: '保存スポットメモ',
     emptyPreview: '旅程データがありません',
+    cardMapLegend: (c) => `対象 ${c} 路線をハイライト`,
+    cardMoreLegs: (c) => `…ほか ${c} 日分は詳細旅程表へ`,
+    cardNoRides: '乗車区間はまだありません',
+    cardDailySummaryTitle: '日別の主な移動',
   },
 };
 
@@ -885,6 +901,10 @@ const KO: ExtraMessages = {
     dayHeading: (d) => `${d}일차`,
     savedPlacesHeading: '저장된 명소 메모',
     emptyPreview: '일정 내용이 없습니다',
+    cardMapLegend: (c) => `일정 노선 ${c}개 강조`,
+    cardMoreLegs: (c) => `…외 ${c}일 일정은 전체 표에서 확인`,
+    cardNoRides: '등록된 탑승 구간이 없습니다',
+    cardDailySummaryTitle: '일별 주요 이동 요약',
   },
 };
 
@@ -1065,6 +1085,10 @@ const EN: ExtraMessages = {
     dayHeading: (d) => `Day ${d}`,
     savedPlacesHeading: 'Saved Places',
     emptyPreview: 'No itinerary items yet',
+    cardMapLegend: (c) => `${c} route${c === 1 ? "" : "s"} highlighted`,
+    cardMoreLegs: (c) => `+ ${c} more day${c === 1 ? "" : "s"} in full itinerary`,
+    cardNoRides: 'No train legs added yet',
+    cardDailySummaryTitle: 'Daily Rail Summary',
   },
 };
 

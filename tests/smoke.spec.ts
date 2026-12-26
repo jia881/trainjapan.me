@@ -372,4 +372,46 @@ test.describe('Japan Rail & Season Map smoke checks', () => {
 
     guards.assertHealthy();
   });
+
+  test('trip export dialog generates 1200x760 PNG route poster card', async ({ page }) => {
+    test.setTimeout(60_000);
+    await page.setViewportSize({ width: 1440, height: 900 });
+    const guards = await attachHealthGuards(page);
+
+    await page.goto('/', { waitUntil: 'domcontentloaded' });
+    await expect(page.getByRole('status', { name: '正在展开地图…' })).toBeHidden({ timeout: 20000 });
+
+    await page.getByRole('button', { name: /^我的行程/ }).click();
+    const tripDrawer = page.locator('aside[aria-label="我的行程"]');
+    await expect(tripDrawer).toBeVisible();
+
+    // Apply the first starter itinerary template
+    await tripDrawer.getByRole('button', { name: /南九州火山与日向滩/ }).click();
+    await expect(tripDrawer.getByRole('button', { name: '导出' })).toBeVisible();
+
+    await tripDrawer.getByRole('button', { name: '导出' }).click();
+    const dialog = page.locator('dialog[aria-labelledby="export-dialog-title"]');
+    await expect(dialog).toBeVisible();
+
+    await dialog.getByRole('button', { name: '路线卡片' }).click();
+    const previewImg = dialog.locator('img[alt="日本铁道行程路线海报卡片预览"]');
+    await expect(previewImg).toBeVisible({ timeout: 15000 });
+    const dims = await previewImg.evaluate((el) => {
+      const img = el as HTMLImageElement;
+      return { complete: img.complete, w: img.naturalWidth, h: img.naturalHeight };
+    });
+    expect(dims.complete).toBe(true);
+    expect(dims.w).toBe(1200);
+    expect(dims.h).toBe(760);
+
+    const downloadPromise = page.waitForEvent('download');
+    await dialog.getByRole('button', { name: '导出 PNG 卡片' }).click();
+    const download = await downloadPromise;
+    expect(download.suggestedFilename()).toMatch(/\.png$/);
+
+    await dialog.getByRole('button', { name: '关闭导出弹窗' }).click();
+    await expect(dialog).toBeHidden();
+
+    guards.assertHealthy();
+  });
 });
