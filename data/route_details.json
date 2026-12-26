@@ -1259,7 +1259,9 @@
     "description": "近畿日本铁道的旗舰特急，拥有深邃的高级金属红涂装。全车配备背壳式座椅，后排乘客无需担心前排座椅后倾倒。",
     "images": [
       "/photo/hinotori_1.jpg",
-      "/photo/hinotori_2.jpg"
+      "/photo/hinotori_2.jpg",
+      "/photo/hinotori_3.jpg",
+      "/photo/hinotori_4.jpg"
     ],
     "trainTypes": [
       {
@@ -1510,7 +1512,8 @@
     "description": "穿越四国山地和吉野川溪谷的列车，沿途经过历史悠久的秘境，为乘客带来宛如穿越千年的和风体验。",
     "images": [
       "/photo/sennen-monogatari_1.jpg",
-      "/photo/sennen-monogatari_2.jpg"
+      "/photo/sennen-monogatari_2.jpg",
+      "/photo/sennen-monogatari_3.jpg"
     ],
     "trainTypes": [
       {
