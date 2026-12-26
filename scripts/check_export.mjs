@@ -126,42 +126,61 @@ if (!existsSync(OUT_DIR) || !statSync(OUT_DIR).isDirectory()) {
     fail('缺少构建期 OG 图目录: out/og/');
   } else {
     const ogJpgs = readdirSync(ogDir).filter((f) => /\.jpe?g$/i.test(f));
-    if (ogJpgs.length < 140) {
-      fail(`out/og/ 合成 OG 图数量不足: ${ogJpgs.length} < 140`);
+    if (ogJpgs.length < 150) {
+      fail(`out/og/ 合成 OG 图数量不足: ${ogJpgs.length} < 150`);
     } else {
       pass(`out/og/ 构建期 OG 图完整 (${ogJpgs.length} 张 JPEG)`);
     }
   }
 
-  // Dynamic localized sitemap.xml & sample trilingual static SEO pages check
+  // Dynamic localized sitemap.xml & sample 5-locale static SEO pages check
   const sitemapPath = join(OUT_DIR, 'sitemap.xml');
   if (!existsSync(sitemapPath)) {
     fail('缺少静态导出的 out/sitemap.xml');
   } else {
     const xml = readFileSync(sitemapPath, 'utf8');
     const urlCount = (xml.match(/<url>/g) || []).length;
-    if (urlCount < 800) {
-      fail(`out/sitemap.xml URL 数量异常偏少: ${urlCount} < 800`);
+    if (urlCount < 1350) {
+      fail(`out/sitemap.xml URL 数量异常偏少: ${urlCount} < 1350`);
     } else {
       pass(`out/sitemap.xml 已生成 (${urlCount} 个索引 URL)`);
     }
   }
 
+  const countHtmlFiles = (dir) => {
+    let total = 0;
+    for (const entry of readdirSync(dir, { withFileTypes: true })) {
+      const full = join(dir, entry.name);
+      if (entry.isDirectory()) total += countHtmlFiles(full);
+      else if (entry.name.endsWith('.html')) total++;
+    }
+    return total;
+  };
+  const totalHtmlPages = countHtmlFiles(OUT_DIR);
+  pass(`out/ 静态 HTML 页面总数: ${totalHtmlPages} 页`);
+
   const sampleSeoPages = [
     'zh/index.html',
+    'zh-tw/index.html',
     'ja/index.html',
+    'ko/index.html',
     'en/index.html',
     'en/route/hokuriku-shinkansen/index.html',
+    'zh-tw/route/hokuriku-shinkansen/index.html',
     'ja/pass/all-japan/index.html',
+    'ko/pass/all-japan/index.html',
     'zh/station/tokyo/index.html',
+    'ko/station/tokyo/index.html',
     'en/attraction/mount-fuji/index.html',
     'ja/itinerary/kyushu-loop/index.html',
+    'zh-tw/itinerary/kanto-fuji-izu-nikko/index.html',
+    'en/itinerary/tokyo-alps-takayama/index.html',
   ];
   const missingSeo = sampleSeoPages.filter((rel) => !existsSync(join(OUT_DIR, rel)));
   if (missingSeo.length > 0) {
-    fail(`缺少三语静态 SEO 页面: ${missingSeo.join(', ')}`);
+    fail(`缺少五语静态 SEO 页面: ${missingSeo.join(', ')}`);
   } else {
-    pass(`三语静态 SEO 页面抽样校验通过 (${sampleSeoPages.length} 处关键路由均已落盘)`);
+    pass(`五语静态 SEO 页面抽样校验通过 (${sampleSeoPages.length} 处关键路由均已落盘)`);
   }
 
   const staticDir = join(OUT_DIR, '_next', 'static');

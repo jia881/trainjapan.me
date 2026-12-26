@@ -22,7 +22,7 @@ const LABELS: Record<
     totalFare: string;
     importCta: string;
     schedule: string;
-    dayPrefix: string;
+    dayLabel: (d: number) => string;
     routes: string;
     passes: string;
   }
@@ -33,9 +33,19 @@ const LABELS: Record<
     totalFare: '单买参考总票价',
     importCta: '一键导入地图测算 JR Pass',
     schedule: '逐日乘车安排',
-    dayPrefix: '第 ',
+    dayLabel: (d) => `第 ${d} 天`,
     routes: '涉及主要铁道路线',
     passes: '可对比的 JR Pass 周游券',
+  },
+  'zh-tw': {
+    titleSuffix: '日本鐵道行程與 JR Pass 回本試算',
+    daysLabel: '行程天數',
+    totalFare: '單買參考總票價',
+    importCta: '一鍵匯入地圖試算 JR Pass',
+    schedule: '逐日乘車安排',
+    dayLabel: (d) => `第 ${d} 天`,
+    routes: '涉及主要鐵道路線',
+    passes: '可比較的 JR Pass 周遊券',
   },
   ja: {
     titleSuffix: '日本鉄道モデルコース・JRパス比較',
@@ -43,9 +53,19 @@ const LABELS: Record<
     totalFare: '通常きっぷ合計目安',
     importCta: '地図に取り込んで JRパスを比較する',
     schedule: '日別ルート・参考運賃',
-    dayPrefix: 'Day ',
+    dayLabel: (d) => `Day ${d}`,
     routes: '利用する主な鉄道路線',
     passes: '比較対象の JRパス',
+  },
+  ko: {
+    titleSuffix: '일본 철도 일정 & JR 패스 본전 계산',
+    daysLabel: '여행 일수',
+    totalFare: '개별 발권 참고 총액',
+    importCta: '지도로 가져와 JR 패스 비교하기',
+    schedule: '일차별 탑승 일정',
+    dayLabel: (d) => `${d}일차`,
+    routes: '이용 주요 철도 노선',
+    passes: '비교 가능한 JR 패스',
   },
   en: {
     titleSuffix: 'Japan Rail Itinerary & JR Pass Breakdown',
@@ -53,7 +73,7 @@ const LABELS: Record<
     totalFare: 'Regular Ticket Total',
     importCta: 'Import into Interactive Map & JR Pass Calculator',
     schedule: 'Day-by-Day Train Legs',
-    dayPrefix: 'Day ',
+    dayLabel: (d) => `Day ${d}`,
     routes: 'Featured Rail Routes',
     passes: 'JR Passes to Compare',
   },
@@ -175,9 +195,7 @@ export default async function ItinerarySeoPage({
                 {data.legs.map((leg, idx) => (
                   <tr key={`${leg.id}-${idx}`}>
                     <td className="px-4 py-3 font-semibold text-clay whitespace-nowrap tabular-nums">
-                      {l.dayPrefix}
-                      {leg.day}
-                      {lang === 'zh' ? ' 天' : ''}
+                      {l.dayLabel(leg.day)}
                     </td>
                     <td className="px-4 py-3 font-medium text-ink whitespace-nowrap">
                       {leg.from} → {leg.to}

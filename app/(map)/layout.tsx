@@ -23,7 +23,9 @@ export const metadata: Metadata = {
     canonical: "/",
     languages: {
       "zh-CN": "/zh/",
+      "zh-TW": "/zh-tw/",
       ja: "/ja/",
+      ko: "/ko/",
       en: "/en/",
       "x-default": "/",
     },
@@ -79,7 +81,9 @@ export default function RootLayout({
         {children}
         <nav aria-label="Rail & Season Directory" className="sr-only">
           <SeoLink href="/zh/">日本铁道与四季风物全站目录（简体中文）</SeoLink>
+          <SeoLink href="/zh-tw/">日本鐵道與四季風物全站目錄（繁體中文）</SeoLink>
           <SeoLink href="/ja/">日本鉄道・四季ガイド一覧（日本語）</SeoLink>
+          <SeoLink href="/ko/">일본 철도 &amp; 사계절 가이드 목록 (한국어)</SeoLink>
           <SeoLink href="/en/">Japan Rail &amp; Season Directory (English)</SeoLink>
         </nav>
       </body>

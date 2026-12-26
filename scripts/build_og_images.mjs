@@ -370,14 +370,17 @@ async function main() {
   const jrPasses = parseJrPasses();
   const tripTemplates = parseTripTemplates();
 
+  const enI18nPath = join(ROOT, 'data', 'i18n', 'en.json');
+  const enI18nMtime = statSync(enI18nPath).mtimeMs;
   const routesMtime = Math.max(
     SCRIPT_MTIME,
+    enI18nMtime,
     statSync(routesPath).mtimeMs,
     statSync(routeDetailsPath).mtimeMs
   );
-  const attrMtime = Math.max(SCRIPT_MTIME, statSync(attractionsPath).mtimeMs);
-  const passMtime = Math.max(SCRIPT_MTIME, statSync(routesPath).mtimeMs, statSync(jrPassesPath).mtimeMs);
-  const tplMtime = Math.max(SCRIPT_MTIME, statSync(routesPath).mtimeMs, statSync(templatesPath).mtimeMs);
+  const attrMtime = Math.max(SCRIPT_MTIME, enI18nMtime, statSync(attractionsPath).mtimeMs);
+  const passMtime = Math.max(SCRIPT_MTIME, enI18nMtime, statSync(routesPath).mtimeMs, statSync(jrPassesPath).mtimeMs);
+  const tplMtime = Math.max(SCRIPT_MTIME, enI18nMtime, statSync(routesPath).mtimeMs, statSync(templatesPath).mtimeMs);
 
   // Index route geometries and colors by canonical route key + segment id
   const ringsByKey = new Map();

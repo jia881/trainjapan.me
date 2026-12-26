@@ -50,6 +50,23 @@ const LABELS: Record<
     summary: (name, duration, minPrice, count) =>
       `${name}（${duration}，成人 ¥${minPrice.toLocaleString('en-US')} 起）覆盖 ${count} 条图鉴铁道路线。查看各天数售价、私铁补票规则与回本区间测算。`,
   },
+  'zh-tw': {
+    titleSuffix: '價格、適用路線與回本區間指南',
+    issuer: '發行方',
+    duration: '可選有效期',
+    priceVariants: '票價級距（日圓）',
+    dayUnit: '天',
+    adult: '成人',
+    child: '兒童（半價）',
+    rules: '使用規則與私鐵補票說明',
+    coveredRoutes: '涵蓋主要鐵道路線',
+    coveredLegs: '全額涵蓋的常見高價區間',
+    partialLegs: '部分涵蓋區間（需另付私鐵/越界段）',
+    extraPay: '需另付',
+    verifiedAt: '票價核對日期',
+    summary: (name, duration, minPrice, count) =>
+      `${name}（${duration}，成人 ¥${minPrice.toLocaleString('en-US')} 起）涵蓋 ${count} 條圖鑑鐵道路線。檢視各天數售價、私鐵補票規則與回本區間試算。`,
+  },
   ja: {
     titleSuffix: '料金・利用可能路線・元が取れる区間ガイド',
     issuer: '発売元',
@@ -66,6 +83,23 @@ const LABELS: Record<
     verifiedAt: '料金確認日',
     summary: (name, duration, minPrice, count) =>
       `${name}（${duration}・大人 ¥${minPrice.toLocaleString('en-US')}〜）は${count}路線に対応。日数別料金、対象路線、注意点・追加運賃をまとめて確認できます。`,
+  },
+  ko: {
+    titleSuffix: '가격·적용 노선·본전 구간 가이드',
+    issuer: '발행사',
+    duration: '유효 기간',
+    priceVariants: '패스 가격(엔)',
+    dayUnit: '일',
+    adult: '성인',
+    child: '어린이(반값)',
+    rules: '이용 규정 및 사철 추가 요금 안내',
+    coveredRoutes: '이용 가능한 주요 노선',
+    coveredLegs: '전액 포함되는 대표 구간',
+    partialLegs: '일부 포함 구간(별도 추가 운임 필요)',
+    extraPay: '추가 지불',
+    verifiedAt: '가격 확인일',
+    summary: (name, duration, minPrice, count) =>
+      `${name}(${duration}, 성인 ¥${minPrice.toLocaleString('en-US')}부터)는 ${count}개의 주요 철도 노선을 지원합니다. 일수별 가격과 사철 추가 운임 규정을 확인하세요.`,
   },
   en: {
     titleSuffix: 'Prices, Covered Routes & Value Guide',

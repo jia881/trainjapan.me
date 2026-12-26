@@ -320,6 +320,18 @@ test.describe('Japan Rail & Season Map smoke checks', () => {
       'href',
       /\/zh\/route\/hokuriku-shinkansen\/$/
     );
+    await expect(page.locator('link[rel="alternate"][hreflang="zh-TW"]')).toHaveAttribute(
+      'href',
+      /\/zh-tw\/route\/hokuriku-shinkansen\/$/
+    );
+    await expect(page.locator('link[rel="alternate"][hreflang="ko"]')).toHaveAttribute(
+      'href',
+      /\/ko\/route\/hokuriku-shinkansen\/$/
+    );
+    await expect(page.locator('link[rel="alternate"][hreflang="x-default"]')).toHaveAttribute(
+      'href',
+      /\/en\/route\/hokuriku-shinkansen\/$/
+    );
     await expect(page.locator('meta[property="og:image"]')).toHaveAttribute(
       'content',
       /\/og\/route-hokuriku-shinkansen\.jpg$/
@@ -329,6 +341,24 @@ test.describe('Japan Rail & Season Map smoke checks', () => {
 
     const ogRes = await page.request.get('/og/route-hokuriku-shinkansen.jpg');
     expect(ogRes.status()).toBe(200);
+
+    await page.goto('/zh-tw/route/hokuriku-shinkansen/', { waitUntil: 'domcontentloaded' });
+    await expect(page.locator('html')).toHaveAttribute('lang', 'zh-TW');
+    await expect(page.locator('h1')).toBeVisible();
+
+    await page.goto('/ko/pass/all-japan/', { waitUntil: 'domcontentloaded' });
+    await expect(page.locator('html')).toHaveAttribute('lang', 'ko');
+    await expect(page.locator('h1')).toBeVisible();
+
+    await page.goto('/zh-tw/itinerary/kanto-fuji-izu-nikko/', { waitUntil: 'domcontentloaded' });
+    await expect(page.locator('html')).toHaveAttribute('lang', 'zh-TW');
+    await expect(page.locator('h1')).toBeVisible();
+    await expect(page.locator('meta[property="og:image"]')).toHaveAttribute(
+      'content',
+      /\/og\/itinerary-kanto-fuji-izu-nikko\.jpg$/
+    );
+    const itinOgRes = await page.request.get('/og/itinerary-kanto-fuji-izu-nikko.jpg');
+    expect(itinOgRes.status()).toBe(200);
 
     await page.goto('/ja/pass/all-japan/', { waitUntil: 'domcontentloaded' });
     await expect(page.locator('html')).toHaveAttribute('lang', 'ja');
@@ -347,6 +377,9 @@ test.describe('Japan Rail & Season Map smoke checks', () => {
     const smText = await smRes.text();
     expect(smText).toContain('/en/route/hokuriku-shinkansen/');
     expect(smText).toContain('/ja/pass/all-japan/');
+    expect(smText).toContain('/zh-tw/route/hokuriku-shinkansen/');
+    expect(smText).toContain('/ko/pass/all-japan/');
+    expect(smText).toContain('/en/itinerary/tokyo-alps-takayama/');
 
     guards.assertHealthy();
   });

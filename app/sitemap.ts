@@ -17,8 +17,11 @@ function buildEntry(
 ): MetadataRoute.Sitemap {
   const languages = {
     'zh-CN': buildAbsoluteUrl(buildSeoPath('zh', subpath)),
+    'zh-TW': buildAbsoluteUrl(buildSeoPath('zh-tw', subpath)),
     ja: buildAbsoluteUrl(buildSeoPath('ja', subpath)),
+    ko: buildAbsoluteUrl(buildSeoPath('ko', subpath)),
     en: buildAbsoluteUrl(buildSeoPath('en', subpath)),
+    'x-default': buildAbsoluteUrl(buildSeoPath('en', subpath)),
   };
 
   return SEO_LANGS.map((lang) => ({
@@ -40,8 +43,11 @@ export default function sitemap(): MetadataRoute.Sitemap {
       alternates: {
         languages: {
           'zh-CN': buildAbsoluteUrl('/zh/'),
+          'zh-TW': buildAbsoluteUrl('/zh-tw/'),
           ja: buildAbsoluteUrl('/ja/'),
+          ko: buildAbsoluteUrl('/ko/'),
           en: buildAbsoluteUrl('/en/'),
+          'x-default': buildAbsoluteUrl('/'),
         },
       },
     },

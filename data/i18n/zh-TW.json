@@ -321,6 +321,30 @@
     "setouchi-shikoku": {
       "name": "四國物語列車與瀨戶內海 4 日",
       "subtitle": "岡山→高松→松山伊予灘海景→大步危千年物語→高知太平洋岸"
+    },
+    "kanto-fuji-izu-nikko": {
+      "name": "關東富士山·伊豆·日光 5 日周遊",
+      "subtitle": "成田機場→富士山河口湖→伊豆急下田海景→日光世界遺產→返成田機場"
+    },
+    "tohoku-shirakami": {
+      "name": "東北新幹線·五能線白神 6 日",
+      "subtitle": "成田→仙台松島→秋田小町號→五能線白神度假號海景→新青森返東京"
+    },
+    "kansai-kumano-shirahama": {
+      "name": "關西·和歌山熊野·白濱 5 日",
+      "subtitle": "新大阪→白濱溫泉→紀伊勝浦那智瀑布→南紀號經伊勢神宮→奈良京都大阪"
+    },
+    "sanin-izumo-tottori-amanohashidate": {
+      "name": "山陰出雲·鳥取·天橋立 5 日",
+      "subtitle": "京都→天橋立→城崎溫泉→鳥取砂丘（超級白兔）→出雲大社（八雲號）→岡山大阪"
+    },
+    "kyushu-grand-traverse": {
+      "name": "九州北南全縱貫 7 日大環線",
+      "subtitle": "博多→西九州新幹線長崎→由布院之森→阿蘇男孩→熊本鹿兒島指宿玉手箱→博多"
+    },
+    "tokyo-alps-takayama": {
+      "name": "東京·長野·松本·高山阿爾卑斯 6 日",
+      "subtitle": "新宿→松本城→輕井澤→金澤→飛驒高山富山溪谷→名古屋→新幹線返東京"
     }
   },
   "routeDetails": {

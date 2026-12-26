@@ -311,7 +311,7 @@
       "subtitle": "Tokyo → Karuizawa → Kanazawa → Wakura Onsen → Tsuruga → Osaka"
     },
     "sanin-shikoku": {
-      "name": "6-Day San’in Yakumo & Shikoku Nanpu",
+      "name": "6-Day San'in Yakumo & Shikoku Nanpu",
       "subtitle": "Shin-Osaka → Okayama → Izumo Taisha → Kochi Oboke → Hiroshima → Hakata"
     },
     "hokkaido-grand": {
@@ -321,6 +321,30 @@
     "setouchi-shikoku": {
       "name": "4-Day Shikoku Scenic Trains & Setouchi",
       "subtitle": "Okayama → Takamatsu → Matsuyama Iyonada → Oboke → Kochi"
+    },
+    "kanto-fuji-izu-nikko": {
+      "name": "5-Day Kanto Fuji, Izu & Nikko Loop",
+      "subtitle": "Narita -> Mt. Fuji Kawaguchiko -> Izu Shimoda Coast -> Nikko -> Narita"
+    },
+    "tohoku-shirakami": {
+      "name": "6-Day Tohoku Shinkansen & Gono Line",
+      "subtitle": "Narita -> Sendai Matsushima -> Akita -> Resort Shirakami -> Shin-Aomori -> Tokyo"
+    },
+    "kansai-kumano-shirahama": {
+      "name": "5-Day Kansai, Shirahama & Kumano",
+      "subtitle": "Shin-Osaka -> Shirahama Onsen -> Kii-Katsuura -> Ise Grand Shrine -> Nara & Kyoto"
+    },
+    "sanin-izumo-tottori-amanohashidate": {
+      "name": "5-Day Amanohashidate, Tottori & Izumo",
+      "subtitle": "Kyoto -> Amanohashidate -> Kinosaki -> Tottori -> Izumo Taisha -> Okayama & Osaka"
+    },
+    "kyushu-grand-traverse": {
+      "name": "7-Day Kyushu Grand Traverse",
+      "subtitle": "Hakata -> Nagasaki -> Yufuin no Mori -> Aso Boy! -> Kumamoto & Kagoshima -> Ibusuki"
+    },
+    "tokyo-alps-takayama": {
+      "name": "6-Day Tokyo, Matsumoto & Takayama Alps",
+      "subtitle": "Shinjuku -> Matsumoto -> Karuizawa -> Kanazawa -> Takayama & Toyama -> Nagoya -> Tokyo"
     }
   },
   "routeDetails": {

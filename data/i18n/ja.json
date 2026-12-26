@@ -321,6 +321,30 @@
     "setouchi-shikoku": {
       "name": "四国ものがたり列車と瀬戸内海 4日間",
       "subtitle": "岡山→高松→松山伊予灘→大歩危千年ものがたり→高知"
+    },
+    "kanto-fuji-izu-nikko": {
+      "name": "関東 富士山・伊豆・日光 5日間周遊",
+      "subtitle": "成田空港→富士山河口湖→伊豆急下田→日光世界遺産→成田空港"
+    },
+    "tohoku-shirakami": {
+      "name": "東北新幹線・五能線リゾートしらかみ 6日間",
+      "subtitle": "成田→仙台松島→秋田こまち→五能線リゾートしらかみ→新青森から東京"
+    },
+    "kansai-kumano-shirahama": {
+      "name": "関西・和歌山熊野・白浜 5日間",
+      "subtitle": "新大阪→白浜温泉→紀伊勝浦・那智の滝→伊勢神宮→奈良・京都・大阪"
+    },
+    "sanin-izumo-tottori-amanohashidate": {
+      "name": "山陰出雲・鳥取・天橋立 5日間",
+      "subtitle": "京都→天橋立→城崎温泉→鳥取砂丘（スーパーはくと）→出雲大社→岡山・大阪"
+    },
+    "kyushu-grand-traverse": {
+      "name": "九州南北縦断 7日間グランドループ",
+      "subtitle": "博多→西九州新幹線長崎→ゆふいんの森→あそぼーい！→熊本・鹿児島・指宿→博多"
+    },
+    "tokyo-alps-takayama": {
+      "name": "東京・長野・松本・高山アルプス 6日間",
+      "subtitle": "新宿→松本城→軽井沢→金沢→飛騨高山・富山→名古屋→新幹線で東京へ"
     }
   },
   "routeDetails": {

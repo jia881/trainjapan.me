@@ -74,13 +74,13 @@ export default function SeoShell({
                     key={code}
                     href={buildSeoPath(code, subpath)}
                     hrefLang={SEO_LANG_META[code].hreflang}
-                    className={`px-2.5 py-1 rounded-full transition-colors ${
+                    className={`px-2 sm:px-2.5 py-1 rounded-full transition-colors ${
                       active
                         ? 'bg-ink text-paper font-semibold'
                         : 'text-muted hover:text-ink'
                     }`}
                   >
-                    {code === 'zh' ? '简' : code === 'ja' ? '日' : 'EN'}
+                    {SEO_LANG_META[code].shortLabel}
                   </SeoLink>
                 );
               })}

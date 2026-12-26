@@ -16,7 +16,9 @@ import { buildAttractionJsonLd, buildBreadcrumbJsonLd } from '@/lib/seo/jsonLd';
 
 const SEASON_LABELS: Record<SeoLang, Record<'spring' | 'summer' | 'autumn' | 'winter', string>> = {
   zh: { spring: '春 · 赏樱', summer: '夏 · 避暑', autumn: '秋 · 红叶', winter: '冬 · 雪景' },
+  'zh-tw': { spring: '春 · 賞櫻', summer: '夏 · 避暑', autumn: '秋 · 紅葉', winter: '冬 · 雪景' },
   ja: { spring: '春・桜', summer: '夏・新緑', autumn: '秋・紅葉', winter: '冬・雪景色' },
+  ko: { spring: '봄 · 벚꽃', summer: '여름 · 녹음', autumn: '가을 · 단풍', winter: '겨울 · 설경' },
   en: { spring: 'Spring', summer: 'Summer', autumn: 'Autumn', winter: 'Winter' },
 };
 
@@ -39,6 +41,14 @@ const LABELS: Record<
     nearbyRoutes: '周边关联铁道路线',
     accessFares: '常见铁道接驳区间与参考票价',
   },
+  'zh-tw': {
+    titleSuffix: '鐵道交通接駁與四季觀賞指南',
+    bestSeasons: '推薦季節',
+    nearestStation: '最近核心車站',
+    distanceSuffix: ' km',
+    nearbyRoutes: '周邊關聯鐵道路線',
+    accessFares: '常見鐵道接駁區間與參考票價',
+  },
   ja: {
     titleSuffix: '鉄道アクセス・見頃シーズンガイド',
     bestSeasons: 'おすすめシーズン',
@@ -46,6 +56,14 @@ const LABELS: Record<
     distanceSuffix: ' km',
     nearbyRoutes: '周辺の鉄道路線',
     accessFares: 'アクセスに便利な区間・参考運賃',
+  },
+  ko: {
+    titleSuffix: '철도 교통 접근 & 사계절 관람 가이드',
+    bestSeasons: '추천 계절',
+    nearestStation: '가장 가까운 주요 역',
+    distanceSuffix: ' km',
+    nearbyRoutes: '주변 연계 철도 노선',
+    accessFares: '추천 철도 접근 구간 및 참고 운임',
   },
   en: {
     titleSuffix: 'Rail Access, Best Seasons & Travel Guide',

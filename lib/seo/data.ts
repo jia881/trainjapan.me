@@ -1,6 +1,8 @@
 import rawRouteDetails from '@/data/route_details.json';
 import rawAttractions from '@/data/attractions.json';
+import zhTwBundle from '@/data/i18n/zh-TW.json';
 import jaBundle from '@/data/i18n/ja.json';
+import koBundle from '@/data/i18n/ko.json';
 import enBundle from '@/data/i18n/en.json';
 import { ROUTE_TRANSLATIONS } from '@/data/routeTranslations';
 import { JR_PASSES, PASS_BY_ID, type JrPass } from '@/data/jr_passes';
@@ -59,7 +61,9 @@ const ATTRACTION_BY_ID: Record<string, RawAttraction> = Object.fromEntries(
 
 const BUNDLES: Record<SeoLang, LocalizedDataBundle | null> = {
   zh: null,
+  'zh-tw': zhTwBundle as LocalizedDataBundle,
   ja: jaBundle as LocalizedDataBundle,
+  ko: koBundle as LocalizedDataBundle,
   en: enBundle as LocalizedDataBundle,
 };
 
@@ -76,7 +80,9 @@ function splitTitle(raw: string): { title: string; subtitle: string | null } {
 export function getSeoRouteName(routeId: string, lang: SeoLang): string {
   const tr = ROUTE_TRANSLATIONS[routeId];
   if (tr) {
+    if (lang === 'zh-tw') return splitTitle(tr.zhHant || tr.zh).title;
     if (lang === 'ja') return tr.ja;
+    if (lang === 'ko') return tr.ko || tr.en;
     if (lang === 'en') return tr.en;
     return splitTitle(tr.zh).title;
   }
@@ -88,7 +94,7 @@ export function getSeoStationName(station: RailStation, lang: SeoLang): string {
   const bundle = getBundle(lang);
   if (bundle?.stations?.[station.id]) return bundle.stations[station.id];
   if (lang === 'ja') return station.ja;
-  if (lang === 'en') {
+  if (lang === 'en' || lang === 'ko') {
     return station.id
       .split('-')
       .map((p) => (p ? p[0].toUpperCase() + p.slice(1) : ''))

@@ -44,6 +44,20 @@ const LABELS: Record<
     summary: (name, count, isS) =>
       `${name}站是日本${isS ? '新干线及干线' : '重要铁道'}节点，接入 ${count} 条图鉴线路。查看经停列车、参考票价、站内便当与 JR Pass 适用规则。`,
   },
+  'zh-tw': {
+    stationSuffix: '站',
+    titleSuffix: '鐵道轉乘、列車路線與 JR Pass 指南',
+    shinkansen: '新幹線停靠站',
+    hub: '核心交通樞紐',
+    coords: '車站座標',
+    routes: '經停主要路線',
+    boundary: 'JR Pass 邊界與私鐵補票提示',
+    ekiben: '站內特色便當與設施',
+    facilities: '站內服務',
+    fares: '從本站出發/抵達的常見區間票價',
+    summary: (name, count, isS) =>
+      `${name}站是日本${isS ? '新幹線及幹線' : '重要鐵道'}節點，接入 ${count} 條圖鑑路線。檢視經停列車、參考票價、站內便當與 JR Pass 適用規則。`,
+  },
   ja: {
     stationSuffix: '駅',
     titleSuffix: '乗り入れ路線・運賃・駅弁・JRパスガイド',
@@ -57,6 +71,20 @@ const LABELS: Record<
     fares: '主な発着区間の参考運賃',
     summary: (name, count, isS) =>
       `${name}駅（${isS ? '新幹線停車駅' : '主要駅'}）の乗り入れ${count}路線、主な区間の参考運賃、駅弁情報、JRパス適用条件をまとめています。`,
+  },
+  ko: {
+    stationSuffix: '역',
+    titleSuffix: '환승 노선·운임·에키벤·JR 패스 가이드',
+    shinkansen: '신칸센 정차역',
+    hub: '주요 환승 거점',
+    coords: '역 좌표',
+    routes: '연계 주요 노선',
+    boundary: 'JR 패스 경계 및 사철 추가 운임 안내',
+    ekiben: '추천 에키벤 및 역내 시설',
+    facilities: '역내 편의시설',
+    fares: '주요 출발·도착 구간 참고 운임',
+    summary: (name, count, isS) =>
+      `${name}역(${isS ? '신칸센 정차역' : '주요 역'})은 ${count}개의 주요 철도 노선이 연결된 거점입니다. 정차 열차, 참고 운임, 에키벤 및 JR 패스 적용 조건을 확인하세요.`,
   },
   en: {
     stationSuffix: ' Station',
