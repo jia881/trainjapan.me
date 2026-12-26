@@ -1,5 +1,6 @@
 import { getRouteKey, type RouteCollection, type RouteFeature } from '@/hooks/useMapState';
 import { SHINKANSEN_IDS } from '@/lib/routeStyle';
+import { BINARY_DECODER_WORKER_SOURCE, decodeRoutesBinary } from '@/lib/routesBinary';
 
 let pending: Promise<RouteCollection> | null = null;
 let fullCache: RouteCollection | null = null;
@@ -47,15 +48,66 @@ function parseJsonInWorker<T>(rawText: string): Promise<T> {
   });
 }
 
-/** Fetches full-resolution /routes.json once (parsed off the main thread in a Web Worker). */
+function decodeBinaryInWorker(buffer: ArrayBuffer): Promise<RouteCollection> {
+  if (typeof Worker === 'undefined' || typeof Blob === 'undefined' || typeof URL === 'undefined') {
+    return Promise.resolve(decodeRoutesBinary(buffer));
+  }
+  return new Promise<RouteCollection>((resolve, reject) => {
+    let workerUrl = '';
+    let worker: Worker | null = null;
+    try {
+      workerUrl = URL.createObjectURL(
+        new Blob([BINARY_DECODER_WORKER_SOURCE], { type: 'application/javascript' })
+      );
+      worker = new Worker(workerUrl);
+      const cleanup = () => {
+        worker?.terminate();
+        if (workerUrl) URL.revokeObjectURL(workerUrl);
+      };
+      worker.onmessage = (evt: MessageEvent<{ ok: boolean; data?: RouteCollection; err?: string }>) => {
+        cleanup();
+        if (evt.data.ok && evt.data.data) resolve(evt.data.data);
+        else reject(new Error(evt.data.err || 'Binary worker decode failed'));
+      };
+      worker.onerror = () => {
+        cleanup();
+        reject(new Error('Binary worker error'));
+      };
+      worker.postMessage(buffer, [buffer]);
+    } catch {
+      worker?.terminate();
+      if (workerUrl) URL.revokeObjectURL(workerUrl);
+      try {
+        resolve(decodeRoutesBinary(buffer));
+      } catch (err) {
+        reject(err);
+      }
+    }
+  });
+}
+
+function loadRoutesJsonFallback(): Promise<RouteCollection> {
+  return fetch('/routes.json')
+    .then((r) => {
+      if (!r.ok) throw new Error(`routes.json: ${r.status}`);
+      return r.text();
+    })
+    .then((text) => parseJsonInWorker<RouteCollection>(text));
+}
+
+/**
+ * Fetches full-resolution routes once — prefers compact binary /routes.bin (~80% smaller
+ * than JSON, decoded off the main thread in a Web Worker) and falls back to /routes.json.
+ */
 export function loadRoutes(): Promise<RouteCollection> {
   if (!pending) {
-    pending = fetch('/routes.json')
+    pending = fetch('/routes.bin')
       .then((r) => {
-        if (!r.ok) throw new Error(`routes.json: ${r.status}`);
-        return r.text();
+        if (!r.ok) throw new Error(`routes.bin: ${r.status}`);
+        return r.arrayBuffer();
       })
-      .then((text) => parseJsonInWorker<RouteCollection>(text))
+      .then((buf) => decodeBinaryInWorker(buf))
+      .catch(() => loadRoutesJsonFallback())
       .then((data) => {
         fullCache = data;
         return data;

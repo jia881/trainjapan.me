@@ -5,6 +5,9 @@ import { fileURLToPath } from 'node:url';
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 const OUT_DIR = join(ROOT, 'out');
 const MAX_LOW_ROUTES_BYTES = 350 * 1024;
+const MAX_BIN_ROUTES_BYTES = 1200 * 1024; // routes.bin JRM1 binary budget (currently ~600 KB)
+const MAX_INITIAL_ASSETS_BYTES = 1800 * 1024; // index.html direct JS+CSS budget
+const MAX_APP_CHUNK_BYTES = 550 * 1024; // single non-mapbox JS chunk budget
 
 const failures = [];
 
@@ -36,6 +39,7 @@ if (!existsSync(OUT_DIR) || !statSync(OUT_DIR).isDirectory()) {
   const requiredFiles = [
     'index.html',
     'routes.low.json',
+    'routes.bin',
     'routes.json',
     'climate-zones.json',
     'CNAME',
@@ -84,6 +88,38 @@ if (!existsSync(OUT_DIR) || !statSync(OUT_DIR).isDirectory()) {
     }
   }
 
+  const binPath = join(OUT_DIR, 'routes.bin');
+  if (existsSync(binPath)) {
+    const binSize = statSync(binPath).size;
+    const magic = readFileSync(binPath).subarray(0, 4).toString('ascii');
+    if (magic !== 'JRM1') {
+      fail(`out/routes.bin 文件头异常: "${magic}" (预期 JRM1)`);
+    } else if (binSize > MAX_BIN_ROUTES_BYTES) {
+      fail(
+        `out/routes.bin 体积超限: ${(binSize / 1024).toFixed(1)} KB > ${(MAX_BIN_ROUTES_BYTES / 1024).toFixed(0)} KB`
+      );
+    } else {
+      pass(`out/routes.bin (JRM1) 体积 ${(binSize / 1024).toFixed(1)} KB <= ${(MAX_BIN_ROUTES_BYTES / 1024).toFixed(0)} KB`);
+    }
+  }
+
+  // Responsive WebP variants check (640w + 1280w for every route & attraction JPEG)
+  for (const relDir of ['photo', 'images/attractions']) {
+    const srcDir = join(OUT_DIR, relDir);
+    const webpDir = join(srcDir, '_webp');
+    if (!existsSync(srcDir) || !existsSync(webpDir)) {
+      fail(`缺少响应式 WebP 目录: out/${relDir}/_webp`);
+      continue;
+    }
+    const jpgCount = readdirSync(srcDir).filter((f) => /\.jpe?g$/i.test(f)).length;
+    const webpCount = readdirSync(webpDir).filter((f) => /\.webp$/i.test(f)).length;
+    if (webpCount < jpgCount * 2) {
+      fail(`out/${relDir}/_webp 变体数量不足: ${webpCount} < ${jpgCount * 2} (${jpgCount} 张源 JPEG × 2 尺寸)`);
+    } else {
+      pass(`out/${relDir}/_webp 响应式变体完整 (${webpCount} 个 WebP / ${jpgCount} 张源图)`);
+    }
+  }
+
   const staticDir = join(OUT_DIR, '_next', 'static');
   if (!hasAnyFiles(staticDir)) {
     fail('out/_next/static/ 缺少有效构建产物');
@@ -121,8 +157,51 @@ if (!existsSync(OUT_DIR) || !statSync(OUT_DIR).isDirectory()) {
       if (missingRefs.length > 0) {
         fail(`out/index.html 引用的静态资源未落盘或为空: ${missingRefs.join(', ')}`);
       } else {
-        pass(`out/index.html 引用的 ${assetRefs.size} 个 /_next/static/ 资源均已真实落盘`);
+        let initialBytes = 0;
+        for (const ref of assetRefs) {
+          const diskPath = join(OUT_DIR, decodeURIComponent(ref).replace(/^\/+/, ''));
+          initialBytes += statSync(diskPath).size;
+        }
+        if (initialBytes > MAX_INITIAL_ASSETS_BYTES) {
+          fail(
+            `首屏关键静态资源体积超预算: ${(initialBytes / 1024).toFixed(1)} KB > ${(
+              MAX_INITIAL_ASSETS_BYTES / 1024
+            ).toFixed(0)} KB`
+          );
+        } else {
+          pass(
+            `out/index.html 引用的 ${assetRefs.size} 个 /_next/static/ 资源均已落盘，总计 ${(
+              initialBytes / 1024
+            ).toFixed(1)} KB <= ${(MAX_INITIAL_ASSETS_BYTES / 1024).toFixed(0)} KB`
+          );
+        }
       }
+    }
+  }
+
+  // Single non-mapbox JS chunk size budget
+  const chunksDir = join(OUT_DIR, '_next', 'static', 'chunks');
+  if (existsSync(chunksDir)) {
+    const oversized = [];
+    const walkJs = (dir) => {
+      for (const entry of readdirSync(dir, { withFileTypes: true })) {
+        const full = join(dir, entry.name);
+        if (entry.isDirectory()) walkJs(full);
+        else if (entry.name.endsWith('.js')) {
+          const sz = statSync(full).size;
+          if (sz > MAX_APP_CHUNK_BYTES) {
+            const sample = readFileSync(full, 'utf8').slice(0, 65536);
+            const isMapbox = /mapbox-gl|MapboxGL|mapboxgl/i.test(sample) || sz > 1200 * 1024;
+            if (!isMapbox) oversized.push(`${entry.name}(${(sz / 1024).toFixed(1)} KB)`);
+          }
+        }
+      }
+    };
+    walkJs(chunksDir);
+    if (oversized.length > 0) {
+      fail(`非 mapbox JS chunk 体积超限 (> ${(MAX_APP_CHUNK_BYTES / 1024).toFixed(0)} KB): ${oversized.join(', ')}`);
+    } else {
+      pass(`所有业务 JS chunk 体积均 <= ${(MAX_APP_CHUNK_BYTES / 1024).toFixed(0)} KB (不含独立异步 mapbox-gl 引擎)`);
     }
   }
 }

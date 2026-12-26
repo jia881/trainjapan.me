@@ -9,6 +9,7 @@ const root = join(dirname(fileURLToPath(import.meta.url)), "..");
 const srcPath = join(root, "data", "routes.json");
 const fullDest = join(root, "public", "routes.json");
 const lowDest = join(root, "public", "routes.low.json");
+const binDest = join(root, "public", "routes.bin");
 
 copyFileSync(srcPath, fullDest);
 
@@ -110,4 +111,57 @@ const lowFeatures = (raw.features || []).map((f) => {
 writeFileSync(
   lowDest,
   JSON.stringify({ type: "FeatureCollection", features: lowFeatures })
+);
+
+// Encode full-resolution GeoJSON into compact JRM1 delta-varint binary (/routes.bin)
+function encodeRoutesBin(fc, scale = 100_000) {
+  const metas = [];
+  const coordBytes = [];
+  const writeVarint = (n) => {
+    let v = n >>> 0;
+    while (v >= 0x80) {
+      coordBytes.push((v & 0x7f) | 0x80);
+      v >>>= 7;
+    }
+    coordBytes.push(v);
+  };
+  for (const f of fc.features || []) {
+    const geom = f.geometry;
+    if (!geom || (geom.type !== "LineString" && geom.type !== "MultiLineString")) continue;
+    const isMulti = geom.type === "MultiLineString";
+    const rings = isMulti ? geom.coordinates : [geom.coordinates];
+    const counts = [];
+    for (const ring of rings) {
+      counts.push(ring.length);
+      let px = 0;
+      let py = 0;
+      for (let i = 0; i < ring.length; i++) {
+        const ix = Math.round(ring[i][0] * scale);
+        const iy = Math.round(ring[i][1] * scale);
+        const dx = ix - px;
+        const dy = iy - py;
+        writeVarint(((dx << 1) ^ (dx >> 31)) >>> 0);
+        writeVarint(((dy << 1) ^ (dy >> 31)) >>> 0);
+        px = ix;
+        py = iy;
+      }
+    }
+    metas.push({ p: f.properties, g: isMulti ? 1 : 0, r: counts });
+  }
+  const metaBuf = Buffer.from(JSON.stringify(metas), "utf8");
+  const out = Buffer.allocUnsafe(12 + metaBuf.length + coordBytes.length);
+  out.writeUInt32LE(0x314d524a, 0); // 'JRM1'
+  out.writeUInt32LE(scale, 4);
+  out.writeUInt32LE(metaBuf.length, 8);
+  metaBuf.copy(out, 12);
+  Buffer.from(coordBytes).copy(out, 12 + metaBuf.length);
+  return out;
+}
+
+const binBuf = encodeRoutesBin(raw);
+writeFileSync(binDest, binBuf);
+console.log(
+  `[sync_public_data] routes.bin generated: ${(binBuf.length / 1024).toFixed(1)} KB (vs routes.json ${(
+    Buffer.byteLength(JSON.stringify(raw)) / 1024
+  ).toFixed(1)} KB)`
 );

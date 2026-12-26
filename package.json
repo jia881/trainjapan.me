@@ -3,8 +3,8 @@
   "version": "0.1.0",
   "private": true,
   "scripts": {
-    "dev": "node scripts/sync_public_data.mjs && next dev",
-    "build": "node scripts/sync_public_data.mjs && next build",
+    "dev": "node scripts/sync_public_data.mjs && node scripts/build_webp_variants.mjs && next dev",
+    "build": "node scripts/sync_public_data.mjs && node scripts/build_webp_variants.mjs && next build",
     "start": "next start",
     "lint": "eslint",
     "typecheck": "tsc --noEmit",
@@ -34,6 +34,7 @@
     "@types/react-dom": "^19",
     "eslint": "^9",
     "eslint-config-next": "16.3.6",
+    "sharp": "^0.35.6",
     "tailwindcss": "^4",
     "typescript": "^5",
     "vitest": "^5.1.2"
