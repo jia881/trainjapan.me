@@ -11,10 +11,12 @@
     "verify:data": "node scripts/data_integrity_check.mjs",
     "verify:export": "node scripts/check_export.mjs",
     "test:smoke": "playwright test",
+    "test:unit": "vitest run",
     "verify:fast": "node scripts/verify_site.mjs --fast",
     "verify": "node scripts/verify_site.mjs"
   },
   "dependencies": {
+    "@sentry/browser": "^11.29.0",
     "framer-motion": "^13.4.4",
     "lucide-react": "^1.48.0",
     "mapbox-gl": "^3.31.0",
@@ -27,12 +29,13 @@
     "@playwright/test": "^1.65.2",
     "@tailwindcss/postcss": "^4",
     "@types/mapbox-gl": "^3.4.1",
-    "@types/node": "^20",
+    "@types/node": "^24.19.5",
     "@types/react": "^19",
     "@types/react-dom": "^19",
     "eslint": "^9",
     "eslint-config-next": "16.3.6",
     "tailwindcss": "^4",
-    "typescript": "^5"
+    "typescript": "^5",
+    "vitest": "^5.1.2"
   }
 }

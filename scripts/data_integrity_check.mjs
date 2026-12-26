@@ -241,17 +241,42 @@ try {
   }
 
   const badDetailFields = [];
+  const fewImages = [];
+  const DETAIL_SCHEMA = {
+    id: 'string', name: 'string', duration: 'string', operator: 'string', fare: 'string',
+    frequency: 'string', reservation: 'string', passCoverage: 'string', website: 'string',
+    stops: 'array', trainTypes: 'objects', images: 'array', amenities: 'array',
+  };
   for (const [key, detail] of Object.entries(routeDetails)) {
     if (!detail || typeof detail !== 'object') {
       badDetailFields.push(`${key}: 非对象`);
       continue;
     }
     if (detail.id !== key) badDetailFields.push(`${key}: id=${detail.id} 不一致`);
-    if (typeof detail.name !== 'string' || !detail.name.trim()) badDetailFields.push(`${key}: name 为空`);
-    if (!Array.isArray(detail.stops)) badDetailFields.push(`${key}: stops 非数组`);
+    for (const [field, type] of Object.entries(DETAIL_SCHEMA)) {
+      const v = detail[field];
+      if (type === 'objects') {
+        if (!Array.isArray(v)) badDetailFields.push(`${key}: ${field} 非数组`);
+        else if (v.some((x) => !x || typeof x.name !== 'string' || !x.name.trim() || typeof x.desc !== 'string')) {
+          badDetailFields.push(`${key}: ${field} 项缺少 name/desc`);
+        }
+      } else if (type === 'array') {
+        if (!Array.isArray(v)) badDetailFields.push(`${key}: ${field} 非数组`);
+        else if (v.some((x) => typeof x !== 'string' || !x.trim())) badDetailFields.push(`${key}: ${field} 含空项/非字符串`);
+      } else if (typeof v !== 'string' || !v.trim()) {
+        badDetailFields.push(`${key}: ${field} 为空`);
+      }
+    }
+    if (Array.isArray(detail.stops) && detail.stops.length < 2) badDetailFields.push(`${key}: stops 少于 2 站`);
+    if (Array.isArray(detail.trainTypes) && detail.trainTypes.length === 0) badDetailFields.push(`${key}: trainTypes 为空`);
+    if (typeof detail.website === 'string' && detail.website && !/^https?:\/\//.test(detail.website)) {
+      badDetailFields.push(`${key}: website 非 http(s) URL`);
+    }
+    if (Array.isArray(detail.images) && detail.images.length < 3) fewImages.push(`${key}(${detail.images.length})`);
   }
   if (badDetailFields.length) fail(`route_details.json 字段异常: ${badDetailFields.join('; ')}`);
-  else pass('route_details.json 必填字段 (id / name / stops) 完整');
+  else pass(`route_details.json 字段 schema 完整 (${Object.keys(DETAIL_SCHEMA).length} 个必填字段)`);
+  if (fewImages.length) warn(`以下线路配图少于 3 张 (配图规范要求 3~5 张): ${fewImages.join(', ')}`);
 } catch (err) {
   fail(`route_details.json 校验异常: ${err.message}`);
 }
@@ -328,15 +353,46 @@ if (existsSync(cfgPath)) {
     const onlyInRoutes = [...routeKeys].filter((id) => !cfgIds.has(id));
     const onlyInCfg = [...cfgIds].filter((id) => !routeKeys.has(id));
     if (onlyInRoutes.length || onlyInCfg.length) {
-      warn(
-        `routes.config.json 与 routes.json 存在差异 (不阻断) — 仅 routes.json: [${onlyInRoutes.join(', ')}]; 仅 config: [${onlyInCfg.join(', ')}]`
+      fail(
+        `routes.config.json 与 routes.json 存在差异 — 仅 routes.json: [${onlyInRoutes.join(', ')}]; 仅 config: [${onlyInCfg.join(', ')}]`
       );
     } else {
       pass(`routes.config.json 与 routes.json 一致 (${cfgIds.size} 条)`);
     }
   } catch (err) {
-    warn(`读取本地 routes.config.json 失败: ${err.message}`);
+    fail(`读取本地 routes.config.json 失败: ${err.message}`);
   }
+}
+
+// RegionalDock: every logical route must be reachable from at least one regional camera anchor.
+try {
+  const dockSrc = readFileSync(join(ROOT, 'components/RegionalDock.tsx'), 'utf8');
+  const regions = [...dockSrc.matchAll(/key:\s*'([a-z]+)',\s*center:\s*\[([\d.]+),\s*([\d.]+)\][^\n]*?zoom:\s*([\d.]+)/g)]
+    .map((m) => ({ key: m[1], lng: Number(m[2]), lat: Number(m[3]), zoom: Number(m[4]) }))
+    .filter((r) => r.key !== 'all');
+  if (regions.length === 0) {
+    fail('RegionalDock.tsx 未解析到任何区域锚点 (REGIONS 格式可能已变更)');
+  } else {
+    // Conservative viewport: 1000 x 700 px of 512px Web Mercator tiles
+    const inView = (r, [lng, lat]) => {
+      const degW = (360 / 2 ** r.zoom) * (1000 / 512);
+      const degH = degW * (700 / 1000) * Math.cos((r.lat * Math.PI) / 180);
+      return Math.abs(lng - r.lng) <= degW / 2 && Math.abs(lat - r.lat) <= degH / 2;
+    };
+    const reached = new Set();
+    for (const f of routeFeatures) {
+      const rk = getRouteKey(f?.properties || {});
+      if (!rk || reached.has(rk)) continue;
+      const g = f.geometry;
+      const parts = g?.type === 'LineString' ? [g.coordinates] : g?.coordinates || [];
+      if (parts.some((p) => p.some((c) => regions.some((r) => inView(r, c))))) reached.add(rk);
+    }
+    const orphan = [...routeKeys].filter((rk) => !reached.has(rk));
+    if (orphan.length) warn(`以下线路不在任何 RegionalDock 区域锚点视口内 (按 1000x700 保守视口估算，建议新增或调整镜头锚点): ${orphan.join(', ')}`);
+    else pass(`RegionalDock ${regions.length} 个区域锚点覆盖全部 ${routeKeys.size} 条逻辑线路`);
+  }
+} catch (err) {
+  fail(`RegionalDock 覆盖校验异常: ${err.message}`);
 }
 
 // ============================================================================

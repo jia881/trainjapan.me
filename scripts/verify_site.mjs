@@ -66,6 +66,8 @@ try {
     failed = true;
   } else if (!runShellCommand('ESLint 代码检查', 'npm run lint')) {
     failed = true;
+  } else if (!runShellCommand('Vitest 单元测试', 'npx vitest run')) {
+    failed = true;
   } else if (!runNodeScript('数据联动与资源完整性', 'scripts/data_integrity_check.mjs')) {
     failed = true;
   } else {

@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { preload } from "react-dom";
 import { Noto_Serif_SC } from "next/font/google";
 import PwaRegistrar from "@/components/PwaRegistrar";
+import Telemetry from "@/components/Telemetry";
 import "./globals.css";
 
 // Display serif for headings only; single bold weight halves CSS @font-face rules while keeping heading styling
@@ -67,6 +68,7 @@ export default function RootLayout({
       </head>
       <body className="h-full w-full m-0 p-0 overflow-hidden bg-paper text-ink">
         <PwaRegistrar />
+        <Telemetry />
         {children}
       </body>
     </html>

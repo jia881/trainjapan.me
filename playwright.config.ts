@@ -5,6 +5,8 @@ const BASE_URL = `http://127.0.0.1:${PORT}`;
 
 export default defineConfig({
   testDir: './tests',
+  // Unit tests under tests/unit are run by Vitest (npm run test:unit)
+  testIgnore: ['**/unit/**'],
   timeout: 30_000,
   expect: {
     timeout: 10_000,
