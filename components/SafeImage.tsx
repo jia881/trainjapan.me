@@ -19,12 +19,12 @@ function getResponsiveWebpSrcSet(src: string): string | null {
   const m = WEBP_ELIGIBLE_RE.exec(src);
   if (!m) return null;
   const [, dir, stem] = m;
-  return `${dir}/_webp/${stem}_640.webp 640w, ${dir}/_webp/${stem}_1280.webp 1280w`;
+  return `${dir}/_webp/${stem}_800.webp 800w, ${dir}/_webp/${stem}_1280.webp 1280w`;
 }
 
 /**
  * Renders a pre-optimized static asset from `/public`, transparently serving
- * responsive WebP variants (`640w` / `1280w`) for route & attraction galleries
+ * responsive WebP variants (`800w` / `1280w`) for route & attraction galleries
  * with automatic fallback to the original JPEG or custom placeholder on error.
  */
 export default function SafeImage({

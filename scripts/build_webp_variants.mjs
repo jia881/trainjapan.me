@@ -1,4 +1,4 @@
-// Generates responsive WebP variants (640w + 1280w) for route & attraction JPEGs.
+// Generates responsive WebP variants (800w + 1280w) for route & attraction JPEGs.
 // Incremental by mtime so repeated dev/build runs finish in <200ms; outputs are gitignored.
 import { existsSync, mkdirSync, readdirSync, statSync, unlinkSync } from 'node:fs';
 import { dirname, join, parse } from 'node:path';
@@ -11,8 +11,8 @@ const DIRS = [
   join(ROOT, 'public', 'images', 'attractions'),
 ];
 const WIDTHS = [
-  { w: 640, quality: 80 },
-  { w: 1280, quality: 82 },
+  { w: 800, quality: 86 },
+  { w: 1280, quality: 88 },
 ];
 const CONCURRENCY = 8;
 
@@ -32,7 +32,7 @@ let generated = 0;
 let skipped = 0;
 let removed = 0;
 let srcBytes = 0;
-let out640Bytes = 0;
+let outSmallBytes = 0;
 let out1280Bytes = 0;
 
 for (const dir of DIRS) {
@@ -57,7 +57,7 @@ for (const dir of DIRS) {
       if (existsSync(dstPath) && statSync(dstPath).mtimeMs >= srcStat.mtimeMs) {
         skipped++;
         const sz = statSync(dstPath).size;
-        if (w === 640) out640Bytes += sz;
+        if (w === 800) outSmallBytes += sz;
         else out1280Bytes += sz;
       } else {
         tasks.push({ srcPath, dstPath, w, quality });
@@ -81,7 +81,7 @@ for (const dir of DIRS) {
       .toFile(dstPath);
     generated++;
     const sz = statSync(dstPath).size;
-    if (w === 640) out640Bytes += sz;
+    if (w === 800) outSmallBytes += sz;
     else out1280Bytes += sz;
   });
 }
@@ -89,7 +89,7 @@ for (const dir of DIRS) {
 const ms = Date.now() - t0;
 console.log(
   `[build_webp_variants] done in ${ms}ms — generated=${generated}, cached=${skipped}, pruned=${removed} | ` +
-    `JPEG ${(srcBytes / 1048576).toFixed(1)} MB -> WebP 640w ${(out640Bytes / 1048576).toFixed(1)} MB / 1280w ${(
+    `JPEG ${(srcBytes / 1048576).toFixed(1)} MB -> WebP 800w ${(outSmallBytes / 1048576).toFixed(1)} MB / 1280w ${(
       out1280Bytes / 1048576
     ).toFixed(1)} MB`
 );
