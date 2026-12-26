@@ -23,7 +23,7 @@ export default function JrPassSelector({
   selectedPassName,
 }: JrPassGridProps) {
   const t = useMessages();
-  const locData = useLocalizedData();
+  const locData = useLocalizedData('detail');
   const ex = useExtraMessages();
   const localizedSelectedPass = selectedPass ? locData?.jrPasses?.[selectedPass.id] : undefined;
 

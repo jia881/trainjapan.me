@@ -57,6 +57,10 @@ export interface ExtraMessages {
     amedasSummerLive: string;
     amedasSnowLive: string;
     amedasSnowFallback: string;
+    retryLiveBtn: string;
+    switchToNormalsBtn: string;
+    fallbackActiveBadge: string;
+    staleAmedasNotice: string;
   };
   stationExtra: {
     reachOriginCurrent: (name: string) => string;
@@ -228,6 +232,10 @@ const ZH_CN: ExtraMessages = {
     amedasSummerLive: ' · 联动 JMA 实时气温场',
     amedasSnowLive: ' · 联动 JMA 实时积雪分布',
     amedasSnowFallback: ' · 当前暂无积雪上报，已回退常年降雪基准',
+    retryLiveBtn: '重试实况',
+    switchToNormalsBtn: '切换至常年均值',
+    fallbackActiveBadge: '已自动回退至 1991-2020 常年均值',
+    staleAmedasNotice: '实时刷新失败，当前展示最近一次缓存实况',
   },
   stationExtra: {
     reachOriginCurrent: (n) => `当前可达圈出发起点（${n}）`,
@@ -412,6 +420,10 @@ const ZH_TW: ExtraMessages = {
     amedasSummerLive: ' · 連動 JMA 即時氣溫場',
     amedasSnowLive: ' · 連動 JMA 即時積雪分布',
     amedasSnowFallback: ' · 目前暫無積雪上報，已回退常年降雪基準',
+    retryLiveBtn: '重試實況',
+    switchToNormalsBtn: '切換至常年均值',
+    fallbackActiveBadge: '已自動回退至 1991-2020 常年均值',
+    staleAmedasNotice: '即時更新失敗，目前顯示最近一次快取實況',
   },
   stationExtra: {
     reachOriginCurrent: (n) => `目前可達圈出發起點（${n}）`,
@@ -596,6 +608,10 @@ const JA: ExtraMessages = {
     amedasSummerLive: '・気象庁リアルタイム気温に連動',
     amedasSnowLive: '・気象庁リアルタイム積雪に連動',
     amedasSnowFallback: '・現在積雪報告なしのため平年値で表示',
+    retryLiveBtn: '再取得',
+    switchToNormalsBtn: '平年値に切替',
+    fallbackActiveBadge: '1991-2020 平年値へ自動フォールバック中',
+    staleAmedasNotice: '更新失敗・直前のキャッシュを表示中',
   },
   stationExtra: {
     reachOriginCurrent: (n) => `現在の到達圏起点（${n}）`,
@@ -780,6 +796,10 @@ const KO: ExtraMessages = {
     amedasSummerLive: ' · JMA 실시간 기온장 연동',
     amedasSnowLive: ' · JMA 실시간 적설 분포 연동',
     amedasSnowFallback: ' · 현재 적설 보고 없음 (평년 적설 기준 표시)',
+    retryLiveBtn: '실황 재시도',
+    switchToNormalsBtn: '평년값으로 전환',
+    fallbackActiveBadge: '1991-2020 평년값으로 자동 전환됨',
+    staleAmedasNotice: '실황 갱신 실패 · 최근 캐시 표시 중',
   },
   stationExtra: {
     reachOriginCurrent: (n) => `현재 도달권 출발역 (${n})`,
@@ -964,6 +984,10 @@ const EN: ExtraMessages = {
     amedasSummerLive: ' · Linked to JMA live temperatures',
     amedasSnowLive: ' · Linked to JMA live snow depth',
     amedasSnowFallback: ' · No live snow reported; showing annual snowfall normals',
+    retryLiveBtn: 'Retry live',
+    switchToNormalsBtn: 'Switch to normals',
+    fallbackActiveBadge: 'Auto-fallback to 1991-2020 normals',
+    staleAmedasNotice: 'Refresh failed — showing last cached reading',
   },
   stationExtra: {
     reachOriginCurrent: (n) => `Active isochrone origin (${n})`,

@@ -236,7 +236,7 @@ export default function AttractionDrawer({
   const locale = useLocale();
   const t = useMessages();
   const ex = useExtraMessages();
-  const locData = useLocalizedData();
+  const locData = useLocalizedData('detail');
   const isSaved = !!attraction && trip.savedAttractions.includes(attraction.id);
   const reduceMotion = useReducedMotion();
   const { 'main-map': mainMap, current: currentMap } = useMap();

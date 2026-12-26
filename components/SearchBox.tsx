@@ -82,7 +82,7 @@ export default function SearchBox({
   const listboxId = useId();
   const locale = useLocale();
   const t = useMessages();
-  const locData = useLocalizedData();
+  const locData = useLocalizedData('core');
 
   // routes.low.json (~44KB gz) is enough for route search & bounds fitting; full routes load on route selection
   const [routes, setRoutes] = useState<RouteFeature[]>([]);

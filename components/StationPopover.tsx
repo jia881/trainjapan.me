@@ -61,7 +61,7 @@ export default function StationPopover({
   const locale = useLocale();
   const t = useMessages();
   const ex = useExtraMessages();
-  const locData = useLocalizedData();
+  const locData = useLocalizedData('detail');
   const reduceMotion = useReducedMotion();
   const [selectedDay, setSelectedDay] = useState<number>(1);
   const [addedLegId, setAddedLegId] = useState<string | null>(null);

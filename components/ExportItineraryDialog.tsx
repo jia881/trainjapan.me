@@ -292,7 +292,7 @@ export default function ExportItineraryDialog({
   const locale = useLocale();
   const t = useMessages();
   const ex = useExtraMessages();
-  const locData = useLocalizedData();
+  const locData = useLocalizedData('detail');
   const canShareFiles = useSyncExternalStore(subscribeNoop, canShareImageFile, getFalseSnapshot);
   const [format, setFormat] = useState<'markdown' | 'text' | 'card'>('markdown');
   const [copiedMode, setCopiedMode] = useState<'markdown' | 'text' | null>(null);

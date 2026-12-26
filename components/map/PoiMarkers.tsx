@@ -35,7 +35,7 @@ function PoiMarkers({
   reachabilityMaxMinutes,
 }: PoiMarkersProps) {
   const locale = useLocale();
-  const locData = useLocalizedData();
+  const locData = useLocalizedData('core');
   const showAllLabels = zoomLevel >= 7.2;
 
   return pois.map((poi) => {

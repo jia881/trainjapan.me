@@ -1,3 +1,4 @@
+import { createHash } from 'node:crypto';
 import { existsSync, readdirSync, readFileSync, statSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -6,6 +7,7 @@ const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 const OUT_DIR = join(ROOT, 'out');
 const MAX_LOW_ROUTES_BYTES = 350 * 1024;
 const MAX_BIN_ROUTES_BYTES = 1200 * 1024; // routes.bin JRM1 binary budget (currently ~600 KB)
+const MAX_I18N_CORE_BYTES = 35 * 1024;
 const MAX_INITIAL_ASSETS_BYTES = 1800 * 1024; // index.html direct JS+CSS budget
 const MAX_APP_CHUNK_BYTES = 550 * 1024; // single non-mapbox JS chunk budget
 
@@ -101,6 +103,59 @@ if (!existsSync(OUT_DIR) || !statSync(OUT_DIR).isDirectory()) {
     } else {
       pass(`out/routes.bin (JRM1) 体积 ${(binSize / 1024).toFixed(1)} KB <= ${(MAX_BIN_ROUTES_BYTES / 1024).toFixed(0)} KB`);
     }
+  }
+
+  // Split non-zh-CN i18n bundles check
+  const i18nDir = join(OUT_DIR, 'i18n');
+  if (!existsSync(i18nDir)) {
+    fail('缺少拆分后的多语包目录: out/i18n/');
+  } else {
+    for (const loc of ['zh-TW', 'ja', 'ko', 'en']) {
+      for (const tier of ['core', 'detail']) {
+        const rel = `i18n/${loc}.${tier}.json`;
+        const full = join(OUT_DIR, rel);
+        if (!existsSync(full)) {
+          fail(`缺少拆分多语包: out/${rel}`);
+          continue;
+        }
+        const sz = statSync(full).size;
+        if (sz === 0) {
+          fail(`拆分多语包为空: out/${rel}`);
+          continue;
+        }
+        try {
+          JSON.parse(readFileSync(full, 'utf8'));
+        } catch (err) {
+          fail(`out/${rel} JSON 解析失败: ${err.message}`);
+          continue;
+        }
+        if (tier === 'core' && sz > MAX_I18N_CORE_BYTES) {
+          fail(`out/${rel} 首屏多语包超预算: ${(sz / 1024).toFixed(1)} KB > ${(MAX_I18N_CORE_BYTES / 1024).toFixed(0)} KB`);
+        } else {
+          pass(`out/${rel} 有效 (${(sz / 1024).toFixed(1)} KB${tier === 'core' ? ' <= 35 KB' : ''})`);
+        }
+      }
+    }
+  }
+
+  // Service Worker CACHE_NAME hash check
+  const climateOutPath = join(OUT_DIR, 'climate-zones.json');
+  const swOutPath = join(OUT_DIR, 'sw.js');
+  if (existsSync(binPath) && existsSync(climateOutPath) && existsSync(swOutPath)) {
+    const expectedHash = createHash('sha256')
+      .update(readFileSync(binPath))
+      .update(readFileSync(climateOutPath))
+      .digest('hex')
+      .slice(0, 8);
+    const expectedLine = `const CACHE_NAME = 'japan-rail-v15-${expectedHash}';`;
+    const swOut = readFileSync(swOutPath, 'utf8');
+    if (!swOut.includes(expectedLine)) {
+      fail(`out/sw.js CACHE_NAME 未与数据哈希同步 (预期: ${expectedLine})`);
+    } else {
+      pass(`out/sw.js CACHE_NAME 已自动同步 (${`japan-rail-v15-${expectedHash}`})`);
+    }
+  } else {
+    fail('缺少 out/sw.js 或哈希输入文件');
   }
 
   // Responsive WebP variants check (800w + 1280w for every route & attraction JPEG)

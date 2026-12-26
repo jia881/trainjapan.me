@@ -51,6 +51,8 @@ interface ControlPanelProps {
   amedasLoading: boolean;
   amedasError: string | null;
   onRefreshAmedas: () => void;
+  onRetryPhenology: () => void;
+  onSwitchToNormals: () => void;
   selectedStation: AmedasStationReading | null;
   onClearStation: () => void;
   activeLayers: string[];
@@ -114,6 +116,8 @@ export default function ControlPanel({
   amedasLoading,
   amedasError,
   onRefreshAmedas,
+  onRetryPhenology,
+  onSwitchToNormals,
   selectedStation,
   onClearStation,
   activeLayers,
@@ -140,7 +144,7 @@ export default function ControlPanel({
   const [userCollapsed, setUserCollapsed] = useState<boolean | null>(null);
   const t = useMessages();
   const ex = useExtraMessages();
-  const locData = useLocalizedData();
+  const locData = useLocalizedData('core');
   const isAuto = userCollapsed === null;
   const toggleCollapsed = () =>
     setUserCollapsed((prev) => !(prev ?? window.matchMedia('(max-width: 639px)').matches));
@@ -350,6 +354,8 @@ export default function ControlPanel({
                 amedasLoading={amedasLoading}
                 amedasError={amedasError}
                 onRefreshAmedas={onRefreshAmedas}
+                onRetryPhenology={onRetryPhenology}
+                onSwitchToNormals={onSwitchToNormals}
                 selectedStation={selectedStation}
                 onClearStation={onClearStation}
                 hasLiveSnow={hasLiveSnow}

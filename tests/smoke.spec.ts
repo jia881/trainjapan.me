@@ -228,6 +228,11 @@ test.describe('Japan Rail & Season Map smoke checks', () => {
     test.setTimeout(60_000);
     await page.setViewportSize({ width: 1440, height: 900 });
     const guards = await attachHealthGuards(page);
+    const i18nRequests: string[] = [];
+    page.on('response', (res) => {
+      const m = res.url().match(/\/i18n\/([^/?#]+\.json)$/);
+      if (m) i18nRequests.push(m[1]);
+    });
 
     await page.goto('/', { waitUntil: 'domcontentloaded' });
 
@@ -237,6 +242,7 @@ test.describe('Japan Rail & Season Map smoke checks', () => {
     await expect(tripDrawer).toBeVisible();
     await expect(tripDrawer.getByRole('tab')).toHaveCount(2);
     await tripDrawer.getByRole('button', { name: '关闭行程' }).click();
+    expect(i18nRequests).toEqual([]);
 
     // Switch to Traditional Chinese
     await page.getByRole('button', { name: '切换界面语言' }).click();
@@ -257,8 +263,10 @@ test.describe('Japan Rail & Season Map smoke checks', () => {
     await page.getByRole('button', { name: '언어 전환' }).click();
     await page.getByRole('menuitemradio', { name: 'English' }).click();
     await expect(page.getByRole('heading', { name: 'Layers & Seasons' })).toBeVisible();
+    await expect.poll(() => i18nRequests.includes('en.core.json')).toBe(true);
+    expect(i18nRequests).not.toContain('en.detail.json');
 
-    // Open TRAIN SUITE Shiki-Shima in English and verify zero Chinese characters in route metadata
+    // Open TRAIN SUITE Shiki-Shima in English and verify detail bundle lazy-loads with zero Chinese characters
     const enSearch = page.getByRole('combobox', {
       name: 'Search Japan rail routes, stations, or seasonal attractions',
     });
@@ -270,6 +278,7 @@ test.describe('Japan Rail & Season Map smoke checks', () => {
 
     const enDrawer = page.locator('aside[aria-label*="Shiki-Shima"]');
     await expect(enDrawer).toBeVisible();
+    await expect.poll(() => i18nRequests.includes('en.detail.json')).toBe(true);
     await expect(enDrawer.locator('dl')).toContainText('JR East');
     const bodyText = await enDrawer.locator('div.px-6.py-6').innerText();
     expect(bodyText).not.toMatch(/[\u4e00-\u9fff]/);

@@ -64,6 +64,7 @@ data/osm_raw/failed_tiles.json
 /public/photo/_webp/
 /public/images/attractions/_webp/
 /public/og/
+/public/i18n/
 
 # local agent workspace & backup archive
 /.claude/
@@ -88,6 +89,7 @@ data/osm_raw/failed_tiles.json
 !/scripts/sync_public_data.mjs
 !/scripts/build_webp_variants.mjs
 !/scripts/build_og_images.mjs
+!/scripts/build_i18n_bundles.mjs
 !/scripts/verify_site.mjs
 !/scripts/data_integrity_check.mjs
 !/scripts/check_export.mjs

@@ -74,7 +74,7 @@ function ActiveLiveTrainsLayer({
   allowedRouteIds,
 }: Omit<LiveTrainsLayerProps, 'visible'>) {
   const { current: mapRef } = useMap();
-  const locData = useLocalizedData();
+  const locData = useLocalizedData('detail');
   const [mod, setMod] = useState<LiveTimetableModule | null>(() => cachedTimetableMod);
   const locDataRef = useRef(locData);
 

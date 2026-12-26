@@ -262,7 +262,7 @@ function Map({
   const [climateZones, setClimateZones] = useState<GeoJSON.FeatureCollection | null>(null);
   const locale = useLocale();
   const t = useMessages();
-  const locData = useLocalizedData();
+  const locData = useLocalizedData(selectedRouteId || liveTrainsEnabled ? 'detail' : 'core');
   const [routes, setRoutes] = useState<GeoJSON.FeatureCollection | null>(null);
   const hasFullRoutesRef = useRef(false);
   // Fetch climate zones once

@@ -326,7 +326,7 @@ function Itinerary({
 }) {
   const locale = useLocale();
   const ex = useExtraMessages();
-  const locData = useLocalizedData();
+  const locData = useLocalizedData('detail');
   const result = useMemo(() => comparePasses(trip), [trip]);
   const best = result.plans[0];
   const legResult = useMemo(
@@ -814,7 +814,7 @@ function FareInput({ leg, value, reference }: { leg: string; value: number; refe
 
 function Verdict({ result }: { result: ReturnType<typeof comparePasses> }) {
   const ex = useExtraMessages();
-  const locData = useLocalizedData();
+  const locData = useLocalizedData('detail');
   const best = result.plans[0];
   const others = result.plans.slice(1);
   const [showOthers, setShowOthers] = useState(false);
@@ -892,7 +892,7 @@ function Figure({ label, value, accent }: { label: string; value: string; accent
 
 function PassTable({ result }: { result: ReturnType<typeof comparePasses> }) {
   const ex = useExtraMessages();
-  const locData = useLocalizedData();
+  const locData = useLocalizedData('detail');
   const rows = result.perPass.filter((p) => p.best);
   const none = result.perPass.filter((p) => !p.best);
   return (
@@ -934,7 +934,7 @@ function PassTable({ result }: { result: ReturnType<typeof comparePasses> }) {
 function LegPicker({ day, onDone }: { day: number; onDone: () => void }) {
   const locale = useLocale();
   const ex = useExtraMessages();
-  const locData = useLocalizedData();
+  const locData = useLocalizedData('detail');
   const [query, setQuery] = useState('');
   const [region, setRegion] = useState<LegRegion | null>(null);
   const [customName, setCustomName] = useState('');
@@ -1067,7 +1067,7 @@ function SavedList({ trip, onOpenRoute, onOpenAttraction }: {
 }) {
   const locale = useLocale();
   const ex = useExtraMessages();
-  const locData = useLocalizedData();
+  const locData = useLocalizedData('detail');
   const attractions = trip.savedAttractions
     .map((id) => ATTRACTION_BY_ID[id])
     .filter((a): a is Attraction => !!a);

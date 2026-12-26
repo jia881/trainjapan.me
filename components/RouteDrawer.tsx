@@ -76,7 +76,7 @@ export default function RouteDrawer({ routeId, activeSeason = 'spring', onSelect
   const locale = useLocale();
   const msg = useMessages();
   const ex = useExtraMessages();
-  const locData = useLocalizedData();
+  const locData = useLocalizedData('detail');
   const { 'main-map': map } = useMap();
   const isSaved = !!routeId && trip.savedRoutes.includes(routeId);
   const ops = routeId ? ROUTE_OPERATIONS[routeId] : undefined;
@@ -558,7 +558,7 @@ function TripLegs({ routeId, onOpenTrip }: { routeId: string; onOpenTrip: () => 
   const trip = useTrip();
   const msg = useMessages();
   const ex = useExtraMessages();
-  const locData = useLocalizedData();
+  const locData = useLocalizedData('detail');
   const [added, setAdded] = useState<Record<string, number>>({});
   const legs = FARE_LEGS.filter((l) => l.routeIds.includes(routeId));
   if (legs.length === 0) return null;

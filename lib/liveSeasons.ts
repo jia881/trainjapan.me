@@ -35,6 +35,23 @@ export function isoToDoy(iso: string | null | undefined): number | null {
   return Math.round((utc - start) / 86_400_000);
 }
 
+/** Converts 1-based Day of Year to YYYY-MM-DD string in the target year */
+export function doyToIso(doy: number | null | undefined, year: number): string | null {
+  if (doy == null || !Number.isFinite(doy)) return null;
+  const dt = new Date(Date.UTC(year, 0, doy));
+  const y = dt.getUTCFullYear();
+  const m = String(dt.getUTCMonth() + 1).padStart(2, '0');
+  const d = String(dt.getUTCDate()).padStart(2, '0');
+  return `${y}-${m}-${d}`;
+}
+
+/** Converts 1-based Day of Year to "M/D" string in the target year */
+export function doyToMonthDay(doy: number | null | undefined, year: number): string | null {
+  if (doy == null || !Number.isFinite(doy)) return null;
+  const dt = new Date(Date.UTC(year, 0, doy));
+  return `${dt.getUTCMonth() + 1}/${dt.getUTCDate()}`;
+}
+
 /** Parses JMC "M/D" normal string into Day of Year using the target year */
 function monthDayToDoy(md: string | null | undefined, year: number): number | null {
   if (!md) return null;
@@ -81,6 +98,7 @@ export interface LiveSakuraSnapshot {
   year: number;
   cities: LiveSakuraCity[];
   avgDiffDays: number;
+  isFallback?: boolean;
 }
 
 export interface LiveKoyoCity {
@@ -105,6 +123,13 @@ export interface LiveKoyoSnapshot {
   forecastComment: string | null;
   cities: LiveKoyoCity[];
   avgDiffDays: number;
+  isFallback?: boolean;
+}
+
+export interface LiveSeasonFallbackResult<T> {
+  snapshot: T;
+  usedFallback: boolean;
+  error: string | null;
 }
 
 interface RawSakuraCity {
@@ -146,6 +171,75 @@ let cachedSakura: { fetchedAt: number; data: LiveSakuraSnapshot } | null = null;
 let cachedKoyo: { fetchedAt: number; data: LiveKoyoSnapshot } | null = null;
 let inflightSakura: Promise<LiveSakuraSnapshot> | null = null;
 let inflightKoyo: Promise<LiveKoyoSnapshot> | null = null;
+
+/** Clears cached and inflight live season snapshots (primarily for unit tests). */
+export function resetLiveSeasonsCache(): void {
+  cachedSakura = null;
+  cachedKoyo = null;
+  inflightSakura = null;
+  inflightKoyo = null;
+}
+
+/** Builds a sakura snapshot directly from 1991-2020 JMA phenology normals as an offline/error fallback. */
+export function buildSakuraNormalsFallback(year = new Date().getFullYear()): LiveSakuraSnapshot {
+  const cities: LiveSakuraCity[] = [];
+  for (const [id, s] of Object.entries(NORMAL_STATIONS)) {
+    if (s.sakura_mankai == null) continue;
+    cities.push({
+      id,
+      stationCode: `47${id}`,
+      name: s.name,
+      enName: '',
+      lat: s.lat,
+      lon: s.lon,
+      bloomNormal: doyToMonthDay(s.sakura_kaika, year),
+      bloomDate: doyToIso(s.sakura_kaika, year),
+      fullBloomNormal: doyToMonthDay(s.sakura_mankai, year),
+      fullBloomDate: doyToIso(s.sakura_mankai, year),
+      fullBloomDoy: s.sakura_mankai,
+      diffDays: 0,
+      status: 'normals',
+    });
+  }
+  return {
+    source: normals.source,
+    year,
+    cities,
+    avgDiffDays: 0,
+    isFallback: true,
+  };
+}
+
+/** Builds a koyo snapshot directly from 1991-2020 JMA phenology normals as an offline/error fallback. */
+export function buildKoyoNormalsFallback(year = new Date().getFullYear()): LiveKoyoSnapshot {
+  const cities: LiveKoyoCity[] = [];
+  for (const [id, s] of Object.entries(NORMAL_STATIONS)) {
+    if (s.kaede_koyo == null && s.ichou_koyo == null) continue;
+    cities.push({
+      id,
+      code: `47${id}`,
+      name: s.name,
+      enName: '',
+      lat: s.lat,
+      lon: s.lon,
+      mapleDate: doyToIso(s.kaede_koyo, year),
+      mapleDoy: s.kaede_koyo,
+      mapleDiffDays: 0,
+      mapleSpecies: null,
+      ginkgoDate: doyToIso(s.ichou_koyo, year),
+      ginkgoDiffDays: 0,
+    });
+  }
+  return {
+    source: normals.source,
+    year,
+    lastUpdatedLabel: '1991-2020',
+    forecastComment: null,
+    cities,
+    avgDiffDays: 0,
+    isFallback: true,
+  };
+}
 
 export async function fetchLiveSakura(force = false): Promise<LiveSakuraSnapshot> {
   if (!force && cachedSakura && Date.now() - cachedSakura.fetchedAt < CACHE_TTL_MS) {
@@ -197,6 +291,10 @@ export async function fetchLiveSakura(force = false): Promise<LiveSakuraSnapshot
           status: c.status ?? '',
         });
       }
+    }
+
+    if (cities.length === 0) {
+      throw new Error('JMC 樱花实况返回为空');
     }
 
     const data: LiveSakuraSnapshot = {
@@ -265,6 +363,10 @@ export async function fetchLiveKoyo(force = false): Promise<LiveKoyoSnapshot> {
       }
     }
 
+    if (cities.length === 0) {
+      throw new Error('JMC 红叶实况返回为空');
+    }
+
     const lastUpdatedLabel = formatCnMonthDay(raw.lastUpdated) ?? `${year}`;
     const data: LiveKoyoSnapshot = {
       source: raw.source ?? 'Japan Meteorological Corporation',
@@ -283,6 +385,38 @@ export async function fetchLiveKoyo(force = false): Promise<LiveKoyoSnapshot> {
     return await task;
   } finally {
     if (inflightKoyo === task) inflightKoyo = null;
+  }
+}
+
+/** Fetches live sakura data and automatically falls back to 1991-2020 JMA normals on failure. */
+export async function fetchLiveSakuraWithFallback(
+  force = false
+): Promise<LiveSeasonFallbackResult<LiveSakuraSnapshot>> {
+  try {
+    const snapshot = await fetchLiveSakura(force);
+    return { snapshot, usedFallback: false, error: null };
+  } catch (err) {
+    return {
+      snapshot: buildSakuraNormalsFallback(),
+      usedFallback: true,
+      error: err instanceof Error ? err.message : String(err),
+    };
+  }
+}
+
+/** Fetches live koyo data and automatically falls back to 1991-2020 JMA normals on failure. */
+export async function fetchLiveKoyoWithFallback(
+  force = false
+): Promise<LiveSeasonFallbackResult<LiveKoyoSnapshot>> {
+  try {
+    const snapshot = await fetchLiveKoyo(force);
+    return { snapshot, usedFallback: false, error: null };
+  } catch (err) {
+    return {
+      snapshot: buildKoyoNormalsFallback(),
+      usedFallback: true,
+      error: err instanceof Error ? err.message : String(err),
+    };
   }
 }
 

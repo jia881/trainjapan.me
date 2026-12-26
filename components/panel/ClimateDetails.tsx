@@ -56,6 +56,8 @@ export interface ClimateDetailsProps {
   amedasLoading: boolean;
   amedasError: string | null;
   onRefreshAmedas: () => void;
+  onRetryPhenology: () => void;
+  onSwitchToNormals: () => void;
   selectedStation: AmedasStationReading | null;
   onClearStation: () => void;
   hasLiveSnow: boolean;
@@ -85,6 +87,8 @@ export default function ClimateDetails({
   amedasLoading,
   amedasError,
   onRefreshAmedas,
+  onRetryPhenology,
+  onSwitchToNormals,
   selectedStation,
   onClearStation,
   hasLiveSnow,
@@ -234,6 +238,9 @@ export default function ClimateDetails({
                   amedasSnapshot={amedasSnapshot}
                   amedasLoading={amedasLoading}
                   amedasError={amedasError}
+                  onRefreshAmedas={onRefreshAmedas}
+                  onRetryPhenology={onRetryPhenology}
+                  onSwitchToNormals={onSwitchToNormals}
                   selectedStation={selectedStation}
                   onClearStation={onClearStation}
                   hasLiveSnow={hasLiveSnow}
@@ -250,6 +257,7 @@ export default function ClimateDetails({
           loading={amedasLoading}
           error={amedasError}
           onRefresh={onRefreshAmedas}
+          onSwitchToNormals={onSwitchToNormals}
           selectedStation={selectedStation}
           onClearStation={onClearStation}
         />
@@ -349,6 +357,7 @@ function AmedasPanel({
   loading,
   error,
   onRefresh,
+  onSwitchToNormals,
   selectedStation,
   onClearStation,
 }: {
@@ -358,6 +367,7 @@ function AmedasPanel({
   loading: boolean;
   error: string | null;
   onRefresh: () => void;
+  onSwitchToNormals: () => void;
   selectedStation: AmedasStationReading | null;
   onClearStation: () => void;
 }) {
@@ -434,6 +444,31 @@ function AmedasPanel({
           <RefreshCw size={13} className={loading ? 'animate-spin' : ''} />
         </button>
       </div>
+
+      {error && (
+        <div className="rounded-xl border border-clay/30 bg-clay-soft/40 px-3 py-2 flex flex-col gap-2">
+          <div className="text-[11px] text-clay leading-snug">
+            {snapshot?.isStale ? ex.controlExtra.staleAmedasNotice : error}
+          </div>
+          <div className="flex flex-wrap gap-1.5">
+            <button
+              type="button"
+              onClick={onRefresh}
+              disabled={loading}
+              className="tactile-btn px-2.5 py-1 rounded-full text-[11px] font-medium bg-white/85 border border-line text-ink hover:bg-wash disabled:opacity-50 cursor-pointer"
+            >
+              {ex.controlExtra.retryLiveBtn}
+            </button>
+            <button
+              type="button"
+              onClick={onSwitchToNormals}
+              className="tactile-btn px-2.5 py-1 rounded-full text-[11px] font-medium bg-clay text-white hover:bg-clay-deep cursor-pointer"
+            >
+              {ex.controlExtra.switchToNormalsBtn}
+            </button>
+          </div>
+        </div>
+      )}
 
       {metric === 'temp' && (
         <Legend
@@ -524,6 +559,9 @@ function SeasonLiveDetails({
   amedasSnapshot,
   amedasLoading,
   amedasError,
+  onRefreshAmedas,
+  onRetryPhenology,
+  onSwitchToNormals,
   selectedStation,
   onClearStation,
   hasLiveSnow,
@@ -539,19 +577,45 @@ function SeasonLiveDetails({
   amedasSnapshot: AmedasSnapshot | null;
   amedasLoading: boolean;
   amedasError: string | null;
+  onRefreshAmedas: () => void;
+  onRetryPhenology: () => void;
+  onSwitchToNormals: () => void;
   selectedStation: AmedasStationReading | null;
   onClearStation: () => void;
   hasLiveSnow: boolean;
 }) {
   const ex = useExtraMessages();
   if (season === 'spring') {
+    const showFallback = !!(phenologyError || liveSakura?.isFallback);
     return (
       <div className="mt-2 flex flex-col gap-2">
         <div className="rounded-xl border border-line bg-white/60 px-3.5 py-2 text-[11.5px] text-muted leading-snug">
           {phenologyLoading && !liveSakura ? (
             ex.controlExtra.sakuraLoading
-          ) : phenologyError && !liveSakura ? (
-            <span className="text-clay">{phenologyError}{ex.controlExtra.fallbackNormals}</span>
+          ) : showFallback ? (
+            <div className="flex flex-col gap-2">
+              <span className="text-clay">
+                {phenologyError ? `${phenologyError} · ` : ''}
+                {ex.controlExtra.fallbackActiveBadge}
+              </span>
+              <div className="flex flex-wrap gap-1.5">
+                <button
+                  type="button"
+                  onClick={onRetryPhenology}
+                  disabled={phenologyLoading}
+                  className="tactile-btn px-2.5 py-1 rounded-full text-[11px] font-medium bg-white/85 border border-line text-ink hover:bg-wash disabled:opacity-50 cursor-pointer"
+                >
+                  {ex.controlExtra.retryLiveBtn}
+                </button>
+                <button
+                  type="button"
+                  onClick={onSwitchToNormals}
+                  className="tactile-btn px-2.5 py-1 rounded-full text-[11px] font-medium bg-clay text-white hover:bg-clay-deep cursor-pointer"
+                >
+                  {ex.controlExtra.switchToNormalsBtn}
+                </button>
+              </div>
+            </div>
           ) : liveSakura ? (
             <span className="tabular-nums">
               {ex.controlExtra.sakuraStatus(liveSakura.year, liveSakura.cities.length, formatDiffLabel(liveSakura.avgDiffDays, ex))}
@@ -586,13 +650,36 @@ function SeasonLiveDetails({
   }
 
   if (season === 'autumn') {
+    const showFallback = !!(phenologyError || liveKoyo?.isFallback);
     return (
       <div className="mt-2 flex flex-col gap-2">
         <div className="rounded-xl border border-line bg-white/60 px-3.5 py-2 text-[11.5px] text-muted leading-snug">
           {phenologyLoading && !liveKoyo ? (
             ex.controlExtra.koyoLoading
-          ) : phenologyError && !liveKoyo ? (
-            <span className="text-clay">{phenologyError}{ex.controlExtra.fallbackNormals}</span>
+          ) : showFallback ? (
+            <div className="flex flex-col gap-2">
+              <span className="text-clay">
+                {phenologyError ? `${phenologyError} · ` : ''}
+                {ex.controlExtra.fallbackActiveBadge}
+              </span>
+              <div className="flex flex-wrap gap-1.5">
+                <button
+                  type="button"
+                  onClick={onRetryPhenology}
+                  disabled={phenologyLoading}
+                  className="tactile-btn px-2.5 py-1 rounded-full text-[11px] font-medium bg-white/85 border border-line text-ink hover:bg-wash disabled:opacity-50 cursor-pointer"
+                >
+                  {ex.controlExtra.retryLiveBtn}
+                </button>
+                <button
+                  type="button"
+                  onClick={onSwitchToNormals}
+                  className="tactile-btn px-2.5 py-1 rounded-full text-[11px] font-medium bg-clay text-white hover:bg-clay-deep cursor-pointer"
+                >
+                  {ex.controlExtra.switchToNormalsBtn}
+                </button>
+              </div>
+            </div>
           ) : liveKoyo ? (
             <span className="tabular-nums">
               {ex.controlExtra.koyoStatus(liveKoyo.year, liveKoyo.lastUpdatedLabel, liveKoyo.cities.length, formatDiffLabel(liveKoyo.avgDiffDays, ex))}
@@ -631,8 +718,31 @@ function SeasonLiveDetails({
       <div className="rounded-xl border border-line bg-white/60 px-3.5 py-2 text-[11.5px] text-muted leading-snug">
         {amedasLoading && !amedasSnapshot ? (
           ex.controlExtra.amedasSyncing
-        ) : amedasError && !amedasSnapshot ? (
-          <span className="text-clay">{amedasError}{ex.controlExtra.amedasFallbackNote}</span>
+        ) : amedasError ? (
+          <div className="flex flex-col gap-2">
+            <span className="text-clay">
+              {amedasSnapshot?.isStale
+                ? ex.controlExtra.staleAmedasNotice
+                : `${amedasError}${ex.controlExtra.amedasFallbackNote}`}
+            </span>
+            <div className="flex flex-wrap gap-1.5">
+              <button
+                type="button"
+                onClick={onRefreshAmedas}
+                disabled={amedasLoading}
+                className="tactile-btn px-2.5 py-1 rounded-full text-[11px] font-medium bg-white/85 border border-line text-ink hover:bg-wash disabled:opacity-50 cursor-pointer"
+              >
+                {ex.controlExtra.retryLiveBtn}
+              </button>
+              <button
+                type="button"
+                onClick={onSwitchToNormals}
+                className="tactile-btn px-2.5 py-1 rounded-full text-[11px] font-medium bg-clay text-white hover:bg-clay-deep cursor-pointer"
+              >
+                {ex.controlExtra.switchToNormalsBtn}
+              </button>
+            </div>
+          </div>
         ) : amedasSnapshot ? (
           season === 'summer' ? (
             <span className="tabular-nums">{amedasSnapshot.observedLabel}{ex.controlExtra.amedasSummerLive}</span>

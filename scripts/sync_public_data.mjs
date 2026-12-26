@@ -1,7 +1,8 @@
 // Copies data/routes.json to public/routes.json and builds a lightweight LOD variant
 // public/routes.low.json (<280 KB) for instant nationwide zoom-5 rendering.
 // data/routes.json stays the single source the scripts edit.
-import { copyFileSync, readFileSync, writeFileSync } from "node:fs";
+import { createHash } from "node:crypto";
+import { copyFileSync, existsSync, readFileSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 
@@ -10,6 +11,8 @@ const srcPath = join(root, "data", "routes.json");
 const fullDest = join(root, "public", "routes.json");
 const lowDest = join(root, "public", "routes.low.json");
 const binDest = join(root, "public", "routes.bin");
+const climatePath = join(root, "public", "climate-zones.json");
+const swPath = join(root, "public", "sw.js");
 
 copyFileSync(srcPath, fullDest);
 
@@ -165,3 +168,24 @@ console.log(
     Buffer.byteLength(JSON.stringify(raw)) / 1024
   ).toFixed(1)} KB)`
 );
+
+if (existsSync(climatePath) && existsSync(swPath)) {
+  const hash = createHash("sha256")
+    .update(binBuf)
+    .update(readFileSync(climatePath))
+    .digest("hex")
+    .slice(0, 8);
+  const expectedCacheName = `japan-rail-v15-${hash}`;
+  const swSrc = readFileSync(swPath, "utf8");
+  const cacheRe = /const CACHE_NAME = 'japan-rail-[^']+';/;
+  if (!cacheRe.test(swSrc)) {
+    throw new Error("[sync_public_data] Could not locate CACHE_NAME declaration in public/sw.js");
+  }
+  const nextSwSrc = swSrc.replace(cacheRe, `const CACHE_NAME = '${expectedCacheName}';`);
+  if (nextSwSrc !== swSrc) {
+    writeFileSync(swPath, nextSwSrc, "utf8");
+    console.log(`[sync_public_data] sw.js CACHE_NAME updated -> ${expectedCacheName}`);
+  } else {
+    console.log(`[sync_public_data] sw.js CACHE_NAME already synced -> ${expectedCacheName}`);
+  }
+}

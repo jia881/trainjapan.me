@@ -53,6 +53,13 @@ export interface AmedasSnapshot {
   /** Compact JST timestamp string for display (e.g. 11/13 17:30 JST) */
   observedLabel: string;
   stations: AmedasStationReading[];
+  isStale?: boolean;
+}
+
+export interface AmedasFallbackResult {
+  snapshot: AmedasSnapshot | null;
+  usedStaleCache: boolean;
+  error: string | null;
 }
 
 const WIND_DIRS = [
@@ -63,6 +70,13 @@ const WIND_DIRS = [
 let cachedStationsPromise: Promise<Record<string, RawStationMeta>> | null = null;
 let cachedSnapshot: { fetchedAt: number; data: AmedasSnapshot } | null = null;
 let inflightSnapshotPromise: Promise<AmedasSnapshot> | null = null;
+
+/** Clears cached and inflight AMeDAS state (primarily for unit tests). */
+export function resetAmedasCache(): void {
+  cachedStationsPromise = null;
+  cachedSnapshot = null;
+  inflightSnapshotPromise = null;
+}
 
 function readQcValue(pair?: RawObsValue): number | null {
   if (!pair || pair[1] !== 0 || typeof pair[0] !== 'number' || Number.isNaN(pair[0])) {
@@ -152,6 +166,10 @@ export async function fetchAmedasSnapshot(force = false): Promise<AmedasSnapshot
       });
     }
 
+    if (stations.length === 0) {
+      throw new Error('AMeDAS 实况返回测站为空');
+    }
+
     const snapshot: AmedasSnapshot = {
       observedAtIso,
       observedLabel: formatJstLabel(observedAtIso),
@@ -166,6 +184,24 @@ export async function fetchAmedasSnapshot(force = false): Promise<AmedasSnapshot
     return await task;
   } finally {
     if (inflightSnapshotPromise === task) inflightSnapshotPromise = null;
+  }
+}
+
+/** Fetches live AMeDAS observations, preserving stale cached data if refresh fails. */
+export async function fetchAmedasWithFallback(force = false): Promise<AmedasFallbackResult> {
+  try {
+    const snapshot = await fetchAmedasSnapshot(force);
+    return { snapshot, usedStaleCache: false, error: null };
+  } catch (err) {
+    const error = err instanceof Error ? err.message : String(err);
+    if (cachedSnapshot) {
+      return {
+        snapshot: { ...cachedSnapshot.data, isStale: true },
+        usedStaleCache: true,
+        error,
+      };
+    }
+    return { snapshot: null, usedStaleCache: false, error };
   }
 }
 

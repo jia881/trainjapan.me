@@ -1,5 +1,5 @@
-// Bump CACHE_NAME whenever /routes*.json, /climate-zones.json, or /textures/* change.
-const CACHE_NAME = 'japan-rail-v14';
+// CACHE_NAME is auto-synced from routes.bin + climate-zones.json hash by scripts/sync_public_data.mjs.
+const CACHE_NAME = 'japan-rail-v15-283895f8';
 const MEDIA_CACHE_NAME = 'japan-rail-media-v5';
 const SPLASH_CACHE_NAME = 'japan-rail-splash-v1';
 const MAX_MEDIA_ENTRIES = 160;
@@ -62,7 +62,8 @@ function isVersionedDataAsset(pathname) {
     pathname === '/icon-192.png' ||
     pathname === '/icon-512.png' ||
     pathname === '/apple-touch-icon.png' ||
-    pathname.startsWith('/textures/')
+    pathname.startsWith('/textures/') ||
+    pathname.startsWith('/i18n/')
   );
 }
 

@@ -5,10 +5,10 @@ import dynamic from "next/dynamic";
 import { useMapState, ATTRACTION_BY_ID, Attraction, getRouteKey, type Season, type SeasonDataMode } from "@/hooks/useMapState";
 import { useExtraMessages } from "@/lib/i18n/ui";
 import { getActiveThemeTokens } from "@/lib/landmarks";
-import { fetchAmedasSnapshot, type AmedasSnapshot } from "@/lib/amedas";
+import { fetchAmedasWithFallback, type AmedasSnapshot } from "@/lib/amedas";
 import {
-  fetchLiveKoyo,
-  fetchLiveSakura,
+  fetchLiveKoyoWithFallback,
+  fetchLiveSakuraWithFallback,
   type LiveKoyoSnapshot,
   type LiveSakuraSnapshot,
 } from "@/lib/liveSeasons";
@@ -109,43 +109,65 @@ export default function Home() {
     setAmedasLoading(true);
     setAmedasError(null);
     try {
-      const snap = await fetchAmedasSnapshot(force);
-      setAmedasSnapshot(snap);
-    } catch (err) {
-      console.error('[AMeDAS] Fetch failed:', err);
-      setAmedasError(ex.errors.amedasFetch);
+      const res = await fetchAmedasWithFallback(force);
+      if (res.snapshot) {
+        setAmedasSnapshot(res.snapshot);
+      }
+      if (res.error) {
+        console.error('[AMeDAS] Fetch failed:', res.error);
+        setAmedasError(ex.errors.amedasFetch);
+      }
     } finally {
       setAmedasLoading(false);
     }
   }, [ex.errors.amedasFetch]);
 
-  const loadSakura = useCallback(async () => {
-    if (liveSakura) return;
+  const loadSakura = useCallback(async (force = false) => {
+    if (!force && liveSakura && !liveSakura.isFallback) return;
     setPhenologyLoading(true);
     setPhenologyError(null);
     try {
-      setLiveSakura(await fetchLiveSakura());
-    } catch (err) {
-      console.error('[Sakura] Fetch failed:', err);
-      setPhenologyError(ex.errors.sakuraFetch);
+      const res = await fetchLiveSakuraWithFallback(force);
+      setLiveSakura(res.snapshot);
+      if (res.usedFallback) {
+        console.error('[Sakura] Fetch failed, using normals fallback:', res.error);
+        setPhenologyError(ex.errors.sakuraFetch);
+      }
     } finally {
       setPhenologyLoading(false);
     }
   }, [liveSakura, ex.errors.sakuraFetch]);
 
-  const loadKoyo = useCallback(async () => {
-    if (liveKoyo) return;
+  const loadKoyo = useCallback(async (force = false) => {
+    if (!force && liveKoyo && !liveKoyo.isFallback) return;
     setPhenologyLoading(true);
     setPhenologyError(null);
     try {
-      setLiveKoyo(await fetchLiveKoyo());
-    } catch (err) {
-      console.error('[Koyo] Fetch failed:', err);
-      setPhenologyError(ex.errors.koyoFetch);
+      const res = await fetchLiveKoyoWithFallback(force);
+      setLiveKoyo(res.snapshot);
+      if (res.usedFallback) {
+        console.error('[Koyo] Fetch failed, using normals fallback:', res.error);
+        setPhenologyError(ex.errors.koyoFetch);
+      }
     } finally {
       setPhenologyLoading(false);
     }
   }, [liveKoyo, ex.errors.koyoFetch]);
+
+  const handleRetryPhenology = useCallback(() => {
+    if (season === 'spring') {
+      void loadSakura(true);
+    } else if (season === 'autumn') {
+      void loadKoyo(true);
+    }
+  }, [season, loadSakura, loadKoyo]);
+
+  const handleSwitchToNormals = useCallback(() => {
+    setClimateMode('season');
+    setSeasonDataMode('normals');
+    setSelectedStationId(null);
+    setSelectedSeasonCityId(null);
+  }, [setClimateMode, setSeasonDataMode, setSelectedStationId, setSelectedSeasonCityId]);
 
   const syncSeasonSource = useCallback((targetSeason: Season, targetDataMode: SeasonDataMode) => {
     if (targetDataMode !== 'live') return;
@@ -783,6 +805,8 @@ export default function Home() {
                   amedasLoading={amedasLoading}
                   amedasError={amedasError}
                   onRefreshAmedas={() => void loadAmedas(true)}
+                  onRetryPhenology={handleRetryPhenology}
+                  onSwitchToNormals={handleSwitchToNormals}
                   selectedStation={selectedStation}
                   onClearStation={() => setSelectedStationId(null)}
                   activeLayers={activeLayers}
