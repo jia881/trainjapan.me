@@ -29,7 +29,6 @@
     "images": [
       "/photo/tokaido-shinkansen_2.jpg",
       "/photo/tokaido-shinkansen_3.jpg",
-      "/photo/tokaido-shinkansen_4.jpg",
       "/photo/tokaido-shinkansen_5.jpg"
     ],
     "operator": "JR 东海",
@@ -206,7 +205,6 @@
     ],
     "description": "贯穿九州岛南北的大动脉。九州新干线不仅是一条交通线，其列车设计（特别是800系“燕号”）融入了大量日本传统工艺元素，如金箔墙面、西阵织座椅和樱木窗帘，让旅途本身成为一种独特的文化享受。",
     "images": [
-      "/photo/kyushu-shinkansen_1.jpg",
       "/photo/kyushu-shinkansen_2.jpg",
       "/photo/kyushu-shinkansen_3.jpg",
       "/photo/kyushu-shinkansen_5.jpg"
@@ -247,7 +245,6 @@
     "description": "正如川端康成《雪国》开篇所写：“穿过县界长长的隧道，便是雪国”。上越新干线穿越三国山脉，冬季是前往GALA汤泽等滑雪胜地的黄金路线。双层新干线列车（Max系列）曾是该线的标志性风景，现已全线更换为舒适的新型列车。",
     "images": [
       "/photo/joetsu-shinkansen_1.jpg",
-      "/photo/joetsu-shinkansen_2.jpg",
       "/photo/joetsu-shinkansen_3.jpg",
       "/photo/joetsu-shinkansen_5.jpg"
     ],
@@ -911,8 +908,7 @@
       "/photo/a-train_1.jpg",
       "/photo/a-train_2.jpg",
       "/photo/a-train_3.jpg",
-      "/photo/a-train_4.jpg",
-      "/photo/a-train_5.jpg"
+      "/photo/a-train_4.jpg"
     ],
     "trainTypes": [
       {
@@ -1090,7 +1086,6 @@
     "images": [
       "/photo/seven-stars_1.jpg",
       "/photo/seven-stars_2.jpg",
-      "/photo/seven-stars_3.jpg",
       "/photo/seven-stars_4.jpg",
       "/photo/seven-stars_5.jpg"
     ],
@@ -1219,11 +1214,9 @@
     ],
     "description": "JR东日本四季岛号冬季限定2晚3日东北环线行程，从上野出发经太平洋侧常磐线北上至仙台、盛冈与青森，再沿奥羽本线与东北本线经弘前、秋田、山形、福岛返回上野，主打雪国工艺与冬季海鲜体验。",
     "images": [
-      "/photo/shiki-shima_1.jpg",
-      "/photo/shiki-shima_2.jpg",
-      "/photo/shiki-shima_3.jpg",
-      "/photo/shiki-shima_4.jpg",
-      "/photo/shiki-shima_5.jpg"
+      "/photo/shiki-shima-winter_1.jpg",
+      "/photo/shiki-shima-winter_2.jpg",
+      "/photo/shiki-shima-winter_3.jpg"
     ],
     "trainTypes": [
       {
@@ -1259,7 +1252,6 @@
     "description": "近畿日本铁道的旗舰特急，拥有深邃的高级金属红涂装。全车配备背壳式座椅，后排乘客无需担心前排座椅后倾倒。",
     "images": [
       "/photo/hinotori_1.jpg",
-      "/photo/hinotori_2.jpg",
       "/photo/hinotori_3.jpg",
       "/photo/hinotori_4.jpg"
     ],
@@ -1735,7 +1727,6 @@
     ],
     "description": "被誉为“贵妇人”的蒸汽机车 C57 1 号牵引的复古列车。听着汽笛声，闻着煤烟味，体验大正时代的浪漫怀旧之旅。",
     "images": [
-      "/photo/sl-yamaguchi_1.jpg",
       "/photo/sl-yamaguchi_2.jpg",
       "/photo/sl-yamaguchi_3.jpg",
       "/photo/sl-yamaguchi_4.jpg",
@@ -1775,7 +1766,6 @@
     "description": "仅在冬季运行于北海道钏路湿原的蒸汽列车。车内设有老式烤炉可以烤鱿鱼，运气好还能在窗外看到丹顶鹤与虾夷鹿。",
     "images": [
       "/photo/sl-fuyu-shitsugen_2.jpg",
-      "/photo/sl-fuyu-shitsugen_3.jpg",
       "/photo/sl-fuyu-shitsugen_4.jpg",
       "/photo/sl-fuyu-shitsugen_5.jpg"
     ],
@@ -1810,7 +1800,6 @@
     ],
     "description": "沿着保津川溪谷缓慢行驶的复古观光小火车。无论是春樱、夏绿、秋枫还是冬雪，都能让你完全沉浸在京都的四季之美中。",
     "images": [
-      "/photo/sagano-romantic_1.jpg",
       "/photo/sagano-romantic_2.jpg",
       "/photo/sagano-romantic_3.jpg",
       "/photo/sagano-romantic_4.jpg"
@@ -1849,7 +1838,6 @@
     "images": [
       "/photo/seibu-laview_2.jpg",
       "/photo/seibu-laview_3.jpg",
-      "/photo/seibu-laview_4.jpg",
       "/photo/seibu-laview_5.jpg"
     ],
     "trainTypes": [
@@ -2009,8 +1997,7 @@
       "/photo/hashidate_1.jpg",
       "/photo/hashidate_2.jpg",
       "/photo/hashidate_3.jpg",
-      "/photo/hashidate_4.jpg",
-      "/photo/hashidate_5.jpg"
+      "/photo/hashidate_4.jpg"
     ],
     "trainTypes": [
       {

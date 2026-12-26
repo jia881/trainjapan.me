@@ -1,6 +1,6 @@
 // Bump CACHE_NAME whenever /routes*.json, /climate-zones.json, or /textures/* change.
 const CACHE_NAME = 'japan-rail-v12';
-const MEDIA_CACHE_NAME = 'japan-rail-media-v2';
+const MEDIA_CACHE_NAME = 'japan-rail-media-v3';
 const SPLASH_CACHE_NAME = 'japan-rail-splash-v1';
 const MAX_MEDIA_ENTRIES = 120;
 const MAX_SPLASH_ENTRIES = 4;
