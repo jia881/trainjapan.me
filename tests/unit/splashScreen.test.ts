@@ -14,6 +14,14 @@ describe('shouldSkipSplash', () => {
     expect(shouldSkipSplash('?season=spring', '', true)).toBe(true);
   });
 
+  it('plays splash on pure homepage reloads even when already seen in session', () => {
+    expect(shouldSkipSplash('', '', true, true)).toBe(false);
+    expect(shouldSkipSplash('?season=autumn', '', true, true)).toBe(false);
+    expect(shouldSkipSplash('?lang=en', '', true, true)).toBe(false);
+    expect(shouldSkipSplash('?route=tokaido-shinkansen', '', true, true)).toBe(true);
+    expect(shouldSkipSplash('', '#trip=eyJkIjozfQ', true, true)).toBe(true);
+  });
+
   it('skips splash for all deep-link query params and trip hashes', () => {
     expect(shouldSkipSplash('?route=tokaido-shinkansen', '', false)).toBe(true);
     expect(shouldSkipSplash('?station=tokyo', '', false)).toBe(true);

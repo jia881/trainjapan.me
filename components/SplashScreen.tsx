@@ -23,7 +23,7 @@ interface SplashScreenProps {
 }
 
 const MIN_DISPLAY_MS = 450;
-const MAX_WAIT_MS = 4000;
+const MAX_WAIT_MS = 8500;
 const BUFFER_GRACE_MS = 2500;
 const VIDEO_DEPART_MAX_MS = 7000;
 const MAP_SETTLE_MS = 100;
@@ -45,13 +45,22 @@ function safeReadSessionSeen(): boolean {
   }
 }
 
+function isPageReloadNavigation(): boolean {
+  if (typeof performance === "undefined" || typeof performance.getEntriesByType !== "function") {
+    return false;
+  }
+  const entries = performance.getEntriesByType("navigation") as PerformanceNavigationTiming[];
+  return entries[0]?.type === "reload";
+}
+
 function getInitialSkipSplash(): boolean {
   if (typeof window === "undefined") return false;
   if (cachedSkipDecision === null) {
     cachedSkipDecision = shouldSkipSplash(
       window.location.search,
       window.location.hash,
-      safeReadSessionSeen()
+      safeReadSessionSeen(),
+      isPageReloadNavigation()
     );
   }
   return cachedSkipDecision;

@@ -225,6 +225,8 @@ function Map({
   }, [basemapTheme]);
   const mounted = useSyncExternalStore(EMPTY_SUBSCRIBE, GET_CLIENT_TRUE, GET_SERVER_FALSE);
   const [mapLoaded, setMapLoaded] = useState(false);
+  const [mapIdle, setMapIdle] = useState(false);
+  const [routesSettled, setRoutesSettled] = useState(false);
   const hoveredRouteKeyRef = useRef<string | null>(null);
   const hoverRafRef = useRef<number | null>(null);
   const lastHoverPointRef = useRef<{ x: number; y: number } | null>(null);
@@ -319,9 +321,13 @@ function Map({
           if (!cancelled) {
             hasFullRoutesRef.current = true;
             setRoutes(data as unknown as GeoJSON.FeatureCollection);
+            setRoutesSettled(true);
           }
         })
-        .catch((err) => console.error('[Map] Failed to upgrade full routes:', err));
+        .catch((err) => {
+          console.error('[Map] Failed to upgrade full routes:', err);
+          if (!cancelled) setRoutesSettled(true);
+        });
       return () => { cancelled = true; };
     }
     if (needsAnyRoutes && !routes && !hasFullRoutesRef.current) {
@@ -329,9 +335,13 @@ function Map({
         .then((data) => {
           if (!cancelled && !hasFullRoutesRef.current) {
             setRoutes(data as unknown as GeoJSON.FeatureCollection);
+            setRoutesSettled(true);
           }
         })
-        .catch((err) => console.error('[Map] Failed to load low-res routes:', err));
+        .catch((err) => {
+          console.error('[Map] Failed to load low-res routes:', err);
+          if (!cancelled) setRoutesSettled(true);
+        });
       return () => { cancelled = true; };
     }
     return undefined;
@@ -1074,11 +1084,36 @@ function Map({
 
   const mapboxToken = process.env.NEXT_PUBLIC_MAPBOX_TOKEN;
 
+  const routesReadyForSplash = !needsAnyRoutes || routes !== null || routesSettled;
+
   useEffect(() => {
-    if (mapLoaded || (mounted && !mapboxToken)) {
+    if (!mapLoaded || !routesReadyForSplash || mapIdle) return;
+    const map = mapRef.current?.getMap();
+    if (!map) {
+      const t = window.setTimeout(() => setMapIdle(true), 0);
+      return () => window.clearTimeout(t);
+    }
+    let settled = false;
+    const finish = () => {
+      if (settled) return;
+      settled = true;
+      setMapIdle(true);
+    };
+    const onIdle = () => finish();
+    map.once('idle', onIdle);
+    const safetyTimer = window.setTimeout(finish, 1500);
+    return () => {
+      settled = true;
+      map.off('idle', onIdle);
+      window.clearTimeout(safetyTimer);
+    };
+  }, [mapLoaded, routesReadyForSplash, mapIdle]);
+
+  useEffect(() => {
+    if ((mounted && !mapboxToken) || (mapLoaded && routesReadyForSplash && mapIdle)) {
       onMapReady?.();
     }
-  }, [mapLoaded, mounted, mapboxToken, onMapReady]);
+  }, [mapLoaded, routesReadyForSplash, mapIdle, mounted, mapboxToken, onMapReady]);
 
   useEffect(() => {
     return () => {

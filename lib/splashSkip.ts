@@ -14,7 +14,8 @@ const TRIP_HASH_RE = /^#tripz?=/;
 export function shouldSkipSplash(
   search: string,
   hash: string,
-  hasSeenSplash: boolean
+  hasSeenSplash: boolean,
+  isReload = false
 ): boolean {
   const params = new URLSearchParams(search);
   for (const key of DEEP_LINK_PARAMS) {
@@ -27,6 +28,9 @@ export function shouldSkipSplash(
     return true;
   }
   if (params.get('splash')?.trim()) {
+    return false;
+  }
+  if (isReload) {
     return false;
   }
   return hasSeenSplash;
