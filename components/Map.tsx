@@ -543,9 +543,11 @@ function Map({
     // A non-animated canvas source is read once; let it play briefly to upload the new
     // pixels. A short window rather than one frame, so an update landing while the source
     // is still loading isn't lost; playback ticks keep extending it.
-    const src = mapRef.current?.getMap().getSource(FIELD_SOURCE) as CanvasSource | undefined;
+    const map = mapRef.current?.getMap();
+    const src = map?.getSource(FIELD_SOURCE) as CanvasSource | undefined;
     if (src) {
       src.play();
+      map?.triggerRepaint();
       clearTimeout(fieldPauseRef.current);
       fieldPauseRef.current = setTimeout(() => src.pause(), 300);
     }
@@ -578,14 +580,17 @@ function Map({
     };
 
     if (!climateVisible) {
-      if (map.isStyleLoaded()) {
-        setOverlayVisibility('none');
+      setOverlayVisibility('none');
+      if (map.isStyleLoaded() || (map.getLayer(OVERLAY_WASH) && map.getLayer(FIELD_LAYER))) {
         return;
       }
       const hideOnReady = () => {
-        if (map.isStyleLoaded()) setOverlayVisibility('none');
+        if (map.getLayer(OVERLAY_WASH) || map.getLayer(FIELD_LAYER)) {
+          setOverlayVisibility('none');
+          map.off('styledata', hideOnReady);
+        }
       };
-      map.once('styledata', hideOnReady);
+      map.on('styledata', hideOnReady);
       return () => { map.off('styledata', hideOnReady); };
     }
 
@@ -603,9 +608,10 @@ function Map({
       );
     };
 
-    const applyOverlay = () => {
-      if (!map.isStyleLoaded()) return;
+    const hasOverlaySources = () =>
+      Boolean(map.getSource(OVERLAY_SOURCE) && map.getSource(FIELD_SOURCE));
 
+    const applyOverlay = (): { done: boolean; cleanup?: () => void } => {
       fieldsRef.current ??= {
         land: landIndices(rasterizeMask(climateZones)),
         image: fieldCanvas.getContext('2d')!.createImageData(FIELD_SIZE.width, FIELD_SIZE.height),
@@ -638,11 +644,15 @@ function Map({
         ensureAmedasMetric(amedasMetric, cache.land);
       }
 
-      // Paint before the source exists: a non-animated canvas source reads its pixels on add
+      // Paint before checking style readiness: once the canvas source exists,
+      // updating its pixels does not require map.isStyleLoaded() to be true.
       paintOverlay();
 
-      // getStyle() serializes the whole style, so it is only called here, once.
-      if (!map.getSource(OVERLAY_SOURCE)) {
+      if (!hasOverlaySources()) {
+        if (!map.isStyleLoaded()) {
+          return { done: false };
+        }
+        // getStyle() serializes the whole style, so it is only called here, once.
         const beforeId =
           OVERLAY_BEFORE_IDS.find((id) => map.getLayer(id)) ??
           map.getStyle()?.layers?.find((l) => l.type === 'symbol')?.id;
@@ -689,28 +699,36 @@ function Map({
           }
         };
         const cancelIdle = scheduleIdleTask(() => { void runPrewarm(); }, 2500, 2500);
-        return () => {
-          cancelled = true;
-          cancelIdle();
+        return {
+          done: true,
+          cleanup: () => {
+            cancelled = true;
+            cancelIdle();
+          },
         };
       }
-      return undefined;
+      return { done: true };
     };
 
-    if (map.isStyleLoaded()) {
-      return applyOverlay();
-    } else {
-      // Style not ready yet — wait for styledata event
-      let cleanupIdle: (() => void) | undefined;
-      const onStyleReady = () => {
-        cleanupIdle = applyOverlay();
-      };
-      map.once('styledata', onStyleReady);
-      return () => {
-        map.off('styledata', onStyleReady);
-        cleanupIdle?.();
-      };
+    const initial = applyOverlay();
+    if (initial.done) {
+      return initial.cleanup;
     }
+
+    // Sources aren't mounted yet and style is still loading — keep listening until mount succeeds
+    let cleanupIdle: (() => void) | undefined;
+    const onStyleReady = () => {
+      const res = applyOverlay();
+      if (res.done) {
+        cleanupIdle = res.cleanup;
+        map.off('styledata', onStyleReady);
+      }
+    };
+    map.on('styledata', onStyleReady);
+    return () => {
+      map.off('styledata', onStyleReady);
+      cleanupIdle?.();
+    };
   }, [climateVisible, climateMode, season, seasonDataMode, liveSakura, liveKoyo, amedasMetric, amedasSnapshot, hasLiveWinterSnow, mapLoaded, climateZones, basemapTheme, fieldCanvas, paintOverlay]);
 
   // Memoised so hovering a route (which re-renders this component) leaves the markers alone
